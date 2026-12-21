@@ -43,7 +43,7 @@ describe("entity API", () => {
     assert.equal(entity.modifiedBy, "alex");
     assert.equal(entity.entityName, "Entity");
     assert.equal(entity.modifiedAt, entity.createdAt);
-    assert.equal(typeof entity.id, "number");
+    assert.equal(typeof entity.id, "string");
     assert.match(entity.guid, /^[0-9a-f-]{36}$/i);
     assert.equal(Number.isNaN(Date.parse(entity.createdAt)), false);
     assert.notEqual(entity.id, secondEntity.id);

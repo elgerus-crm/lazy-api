@@ -67,7 +67,7 @@ export function createApp() {
     const timestamp = new Date().toISOString();
     const entity: Entity = {
       entityName: "Entity",
-      id: nextId++,
+      id: String(nextId++),
       guid: randomUUID(),
       name: input.name,
       status: input.status ?? "Active",

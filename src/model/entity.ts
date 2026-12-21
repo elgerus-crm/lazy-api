@@ -8,7 +8,7 @@ export type { EntityInterface } from "./entity-interface.js";
 
 export interface Entity extends EntityInterface {
   entityName: "Entity";
-  id: number;
+  id: string;
   guid: string;
   name: string;
   status: EntityStatus;
