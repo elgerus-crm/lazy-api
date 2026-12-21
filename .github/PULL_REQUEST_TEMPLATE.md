@@ -5,6 +5,7 @@
 ## Validation
 
 - [ ] `npm test`
+- [ ] `npm run check:secrets`
 - [ ] Manually tested where applicable
 
 ## Prompt journal

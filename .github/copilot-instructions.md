@@ -5,7 +5,10 @@
   asks to change them.
 - Keep HTTP handling independent of storage by using the `ItemRepository`
   interface. Do not couple domain or HTTP code to the JSON-file adapter.
-- Run `npm test` and report its result in the pull request description.
+- Never add credentials, tokens, private keys, or other secrets to source,
+  tests, documentation, `journal.md`, or pull request text.
+- Run `npm test` and `npm run check:secrets`; report their results in the pull
+  request description.
 - Add one concise entry to `journal.md` for each AI coding session. Include the
   issue, a short session summary, and the final pull request link. After opening
   the pull request, update the journal entry with its URL and push that update

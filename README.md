@@ -47,8 +47,23 @@ transcript. The session that produces a PR must include the final PR link in
 its journal entry.
 
 GitHub branch protection is a repository setting, not a workflow file. Protect
-`main` with pull requests required and administrator enforcement enabled to
-prevent direct updates; this must be active before the PR-only rule is enforced.
+`main` with pull requests required, administrator enforcement enabled, and the
+`CI / test` and `Secret scan / Gitleaks` checks required to prevent direct
+updates and block unsafe PRs. This must be active before the PR-only rule is
+enforced.
+
+## Secret protection
+
+Install Gitleaks 8.30.1 or newer, then enable the repository-managed Git hook:
+
+```sh
+npm run hooks:install
+```
+
+The pre-commit hook fails closed if Gitleaks is missing and scans staged
+changes before each commit. GitHub Actions also scans PRs and pushes. The hook
+is a local safeguard; the protected-branch required checks are needed to make
+the GitHub PR check mandatory.
 
 ## Portability
 

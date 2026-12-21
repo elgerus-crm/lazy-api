@@ -14,3 +14,11 @@ link before that PR is ready for human review.
   the repository workflow, and set up Copilot instructions to keep changes
   reviewable and never merge PRs automatically.
 - **Pull request:** [#1](https://github.com/elgerus/lazy-api/pull/1) (draft; maintainer decision required).
+
+## 2026-12-21 — Preventing secrets from entering commits
+
+- **Request:** Add commit-time secret checks and a GitHub pull request check.
+- **Session summary:** Added a fail-closed Gitleaks pre-commit hook, a pinned
+  GitHub Actions scan, and setup steps that install and enable the hook for
+  Copilot coding sessions.
+- **Pull request:** [#1](https://github.com/elgerus/lazy-api/pull/1) (draft; maintainer decision required).
