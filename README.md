@@ -26,6 +26,7 @@ at least one of `name` or `status`. Server-owned creation metadata and unknown
 request properties are rejected. The API stores data in memory, so entities are
 cleared when the server restarts.
 
-Error responses use an `ErrorMessage` object with a human-readable `message`
-and at least one `UiLabel` child. The default label uses the `en-US` language
-code and `US` ISO country code.
+Error responses use an `ErrorMessage` model with a human-readable `message`
+and at least one `UserMessage` child. The default label uses the `en-US`
+language code and `US` ISO country code. Model interfaces live in separate
+files under `src/model`.

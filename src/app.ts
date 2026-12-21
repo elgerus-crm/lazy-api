@@ -1,7 +1,8 @@
 import { randomUUID } from "node:crypto";
 import express, { type ErrorRequestHandler } from "express";
 import { ZodError } from "zod";
-import { ErrorMessage, type Entity } from "./entity.js";
+import type { Entity } from "./model/entity.js";
+import { ErrorMessage } from "./model/error-message.js";
 import { entityRequestSchemas } from "./validation.js";
 
 function normalizedName(name: string): string {

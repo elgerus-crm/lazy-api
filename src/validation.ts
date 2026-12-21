@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { entityStatuses } from "./entity.js";
+import { entityStatuses } from "./model/entity.js";
 
 const name = z.string().trim().min(1).max(200);
 const userName = z.string().trim().min(1).max(200);
