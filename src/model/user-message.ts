@@ -1,5 +1,5 @@
 import type { EntityInterface } from "./entity-interface.js";
-import type { IValidatorService } from "../validation.js";
+import type { IValidatorService } from "./validator-service.js";
 
 export interface UserMessage extends EntityInterface, IValidatorService {
   entityName: "UserMessage";
