@@ -13,4 +13,4 @@ link before that PR is ready for human review.
 - **Session summary:** Established the initial API and test scaffold, documented
   the repository workflow, and set up Copilot instructions to keep changes
   reviewable and never merge PRs automatically.
-- **Pull request:** Pending creation; this entry will be updated with its link.
+- **Pull request:** [#1](https://github.com/elgerus/lazy-api/pull/1) (draft; maintainer decision required).
