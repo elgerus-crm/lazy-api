@@ -1,22 +1,42 @@
-import type { EntityInterface } from "./entity.js";
+import type { EntityInterface } from "./entity-interface.js";
+import type { IValidatorService } from "../validation.js";
 import { UserMessage } from "./user-message.js";
 
-export interface ErrorMessage extends EntityInterface {
-  kind: "entity";
+export interface ErrorMessage extends EntityInterface, IValidatorService {
+  entityName: "ErrorMessage";
+  key: string;
   message: string;
   uiLabels: readonly [UserMessage, ...UserMessage[]];
 }
 
 export class ErrorMessage implements ErrorMessage {
-  kind = "entity" as const;
+  entityName = "ErrorMessage" as const;
+  key: string;
   message: string;
   uiLabels: readonly [UserMessage, ...UserMessage[]];
 
-  constructor(message: string, uiLabels?: readonly UserMessage[]) {
+  constructor(
+    message: string,
+    uiLabelsOrKey?: readonly UserMessage[] | string,
+    uiLabels?: readonly UserMessage[],
+  ) {
     this.message = message;
+    this.key =
+      typeof uiLabelsOrKey === "string" ? uiLabelsOrKey : message;
+
+    const labels =
+      typeof uiLabelsOrKey === "string" ? uiLabels : uiLabelsOrKey;
     this.uiLabels =
-      uiLabels && uiLabels.length > 0
-        ? (uiLabels as readonly [UserMessage, ...UserMessage[]])
+      labels && labels.length > 0
+        ? (labels as readonly [UserMessage, ...UserMessage[]])
         : [new UserMessage(message)];
+  }
+
+  Validate(_httpVerb: string, _entity: unknown): readonly [] {
+    return [];
+  }
+
+  validate(httpVerb: string, entity: unknown): readonly [] {
+    return this.Validate(httpVerb, entity);
   }
 }

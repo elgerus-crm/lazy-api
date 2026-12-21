@@ -1,20 +1,32 @@
-import type { EntityInterface } from "./entity.js";
+import type { EntityInterface } from "./entity-interface.js";
+import type { IValidatorService } from "../validation.js";
 
-export interface UserMessage extends EntityInterface {
-  kind: "entity";
-  label: string;
+export interface UserMessage extends EntityInterface, IValidatorService {
+  entityName: "UserMessage";
+  key: string;
+  name: string;
   languageCode: "en-US";
   countryCode: "US";
 }
 
 export class UserMessage implements UserMessage {
-  kind = "entity" as const;
-  label: string;
+  entityName = "UserMessage" as const;
+  key: string;
+  name: string;
   languageCode = "en-US" as const;
   countryCode = "US" as const;
 
-  constructor(label: string) {
-    this.label = label;
+  constructor(key: string) {
+    this.key = key;
+    this.name = key;
+  }
+
+  Validate(_httpVerb: string, _entity: unknown): readonly [] {
+    return [];
+  }
+
+  validate(httpVerb: string, entity: unknown): readonly [] {
+    return this.Validate(httpVerb, entity);
   }
 }
 

@@ -64,12 +64,15 @@ export function createApp() {
       return;
     }
 
+    const timestamp = new Date().toISOString();
     const entity: Entity = {
+      entityName: "Entity",
       id: nextId++,
       guid: randomUUID(),
       name: input.name,
       status: input.status ?? "Active",
-      createdAt: new Date().toISOString(),
+      createdAt: timestamp,
+      modifiedAt: timestamp,
       createdBy: input.createdBy,
       modifiedBy: input.createdBy,
     };
@@ -108,6 +111,7 @@ export function createApp() {
       ...existing,
       name: input.name,
       status: input.status,
+      modifiedAt: new Date().toISOString(),
       modifiedBy: input.modifiedBy,
     };
     entities.set(updated.guid, updated);
@@ -146,6 +150,7 @@ export function createApp() {
       ...existing,
       name,
       status: input.status ?? existing.status,
+      modifiedAt: new Date().toISOString(),
       modifiedBy: input.modifiedBy,
     };
     entities.set(updated.guid, updated);

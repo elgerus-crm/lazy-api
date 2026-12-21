@@ -41,6 +41,8 @@ describe("entity API", () => {
     assert.equal(entity.status, "Active");
     assert.equal(entity.createdBy, "alex");
     assert.equal(entity.modifiedBy, "alex");
+    assert.equal(entity.entityName, "Entity");
+    assert.equal(entity.modifiedAt, entity.createdAt);
     assert.equal(typeof entity.id, "number");
     assert.match(entity.guid, /^[0-9a-f-]{36}$/i);
     assert.equal(Number.isNaN(Date.parse(entity.createdAt)), false);
@@ -53,7 +55,12 @@ describe("entity API", () => {
     assert.equal(missingCreatedBy.status, 400);
     const validationError = await missingCreatedBy.json();
     assert.equal(validationError.error.message, "Validation failed");
+    assert.equal(validationError.error.entityName, "ErrorMessage");
+    assert.equal(validationError.error.key, "Validation failed");
     assert.ok(validationError.error.uiLabels.length >= 1);
+    assert.equal(validationError.error.uiLabels[0].entityName, "UserMessage");
+    assert.equal(validationError.error.uiLabels[0].key, "Validation failed");
+    assert.equal(validationError.error.uiLabels[0].name, "Validation failed");
     assert.equal(validationError.error.uiLabels[0].languageCode, "en-US");
     assert.equal(validationError.error.uiLabels[0].countryCode, "US");
 

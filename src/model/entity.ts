@@ -2,16 +2,18 @@ export const entityStatuses = ["Active", "Inactive"] as const;
 
 export type EntityStatus = (typeof entityStatuses)[number];
 
-export interface EntityInterface {
-  kind: "entity";
-}
+import type { EntityInterface } from "./entity-interface.js";
 
-export interface Entity {
+export type { EntityInterface } from "./entity-interface.js";
+
+export interface Entity extends EntityInterface {
+  entityName: "Entity";
   id: number;
   guid: string;
   name: string;
   status: EntityStatus;
   createdAt: string;
+  modifiedAt: string;
   createdBy: string;
   modifiedBy: string;
 }
