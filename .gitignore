@@ -3,3 +3,5 @@ dist/
 data/items.json
 data/items.json.*.tmp
 npm-debug.log*
+coverage/
+testResources

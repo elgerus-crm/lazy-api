@@ -1,0 +1,5 @@
+dist/
+coverage/
+docs/
+# Prettier breaks the {{placeholders}} in the templates.
+templates/

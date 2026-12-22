@@ -1,16 +1,32 @@
 {
   "compilerOptions": {
-    "target": "ES2022",
+    "target": "ES2023",
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
-    "rootDir": ".",
-    "outDir": "dist",
+    "types": ["node"],
+    "noEmit": true,
     "strict": true,
     "noImplicitOverride": true,
     "noFallthroughCasesInSwitch": true,
     "noUncheckedIndexedAccess": true,
     "forceConsistentCasingInFileNames": true,
-    "skipLibCheck": true
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "rewriteRelativeImportExtensions": true,
+    "skipLibCheck": true,
+    "paths": {
+      "@api/model/metadata/*.ts": ["./src/model/metadata/*.ts"],
+      "@api/model/metadata/*": ["./src/model/metadata/*"],
+      "@api/service/*.ts": ["./src/services/*.ts"],
+      "@api/service/*": ["./src/services/*"],
+      "@api/model/entity/*.ts": ["./src/generated/*.ts"],
+      "@api/model/entity/*": ["./src/generated/*"]
+    }
   },
-  "include": ["src/**/*.ts", "test/**/*.ts"]
+  "include": [
+    "src/**/*.ts",
+    "scripts/**/*.ts",
+    "src/model/metadata/business.model.item.metadata.ts"
+  ]
 }

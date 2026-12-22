@@ -1,0 +1,32 @@
+{
+  "model_item": {
+    "en": "Business Component",
+    "es": "Componente de negocio",
+    "eu": "Negozio Konponente"
+  },
+  "model_view": {
+    "en": "Model View",
+    "es": "Vista de modelo",
+    "eu": "Modelo Ikuspegia"
+  },
+  "view": {
+    "en": "View",
+    "es": "Vista",
+    "eu": "Ikuspegia"
+  },
+  "view_item": {
+    "en": "View Item",
+    "es": "Elemento de vista",
+    "eu": "Ikuspegi Elementua"
+  },
+  "form": {
+    "en": "Form",
+    "es": "Formulario",
+    "eu": "Formularioa"
+  },
+  "control": {
+    "en": "Control",
+    "es": "Control",
+    "eu": "Kontrola"
+  }
+}

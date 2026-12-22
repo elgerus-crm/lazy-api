@@ -1,0 +1,47 @@
+<%
+const doc = (text) => text
+  ? `/**\n${text.split('\n').map((line) => ` * ${line}`).join('\n')}\n */\n`
+  : '';
+const declare = (field) => `${field.name}: ${field.type};`;
+// The Entity schema defines the base type itself, so it must not import it.
+const isBase = it.name === 'Entity';
+// Declared by BusinessModelItem, so the generated interface must not redeclare them.
+const inheritedNames = ['id', 'name', 'entityType', 'attributes'];
+const ownFields = it.fields.filter((field) => !inheritedNames.includes(field.name));
+const attributeUnion = [
+  ...(isBase ? ["'id'", "'name'"] : ['EntityAttributeName']),
+  ...ownFields.map((field) => /^[\w$]/.test(field.name) ? `'${field.name}'` : field.name),
+].join(' | ');
+%>
+// Generated from openapi.yaml by `npm run generate`. Do not edit.
+
+<% if (it.isInterface && !isBase) { %>
+  import type { EntityAttributeName } from '@api/model/metadata/model/entity.entity.metadata.ts'
+<% } %>
+<% if (it.isInterface) { %>
+  import { BusinessModelItemEntityMetadata } from '@api/model/metadata/model/business.model.item.metadata.ts';
+<% } %>
+<% for (const item of it.imports) { %>
+  import type { <%~ item.symbol %> } from './<%~ item.module %>.js';
+<% } %>
+
+<% if (it.isInterface) { %>
+  export type <%~ it.name %>AttributeName = <%~ attributeUnion %>;
+  
+  <%~ doc(it.description) %>
+  export interface I<%~ it.name %> extends BusinessModelItemEntityMetadata<<%~ it.name %>AttributeName> {
+    <% for (const field of ownFields) { %>
+      <%~ doc(field.description) %>
+      <%~ declare(field) %>
+    
+    <% } %>
+    <%~ it.indexSignature %>
+  
+    }
+  
+    <%~ doc(it.description) %>
+    export class BusinessModel<%~ it.name %>Entity extends BusinessModelItemEntityMetadata<<%~ it.name %>AttributeName> {}
+    <% } else { %>
+      <%~ doc(it.description) %>
+      export type <%~ it.name %> = <%~ it.type %>;
+    <% } %>

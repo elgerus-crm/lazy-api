@@ -1,0 +1,109 @@
+---
+type: object
+description: Customer account that owns entities
+required:
+  - id
+  - name
+  - email
+  - status
+  - isActive
+  - createdAt
+properties:
+  id:
+    type: string
+    readOnly: true
+    description: Unique identifier of the account, assigned by the server
+    example: acc_67890
+  name:
+    type: string
+    minLength: 1
+    description: Display name of the account
+    example: Acme Corporation
+  email:
+    type: string
+    format: email
+    description: Primary contact email address
+    example: contact@example.com
+  status:
+    $ref: '#/components/schemas/AccountStatus'
+  isActive:
+    type: boolean
+    description: Whether the account can currently be used
+    example: true
+  createdAt:
+    type: string
+    format: date-time
+    readOnly: true
+    description: Creation date and time, assigned by the server
+    example: '2026-01-15T09:30:00Z'
+  phone:
+    type: string
+    nullable: true
+    description: Contact phone number, or null if removed
+    example: +34 600 000 000
+  employeeCount:
+    type: integer
+    minimum: 0
+    description: Number of employees
+    example: 250
+  creditLimit:
+    type: number
+    format: double
+    minimum: 0
+    description: Maximum credit in euros
+    example: 15000.5
+  tags:
+    type: array
+    description: Labels used to classify the account
+    items:
+      type: string
+    example:
+      - enterprise
+      - priority
+  address:
+    $ref: '#/components/schemas/Address'
+---
+
+<!-- Generated from openapi.yaml by `npm run generate`. Do not edit. -->
+
+# Account Entity Documentation
+
+**Domain:** #api/v1/account  
+**Version:** v1.0.0
+
+## Overview
+
+Customer account that owns entities
+
+## Properties
+
+### API properties
+
+| Property | Type | Required | Possible values | Example | Description |
+| --- | --- | --- | --- | --- | --- |
+| `id` | `string` | Yes | Any | `"acc_67890"` | Unique identifier of the account, assigned by the server |
+| `name` | `string` | Yes | 1 or more characters | `"Acme Corporation"` | Display name of the account |
+| `email` | `string` (email) | Yes | Valid email | `"contact@example.com"` | Primary contact email address |
+| `status` | `AccountStatus` | Yes | `pending`, `active`, `suspended`, `closed` | `"active"` | Lifecycle state of the account |
+| `isActive` | `boolean` | Yes | `true`, `false` | `true` | Whether the account can currently be used |
+| `createdAt` | `string` (date-time) | Yes | Valid date-time | `"2026-01-15T09:30:00Z"` | Creation date and time, assigned by the server |
+| `phone` | `string` | No | can be `null` | `"+34 600 000 000"` | Contact phone number, or null if removed |
+| `employeeCount` | `integer` | No | 0 or more | `250` | Number of employees |
+| `creditLimit` | `number` (double) | No | 0 or more | `15000.5` | Maximum credit in euros |
+| `tags` | array of `string` | No | Any | `["enterprise","priority"]` | Labels used to classify the account |
+| `address` | [Address](address.entity.md) | No | See [Address](address.entity.md) | - | Postal address |
+
+### Model entity fields
+
+The class `AccountEntity` extends `BusinessModelItemEntityMetadata<AccountAttributeName>` and inherits its fields and methods. Values other than `id` and `name` are stored in `attributes`; read them with `get(name)`. Only what the class adds is listed here.
+
+None.
+
+## Public methods
+
+None.
+
+## Business Rules
+
+- **`id`:** Read-only. Clients cannot set it.
+- **`createdAt`:** Read-only. Clients cannot set it.

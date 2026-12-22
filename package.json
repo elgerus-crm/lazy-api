@@ -1,21 +1,57 @@
 {
-  "name": "lazy-api",
-  "version": "0.1.0",
+  "name": "openapi-entities-docs",
+  "version": "1.0.0",
+  "description": "OpenAPI to TypeScript entities and standalone HTML documentation pipeline",
   "private": true,
-  "type": "module",
-  "engines": {
-    "node": ">=20"
-  },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "check:secrets": "gitleaks git --staged --redact",
-    "hooks:install": "git config core.hooksPath .githooks",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "npm run build && node --test dist/test/*.test.js",
-    "start": "node dist/src/index.js"
+    "generate:entities": "node scripts/generate-entities.ts",
+    "generate:markdown": "node scripts/generate-markdown.ts",
+    "docs:html": "redocly build-docs ./openapi.yaml -o ./docs/api.html",
+    "docs:preview": "redocly preview-docs ./openapi.yaml",
+    "build:api": "npm run generate && npm run docs:html && npm run build",
+    "generate": "npm run generate:entities && npm run generate:markdown && npm run typecheck",
+    "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json && node scripts/resolve-dist-aliases.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write \"{src,scripts}/**/*.ts\" \"*.{js,json}\" \".claude/*.json\"",
+    "format:check": "prettier --check \"{src,scripts}/**/*.ts\" \"*.{js,json}\" \".claude/*.json\"",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "test:watch": "npm test -- --watch",
+    "test:coverage": "npm test -- --coverage",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test",
+    "prepare": "husky"
   },
   "devDependencies": {
-    "@types/node": "^20.19.0",
-    "typescript": "^5.9.3"
+    "@eslint/js": "^10.0.1",
+    "@jest/globals": "^30.5.2",
+    "@redocly/cli": "^2.98.0",
+    "@types/node": "^22.20.8",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "glob": "^15.0.9",
+    "gray-matter": "^4.0.3",
+    "husky": "^9.1.7",
+    "jest": "^30.5.2",
+    "js-yaml": "^5.6.1",
+    "lint-staged": "^16.4.0",
+    "prettier": "^3.10.3",
+    "swagger-typescript-api": "^13.15.0",
+    "ts-jest": "^29.4.15",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "zod": "^4.6.7"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "lint-staged": {
+    "{src,scripts}/**/*.ts": [
+      "eslint --fix --max-warnings 0",
+      "prettier --write"
+    ],
+    "*.{js,json}": "prettier --write"
   }
 }
