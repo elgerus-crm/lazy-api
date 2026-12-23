@@ -2,31 +2,33 @@
   {
     "id": "account-view",
     "name": "Account View",
-    "entityType": "business_component",
+    "entityType": "ui_view",
     "attributes": {},
     "viewItems": {
       "view-item-003": {
         "id": "view-item-003",
         "name": "AccountDetails",
-        "entityType": "business_component",
+        "entityType": "ui_view_item",
         "attributes": {},
         "controls": {
           "accountNameTextBox": {
             "id": "accountNameTextBox",
             "name": "accountNameTextBox",
-            "entityType": "business_component",
+            "entityType": "ui_view_item_control",
             "attributes": {},
             "label": "Name",
             "attributeName": "name",
+            "controlType": "text",
             "requiredLevel": "REQUIRED"
           },
           "accountEmailTextBox": {
             "id": "accountEmailTextBox",
             "name": "accountEmailTextBox",
-            "entityType": "business_component",
+            "entityType": "ui_view_item_control",
             "attributes": {},
             "label": "Email",
             "attributeName": "email",
+            "controlType": "text",
             "requiredLevel": "REQUIRED"
           }
         },
@@ -37,19 +39,19 @@
       "account": {
         "id": "acc_67890",
         "name": "Acme Corporation",
-        "entityType": "business_component",
+        "entityType": "ui_view_entity",
         "attributes": {},
         "uiEntityItems": [
           {
             "id": "acc_67890",
             "name": "Acme Corporation",
-            "entityType": "business_component",
+            "entityType": "ui_view_entity_item",
             "attributes": {},
             "uiAttributes": [
               {
                 "id": "name",
                 "name": "name",
-                "entityType": "business_component",
+                "entityType": "ui_view_entity_attributes",
                 "attributes": {},
                 "value": "Acme Corporation",
                 "type": "string",
@@ -58,7 +60,7 @@
               {
                 "id": "email",
                 "name": "email",
-                "entityType": "business_component",
+                "entityType": "ui_view_entity_attributes",
                 "attributes": {},
                 "value": "contact@example.com",
                 "type": "string",

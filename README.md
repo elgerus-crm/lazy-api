@@ -2,8 +2,8 @@
 
 A Node.js and TypeScript API whose screens are described by data. Today it has a generator that
 turns `openapi.yaml` into TypeScript classes, an Express server that reads and saves an account through
-a view, and an Angular page that draws that view. Saved data goes to a JSON file. A database, sign-in
-and most of the metadata tables are planned, not built.
+a view, and an Angular page that draws that view. Saved data goes to a JSON file. A database, sign-in,
+business rules and linked entities are planned, not built.
 
 ## Try the example
 
@@ -28,8 +28,9 @@ npm run generate
 This reads `openapi.yaml` and writes one file per schema to `src/generated`, plus an `index.ts`.
 Each object schema becomes an interface and a class, for example `IAccount` and
 `BusinessModelAccountEntity`. Both extend `BusinessModelItemEntityMetadata`. The interfaces add their
-own typed fields; the classes keep values other than `id` and `name` in `attributes`. From phase 3 of
-the [architecture](#architecture), `Ui...` classes will extend `UiEntity`. Enums and combined schemas
+own typed fields; the classes keep values other than `id` and `name` in `attributes`. Schemas whose
+name starts with `Ui` extend `UiEntity` instead. Each class sets its own `entityType`, such as
+`ui_view_item`. Enums and combined schemas
 (`allOf`, `oneOf`) become types. Do not edit these files: change `openapi.yaml` or `templates/` and run
 the command again.
 
@@ -54,7 +55,10 @@ sends a view. The Angular application in `src/web` draws that view and sends cha
 
 Tables hold configuration: which fields a view shows, which control each one uses, where it is placed,
 how entities are linked, and which rule runs on which event. The rules themselves are tested functions
-in the business service layer. The tables arrive in phase 3 and the rules in phase 5.
+in the business service layer; they arrive in phase 5.
+
+The tables are JSON files in `examples/`. `MetadataService` reads and checks them. Rows do not contain
+`entityType` and `attributes`, because the service adds both.
 
 ### Entities
 
@@ -63,10 +67,11 @@ in the business service layer. The tables arrive in phase 3 and the rules in pha
 | `BaseEntity` | By hand | Exists | Interface with only `id` and `name` |
 | `EntityEntityMetadata` | By hand | Exists | Root class: adds `attributes` |
 | `BusinessModelItemEntityMetadata` | By hand | Exists | Adds `entityType`; base of business entities such as `Account` |
-| `UiEntity` | By hand | Phase 3 | Adds UI events and UI logic; base of every `Ui...` entity |
-| `Account`, `UiView`, `UiViewItem`... | Generated | Exists | One per object schema in `openapi.yaml`. From phase 3, each has its own `entityType` |
-| `BusinessModelObject` | Generated | Phase 3 | Groups a main item with its linked items |
-| `EntityMetadata` | By hand | Phase 3 | Response of `/api/v1/metadata`; described in `openapi.yaml` but not generated |
+| `UiEntity` | By hand | Exists | Adds UI events and UI logic; base of every `Ui...` entity |
+| `Account`, `UiView`, `UiViewItem`... | Generated | Exists | One per object schema in `openapi.yaml`, each with its own `entityType` |
+| `View`, `ViewItem`, `ViewItemControl`, `ViewTemplateSlot` | Generated | Exists | Rows of the view tables |
+| `BusinessModelObject` | Generated | Exists | Groups a main item with its linked items |
+| `EntityMetadata` | By hand | Exists | All metadata tables; response of `/api/v1/metadata` from phase 6; described in `openapi.yaml` but not generated |
 
 Generated entities are listed by schema name: `Account` becomes the class `BusinessModelAccountEntity`
 and the interface `IAccount`.

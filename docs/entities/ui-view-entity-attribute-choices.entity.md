@@ -19,7 +19,7 @@ properties:
   entityType:
     type: string
     description: Kind of entity
-    example: business_component
+    example: ui_view_entity_attribute_choices
   attributes:
     type: object
     description: Additional values without a field of their own
@@ -54,7 +54,7 @@ UI view choices
 | --- | --- | --- | --- | --- | --- |
 | `id` | `string` | Yes | Any | `"key"` | - |
 | `name` | `string` | Yes | Any | `"val"` | - |
-| `entityType` | `string` | Yes | Any | `"business_component"` | Kind of entity |
+| `entityType` | `string` | Yes | Any | `"ui_view_entity_attribute_choices"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
 | `label` | `string` | Yes | Any | `"Value"` | - |
 | `isInactive` | `boolean` | Yes | `true`, `false` | `false` | - |
@@ -62,9 +62,11 @@ UI view choices
 
 ### Model entity fields
 
-The class `UiViewEntityAttributeChoicesEntity` extends `BusinessModelItemEntityMetadata<UiViewEntityAttributeChoicesAttributeName>` and inherits its fields and methods. Values other than `id` and `name` are stored in `attributes`; read them with `get(name)`. Only what the class adds is listed here.
+The class `BusinessModelUiViewEntityAttributeChoicesEntity` extends `UiEntity<UiViewEntityAttributeChoicesAttributeName>` and inherits its fields and methods. Values other than `id` and `name` are stored in `attributes`; read them with `get(name)`. Only what the class adds is listed here.
 
-None.
+| Field | TypeScript type | Required |
+| --- | --- | --- |
+| `entityType` | `UI_VIEW_ENTITY_ATTRIBUTE_CHOICES` | Yes |
 
 ## Public methods
 

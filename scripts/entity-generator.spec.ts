@@ -15,7 +15,9 @@ import {
   INHERITED_FIELDS,
   renderEntities,
   rewriteReferences,
+  toClassName,
   toKebabCase,
+  toSnakeCase,
 } from './entity-generator.ts';
 
 const root = process.cwd();
@@ -82,6 +84,7 @@ function compile(directory: string, files: string[]): string[] {
       paths: {
         '@api/model/metadata/*.ts': [path.join(workDir, 'model/metadata/*.ts')],
         '@api/model/metadata/*': [path.join(workDir, 'model/metadata/*')],
+        '@api/model/entity/*.ts': [path.join(workDir, 'generated/*.ts')],
       },
     },
   );
@@ -113,6 +116,21 @@ describe('toKebabCase', () => {
     ['User_Id2', 'user-id2'],
   ])('converts %s to %s', (name, expected) => {
     expect(toKebabCase(name)).toBe(expected);
+  });
+});
+
+describe('toSnakeCase', () => {
+  it('converts a schema name to an entity type', () => {
+    expect(toSnakeCase('UiViewItem')).toBe('ui_view_item');
+  });
+});
+
+describe('toClassName', () => {
+  it.each([
+    ['Account', 'BusinessModelAccountEntity'],
+    ['BusinessModelObject', 'BusinessModelObjectEntity'],
+  ])('names the class of %s %s', (name, expected) => {
+    expect(toClassName(name)).toBe(expected);
   });
 });
 
@@ -157,20 +175,38 @@ describe('findBaseMismatches', () => {
     ]);
   });
 
+  it('names the base class of each schema', () => {
+    const mismatches = findBaseMismatches([
+      { name: 'UiPanel', fields: matching.slice(1) },
+      { name: 'Unit', fields: matching.slice(1) },
+    ]);
+    expect(formatMismatches(mismatches)).toBe(
+      [
+        'Warning: openapi.yaml does not match UiEntity',
+        '  id is missing in: UiPanel',
+        'Warning: openapi.yaml does not match BusinessModelItemEntityMetadata',
+        '  id is missing in: Unit',
+      ].join('\n'),
+    );
+  });
+
   it('checks an optional inherited field only when the schema has it', () => {
     const uiLabel = { name: 'uiLabel', value: 'number', isRequired: false };
     expect(findBaseMismatches([{ name: 'Label', fields: [...matching, uiLabel] }])).toEqual([
-      { field: 'uiLabel', problem: 'is not of type string in', schemas: ['Label'] },
+      {
+        baseClass: 'BusinessModelItemEntityMetadata',
+        field: 'uiLabel',
+        problem: 'is not of type string in',
+        schemas: ['Label'],
+      },
     ]);
   });
 
   it('knows every field of the base class', () => {
-    const item = new BusinessModelItemEntityMetadata({
-      id: '1',
-      name: 'Item',
-      entityType: 'item',
-      attributes: {},
-    });
+    class ItemEntity extends BusinessModelItemEntityMetadata {
+      override readonly entityType = 'item';
+    }
+    const item = new ItemEntity({ id: '1', name: 'Item', attributes: {} });
     expect(INHERITED_FIELDS.map((field) => field.name).sort()).toEqual(Object.keys(item).sort());
   });
 });
@@ -206,7 +242,7 @@ describe('generateEntities', () => {
 
     const user = await readFile(path.join(outputDir, 'user.entity.ts'), 'utf8');
     expect(user).toContain("import type { IAddress } from './address.entity.js';");
-    expect(user).toContain('extends BusinessModelItemEntityMetadata<UserAttributeName> {}');
+    expect(user).toContain('extends BusinessModelItemEntityMetadata<UserAttributeName> {');
     expect(user).toContain("kind?: 'Address' | 'User';");
     expect(user).toContain('nick?: string | null;');
     expect(user).not.toMatch(/\bany\b/);
@@ -269,7 +305,7 @@ describe('generateEntities', () => {
       /export interface IAccount extends BusinessModelItemEntityMetadata<AccountAttributeName> \{\s*email\?: string;\s*\}/,
     );
     expect(account).toMatch(
-      /export class BusinessModelAccountEntity extends BusinessModelItemEntityMetadata<AccountAttributeName> \{\s*\}/,
+      /export class BusinessModelAccountEntity extends BusinessModelItemEntityMetadata<AccountAttributeName> \{\s*override readonly entityType = ACCOUNT;\s*\}/,
     );
     await writeFile(
       path.join(outputDir, 'usage.ts'),
@@ -277,6 +313,19 @@ describe('generateEntities', () => {
         'export const create = (data: IAccount): BusinessModelAccountEntity => new BusinessModelAccountEntity(data);',
     );
     expect(compile(outputDir, [...files, 'usage.ts'])).toEqual([]);
+  });
+
+  it('lets only UI schemas extend UiEntity', async () => {
+    const schema = { type: 'object', properties: { size: { type: 'integer' } } };
+    await writeSpec({ UiPanel: schema, Unit: schema });
+    const files = await generateEntities({ input, outputDir, templatesDir, excludedEntities: [] });
+
+    const panel = await readFile(path.join(outputDir, 'ui-panel.entity.ts'), 'utf8');
+    expect(panel).toContain("export const UI_PANEL = 'ui_panel';");
+    expect(panel).toContain('extends UiEntity<UiPanelAttributeName>');
+    const unit = await readFile(path.join(outputDir, 'unit.entity.ts'), 'utf8');
+    expect(unit).not.toContain('UiEntity');
+    expect(compile(outputDir, files)).toEqual([]);
   });
 
   it('replaces stale output', async () => {
@@ -300,6 +349,45 @@ describe('generateEntities', () => {
       generateEntities({ input, outputDir, templatesDir, excludedEntities: [] }),
     ).rejects.toThrow();
     expect(await readdir(outputDir)).toEqual(before);
+  });
+});
+
+describe('openapi.yaml', () => {
+  it('matches the base classes', async () => {
+    const reported: string[] = [];
+    await renderEntities({
+      input: path.join(root, 'openapi.yaml'),
+      templatesDir,
+      excludedEntities: EXCLUDED_ENTITIES,
+      onMismatches: (mismatches) => reported.push(formatMismatches(mismatches)),
+    });
+    expect(reported).toEqual([]);
+  });
+
+  it('describes the hand-written EntityMetadata', async () => {
+    const files = await generateEntities({
+      input: path.join(root, 'openapi.yaml'),
+      outputDir,
+      templatesDir,
+      excludedEntities: ['Error'],
+    });
+    await writeFile(
+      path.join(outputDir, 'usage.ts'),
+      `import type { EntityData } from '@api/model/metadata/general/entity.data.ts';
+      import type { EntityMetadata } from '@api/model/metadata/model/entity.metadata.ts';
+      import type { IEntityMetadata } from './entity-metadata.entity.js';
+      type Written = Required<EntityData<EntityMetadata>>;
+      type Described = Required<EntityData<IEntityMetadata>>;
+      export const toDescribed = (data: Written): Described => data;
+      export const toWritten = (data: Described): Written => data;
+      export const sameFields: [keyof Written, keyof Described] extends [
+        keyof Described,
+        keyof Written,
+      ]
+        ? true
+        : false = true;`,
+    );
+    expect(compile(outputDir, [...files, 'usage.ts'])).toEqual([]);
   });
 });
 

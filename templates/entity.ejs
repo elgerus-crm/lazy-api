@@ -11,6 +11,7 @@ const attributeUnion = [
   ...(isBase ? ["'id'", "'name'"] : ['EntityAttributeName']),
   ...ownFields.map((field) => /^[\w$]/.test(field.name) ? `'${field.name}'` : field.name),
 ].join(' | ');
+const typeConstant = it.entityType.toUpperCase();
 %>
 // Generated from openapi.yaml by `npm run generate`. Do not edit.
 
@@ -18,17 +19,20 @@ const attributeUnion = [
   import type { EntityAttributeName } from '@api/model/metadata/model/entity.entity.metadata.ts'
 <% } %>
 <% if (it.isInterface) { %>
-  import { BusinessModelItemEntityMetadata } from '@api/model/metadata/model/business.model.item.metadata.ts';
+  import { <%~ it.baseClass.name %> } from '@api/model/metadata/model/<%~ it.baseClass.module %>.ts';
 <% } %>
 <% for (const item of it.imports) { %>
   import type { <%~ item.symbol %> } from './<%~ item.module %>.js';
 <% } %>
 
 <% if (it.isInterface) { %>
+  /** Value of `entityType` in every <%~ it.name %>. */
+  export const <%~ typeConstant %> = '<%~ it.entityType %>';
+
   export type <%~ it.name %>AttributeName = <%~ attributeUnion %>;
   
   <%~ doc(it.description) %>
-  export interface I<%~ it.name %> extends BusinessModelItemEntityMetadata<<%~ it.name %>AttributeName> {
+  export interface I<%~ it.name %> extends <%~ it.baseClass.name %><<%~ it.name %>AttributeName> {
     <% for (const field of ownFields) { %>
       <%~ doc(field.description) %>
       <%~ declare(field) %>
@@ -39,7 +43,9 @@ const attributeUnion = [
     }
   
     <%~ doc(it.description) %>
-    export class BusinessModel<%~ it.name %>Entity extends BusinessModelItemEntityMetadata<<%~ it.name %>AttributeName> {}
+    export class <%~ it.className %> extends <%~ it.baseClass.name %><<%~ it.name %>AttributeName> {
+      override readonly entityType = <%~ typeConstant %>;
+    }
     <% } else { %>
       <%~ doc(it.description) %>
       export type <%~ it.name %> = <%~ it.type %>;

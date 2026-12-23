@@ -1,4 +1,3 @@
-import { BUSINESS_COMPONENT } from '@api/model/metadata/constants/entity.names.ts';
 import {
   EntityEntityMetadata,
   type EntityAttributeName,
@@ -12,21 +11,17 @@ export interface BusinessModelItem<ExtraName extends string = never> extends IEn
   BusinessModelItemAttributeName | ExtraName
 > {
   /**
-   * Kind of entity, always `business_component`
+   * Kind of entity, for example `account`
    */
   entityType: string;
 }
 
-export class BusinessModelItemEntityMetadata<ExtraName extends string = never>
+/** Base of every entity that belongs to a business model. Each derived class sets its own type. */
+export abstract class BusinessModelItemEntityMetadata<ExtraName extends string = never>
   extends EntityEntityMetadata<BusinessModelItemAttributeName | ExtraName>
   implements BusinessModelItem<ExtraName>
 {
-  entityType: string;
-
-  constructor(data: BusinessModelItem<ExtraName>) {
-    super(data);
-    this.entityType = BUSINESS_COMPONENT;
-  }
+  abstract readonly entityType: string;
 
   override toJSON(): BusinessModelItem<ExtraName> {
     return { ...this };

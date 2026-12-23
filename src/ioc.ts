@@ -2,16 +2,19 @@ import path from 'node:path';
 
 import { container } from 'tsyringe';
 
-import { DATA_FOLDERS, UiViewService } from '@api/services/ui-view.service.ts';
+import { DATA_FOLDERS } from '@api/services/data-folders.ts';
+import { MetadataService } from '@api/services/metadata.service.ts';
+import { UiViewService } from '@api/services/ui-view.service.ts';
 import type { IocContainer, ServiceIdentifier } from '@tsoa/runtime';
 import type { InjectionToken } from 'tsyringe';
-import type { IDataFolders } from '@api/services/ui-view.service.ts';
+import type { IDataFolders } from '@api/services/data-folders.ts';
 
 const root = path.resolve(import.meta.dirname, '..');
 
 container.register<IDataFolders>(DATA_FOLDERS, {
   useValue: { examples: path.join(root, 'examples'), data: path.join(root, 'data') },
 });
+container.registerSingleton(MetadataService);
 container.registerSingleton(UiViewService);
 
 class TsyringeIocContainer implements IocContainer {

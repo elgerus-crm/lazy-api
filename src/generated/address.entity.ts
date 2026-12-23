@@ -3,6 +3,9 @@
 import type { EntityAttributeName } from '@api/model/metadata/model/entity.entity.metadata.ts';
 import { BusinessModelItemEntityMetadata } from '@api/model/metadata/model/business.model.item.metadata.ts';
 
+/** Value of `entityType` in every Address. */
+export const ADDRESS = 'address';
+
 export type AddressAttributeName =
   EntityAttributeName | 'street' | 'city' | 'postalCode' | 'country';
 
@@ -22,4 +25,6 @@ export interface IAddress extends BusinessModelItemEntityMetadata<AddressAttribu
 /**
  * Postal address
  */
-export class BusinessModelAddressEntity extends BusinessModelItemEntityMetadata<AddressAttributeName> {}
+export class BusinessModelAddressEntity extends BusinessModelItemEntityMetadata<AddressAttributeName> {
+  override readonly entityType = ADDRESS;
+}

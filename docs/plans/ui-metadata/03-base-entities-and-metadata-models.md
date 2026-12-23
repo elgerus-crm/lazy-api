@@ -1,6 +1,7 @@
 # Phase 3: Base entities and metadata models
 
-- **Status:** draft
+- **Status:** done. Decisions made while building are in
+  `docs/plans/2026-12-23-phase-3-base-entities-and-metadata-models.md`
 
 ## Goal and prerequisites
 
@@ -62,7 +63,7 @@ export class BusinessModelUiViewItemEntity extends UiEntity<UiViewItemAttributeN
   starts with `Ui`.
 - The warnings from phase 2 compare each schema with its own base class, so `Ui...` schemas are compared
   with `UiEntity`.
-- It fails with a clear message if two schemas produce the same `entityType`.
+- Two schemas with the same `entityType` would also have the same file name, which already fails.
 - The constants for `Account` and `Address` in `entity.names.ts` are removed; the generated ones
   replace them.
 
@@ -119,28 +120,29 @@ three `intermediate...` fields are given together or not at all.
 
 | Table | Columns |
 | --- | --- |
-| View | `id`, `name`, `object` (a `BusinessModelObject`), `viewUiTemplate` |
-| Template slot | `template`, `slotNumber`, `row`, `column`, `columnSpan` |
+| View | `id`, `name`, `description`, `object` (a `BusinessModelObject`), `viewUiTemplate` |
+| Template slot | `id`, `name`, `template`, `slotNumber`, `row`, `column`, `columnSpan` |
 | View item | `id`, `name`, `view`, `uiElement`, `objectItem`, `slotNumber` |
-| Control | `viewItem`, `attributeName`, `controlName`, `controlType` |
+| Control | `id`, `name`, `viewItem`, `attributeName`, `controlType`, `label`, `requiredLevel` |
 
 **`EntityMetadata`** is written by hand, described in `openapi.yaml`, and added to `EXCLUDED_ENTITIES`.
-It contains the tables above, the objects and the event rows of phase 5.
+It contains the tables above and the objects; phase 5 adds the event rows. `MetadataService` builds it.
 
 System entities (`User`, `Role`, `Organization`, `Position`, `Responsibility`) are added to
-`openapi.yaml` in phase 6, when they are first used. `View` is currently in `EXCLUDED_ENTITIES` and
-must be removed from it then.
+`openapi.yaml` in phase 6, when they are first used.
 
 ## Files to create or modify
 
 - `openapi.yaml`, `templates/entity.ejs`, `scripts/entity-generator.ts` and their specs
 - `src/model/metadata/model/ui.entity.ts` and `entity.metadata.ts`, with specs
-- Remove `src/model/metadata/view/` and `business.model.objet.metadata.ts`
+- `src/services/metadata.service.ts` with a spec, `src/services/ui-view.service.ts`, `examples/`
+- Remove `src/model/metadata/view/`, `business.model.objet.metadata.ts` and the other types that the
+  generated ones replace
 
 ## Acceptance criteria
 
-- [ ] `Ui...` classes extend `UiEntity`; `Account` and `Address` do not.
-- [ ] Every generated class has its own `entityType`.
-- [ ] `IUiViewEntityItem` has all the properties in the specification.
-- [ ] JSON output does not contain the UI logic service.
-- [ ] A test compares `EntityMetadata` with its description in `openapi.yaml`.
+- [x] `Ui...` classes extend `UiEntity`; `Account` and `Address` do not.
+- [x] Every generated class has its own `entityType`.
+- [x] `IUiViewEntityItem` has all the properties in the specification.
+- [x] JSON output does not contain the UI logic service.
+- [x] A test compares `EntityMetadata` with its description in `openapi.yaml`.

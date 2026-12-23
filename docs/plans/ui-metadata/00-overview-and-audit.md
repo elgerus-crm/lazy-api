@@ -47,15 +47,14 @@ ends with something that can be checked.
 | Area | Reference | State |
 | --- | --- | --- |
 | API description | `openapi.yaml`, `redocly.yaml` | Valid. Has account and view endpoints |
-| Generator | `scripts/entity-generator.ts`, `templates/entity.ejs` | Every class extends `BusinessModelItemEntityMetadata` |
+| Generator | `scripts/entity-generator.ts`, `templates/entity.ejs` | `Ui...` classes extend `UiEntity`, all others `BusinessModelItemEntityMetadata`. Each has its own `entityType` |
 | Base model | `src/model/metadata/model/entity.entity.metadata.ts` | `BaseEntity` is an interface; `EntityEntityMetadata` is the root class |
-| Business item | `src/model/metadata/model/business.model.item.metadata.ts` | Always sets `entityType` to `business_component` |
-| Business object | `src/model/metadata/model/business.model.objet.metadata.ts` | Not used yet; replaced in phase 3 |
-| Hand-written view types | `src/model/metadata/view/*.ts` | Duplicate the generated `UiView`, `UiViewItem` and `UiViewItemControl` |
-| View tables | `src/model/metadata/model/view*.ts`, `ui.element.entity.ts` | Match the rows in `examples/*.json`, except the columns added in phase 2: `object`, `label` and `requiredLevel` |
+| Base classes | `src/model/metadata/model/business.model.item.metadata.ts`, `ui.entity.ts` | Abstract; `UiEntity` adds UI events and UI logic |
+| Business object | `BusinessModelObject` in `openapi.yaml`, `examples/business-objects.json` | Described and read; linked items are not loaded yet |
+| Metadata tables | `src/services/metadata.service.ts`, `examples/*.json` | Read, checked and combined in `EntityMetadata` |
 | Server | `src/main.ts`, `src/app.ts`, `src/ioc.ts`, `tsoa.json` | Express 5, tsoa routes, tsyringe |
 | View endpoint | `src/controllers/ui-view.controller.ts`, `src/services/ui-view.service.ts` | Reads and saves an account through `account-view` |
-| Sample data | `examples/*.json` | Views, view items, controls and accounts, and one API response (`ui-view.json`). No admin tables |
+| Sample data | `examples/*.json` | Metadata tables, accounts, and one API response (`ui-view.json`). No admin tables |
 | Frontend | `src/web` | One page that draws text fields from a view |
 | Storage | `src/services/json-table.ts` | Reads and writes JSON files; temporary until phase 4 |
 | Sign-in | None | Not started |

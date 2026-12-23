@@ -2,6 +2,8 @@
   {
     "id": "acc_67890",
     "name": "Acme Corporation",
+    "entityType": "account",
+    "attributes": {},
     "email": "contact@example.com",
     "status": "active",
     "isActive": true,
@@ -14,6 +16,8 @@
   {
     "id": "acc_67891",
     "name": "Example Studio",
+    "entityType": "account",
+    "attributes": {},
     "email": "hello@example.org",
     "status": "pending",
     "isActive": false,

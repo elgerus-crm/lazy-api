@@ -20,6 +20,7 @@ export interface IGeneratedFile {
 }
 
 export interface IBaseMismatch {
+  baseClass: string;
   field: string;
   problem: string;
   schemas: string[];
@@ -55,11 +56,21 @@ interface ITemplateField {
 }
 
 /** Schemas that get neither generated code nor documentation. */
-export const EXCLUDED_ENTITIES = ['Error', 'View', 'ViewResponse'];
+export const EXCLUDED_ENTITIES = ['Error', 'EntityMetadata'];
 
-const BASE_CLASS = 'BusinessModelItemEntityMetadata';
+interface IBaseClass {
+  name: string;
+  module: string;
+}
 
-/** Fields every generated interface inherits from the base class, so they are not generated again. */
+const BUSINESS_BASE: IBaseClass = {
+  name: 'BusinessModelItemEntityMetadata',
+  module: 'business.model.item.metadata',
+};
+
+const UI_BASE: IBaseClass = { name: 'UiEntity', module: 'ui.entity' };
+
+/** Fields both base classes have, so the generated interfaces do not repeat them. */
 export const INHERITED_FIELDS: readonly IInheritedField[] = [
   { name: 'id', isRequired: true, expected: 'string', accepts: /^string$/ },
   { name: 'name', isRequired: true, expected: 'string', accepts: /^string$/ },
@@ -81,6 +92,20 @@ export function toKebabCase(name: string): string {
     .replace(/([A-Z])([A-Z][a-z])/g, '$1-$2')
     .replace(/[^A-Za-z0-9]+/g, '-')
     .toLowerCase();
+}
+
+export function toSnakeCase(name: string): string {
+  return toKebabCase(name).replaceAll('-', '_');
+}
+
+export function toClassName(schemaName: string): string {
+  const prefix = schemaName.startsWith('BusinessModel') ? '' : 'BusinessModel';
+  return `${prefix}${schemaName}Entity`;
+}
+
+/** Only UI entities, whose names start with `Ui`, have UI events and UI logic. */
+function getBaseClass(schemaName: string): IBaseClass {
+  return /^Ui[A-Z]/.test(schemaName) ? UI_BASE : BUSINESS_BASE;
 }
 
 /**
@@ -142,8 +167,14 @@ export function findBaseMismatches(
       const problem = describeMismatch(inherited, field);
       if (problem === undefined) continue;
 
-      const key = `${inherited.name} ${problem}`;
-      const mismatch = mismatches.get(key) ?? { field: inherited.name, problem, schemas: [] };
+      const baseClass = getBaseClass(model.name).name;
+      const key = `${baseClass} ${inherited.name} ${problem}`;
+      const mismatch = mismatches.get(key) ?? {
+        baseClass,
+        field: inherited.name,
+        problem,
+        schemas: [],
+      };
       mismatch.schemas.push(model.name);
       mismatches.set(key, mismatch);
     }
@@ -152,10 +183,15 @@ export function findBaseMismatches(
 }
 
 export function formatMismatches(mismatches: readonly IBaseMismatch[]): string {
-  const lines = mismatches.map(
-    ({ field, problem, schemas }) => `  ${field} ${problem}: ${schemas.join(', ')}`,
-  );
-  return [`Warning: openapi.yaml does not match ${BASE_CLASS}`, ...lines].join('\n');
+  const baseClasses = [...new Set(mismatches.map((mismatch) => mismatch.baseClass))];
+  return baseClasses
+    .flatMap((baseClass) => [
+      `Warning: openapi.yaml does not match ${baseClass}`,
+      ...mismatches
+        .filter((mismatch) => mismatch.baseClass === baseClass)
+        .map(({ field, problem, schemas }) => `  ${field} ${problem}: ${schemas.join(', ')}`),
+    ])
+    .join('\n');
 }
 
 function toDocLines(description: string | undefined): string {
@@ -247,6 +283,9 @@ export async function renderEntities(
       name: model.name,
       description: toDocLines(model.description),
       isInterface,
+      baseClass: getBaseClass(model.name),
+      className: toClassName(model.name),
+      entityType: toSnakeCase(model.name),
       type,
       fields,
       inheritedNames: INHERITED_FIELDS.map((field) => field.name),

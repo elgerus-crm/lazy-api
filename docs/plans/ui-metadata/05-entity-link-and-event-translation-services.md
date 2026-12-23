@@ -18,6 +18,14 @@ Needs phase 4.
 - A control names only an attribute, so a view can edit one entity. `resolveField` must add the entity
   before a view can show several.
 
+## Learned in phase 3
+
+- Links are described and checked, but nothing loads them. The example account has no linked items yet.
+- References between tables are not checked: a view that names an unknown business object behaves as if it
+  had none. Check this at start-up, together with the rule names.
+- Add the event table to `EntityMetadata` in both places: the class and `openapi.yaml`. A test fails if
+  they differ.
+
 ## Detailed design
 
 **Links.** `EntityLinkService` reads the main item and follows its links:

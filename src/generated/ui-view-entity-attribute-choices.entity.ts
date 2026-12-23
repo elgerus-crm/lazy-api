@@ -1,7 +1,10 @@
 // Generated from openapi.yaml by `npm run generate`. Do not edit.
 
 import type { EntityAttributeName } from '@api/model/metadata/model/entity.entity.metadata.ts';
-import { BusinessModelItemEntityMetadata } from '@api/model/metadata/model/business.model.item.metadata.ts';
+import { UiEntity } from '@api/model/metadata/model/ui.entity.ts';
+
+/** Value of `entityType` in every UiViewEntityAttributeChoices. */
+export const UI_VIEW_ENTITY_ATTRIBUTE_CHOICES = 'ui_view_entity_attribute_choices';
 
 export type UiViewEntityAttributeChoicesAttributeName =
   EntityAttributeName | 'label' | 'isInactive' | 'isVisible';
@@ -9,7 +12,7 @@ export type UiViewEntityAttributeChoicesAttributeName =
 /**
  * UI view choices
  */
-export interface IUiViewEntityAttributeChoices extends BusinessModelItemEntityMetadata<UiViewEntityAttributeChoicesAttributeName> {
+export interface IUiViewEntityAttributeChoices extends UiEntity<UiViewEntityAttributeChoicesAttributeName> {
   label: string;
   isInactive: boolean;
   isVisible: boolean;
@@ -18,4 +21,6 @@ export interface IUiViewEntityAttributeChoices extends BusinessModelItemEntityMe
 /**
  * UI view choices
  */
-export class BusinessModelUiViewEntityAttributeChoicesEntity extends BusinessModelItemEntityMetadata<UiViewEntityAttributeChoicesAttributeName> {}
+export class BusinessModelUiViewEntityAttributeChoicesEntity extends UiEntity<UiViewEntityAttributeChoicesAttributeName> {
+  override readonly entityType = UI_VIEW_ENTITY_ATTRIBUTE_CHOICES;
+}

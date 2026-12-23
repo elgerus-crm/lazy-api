@@ -7,7 +7,7 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { container } from 'tsyringe';
 
-import { DATA_FOLDERS } from '@api/services/ui-view.service.ts';
+import { DATA_FOLDERS } from '@api/services/data-folders.ts';
 import type { IUiViewEntity } from '@api/model/entity/ui-view-entity.entity.ts';
 import type { IUiView } from '@api/model/entity/ui-view.entity.ts';
 import type { EntityData } from '@api/model/metadata/general/entity.data.ts';

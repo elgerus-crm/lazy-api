@@ -1,37 +1,45 @@
 [
   {
+    "id": "customerNameTextBox",
+    "name": "customerNameTextBox",
     "viewItem": {
       "id": "view-item-001",
       "name": "CustomerDetails"
     },
     "attributeName": "customerName",
-    "controlName": "customerNameTextBox"
+    "controlType": "text"
   },
   {
+    "id": "orderDatePicker",
+    "name": "orderDatePicker",
     "viewItem": {
       "id": "view-item-002",
       "name": "OrderSummary"
     },
     "attributeName": "orderDate",
-    "controlName": "orderDatePicker"
+    "controlType": "date"
   },
   {
+    "id": "accountNameTextBox",
+    "name": "accountNameTextBox",
     "viewItem": {
       "id": "view-item-003",
       "name": "AccountDetails"
     },
     "attributeName": "name",
-    "controlName": "accountNameTextBox",
+    "controlType": "text",
     "label": "Name",
     "requiredLevel": "REQUIRED"
   },
   {
+    "id": "accountEmailTextBox",
+    "name": "accountEmailTextBox",
     "viewItem": {
       "id": "view-item-003",
       "name": "AccountDetails"
     },
     "attributeName": "email",
-    "controlName": "accountEmailTextBox",
+    "controlType": "text",
     "label": "Email",
     "requiredLevel": "REQUIRED"
   }

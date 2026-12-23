@@ -206,6 +206,8 @@ components:
       required:
         - id
         - name
+        - entityType
+        - attributes
         - email
         - status
         - isActive
@@ -221,6 +223,14 @@ components:
           minLength: 1
           description: Display name of the account
           example: 'Acme Corporation'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'account'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
         email:
           type: string
           format: email
@@ -285,10 +295,28 @@ components:
       type: object
       description: Postal address
       required:
+        - id
+        - name
+        - entityType
+        - attributes
         - street
         - city
         - country
       properties:
+        id:
+          type: string
+          example: 'adr_12345'
+        name:
+          type: string
+          example: 'Head office'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'address'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
         street:
           type: string
           example: 'Gran Via 1'
@@ -326,7 +354,7 @@ components:
         entityType:
           type: string
           description: Kind of entity
-          example: 'business_component'
+          example: 'ui_view'
         attributes:
           type: object
           description: Additional values without a field of their own
@@ -363,7 +391,7 @@ components:
         entityType:
           type: string
           description: Kind of entity
-          example: 'business_component'
+          example: 'ui_view_item'
         attributes:
           type: object
           description: Additional values without a field of their own
@@ -407,7 +435,7 @@ components:
         entityType:
           type: string
           description: Kind of entity
-          example: 'business_component'
+          example: 'ui_view_entity'
         attributes:
           type: object
           description: Additional values without a field of their own
@@ -441,7 +469,7 @@ components:
         entityType:
           type: string
           description: Kind of entity
-          example: 'business_component'
+          example: 'ui_view_entity_item'
         attributes:
           type: object
           description: Additional values without a field of their own
@@ -476,7 +504,7 @@ components:
         entityType:
           type: string
           description: Kind of entity
-          example: 'business_component'
+          example: 'ui_view_entity_attributes'
         attributes:
           type: object
           description: Additional values without a field of their own
@@ -534,7 +562,7 @@ components:
         entityType:
           type: string
           description: Kind of entity
-          example: 'business_component'
+          example: 'ui_view_entity_attribute_choices'
         attributes:
           type: object
           description: Additional values without a field of their own
@@ -568,7 +596,7 @@ components:
         entityType:
           type: string
           description: Kind of entity
-          example: 'business_component'
+          example: 'ui_view_entity_business_logic'
         attributes:
           type: object
           description: Additional values without a field of their own
@@ -588,6 +616,7 @@ components:
         - attributes
         - label
         - attributeName
+        - controlType
       properties:
         id:
           type: string
@@ -598,7 +627,7 @@ components:
         entityType:
           type: string
           description: Kind of entity
-          example: 'business_component'
+          example: 'ui_view_item_control'
         attributes:
           type: object
           description: Additional values without a field of their own
@@ -610,6 +639,8 @@ components:
           type: string
           description: Id of the entity attribute that this control edits
           example: 'email'
+        controlType:
+          $ref: '#/components/schemas/ControlType'
         isVisible:
           type: boolean
           example: true
@@ -629,6 +660,432 @@ components:
         - REQUIRED
         - RECOMMENDED
       example: REQUIRED
+
+    BusinessModelObject:
+      type: object
+      description: A main entity together with its linked entities
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - main
+        - items
+      properties:
+        id:
+          type: string
+          example: 'account-object'
+        name:
+          type: string
+          example: 'Account'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'business_model_object'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        main:
+          type: string
+          description: Entity type of the main item
+          example: 'account'
+        items:
+          type: array
+          description: Linked entities
+          items:
+            $ref: '#/components/schemas/BusinessModelObjectItem'
+
+    BusinessModelObjectItem:
+      type: object
+      description: An entity linked to the main item of a business object
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - item
+        - link
+      properties:
+        id:
+          type: string
+          example: 'account-addresses'
+        name:
+          type: string
+          example: 'Addresses'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'business_model_object_item'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        item:
+          type: string
+          description: Entity type of the linked item
+          example: 'address'
+        link:
+          $ref: '#/components/schemas/BusinessModelObjectLink'
+
+    BusinessModelObjectLink:
+      type: object
+      description: Joins two entities by field name. A many-to-many link sets all three intermediate fields
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - source
+        - sourceField
+        - target
+        - targetField
+      properties:
+        id:
+          type: string
+          example: 'account-address-link'
+        name:
+          type: string
+          example: 'Account addresses'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'business_model_object_link'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        source:
+          type: string
+          description: Entity type of the first entity
+          example: 'account'
+        sourceField:
+          type: string
+          description: Field of the first entity
+          example: 'id'
+        target:
+          type: string
+          description: Entity type of the second entity
+          example: 'address'
+        targetField:
+          type: string
+          description: Field of the second entity
+          example: 'id'
+        intermediateEntity:
+          type: string
+          description: Entity type that joins both in a many-to-many link
+          example: 'account_address'
+        intermediateSourceField:
+          type: string
+          description: Field that points to the first entity
+          example: 'accountId'
+        intermediateTargetField:
+          type: string
+          description: Field that points to the second entity
+          example: 'addressId'
+        filter:
+          type: string
+          description: RSQL filter for the linked items
+          example: 'country==ES'
+
+    View:
+      type: object
+      description: Table row that defines a view
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - viewUiTemplate
+      properties:
+        id:
+          type: string
+          example: 'account-view'
+        name:
+          type: string
+          example: 'Account View'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'view'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        description:
+          type: string
+          description: Purpose of the view
+          example: 'A view for editing the main data of an account'
+        object:
+          type: object
+          description: Business object that the view shows
+          required:
+            - id
+            - name
+          properties:
+            id:
+              type: string
+              example: 'account-object'
+            name:
+              type: string
+              example: 'Account'
+        viewUiTemplate:
+          type: object
+          description: Page template of the view
+          required:
+            - id
+            - name
+          properties:
+            id:
+              type: string
+              example: 'account-view-template'
+            name:
+              type: string
+              example: 'Account View Template'
+
+    ViewTemplateSlot:
+      type: object
+      description: Table row that places a numbered slot in a page template
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - template
+        - slotNumber
+        - row
+        - column
+        - columnSpan
+      properties:
+        id:
+          type: string
+          example: 'account-view-template-1'
+        name:
+          type: string
+          example: 'Main data'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'view_template_slot'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        template:
+          type: object
+          description: Page template that has the slot
+          required:
+            - id
+            - name
+          properties:
+            id:
+              type: string
+              example: 'account-view-template'
+            name:
+              type: string
+              example: 'Account View Template'
+        slotNumber:
+          type: integer
+          minimum: 1
+          description: Number of the slot in its template
+          example: 1
+        row:
+          type: integer
+          minimum: 1
+          description: Row of the slot
+          example: 1
+        column:
+          type: integer
+          minimum: 1
+          description: First column of the slot
+          example: 1
+        columnSpan:
+          type: integer
+          minimum: 1
+          description: Number of columns that the slot takes
+          example: 1
+
+    ViewItem:
+      type: object
+      description: Table row that defines a part of a view
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - view
+        - uiElement
+        - slotNumber
+      properties:
+        id:
+          type: string
+          example: 'view-item-003'
+        name:
+          type: string
+          example: 'AccountDetails'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'view_item'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        view:
+          type: object
+          description: View that has the item
+          required:
+            - id
+            - name
+          properties:
+            id:
+              type: string
+              example: 'account-view'
+            name:
+              type: string
+              example: 'Account View'
+        uiElement:
+          type: object
+          description: Element that draws the item
+          required:
+            - id
+            - name
+          properties:
+            id:
+              type: string
+              example: 'ui-element-003'
+            name:
+              type: string
+              example: 'AccountDetailsPanel'
+        objectItem:
+          type: string
+          description: Id of the linked item in the business object; left out for the main item
+          example: 'account-addresses'
+        slotNumber:
+          type: integer
+          minimum: 1
+          description: Number of the slot in the page template
+          example: 1
+
+    ViewItemControl:
+      type: object
+      description: Table row that defines a control of a view item
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - viewItem
+        - attributeName
+        - controlType
+      properties:
+        id:
+          type: string
+          example: 'accountEmailTextBox'
+        name:
+          type: string
+          example: 'accountEmailTextBox'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'view_item_control'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        viewItem:
+          type: object
+          description: View item that has the control
+          required:
+            - id
+            - name
+          properties:
+            id:
+              type: string
+              example: 'view-item-003'
+            name:
+              type: string
+              example: 'AccountDetails'
+        attributeName:
+          type: string
+          description: Entity attribute that the control edits
+          example: 'email'
+        controlType:
+          $ref: '#/components/schemas/ControlType'
+        label:
+          type: string
+          description: Text next to the control; the attribute name if left out
+          example: 'Email'
+        requiredLevel:
+          $ref: '#/components/schemas/UiViewItemControlRequired'
+
+    ControlType:
+      type: string
+      description: Kind of control that edits an attribute
+      enum:
+        - text
+        - textarea
+        - select
+        - checkbox
+        - toggle
+        - date
+        - button
+      example: text
+
+    EntityMetadata:
+      type: object
+      description: All metadata tables
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - objects
+        - views
+        - templateSlots
+        - viewItems
+        - controls
+      properties:
+        id:
+          type: string
+          example: 'metadata'
+        name:
+          type: string
+          example: 'Metadata'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'entity_metadata'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        objects:
+          type: array
+          description: Business objects and their links
+          items:
+            $ref: '#/components/schemas/BusinessModelObject'
+        views:
+          type: array
+          description: Views
+          items:
+            $ref: '#/components/schemas/View'
+        templateSlots:
+          type: array
+          description: Slots of the page templates
+          items:
+            $ref: '#/components/schemas/ViewTemplateSlot'
+        viewItems:
+          type: array
+          description: Parts of the views
+          items:
+            $ref: '#/components/schemas/ViewItem'
+        controls:
+          type: array
+          description: Controls of the view items
+          items:
+            $ref: '#/components/schemas/ViewItemControl'
+
     Error:
       type: object
       required:

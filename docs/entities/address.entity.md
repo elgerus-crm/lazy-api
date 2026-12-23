@@ -2,10 +2,28 @@
 type: object
 description: Postal address
 required:
+  - id
+  - name
+  - entityType
+  - attributes
   - street
   - city
   - country
 properties:
+  id:
+    type: string
+    example: adr_12345
+  name:
+    type: string
+    example: Head office
+  entityType:
+    type: string
+    description: Kind of entity
+    example: address
+  attributes:
+    type: object
+    description: Additional values without a field of their own
+    additionalProperties: true
   street:
     type: string
     example: Gran Via 1
@@ -40,6 +58,10 @@ Postal address
 
 | Property | Type | Required | Possible values | Example | Description |
 | --- | --- | --- | --- | --- | --- |
+| `id` | `string` | Yes | Any | `"adr_12345"` | - |
+| `name` | `string` | Yes | Any | `"Head office"` | - |
+| `entityType` | `string` | Yes | Any | `"address"` | Kind of entity |
+| `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
 | `street` | `string` | Yes | Any | `"Gran Via 1"` | - |
 | `city` | `string` | Yes | Any | `"Bilbao"` | - |
 | `postalCode` | `string` | No | Any | `"48001"` | - |
@@ -47,9 +69,11 @@ Postal address
 
 ### Model entity fields
 
-The class `AddressEntity` extends `BusinessModelItemEntityMetadata<AddressAttributeName>` and inherits its fields and methods. Values other than `id` and `name` are stored in `attributes`; read them with `get(name)`. Only what the class adds is listed here.
+The class `BusinessModelAddressEntity` extends `BusinessModelItemEntityMetadata<AddressAttributeName>` and inherits its fields and methods. Values other than `id` and `name` are stored in `attributes`; read them with `get(name)`. Only what the class adds is listed here.
 
-None.
+| Field | TypeScript type | Required |
+| --- | --- | --- |
+| `entityType` | `ADDRESS` | Yes |
 
 ## Public methods
 

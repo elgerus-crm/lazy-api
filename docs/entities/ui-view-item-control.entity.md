@@ -8,6 +8,7 @@ required:
   - attributes
   - label
   - attributeName
+  - controlType
 properties:
   id:
     type: string
@@ -18,7 +19,7 @@ properties:
   entityType:
     type: string
     description: Kind of entity
-    example: business_component
+    example: ui_view_item_control
   attributes:
     type: object
     description: Additional values without a field of their own
@@ -30,6 +31,8 @@ properties:
     type: string
     description: Id of the entity attribute that this control edits
     example: email
+  controlType:
+    $ref: '#/components/schemas/ControlType'
   isVisible:
     type: boolean
     example: true
@@ -62,10 +65,11 @@ UI control metadata for a view item
 | --- | --- | --- | --- | --- | --- |
 | `id` | `string` | Yes | Any | `"customer-name"` | - |
 | `name` | `string` | Yes | Any | `"Customer Name"` | - |
-| `entityType` | `string` | Yes | Any | `"business_component"` | Kind of entity |
+| `entityType` | `string` | Yes | Any | `"ui_view_item_control"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
 | `label` | `string` | Yes | Any | `"Customer name"` | - |
 | `attributeName` | `string` | Yes | Any | `"email"` | Id of the entity attribute that this control edits |
+| `controlType` | `ControlType` | Yes | `text`, `textarea`, `select`, `checkbox`, `toggle`, `date`, `button` | `"text"` | Kind of control that edits an attribute |
 | `isVisible` | `boolean` | No | `true`, `false` | `true` | - |
 | `isDisabled` | `boolean` | No | `true`, `false` | `false` | - |
 | `isDirty` | `boolean` | No | `true`, `false` | `false` | - |
@@ -73,9 +77,11 @@ UI control metadata for a view item
 
 ### Model entity fields
 
-The class `UiViewItemControlEntity` extends `BusinessModelItemEntityMetadata<UiViewItemControlAttributeName>` and inherits its fields and methods. Values other than `id` and `name` are stored in `attributes`; read them with `get(name)`. Only what the class adds is listed here.
+The class `BusinessModelUiViewItemControlEntity` extends `UiEntity<UiViewItemControlAttributeName>` and inherits its fields and methods. Values other than `id` and `name` are stored in `attributes`; read them with `get(name)`. Only what the class adds is listed here.
 
-None.
+| Field | TypeScript type | Required |
+| --- | --- | --- |
+| `entityType` | `UI_VIEW_ITEM_CONTROL` | Yes |
 
 ## Public methods
 

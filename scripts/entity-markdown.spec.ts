@@ -86,7 +86,7 @@ describe('generateEntityMarkdown', () => {
       '| `phone` | `string` | No | can be `null` | - | - |',
       '| `seats` | `integer` | No | 0 or more | - | - |',
       '| `homes` | array of [Address](address.entity.md) | No | Any | - | - |',
-      'The class `AccountEntity` extends `BusinessModelItemEntityMetadata<AccountAttributeName>` and inherits its fields and methods. Values other than `id` and `name` are stored in `attributes`; read them with `get(name)`. Only what the class adds is listed here.',
+      'The class `BusinessModelAccountEntity` extends `BusinessModelItemEntityMetadata<AccountAttributeName>` and inherits its fields and methods. Values other than `id` and `name` are stored in `attributes`; read them with `get(name)`. Only what the class adds is listed here.',
       '- **`id`:** Read-only. Clients cannot set it.',
     ]) {
       expect(account.split('\n')).toContain(line);

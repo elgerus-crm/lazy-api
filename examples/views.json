@@ -21,7 +21,10 @@
     "id": "account-view",
     "name": "Account View",
     "description": "A view for editing the main data of an account",
-    "object": "account",
+    "object": {
+      "id": "account-object",
+      "name": "Account"
+    },
     "viewUiTemplate": {
       "id": "account-view-template",
       "name": "Account View Template"

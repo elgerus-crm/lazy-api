@@ -17,6 +17,11 @@ Draw any view from its metadata. Needs phase 7.
 - Ionic 9 exports its standalone components directly from `@ionic/angular`.
 - `ViewPage` draws every control as a text field. This part moves to `UiControlComponent`.
 
+## Learned in phase 3
+
+- Every control has a `controlType`, and `ControlType` in `openapi.yaml` lists the possible ones.
+- `examples/template-slots.json` has one slot for each page template.
+
 ## Detailed design
 
 Every component uses `OnPush`, receives data through `input()` and reports events through `output()`.

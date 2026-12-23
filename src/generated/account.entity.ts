@@ -5,6 +5,9 @@ import { BusinessModelItemEntityMetadata } from '@api/model/metadata/model/busin
 import type { AccountStatus } from './account-status.type.js';
 import type { IAddress } from './address.entity.js';
 
+/** Value of `entityType` in every Account. */
+export const ACCOUNT = 'account';
+
 export type AccountAttributeName =
   | EntityAttributeName
   | 'email'
@@ -62,4 +65,6 @@ export interface IAccount extends BusinessModelItemEntityMetadata<AccountAttribu
 /**
  * Customer account that owns entities
  */
-export class BusinessModelAccountEntity extends BusinessModelItemEntityMetadata<AccountAttributeName> {}
+export class BusinessModelAccountEntity extends BusinessModelItemEntityMetadata<AccountAttributeName> {
+  override readonly entityType = ACCOUNT;
+}

@@ -4,6 +4,8 @@ description: Customer account that owns entities
 required:
   - id
   - name
+  - entityType
+  - attributes
   - email
   - status
   - isActive
@@ -19,6 +21,14 @@ properties:
     minLength: 1
     description: Display name of the account
     example: Acme Corporation
+  entityType:
+    type: string
+    description: Kind of entity
+    example: account
+  attributes:
+    type: object
+    description: Additional values without a field of their own
+    additionalProperties: true
   email:
     type: string
     format: email
@@ -83,6 +93,8 @@ Customer account that owns entities
 | --- | --- | --- | --- | --- | --- |
 | `id` | `string` | Yes | Any | `"acc_67890"` | Unique identifier of the account, assigned by the server |
 | `name` | `string` | Yes | 1 or more characters | `"Acme Corporation"` | Display name of the account |
+| `entityType` | `string` | Yes | Any | `"account"` | Kind of entity |
+| `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
 | `email` | `string` (email) | Yes | Valid email | `"contact@example.com"` | Primary contact email address |
 | `status` | `AccountStatus` | Yes | `pending`, `active`, `suspended`, `closed` | `"active"` | Lifecycle state of the account |
 | `isActive` | `boolean` | Yes | `true`, `false` | `true` | Whether the account can currently be used |
@@ -95,9 +107,11 @@ Customer account that owns entities
 
 ### Model entity fields
 
-The class `AccountEntity` extends `BusinessModelItemEntityMetadata<AccountAttributeName>` and inherits its fields and methods. Values other than `id` and `name` are stored in `attributes`; read them with `get(name)`. Only what the class adds is listed here.
+The class `BusinessModelAccountEntity` extends `BusinessModelItemEntityMetadata<AccountAttributeName>` and inherits its fields and methods. Values other than `id` and `name` are stored in `attributes`; read them with `get(name)`. Only what the class adds is listed here.
 
-None.
+| Field | TypeScript type | Required |
+| --- | --- | --- |
+| `entityType` | `ACCOUNT` | Yes |
 
 ## Public methods
 

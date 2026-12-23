@@ -3,38 +3,28 @@ import path from 'node:path';
 import { inject, injectable } from 'tsyringe';
 import { z } from 'zod';
 
-import { BUSINESS_COMPONENT } from '@api/model/metadata/constants/entity.names.ts';
+import { ACCOUNT } from '@api/model/entity/account.entity.ts';
+import { UI_VIEW_ENTITY_ATTRIBUTES } from '@api/model/entity/ui-view-entity-attributes.entity.ts';
+import { UI_VIEW_ENTITY_ITEM } from '@api/model/entity/ui-view-entity-item.entity.ts';
+import { UI_VIEW_ENTITY } from '@api/model/entity/ui-view-entity.entity.ts';
+import { UI_VIEW_ITEM_CONTROL } from '@api/model/entity/ui-view-item-control.entity.ts';
+import { UI_VIEW_ITEM } from '@api/model/entity/ui-view-item.entity.ts';
+import { UI_VIEW } from '@api/model/entity/ui-view.entity.ts';
+import { DATA_FOLDERS } from './data-folders.ts';
 import { readTable, writeTable } from './json-table.ts';
+import { MetadataService } from './metadata.service.ts';
 import type { IUiViewEntityAttributes } from '@api/model/entity/ui-view-entity-attributes.entity.ts';
 import type { IUiViewEntity } from '@api/model/entity/ui-view-entity.entity.ts';
 import type { IUiViewItem } from '@api/model/entity/ui-view-item.entity.ts';
 import type { IUiView } from '@api/model/entity/ui-view.entity.ts';
+import type { IViewItemControl } from '@api/model/entity/view-item-control.entity.ts';
+import type { IViewItem } from '@api/model/entity/view-item.entity.ts';
+import type { BaseEntity } from '@api/model/metadata/model/entity.entity.metadata.ts';
 import type { EntityData } from '@api/model/metadata/general/entity.data.ts';
 import type { IAppError, Result } from '@api/model/metadata/general/result.ts';
-
-/** Folders of the JSON tables. Examples are never changed; saved rows go to `data`. */
-export interface IDataFolders {
-  examples: string;
-  data: string;
-}
-
-export const DATA_FOLDERS = Symbol('DATA_FOLDERS');
+import type { IDataFolders } from './data-folders.ts';
 
 export type ViewError = IAppError<'not_found' | 'invalid_data' | 'storage_error'>;
-
-const ReferenceSchema = z.object({ id: z.string(), name: z.string() });
-
-const ViewRowSchema = ReferenceSchema.extend({ object: z.string().optional() });
-
-const ViewItemRowSchema = ReferenceSchema.extend({ view: ReferenceSchema });
-
-const ControlRowSchema = z.object({
-  viewItem: ReferenceSchema,
-  attributeName: z.string(),
-  controlName: z.string(),
-  label: z.string().optional(),
-  requiredLevel: z.enum(['REQUIRED', 'RECOMMENDED']).optional(),
-});
 
 const EntityRowSchema = z.looseObject({ id: z.string(), name: z.string().trim().min(1) });
 
@@ -46,7 +36,6 @@ const SavedEntitySchema = z.object({
 });
 
 type EntityRow = z.infer<typeof EntityRowSchema>;
-type ControlRow = z.infer<typeof ControlRowSchema>;
 
 interface IEntityTable {
   example: string;
@@ -56,7 +45,7 @@ interface IEntityTable {
 
 const ENTITY_TABLES = new Map<string, IEntityTable>([
   [
-    'account',
+    ACCOUNT,
     {
       example: 'accounts.json',
       saved: 'account.json',
@@ -68,9 +57,10 @@ const ENTITY_TABLES = new Map<string, IEntityTable>([
 interface IViewDefinition {
   id: string;
   name: string;
-  entityName: string | undefined;
-  items: z.infer<typeof ViewItemRowSchema>[];
-  controls: ControlRow[];
+  /** Type of the entity that the view shows. */
+  entityType: string | undefined;
+  items: EntityData<IViewItem>[];
+  controls: EntityData<IViewItemControl>[];
 }
 
 function fail(code: ViewError['code'], message: string): { isOk: false; error: ViewError } {
@@ -82,8 +72,11 @@ function toMessage(error: z.ZodError): string {
   return error.issues.map((issue) => `${issue.path.join('.')}: ${issue.message}`).join('; ');
 }
 
-function toEntity(id: string, name: string): Omit<EntityData<IUiViewEntity>, 'uiEntityItems'> {
-  return { id, name, entityType: BUSINESS_COMPONENT, attributes: {} };
+function toEntity(
+  entityType: string,
+  { id, name }: BaseEntity,
+): BaseEntity & { entityType: string; attributes: object } {
+  return { id, name, entityType, attributes: {} };
 }
 
 function toViewItems(definition: IViewDefinition): Record<string, EntityData<IUiViewItem>> {
@@ -91,16 +84,17 @@ function toViewItems(definition: IViewDefinition): Record<string, EntityData<IUi
     definition.items.map((item) => {
       const controls = definition.controls
         .filter((control) => control.viewItem.id === item.id)
-        .map(({ controlName, attributeName, label, requiredLevel }) => ({
-          ...toEntity(controlName, controlName),
+        .map(({ id, name, attributeName, controlType, label, requiredLevel }) => ({
+          ...toEntity(UI_VIEW_ITEM_CONTROL, { id, name }),
           label: label ?? attributeName,
           attributeName,
+          controlType,
           ...(requiredLevel === undefined ? {} : { requiredLevel }),
         }));
       return [
         item.id,
         {
-          ...toEntity(item.id, item.name),
+          ...toEntity(UI_VIEW_ITEM, item),
           controls: Object.fromEntries(controls.map((control) => [control.id, control])),
           viewItemMode: 'ENABLED',
         },
@@ -112,7 +106,7 @@ function toViewItems(definition: IViewDefinition): Record<string, EntityData<IUi
 function toAttribute(name: string, row: EntityRow): EntityData<IUiViewEntityAttributes> {
   const value = row[name];
   return {
-    ...toEntity(name, name),
+    ...toEntity(UI_VIEW_ENTITY_ATTRIBUTES, { id: name, name }),
     value: typeof value === 'string' ? value : '',
     type: 'string',
     businessLogic: [],
@@ -121,14 +115,13 @@ function toAttribute(name: string, row: EntityRow): EntityData<IUiViewEntityAttr
 
 function toView(definition: IViewDefinition, row: EntityRow | undefined): EntityData<IUiView> {
   const entityObject: Record<string, EntityData<IUiViewEntity>> = {};
-  if (row !== undefined && definition.entityName !== undefined) {
+  if (row !== undefined && definition.entityType !== undefined) {
     const attributeNames = new Set(definition.controls.map((control) => control.attributeName));
-    const base = toEntity(row.id, row.name);
-    entityObject[definition.entityName] = {
-      ...base,
+    entityObject[definition.entityType] = {
+      ...toEntity(UI_VIEW_ENTITY, row),
       uiEntityItems: [
         {
-          ...base,
+          ...toEntity(UI_VIEW_ENTITY_ITEM, row),
           uiAttributes: [...attributeNames].map((name) => toAttribute(name, row)),
           isEditable: true,
           isInactive: false,
@@ -137,7 +130,7 @@ function toView(definition: IViewDefinition, row: EntityRow | undefined): Entity
     };
   }
   return {
-    ...toEntity(definition.id, definition.name),
+    ...toEntity(UI_VIEW, definition),
     viewItems: toViewItems(definition),
     entityObject,
     loading: false,
@@ -145,15 +138,20 @@ function toView(definition: IViewDefinition, row: EntityRow | undefined): Entity
 }
 
 /**
- * Builds views from the metadata tables and saves the entity they show. Reads JSON files directly
+ * Builds views from the metadata tables and saves the entity they show. Reads entities from JSON files
  * until the generic data source replaces it.
  */
 @injectable()
 export class UiViewService {
   private readonly folders: IDataFolders;
+  private readonly metadataService: MetadataService;
 
-  constructor(@inject(DATA_FOLDERS) folders: IDataFolders) {
+  constructor(
+    @inject(DATA_FOLDERS) folders: IDataFolders,
+    @inject(MetadataService) metadataService: MetadataService,
+  ) {
     this.folders = folders;
+    this.metadataService = metadataService;
   }
 
   public async getView(
@@ -216,33 +214,28 @@ export class UiViewService {
   }
 
   private findTable(definition: IViewDefinition): IEntityTable | undefined {
-    return definition.entityName === undefined
+    return definition.entityType === undefined
       ? undefined
-      : ENTITY_TABLES.get(definition.entityName);
+      : ENTITY_TABLES.get(definition.entityType);
   }
 
   private async readDefinition(viewId: string): Promise<Result<IViewDefinition, ViewError>> {
-    const [views, items, controls] = await Promise.all([
-      readTable(path.join(this.folders.examples, 'views.json'), ViewRowSchema),
-      readTable(path.join(this.folders.examples, 'view-item.json'), ViewItemRowSchema),
-      readTable(path.join(this.folders.examples, 'view-controls.json'), ControlRowSchema),
-    ]);
-    if (!views.isOk) return fail('storage_error', views.error.message);
-    if (!items.isOk) return fail('storage_error', items.error.message);
-    if (!controls.isOk) return fail('storage_error', controls.error.message);
+    const metadata = await this.metadataService.load();
+    if (!metadata.isOk) return fail('storage_error', metadata.error.message);
+    const { objects, views, viewItems, controls } = metadata.data;
 
-    const view = views.data.find((candidate) => candidate.id === viewId);
+    const view = views.find((candidate) => candidate.id === viewId);
     if (view === undefined) return fail('not_found', `View ${viewId} not found`);
-    const viewItems = items.data.filter((item) => item.view.id === viewId);
-    const itemIds = new Set(viewItems.map((item) => item.id));
+    const items = viewItems.filter((item) => item.view.id === viewId);
+    const itemIds = new Set(items.map((item) => item.id));
     return {
       isOk: true,
       data: {
         id: view.id,
         name: view.name,
-        entityName: view.object,
-        items: viewItems,
-        controls: controls.data.filter((control) => itemIds.has(control.viewItem.id)),
+        entityType: objects.find((object) => object.id === view.object?.id)?.main,
+        items,
+        controls: controls.filter((control) => itemIds.has(control.viewItem.id)),
       },
     };
   }

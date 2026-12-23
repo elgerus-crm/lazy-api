@@ -17,7 +17,7 @@ properties:
   entityType:
     type: string
     description: Kind of entity
-    example: business_component
+    example: ui_view_entity_business_logic
   attributes:
     type: object
     description: Additional values without a field of their own
@@ -47,15 +47,17 @@ UI attribute business logic
 | --- | --- | --- | --- | --- | --- |
 | `id` | `string` | Yes | Any | `"key"` | - |
 | `name` | `string` | Yes | Any | `"val"` | - |
-| `entityType` | `string` | Yes | Any | `"business_component"` | Kind of entity |
+| `entityType` | `string` | Yes | Any | `"ui_view_entity_business_logic"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
 | `events` | array of `ValidationEvents` | Yes | Any | - | - |
 
 ### Model entity fields
 
-The class `UiViewEntityBusinessLogicEntity` extends `BusinessModelItemEntityMetadata<UiViewEntityBusinessLogicAttributeName>` and inherits its fields and methods. Values other than `id` and `name` are stored in `attributes`; read them with `get(name)`. Only what the class adds is listed here.
+The class `BusinessModelUiViewEntityBusinessLogicEntity` extends `UiEntity<UiViewEntityBusinessLogicAttributeName>` and inherits its fields and methods. Values other than `id` and `name` are stored in `attributes`; read them with `get(name)`. Only what the class adds is listed here.
 
-None.
+| Field | TypeScript type | Required |
+| --- | --- | --- |
+| `entityType` | `UI_VIEW_ENTITY_BUSINESS_LOGIC` | Yes |
 
 ## Public methods
 

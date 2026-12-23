@@ -1,0 +1,38 @@
+[
+  {
+    "id": "customer-view-template-1",
+    "name": "Main data",
+    "template": {
+      "id": "customer-view-template",
+      "name": "Customer View Template"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "order-view-template-1",
+    "name": "Main data",
+    "template": {
+      "id": "order-view-template",
+      "name": "Order View Template"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "account-view-template-1",
+    "name": "Main data",
+    "template": {
+      "id": "account-view-template",
+      "name": "Account View Template"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  }
+]

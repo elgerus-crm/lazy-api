@@ -19,7 +19,7 @@ properties:
   entityType:
     type: string
     description: Kind of entity
-    example: business_component
+    example: ui_view_entity_attributes
   attributes:
     type: object
     description: Additional values without a field of their own
@@ -59,7 +59,7 @@ UI view entity data
 | --- | --- | --- | --- | --- | --- |
 | `id` | `string` | Yes | Any | `"customer-view"` | - |
 | `name` | `string` | Yes | Any | `"attribute name"` | - |
-| `entityType` | `string` | Yes | Any | `"business_component"` | Kind of entity |
+| `entityType` | `string` | Yes | Any | `"ui_view_entity_attributes"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
 | `value` | `string` | Yes | Any | `"anything can come here"` | - |
 | `type` | `UiViewEntityAttributesTypes` | Yes | `string`, `single-select`, `multi-select`, `number`, `boolean`, `lookup` | - | - |
@@ -68,9 +68,11 @@ UI view entity data
 
 ### Model entity fields
 
-The class `UiViewEntityAttributesEntity` extends `BusinessModelItemEntityMetadata<UiViewEntityAttributesAttributeName>` and inherits its fields and methods. Values other than `id` and `name` are stored in `attributes`; read them with `get(name)`. Only what the class adds is listed here.
+The class `BusinessModelUiViewEntityAttributesEntity` extends `UiEntity<UiViewEntityAttributesAttributeName>` and inherits its fields and methods. Values other than `id` and `name` are stored in `attributes`; read them with `get(name)`. Only what the class adds is listed here.
 
-None.
+| Field | TypeScript type | Required |
+| --- | --- | --- |
+| `entityType` | `UI_VIEW_ENTITY_ATTRIBUTES` | Yes |
 
 ## Public methods
 

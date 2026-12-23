@@ -19,6 +19,13 @@ also need open question 4: how users sign in.** The other endpoints do not depen
 - Constructor parameters need `@inject(...)`, because `tsx` does not emit decorator metadata.
 - `src/app.ts` turns every error into the `Error` schema and answers unknown `/api` paths with `404`.
 
+## Learned in phase 3
+
+- `MetadataService.load()` already returns the response of `GET /api/v1/metadata`.
+- `View` is generated now, so only the other system entities are missing.
+- Remove the `no-unused-components` line from `redocly.yaml` when the metadata endpoint uses
+  `EntityMetadata`.
+
 ## Detailed design
 
 | Method and path | Purpose |

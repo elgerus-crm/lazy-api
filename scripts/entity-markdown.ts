@@ -7,6 +7,7 @@ import { z } from 'zod';
 
 import {
   renderEntities,
+  toClassName,
   toKebabCase,
   type IGeneratedFile,
   type IGenerateOptions,
@@ -149,7 +150,7 @@ export function readClass(source: string): {
     if (ts.isPropertyDeclaration(member)) {
       fields.push({
         name: member.name.getText(),
-        type: member.type?.getText() ?? 'unknown',
+        type: member.type?.getText() ?? member.initializer?.getText() ?? 'unknown',
         isRequired: member.questionToken === undefined,
       });
     } else if (ts.isConstructorDeclaration(member) || ts.isMethodDeclaration(member)) {
@@ -190,7 +191,7 @@ export async function renderEntityMarkdown(
       version: info.version,
       description: schema.description ?? `Data of the \`${name}\` entity.`,
       classSummary:
-        `The class \`${name}Entity\` extends \`${baseClass}\` and inherits its fields and methods. ` +
+        `The class \`${toClassName(name)}\` extends \`${baseClass}\` and inherits its fields and methods. ` +
         'Values other than `id` and `name` are stored in `attributes`; read them with `get(name)`. ' +
         'Only what the class adds is listed here.',
       apiProperties: toTable(

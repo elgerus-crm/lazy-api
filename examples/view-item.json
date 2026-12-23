@@ -9,7 +9,8 @@
     "uiElement": {
       "id": "ui-element-001",
       "name": "CustomerDetailsPanel"
-    }
+    },
+    "slotNumber": 1
   },
   {
     "id": "view-item-002",
@@ -21,7 +22,8 @@
     "uiElement": {
       "id": "ui-element-002",
       "name": "OrderSummaryCard"
-    }
+    },
+    "slotNumber": 1
   },
   {
     "id": "view-item-003",
@@ -33,6 +35,7 @@
     "uiElement": {
       "id": "ui-element-003",
       "name": "AccountDetailsPanel"
-    }
+    },
+    "slotNumber": 1
   }
 ]

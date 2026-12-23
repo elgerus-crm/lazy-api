@@ -2,13 +2,14 @@ import { describe, expect, it } from '@jest/globals';
 
 import { BusinessModelItemEntityMetadata } from './business.model.item.metadata.ts';
 
-class DerivedItemEntity extends BusinessModelItemEntityMetadata<'region' | 'tier'> {}
+class DerivedItemEntity extends BusinessModelItemEntityMetadata<'region' | 'tier'> {
+  override readonly entityType = 'derived_item';
+}
 
 function createItem(): DerivedItemEntity {
   return new DerivedItemEntity({
     id: 'item_1',
     name: 'Billing',
-    entityType: 'business_component',
     attributes: { name: 'Billing label', region: 'eu-west-1' },
   });
 }
@@ -32,7 +33,7 @@ describe('class derived from BusinessModelItemEntity', () => {
     expect(JSON.parse(JSON.stringify(createItem()))).toEqual({
       id: 'item_1',
       name: 'Billing',
-      entityType: 'business_component',
+      entityType: 'derived_item',
       attributes: { name: 'Billing label', region: 'eu-west-1' },
     });
   });

@@ -20,6 +20,12 @@ without changing the callers. Needs phase 3.
   `GenericDataSourceService`.
 - Two simultaneous saves can still overwrite each other.
 
+## Learned in phase 3
+
+- `MetadataService` reads the metadata tables with `readTable`. They have a fixed set of files, so decide
+  whether they also go through `GenericDataSourceService`.
+- Generated constants such as `ACCOUNT` are the entity types to use as keys.
+
 ## Detailed design
 
 ```ts
