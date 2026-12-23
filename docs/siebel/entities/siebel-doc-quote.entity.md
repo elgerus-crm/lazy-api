@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - quoteNumber
   - accountId
   - validFrom
@@ -32,6 +33,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   quoteNumber:
     type: string
     pattern: \S
@@ -151,6 +158,7 @@ Offer with a guaranteed price
 | `name` | `string` | Yes | matches `\S` | `"Smart valves Lisbon"` | Name that people see |
 | `entityType` | `string` | Yes | Any | `"siebel_doc_quote"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `quoteNumber` | `string` | Yes | matches `\S` | `"Q-4001"` | Number of the quote |
 | `revision` | `integer` | No | 0 or more; default `1` | `1` | Version of the quote |
 | `accountId` | `string` | Yes | Any | `"1-ORG1"` | Account that receives it |
@@ -178,4 +186,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

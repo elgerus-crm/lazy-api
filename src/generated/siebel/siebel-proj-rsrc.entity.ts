@@ -7,12 +7,22 @@ import { BusinessModelItemEntityMetadata } from '@api/model/metadata/model/busin
 export const SIEBEL_PROJ_RSRC = 'siebel_proj_rsrc';
 
 export type SiebelProjRsrcAttributeName =
-  EntityAttributeName | 'projectId' | 'employeeId' | 'role' | 'plannedHours' | 'createdAt';
+  | EntityAttributeName
+  | 'ownerOrganizationId'
+  | 'projectId'
+  | 'employeeId'
+  | 'role'
+  | 'plannedHours'
+  | 'createdAt';
 
 /**
  * Role in a project, and the person who has it
  */
 export interface ISiebelProjRsrc extends BusinessModelItemEntityMetadata<SiebelProjRsrcAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Project
    */

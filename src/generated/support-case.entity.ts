@@ -9,6 +9,7 @@ export const SUPPORT_CASE = 'support_case';
 
 export type SupportCaseAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'accountId'
   | 'contactId'
   | 'productId'
@@ -30,6 +31,10 @@ export type SupportCaseAttributeName =
  * Question, problem or request of a customer
  */
 export interface ISupportCase extends BusinessModelItemEntityMetadata<SupportCaseAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Customer
    */

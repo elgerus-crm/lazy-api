@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - shipmentNumber
   - orderId
 properties:
@@ -29,6 +30,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   shipmentNumber:
     type: string
     pattern: \S
@@ -110,6 +117,7 @@ Products of an order that travel together
 | `name` | `string` | Yes | matches `\S` | `"Valves to Lisbon"` | Name that people see; the table in Siebel has no such column |
 | `entityType` | `string` | Yes | Any | `"siebel_shipment"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `shipmentNumber` | `string` | Yes | matches `\S` | `"SH-1101"` | Number of the shipment |
 | `orderId` | `string` | Yes | Any | `"1-ORD1"` | Order that is delivered |
 | `sourceLocationId` | `string` | No | Any | `"1-LOC1"` | Place from which it leaves |
@@ -133,4 +141,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

@@ -12,6 +12,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - projectId
   - status
   - priority
@@ -33,6 +34,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   projectId:
     type: string
     description: Project that has the task
@@ -112,6 +119,7 @@ Part of the work in a project
 | `name` | `string` | Yes | matches `\S` | `"Install the sensors"` | Name that people see |
 | `entityType` | `string` | Yes | Any | `"project_task"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `projectId` | `string` | Yes | Any | `"prj_1"` | Project that has the task |
 | `assigneeId` | `string` | No | Any | `"emp_3"` | Employee who does the work |
 | `status` | `string` | Yes | `open`, `in progress`, `review`, `completed`, `cancelled`; default `"open"` | `"completed"` | State of the task |
@@ -137,4 +145,4 @@ None.
 
 ## Business Rules
 
-None defined in `openapi.yaml`.
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.

@@ -55,8 +55,13 @@ Do not edit these directly; edit their sources and re-run the matching command:
 ## Core invariants
 
 - **Auth & system isolation:** `createApp` (`src/app.ts`) requires a signed-in user for everything
-  under `/api` (except sign-in) and the `administrator` role for `/api/v1/system`. Tables marked
+  under `/api` (except sign-in) and the `administrator` role for `/api/v1/system` and
+  `/api/v1/metadata`. Tables marked
   `x-system: true` in `openapi.yaml` must never leak into normal business views or select choices.
+- **Access to records and views:** Business records are read and written only through
+  `GenericDataSourceService.withAccess(access.data)`; the service throws without it. Every new
+  business table needs `ownerOrganizationId` in `openapi.yaml`. Views go through `findView` in
+  `UiViewService`, which checks the responsibility. Pass `'all'` only in scripts and tests.
 - **Metadata integrity:** `assertMetadata` runs at server startup and stops if any table row refers
   to an unknown entity, field, view, or rule.
 - **Expected failures:** Return `Result<T, E>` from `@api/model/metadata/general/result.ts` (for

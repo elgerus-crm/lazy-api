@@ -9,6 +9,7 @@ export const SALES_ORDER = 'sales_order';
 
 export type SalesOrderAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'accountId'
   | 'contactId'
   | 'quoteId'
@@ -34,6 +35,10 @@ export type SalesOrderAttributeName =
  * Order of a customer that must be delivered and invoiced
  */
 export interface ISalesOrder extends BusinessModelItemEntityMetadata<SalesOrderAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Customer
    */

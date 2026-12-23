@@ -9,6 +9,7 @@ export const ACTIVITY = 'activity';
 
 export type ActivityAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'activityType'
   | 'status'
   | 'priority'
@@ -28,6 +29,10 @@ export type ActivityAttributeName =
  * Task, call, meeting, email or note about another record
  */
 export interface IActivity extends BusinessModelItemEntityMetadata<ActivityAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Kind of activity
    */

@@ -81,14 +81,20 @@ function getFormAttributes(
   );
 }
 
+/** Rows of a list do not open a view that `canOpen` refuses. */
 export function findDefinition(
   metadata: EntityMetadata,
   viewId: string,
+  canOpen: (viewId: string) => boolean = () => true,
 ): IViewDefinition | undefined {
   const { objects, views, viewItems, controls, events, templateSlots } = metadata;
   const view = views.find((candidate) => candidate.id === viewId);
   if (view === undefined) return undefined;
-  const items = viewItems.filter((item) => item.view.id === viewId);
+  const items = viewItems
+    .filter((item) => item.view.id === viewId)
+    .map(({ openView, ...item }) =>
+      openView !== undefined && canOpen(openView.id) ? { ...item, openView } : item,
+    );
   const itemIds = new Set(items.map((item) => item.id));
   const object = objects.find((candidate) => candidate.id === view.object?.id);
   return {

@@ -35,7 +35,7 @@ beforeEach(async () => {
   folder = await mkdtemp(path.join(tmpdir(), 'entity-services-'));
   await cp(path.join(process.cwd(), 'examples'), folder, { recursive: true });
   const adapter = new LocalJsonAdapter({ examples: folder, data: path.join(folder, 'data') });
-  dataSource = new GenericDataSourceService(adapter, schemas);
+  dataSource = new GenericDataSourceService(adapter, schemas).withAccess('all');
   metadataService = new MetadataService(dataSource);
   links = new EntityLinkService(dataSource);
   const loaded = await metadataService.load();
@@ -59,7 +59,7 @@ describe('EntityLinkService.load', () => {
   }
 
   async function loadIds(object: EntityData<IBusinessModelObject>, id: string): Promise<string[]> {
-    const loaded = await links.load(object, id);
+    const loaded = await links.load(object, id, 'all');
     if (!loaded.isOk) throw new Error(loaded.error.message);
     expect(loaded.data.main.id).toBe(id);
     return (loaded.data.items['account-addresses'] ?? []).map((row) => row.id);
@@ -122,20 +122,20 @@ describe('EntityLinkService.load', () => {
       const row = { id: `join-${index}`, name: 'Join', accountId: 'acc_67890', addressId: 'x' };
       await dataSource.create('account_address', row);
     }
-    const loaded = await links.load(direct, 'acc_67890');
+    const loaded = await links.load(direct, 'acc_67890', 'all');
     if (!loaded.isOk) throw new Error(loaded.error.message);
     expect(loaded.data.items['account-addresses']).toHaveLength(LINKED_LIMIT);
     expect(loaded.data.totals).toEqual({ 'account-addresses': LINKED_LIMIT + 2 });
   });
 
   it('follows only the requested links', async () => {
-    const loaded = await links.load(createObject(), 'acc_67890', new Set());
+    const loaded = await links.load(createObject(), 'acc_67890', 'all', new Set());
     expect(loaded).toMatchObject({ isOk: true, data: { items: {} } });
     expect(loaded.isOk && Object.keys(loaded.data.items)).toEqual([]);
   });
 
   it('reports a missing main entity', async () => {
-    expect(await links.load(createObject(), 'unknown')).toMatchObject({
+    expect(await links.load(createObject(), 'unknown', 'all')).toMatchObject({
       isOk: false,
       error: { code: 'not_found' },
     });

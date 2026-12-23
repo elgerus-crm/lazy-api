@@ -7,12 +7,21 @@ import { BusinessModelItemEntityMetadata } from '@api/model/metadata/model/busin
 export const SIEBEL_EMP_PER = 'siebel_emp_per';
 
 export type SiebelEmpPerAttributeName =
-  EntityAttributeName | 'parRowId' | 'employmentStatus' | 'hireDate' | 'createdAt';
+  | EntityAttributeName
+  | 'ownerOrganizationId'
+  | 'parRowId'
+  | 'employmentStatus'
+  | 'hireDate'
+  | 'createdAt';
 
 /**
  * Values of a person that only employees have
  */
 export interface ISiebelEmpPer extends BusinessModelItemEntityMetadata<SiebelEmpPerAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Party that this row extends
    */

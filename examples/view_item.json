@@ -2553,5 +2553,32 @@
     },
     "itemType": "list",
     "slotNumber": 9
+  },
+  {
+    "id": "responsibility-view-list",
+    "name": "View access",
+    "view": {
+      "id": "system-responsibility-view-view",
+      "name": "View access"
+    },
+    "uiElement": {
+      "id": "responsibility-view-list",
+      "name": "ResponsibilityViewList"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "responsibility-view-details",
+    "name": "ResponsibilityViewDetails",
+    "view": {
+      "id": "system-responsibility-view-view",
+      "name": "View access"
+    },
+    "uiElement": {
+      "id": "responsibility-view-panel",
+      "name": "ResponsibilityViewDetailsPanel"
+    },
+    "slotNumber": 2
   }
 ]

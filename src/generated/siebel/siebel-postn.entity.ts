@@ -8,6 +8,7 @@ export const SIEBEL_POSTN = 'siebel_postn';
 
 export type SiebelPostnAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'parRowId'
   | 'positionType'
   | 'parentPositionId'
@@ -20,6 +21,10 @@ export type SiebelPostnAttributeName =
  * Job in a division. Records belong to positions, so they stay when an employee leaves
  */
 export interface ISiebelPostn extends BusinessModelItemEntityMetadata<SiebelPostnAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Party that this row extends
    */

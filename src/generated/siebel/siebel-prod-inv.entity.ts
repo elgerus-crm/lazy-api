@@ -8,6 +8,7 @@ export const SIEBEL_PROD_INV = 'siebel_prod_inv';
 
 export type SiebelProdInvAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'productLocationId'
   | 'availability'
   | 'condition'
@@ -18,6 +19,10 @@ export type SiebelProdInvAttributeName =
  * Quantity of a product at a location, by condition and availability. Only transactions change it
  */
 export interface ISiebelProdInv extends BusinessModelItemEntityMetadata<SiebelProdInvAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Product at a location
    */

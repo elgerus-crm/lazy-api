@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - orderId
   - productId
   - lineNumber
@@ -32,6 +33,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   orderId:
     type: string
     description: Order that has the item
@@ -125,6 +132,7 @@ Product in an order
 | `name` | `string` | Yes | matches `\S` | `"Smart valve"` | Name that people see; the table in Siebel has no such column |
 | `entityType` | `string` | Yes | Any | `"siebel_order_item"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `orderId` | `string` | Yes | Any | `"1-ORD1"` | Order that has the item |
 | `productId` | `string` | Yes | Any | `"1-PRD1"` | Product |
 | `assetId` | `string` | No | Any | `"1-AST2"` | Asset that is serviced or returned |
@@ -149,4 +157,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

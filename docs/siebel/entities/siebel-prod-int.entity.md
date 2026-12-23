@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - partNumber
   - productType
 properties:
@@ -31,6 +32,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   partNumber:
     type: string
     pattern: \S
@@ -129,6 +136,7 @@ Goods and services of the own company
 | `name` | `string` | Yes | matches `\S` | `"Smart valve"` | Name that people see |
 | `entityType` | `string` | Yes | Any | `"siebel_prod_int"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `partNumber` | `string` | Yes | matches `\S` | `"VLV-20"` | Article number |
 | `productType` | `string` | Yes | `Product`, `Service`, `Subscription`; default `"Product"` | `"Product"` | Kind of product |
 | `unit` | `string` | No | `Each`, `Hour`, `Month`; default `"Each"` | `"Each"` | Unit of all quantities |
@@ -154,4 +162,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

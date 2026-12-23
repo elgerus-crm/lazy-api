@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { inject, injectable } from 'tsyringe';
 import { z } from 'zod';
 
+import { ORGANIZATION } from '@api/model/entity/organization.entity.ts';
 import { USER } from '@api/model/entity/user.entity.ts';
 import type { IUiView } from '@api/model/entity/ui-view.entity.ts';
 import type { UiEventType } from '@api/model/entity/ui-event-type.type.ts';
@@ -18,6 +19,10 @@ import { GenericDataSourceService } from './data/generic-data-source.service.ts'
 import { toProblems } from './data/to-problems.ts';
 import { EntityLinkService } from './entity/entity-link.service.ts';
 import { UiEventTranslationService } from './entity/ui-event-translation.service.ts';
+import { getBranch } from './organization-tree.ts';
+import type { Organization } from './organization-tree.ts';
+import { canOpenView } from './user-access.ts';
+import type { IUserAccess } from './user-access.ts';
 import { findWrongReferences, replaceRow } from './metadata-references.ts';
 import { MetadataService } from './metadata.service.ts';
 import {
@@ -41,6 +46,7 @@ export interface IViewRequest {
   viewId: string;
   /** Id of the signed-in user. */
   userId: string;
+  access: IUserAccess;
 }
 
 type ViewResult = Result<EntityData<IUiView>, DataSourceError>;
@@ -48,10 +54,15 @@ type ViewResult = Result<EntityData<IUiView>, DataSourceError>;
 /** A view that shows an entity, with everything that is needed to change it. */
 interface IOpenView {
   request: IViewRequest;
+  /** Only the records that the user can reach. */
+  dataSource: GenericDataSourceService;
   metadata: EntityMetadata;
   definition: IViewDefinition;
   object: NonNullable<IViewDefinition['object']>;
 }
+
+/** Id of the data model of a `UiViewService`; the application itself has none. */
+export const MODEL_ID = Symbol('MODEL_ID');
 
 const DEFAULT_LIMIT = 50;
 const MAXIMUM_LIMIT = 200;
@@ -84,6 +95,7 @@ export class UiViewService {
   private readonly eventService: UiEventTranslationService;
   private readonly choicesService: ViewChoicesService;
   private readonly schemas: EntitySchemas;
+  private readonly modelId?: string;
 
   constructor(
     @inject(GenericDataSourceService) dataSource: GenericDataSourceService,
@@ -92,6 +104,7 @@ export class UiViewService {
     @inject(UiEventTranslationService) eventService: UiEventTranslationService,
     @inject(ViewChoicesService) choicesService: ViewChoicesService,
     @inject(EntitySchemas) schemas: EntitySchemas,
+    @inject(MODEL_ID, { isOptional: true }) modelId?: string,
   ) {
     this.dataSource = dataSource;
     this.metadataService = metadataService;
@@ -99,6 +112,7 @@ export class UiViewService {
     this.eventService = eventService;
     this.choicesService = choicesService;
     this.schemas = schemas;
+    this.modelId = modelId;
   }
 
   /** The view with an empty entity, which a page needs to create one. */
@@ -107,9 +121,9 @@ export class UiViewService {
     if (!found.isOk) return found;
     const { definition } = found.data;
     const { object } = definition;
-    if (object === undefined) return this.build(definition);
+    if (object === undefined) return this.build(request, definition);
     const row = { ...this.schemas.getDefaults(object.main), id: '', name: '' };
-    return this.build(definition, { main: [row], items: {} });
+    return this.build(request, definition, { main: [row], items: {} });
   }
 
   public async getView(request: IViewRequest, entityId: string): Promise<ViewResult> {
@@ -121,7 +135,7 @@ export class UiViewService {
   public async list(request: IViewRequest, query: IQuery): Promise<ViewResult> {
     const view = await this.openView(request);
     if (!view.isOk) return view;
-    const { definition, object } = view.data;
+    const { definition, object, dataSource } = view.data;
     const { filter, offset = 0, limit = DEFAULT_LIMIT } = query;
     if (limit > MAXIMUM_LIMIT)
       return fail('invalid_query', `limit must be ${MAXIMUM_LIMIT} or less`);
@@ -129,12 +143,12 @@ export class UiViewService {
     // WHY: a filter on a field that the view does not show would reveal its value.
     const fields = new Set(['id', 'name', ...getAttributeNames(definition)]);
     const [rows, total] = await Promise.all([
-      this.dataSource.find(object.main, { filter, offset, limit, fields }),
-      this.dataSource.count(object.main, { filter, fields }),
+      dataSource.find(object.main, { filter, offset, limit, fields }),
+      dataSource.count(object.main, { filter, fields }),
     ]);
     if (!rows.isOk) return rows;
     if (!total.isOk) return total;
-    return this.build(definition, { main: rows.data, items: {}, total: total.data });
+    return this.build(request, definition, { main: rows.data, items: {}, total: total.data });
   }
 
   /** The server sets the id, but system tables may name their own. */
@@ -163,11 +177,11 @@ export class UiViewService {
     });
     if (!row.isOk) return failWithProblems(row.error);
     const problems = [
-      ...(await this.findMissingRows(main, row.data)),
+      ...(await this.findMissingRows(view.data, row.data)),
       ...this.checkRow(view.data, row.data),
     ];
     if (problems.length > 0) return failWithProblems(problems);
-    const created = await this.dataSource.create(main, row.data);
+    const created = await view.data.dataSource.create(main, row.data);
     return created.isOk ? this.readView(view.data, id) : created;
   }
 
@@ -176,7 +190,7 @@ export class UiViewService {
     const view = await this.openView(request);
     if (!view.isOk) return view;
     const { main } = view.data.object;
-    const current = await this.dataSource.get(main, entityId);
+    const current = await view.data.dataSource.get(main, entityId);
     if (!current.isOk) return current;
 
     const parsed = SavedEntitySchema.safeParse(body);
@@ -205,10 +219,13 @@ export class UiViewService {
     ) {
       return failWithProblems([{ field: 'role', message: 'you cannot change your own role' }]);
     }
-    const missing = await this.findMissingRows(main, changes.data);
+    const missing = [
+      ...(await this.findMissingRows(view.data, changes.data)),
+      ...(await this.findTreeProblems(view.data, entityId, changes.data)),
+    ];
     if (missing.length > 0) return failWithProblems(missing);
 
-    const saved = await this.dataSource.update(main, entityId, changes.data, (row) => {
+    const saved = await view.data.dataSource.update(main, entityId, changes.data, (row) => {
       const problems = this.checkRow(view.data, row, Object.keys(changes.data));
       return problems.length === 0 ? { isOk: true, data: undefined } : failWithProblems(problems);
     });
@@ -224,7 +241,7 @@ export class UiViewService {
     const view = await this.openView(request);
     if (!view.isOk) return view;
     const { main } = view.data.object;
-    const current = await this.dataSource.get(main, entityId);
+    const current = await view.data.dataSource.get(main, entityId);
     if (!current.isOk) return current;
     const parsed = EventSchema.safeParse(body);
     if (!parsed.success) return failWithProblems(toProblems(parsed.error));
@@ -263,19 +280,44 @@ export class UiViewService {
 
   /** Values such as `organizationId` must be the id of a row in another table. */
   private async findMissingRows(
-    entityType: string,
+    { object: { main: entityType }, dataSource }: IOpenView,
     values: Readonly<Record<string, unknown>>,
   ): Promise<IProblem[]> {
     const problems: IProblem[] = [];
     for (const [field, target] of this.schemas.getReferences(entityType)) {
       const id = values[field];
       if (typeof id !== 'string') continue;
-      const row = await this.dataSource.get(target, id);
+      const row = await dataSource.get(target, id);
       if (row.isOk) continue;
       if (row.error.code !== 'not_found') throw new Error(row.error.message);
       problems.push({ field, message: `there is no ${target} ${id}` });
     }
+    for (const [field, value] of Object.entries(values)) {
+      if (typeof value !== 'string' || !this.schemas.hasViewChoices(entityType, field)) continue;
+      const isKnown = await this.choicesService.isKnownView(value);
+      if (!isKnown.isOk) throw new Error(isKnown.error.message);
+      if (!isKnown.data) problems.push({ field, message: `there is no view ${value}` });
+    }
     return problems;
+  }
+
+  /** An organization cannot be below itself. */
+  private async findTreeProblems(
+    { object, dataSource }: IOpenView,
+    id: string,
+    { parentOrganizationId }: Readonly<Record<string, unknown>>,
+  ): Promise<IProblem[]> {
+    if (object.main !== ORGANIZATION || typeof parentOrganizationId !== 'string') return [];
+    const organizations = await dataSource.find<Organization>(ORGANIZATION);
+    if (!organizations.isOk) throw new Error(organizations.error.message);
+    return getBranch(organizations.data, id).has(parentOrganizationId)
+      ? [
+          {
+            field: 'parentOrganizationId',
+            message: 'cannot be the organization itself or below it',
+          },
+        ]
+      : [];
   }
 
   private toValues(
@@ -290,20 +332,22 @@ export class UiViewService {
         `Attribute ${unknown.id} cannot be changed in view ${definition.id}`,
       );
     }
-    const references = new Map(this.schemas.getReferences(object.main));
     const values = attributes.map(({ id, value }) => {
       // The empty option of a select field removes the value.
-      const isChoice = references.has(id) || this.schemas.getEnum(object.main, id) !== undefined;
-      if (isChoice && value === '') return [id, undefined];
+      if (value === '' && this.schemas.hasChoices(object.main, id)) return [id, undefined];
       return [id, fromText(value, this.schemas.getFieldKind(object.main, [id]))];
     });
     return { isOk: true, data: Object.fromEntries(values) as Record<string, unknown> };
   }
 
-  private async build(definition: IViewDefinition, data?: IViewData): Promise<ViewResult> {
+  private async build(
+    { access }: IViewRequest,
+    definition: IViewDefinition,
+    data?: IViewData,
+  ): Promise<ViewResult> {
     const rows = data?.main ?? [];
     const isForm = data?.total === undefined;
-    const choices = await this.choicesService.load(definition, rows, isForm);
+    const choices = await this.choicesService.load(definition, rows, isForm, access.data);
     if (!choices.isOk) return choices;
     const view = toView(
       definition,
@@ -321,11 +365,19 @@ export class UiViewService {
     return this.schemas.getMissingFields(object.main).every((field) => formAttributes.has(field));
   }
 
-  private async readView({ definition, object }: IOpenView, entityId: string): Promise<ViewResult> {
-    const loaded = await this.linkService.load(object, entityId, getShownItems(definition));
+  private async readView(
+    { request, definition, object }: IOpenView,
+    entityId: string,
+  ): Promise<ViewResult> {
+    const loaded = await this.linkService.load(
+      object,
+      entityId,
+      request.access.data,
+      getShownItems(definition),
+    );
     if (!loaded.isOk) return loaded;
     const { main, items, totals } = loaded.data;
-    return this.build(definition, { main: [main], items, itemTotals: totals });
+    return this.build(request, definition, { main: [main], items, itemTotals: totals });
   }
 
   private async openView(request: IViewRequest): Promise<Result<IOpenView, DataSourceError>> {
@@ -333,22 +385,26 @@ export class UiViewService {
     if (!found.isOk) return found;
     const { definition, metadata } = found.data;
     const { object } = definition;
-    return object === undefined
-      ? fail('not_found', `View ${request.viewId} shows no entity`)
-      : { isOk: true, data: { request, metadata, definition, object } };
+    if (object === undefined) return fail('not_found', `View ${request.viewId} shows no entity`);
+    const dataSource = this.dataSource.withAccess(request.access.data);
+    return { isOk: true, data: { request, dataSource, metadata, definition, object } };
   }
 
   private async findView({
     area,
     viewId,
+    access,
   }: IViewRequest): Promise<
     Result<{ definition: IViewDefinition; metadata: EntityMetadata }, DataSourceError>
   > {
     const metadata = await this.metadataService.load();
     if (!metadata.isOk) return metadata;
-    const definition = findDefinition(metadata.data, viewId);
-    // WHY: views of another area count as unknown, so nobody learns that they exist.
-    return definition === undefined || !isInArea(definition, area, this.schemas)
+    // The role, checked in `src/app.ts`, opens the views of system tables.
+    const canOpen = (id: string): boolean =>
+      area === 'system' || canOpenView(access, id, this.modelId);
+    const definition = findDefinition(metadata.data, viewId, canOpen);
+    // WHY: views that the user cannot open count as unknown, so nobody learns that they exist.
+    return definition === undefined || !canOpen(viewId) || !isInArea(definition, area, this.schemas)
       ? fail('not_found', `View ${viewId} not found`)
       : { isOk: true, data: { definition, metadata: metadata.data } };
   }

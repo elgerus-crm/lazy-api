@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
 properties:
   id:
     type: string
@@ -29,6 +30,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   startDate:
     type: string
     format: date
@@ -79,6 +86,7 @@ Rules that decide who is responsible for new records
 | `name` | `string` | Yes | matches `\S` | `"Portugal"` | Name that people see |
 | `entityType` | `string` | Yes | Any | `"siebel_asgn_grp"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `startDate` | `string` (date) | No | Valid date | `"2026-01-01"` | First day |
 | `endDate` | `string` (date) | No | Valid date | `"2027-12-31"` | Last day |
 | `description` | `string` | No | Any | `"All accounts with an address in Portugal"` | Which records belong to it |
@@ -98,4 +106,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

@@ -15,6 +15,7 @@ import type { EntityData } from '@api/model/metadata/general/entity.data.ts';
 import { createApp, redirectRootToDocs } from './app.ts';
 import { createTestAuth, USER_ROW } from './auth/testing/test-auth.ts';
 import { GenericDataSourceService } from './services/data/generic-data-source.service.ts';
+import { ensureSystemDefaults } from './services/system-defaults.ts';
 
 type View = EntityData<IUiView>;
 type ViewEntity = EntityData<IUiViewEntity>;
@@ -34,6 +35,7 @@ async function start(addRoutes?: AddRoutes): Promise<void> {
     useValue: { examples: path.join(folder, 'examples'), data: path.join(folder, 'data') },
   });
   const dataSource = container.resolve(GenericDataSourceService);
+  await ensureSystemDefaults(dataSource);
   await dataSource.upsert('user', USER_ROW);
   const auth = createTestAuth(dataSource);
   cookie = `session=${auth.createSession(USER_ROW.id)}`;

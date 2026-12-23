@@ -4,6 +4,8 @@ import { z } from 'zod';
 
 import type { Result } from '@api/model/metadata/general/result.ts';
 import type { GenericDataSourceService } from '@api/service/data/generic-data-source.service.ts';
+import { loadUserAccess } from '@api/service/user-access.ts';
+import type { IUserAccess } from '@api/service/user-access.ts';
 import type { IAuthConfig } from './auth-config.ts';
 import type { IGithubClient, IGithubProfile } from './github-client.ts';
 import { readSignedValue, signValue } from './signed-value.ts';
@@ -130,6 +132,11 @@ export class AuthService {
   async getUser(cookie: string | undefined): Promise<User | undefined> {
     const session = SessionSchema.safeParse(this.read('session', cookie));
     return session.success ? findUser(this.dataSource, session.data.userId) : undefined;
+  }
+
+  /** Reads the tables every time, so a change works with the next request. */
+  getAccess(user: User): Promise<IUserAccess> {
+    return loadUserAccess(this.dataSource, user);
   }
 
   private get redirectUri(): string {

@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - opportunityId
   - productId
   - quantity
@@ -31,6 +32,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   opportunityId:
     type: string
     description: Opportunity
@@ -106,6 +113,7 @@ Expected revenue of an opportunity for a product, also the base of forecasts
 | `name` | `string` | Yes | matches `\S` | `"Smart valve"` | Name that people see; the table in Siebel has no such column |
 | `entityType` | `string` | Yes | Any | `"siebel_revn"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `opportunityId` | `string` | Yes | Any | `"1-OPT1"` | Opportunity |
 | `productId` | `string` | Yes | Any | `"1-PRD1"` | Product |
 | `quantity` | `number` (double) | Yes | 0 or more | `20` | Expected quantity |
@@ -128,4 +136,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

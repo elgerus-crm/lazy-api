@@ -6,12 +6,17 @@ import { BusinessModelItemEntityMetadata } from '@api/model/metadata/model/busin
 /** Value of `entityType` in every SiebelUser. */
 export const SIEBEL_USER = 'siebel_user';
 
-export type SiebelUserAttributeName = EntityAttributeName | 'parRowId' | 'login' | 'createdAt';
+export type SiebelUserAttributeName =
+  EntityAttributeName | 'ownerOrganizationId' | 'parRowId' | 'login' | 'createdAt';
 
 /**
  * Login of a person in Siebel. Example data only; it does not give access to this application
  */
 export interface ISiebelUser extends BusinessModelItemEntityMetadata<SiebelUserAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Party that this row extends
    */

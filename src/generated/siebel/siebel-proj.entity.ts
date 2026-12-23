@@ -8,6 +8,7 @@ export const SIEBEL_PROJ = 'siebel_proj';
 
 export type SiebelProjAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'projectNumber'
   | 'accountId'
   | 'opportunityId'
@@ -21,6 +22,10 @@ export type SiebelProjAttributeName =
  * Work for a customer or for the own company
  */
 export interface ISiebelProj extends BusinessModelItemEntityMetadata<SiebelProjAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Number of the project
    */

@@ -7,12 +7,21 @@ import { BusinessModelItemEntityMetadata } from '@api/model/metadata/model/busin
 export const SIEBEL_PROD_INVLOC = 'siebel_prod_invloc';
 
 export type SiebelProdInvlocAttributeName =
-  EntityAttributeName | 'productId' | 'locationId' | 'minimumQuantity' | 'createdAt';
+  | EntityAttributeName
+  | 'ownerOrganizationId'
+  | 'productId'
+  | 'locationId'
+  | 'minimumQuantity'
+  | 'createdAt';
 
 /**
  * Product that is kept at an inventory location
  */
 export interface ISiebelProdInvloc extends BusinessModelItemEntityMetadata<SiebelProdInvlocAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Product
    */

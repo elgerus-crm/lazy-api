@@ -8,6 +8,7 @@ export const SIEBEL_OPTY = 'siebel_opty';
 
 export type SiebelOptyAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'accountId'
   | 'contactId'
   | 'positionId'
@@ -26,6 +27,10 @@ export type SiebelOptyAttributeName =
  * Possible sale to an account
  */
 export interface ISiebelOpty extends BusinessModelItemEntityMetadata<SiebelOptyAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Account that may buy
    */

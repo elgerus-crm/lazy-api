@@ -83,8 +83,9 @@ describe('paths', () => {
 });
 
 describe('GET /api/v1/metadata', () => {
-  it('returns all tables', async () => {
-    const { status, body } = await asUser('GET', '/api/v1/metadata');
+  it('returns all tables, but only to administrators', async () => {
+    expect((await asUser('GET', '/api/v1/metadata')).status).toBe(403);
+    const { status, body } = await asAdministrator('GET', '/api/v1/metadata');
     expect(status).toBe(200);
     expect(Object.keys(body as object)).toEqual(
       expect.arrayContaining(['objects', 'views', 'templateSlots', 'viewItems', 'controls']),
@@ -285,6 +286,7 @@ describe('GET /api/v1/menu', () => {
       'system: Organizations',
       'system: Positions',
       'system: Responsibilities',
+      'system: View access',
       'system: Views',
     ]);
     expect((await server.request(undefined, 'GET', MENU)).status).toBe(401);
@@ -442,6 +444,7 @@ describe('contacts', () => {
       isSystem: (type: string) => type === 'user',
       getReferences: () => [['ownerId', 'user']] as [string, string][],
       getEnum: () => undefined,
+      hasViewChoices: () => false,
     };
     const service = new ViewChoicesService(server.dataSource, schemas as unknown as EntitySchemas);
     const definition = {
@@ -449,7 +452,10 @@ describe('contacts', () => {
       items: [{ id: 'form' }],
       controls: [{ viewItem: { id: 'form' }, attributeName: 'ownerId', controlType: 'select' }],
     } as unknown as IViewDefinition;
-    expect(await service.load(definition, [], true)).toEqual({ isOk: true, data: new Map() });
+    expect(await service.load(definition, [], true, 'all')).toEqual({
+      isOk: true,
+      data: new Map(),
+    });
   });
 
   it('creates a contact for an account', async () => {

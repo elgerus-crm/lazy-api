@@ -12,6 +12,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - salesOrderId
   - status
   - plannedDate
@@ -33,6 +34,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   salesOrderId:
     type: string
     description: Order that is delivered
@@ -111,6 +118,7 @@ Products that leave a warehouse together for a customer
 | `name` | `string` | Yes | matches `\S` | `"SH-2026-0001"` | Number of the document |
 | `entityType` | `string` | Yes | Any | `"shipment"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `salesOrderId` | `string` | Yes | Any | `"sor_1"` | Order that is delivered |
 | `warehouseId` | `string` | No | Any | `"whs_1"` | Warehouse from which the products leave |
 | `addressId` | `string` | No | Any | `"adr_12346"` | Address of the delivery |
@@ -136,4 +144,4 @@ None.
 
 ## Business Rules
 
-None defined in `openapi.yaml`.
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.

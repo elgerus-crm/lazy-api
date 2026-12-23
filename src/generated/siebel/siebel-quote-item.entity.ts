@@ -8,6 +8,7 @@ export const SIEBEL_QUOTE_ITEM = 'siebel_quote_item';
 
 export type SiebelQuoteItemAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'quoteId'
   | 'productId'
   | 'lineNumber'
@@ -20,6 +21,10 @@ export type SiebelQuoteItemAttributeName =
  * Product in a quote
  */
 export interface ISiebelQuoteItem extends BusinessModelItemEntityMetadata<SiebelQuoteItemAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Quote that has the item
    */

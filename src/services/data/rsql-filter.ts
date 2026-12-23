@@ -24,8 +24,14 @@ export interface IFilterGroup {
   right: Filter;
 }
 
+/** Matches rows without a value in the field. The server adds it; no filter text can contain it. */
+export interface IFilterMissing {
+  type: 'missing';
+  path: string[];
+}
+
 /** Checked filter. It does not depend on RSQL, so any adapter can translate it. */
-export type Filter = IFilterCondition | IFilterGroup;
+export type Filter = IFilterCondition | IFilterGroup | IFilterMissing;
 
 type Expression = ReturnType<typeof parse>;
 type GetFieldKind = (path: readonly string[]) => FieldKind | undefined;
@@ -137,6 +143,7 @@ function compare(actual: FilterValue, operator: FilterOperator, expected: Filter
 
 /** Applies a filter in memory. A field without a value only matches `!=` and `=out=`. */
 export function matchesFilter(row: object, filter: Filter): boolean {
+  if (filter.type === 'missing') return readValues(row, filter.path).length === 0;
   if (filter.type !== 'condition') {
     const isLeftMatch = matchesFilter(row, filter.left);
     // The right side only matters if the left side does not decide the result.

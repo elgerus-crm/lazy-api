@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - catalogId
 properties:
   id:
@@ -29,6 +30,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   catalogId:
     type: string
     description: Catalog that has the category
@@ -78,6 +85,7 @@ Group of products in a catalog
 | `name` | `string` | Yes | matches `\S` | `"Cooling technology"` | Name that people see |
 | `entityType` | `string` | Yes | Any | `"siebel_ctlg_cat"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `catalogId` | `string` | Yes | Any | `"1-CTL1"` | Catalog that has the category |
 | `parentCategoryId` | `string` | No | Any | `"1-CAT1"` | Larger category |
 | `endDate` | `string` (date) | No | Valid date | `"2027-12-31"` | Last day |
@@ -97,4 +105,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

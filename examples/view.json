@@ -117,6 +117,20 @@
     }
   },
   {
+    "id": "system-responsibility-view-view",
+    "name": "View access",
+    "description": "Manages which views a responsibility opens; for administrators",
+    "viewType": "list",
+    "object": {
+      "id": "responsibility-view-object",
+      "name": "View access"
+    },
+    "viewUiTemplate": {
+      "id": "system-responsibility-view-template",
+      "name": "View access"
+    }
+  },
+  {
     "id": "system-view-view",
     "name": "Views",
     "description": "Manages the view table; for administrators",

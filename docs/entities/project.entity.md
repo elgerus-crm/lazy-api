@@ -12,6 +12,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - status
   - currency
 properties:
@@ -32,6 +33,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   accountId:
     type: string
     description: Customer; empty for internal projects
@@ -121,6 +128,7 @@ Work with a goal, a period and a budget, often for a customer
 | `name` | `string` | Yes | matches `\S` | `"Acme sensor installation"` | Name that people see |
 | `entityType` | `string` | Yes | Any | `"project"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `accountId` | `string` | No | Any | `"acc_67890"` | Customer; empty for internal projects |
 | `salesOrderId` | `string` | No | Any | `"sor_1"` | Order that pays for it |
 | `contractId` | `string` | No | Any | `"ctr_1"` | Contract to which it belongs |
@@ -148,4 +156,4 @@ None.
 
 ## Business Rules
 
-None defined in `openapi.yaml`.
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.

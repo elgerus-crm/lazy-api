@@ -8,6 +8,7 @@ export const SIEBEL_WRNTY_CVRG = 'siebel_wrnty_cvrg';
 
 export type SiebelWrntyCvrgAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'warrantyType'
   | 'durationMonths'
   | 'providerId'
@@ -18,6 +19,10 @@ export type SiebelWrntyCvrgAttributeName =
  * Conditions under which defects are repaired free of charge
  */
 export interface ISiebelWrntyCvrg extends BusinessModelItemEntityMetadata<SiebelWrntyCvrgAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * What limits the warranty
    */

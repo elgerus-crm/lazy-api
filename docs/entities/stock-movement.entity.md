@@ -11,6 +11,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - productId
   - movementType
   - quantity
@@ -33,6 +34,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   productId:
     type: string
     description: Product
@@ -110,6 +117,7 @@ Change of a stock level, such as a receipt or a delivery
 | `name` | `string` | Yes | matches `\S` | `"SM-2026-0001"` | Number of the document |
 | `entityType` | `string` | Yes | Any | `"stock_movement"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `productId` | `string` | Yes | Any | `"prd_1"` | Product |
 | `movementType` | `string` | Yes | `receipt`, `delivery`, `transfer`, `adjustment`; default `"transfer"` | `"adjustment"` | Kind of movement |
 | `quantity` | `number` (double) | Yes | Any | `100` | Moved quantity; only adjustments can be negative |
@@ -135,4 +143,4 @@ None.
 
 ## Business Rules
 
-None defined in `openapi.yaml`.
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.

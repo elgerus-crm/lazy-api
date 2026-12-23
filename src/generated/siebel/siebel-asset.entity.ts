@@ -8,6 +8,7 @@ export const SIEBEL_ASSET = 'siebel_asset';
 
 export type SiebelAssetAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'assetNumber'
   | 'serialNumber'
   | 'productId'
@@ -25,6 +26,10 @@ export type SiebelAssetAttributeName =
  * Single product that a customer has, often with a serial number
  */
 export interface ISiebelAsset extends BusinessModelItemEntityMetadata<SiebelAssetAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Number of the asset
    */

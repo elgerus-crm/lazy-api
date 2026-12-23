@@ -8,6 +8,7 @@ export const SIEBEL_SRV_REQ = 'siebel_srv_req';
 
 export type SiebelSrvReqAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'requestNumber'
   | 'accountId'
   | 'contactId'
@@ -29,6 +30,10 @@ export type SiebelSrvReqAttributeName =
  * Question or problem of a customer, handled through activities
  */
 export interface ISiebelSrvReq extends BusinessModelItemEntityMetadata<SiebelSrvReqAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Number of the request
    */

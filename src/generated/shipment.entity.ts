@@ -8,6 +8,7 @@ export const SHIPMENT = 'shipment';
 
 export type ShipmentAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'salesOrderId'
   | 'warehouseId'
   | 'addressId'
@@ -23,6 +24,10 @@ export type ShipmentAttributeName =
  * Products that leave a warehouse together for a customer
  */
 export interface IShipment extends BusinessModelItemEntityMetadata<ShipmentAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Order that is delivered
    */

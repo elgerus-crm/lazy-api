@@ -9,6 +9,7 @@ export const OPPORTUNITY = 'opportunity';
 
 export type OpportunityAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'accountId'
   | 'contactId'
   | 'leadId'
@@ -30,6 +31,10 @@ export type OpportunityAttributeName =
  * Possible sale to an account, followed through the stages of the sales process
  */
 export interface IOpportunity extends BusinessModelItemEntityMetadata<OpportunityAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Account that may buy
    */

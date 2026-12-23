@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - parRowId
 properties:
   id:
@@ -30,6 +31,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   parRowId:
     type: string
     description: Party that this row extends
@@ -83,6 +90,7 @@ People who live together or buy together
 | `name` | `string` | Yes | matches `\S` | `"Mendes household"` | Name that people see |
 | `entityType` | `string` | Yes | Any | `"siebel_org_group"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `parRowId` | `string` | Yes | Any | `"1-HH1"` | Party that this row extends |
 | `householdType` | `string` | No | `Family`, `Single`, `Other` | `"Family"` | Kind of household |
 | `primaryContactId` | `string` | No | Any | `"1-CON1"` | Main person |
@@ -102,4 +110,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

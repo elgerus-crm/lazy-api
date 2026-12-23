@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - partyType
   - partyUid
 properties:
@@ -31,6 +32,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   partyType:
     type: string
     description: Kind of party
@@ -94,6 +101,7 @@ Base of all people and groups; other party tables extend it
 | `name` | `string` | Yes | matches `\S` | `"Own Company"` | Name that people see |
 | `entityType` | `string` | Yes | Any | `"siebel_party"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `partyType` | `string` | Yes | `Person`, `Organization`, `Position`, `Household`, `AccessGroup`, `UserList`; default `"Organization"` | `"Organization"` | Kind of party |
 | `partyUid` | `string` | Yes | matches `\S` | `"P-101"` | Unique number of the party |
 | `parentPartyId` | `string` | No | Any | `"1-ORG1"` | Party to which this one belongs |
@@ -114,4 +122,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

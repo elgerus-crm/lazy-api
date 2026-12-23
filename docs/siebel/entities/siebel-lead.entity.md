@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
 properties:
   id:
     type: string
@@ -29,6 +30,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   leadNumber:
     type: string
     description: Number of the lead
@@ -123,6 +130,7 @@ Interest of a new or existing customer, which can become an opportunity
 | `name` | `string` | Yes | matches `\S` | `"New valves for the cold store"` | Name that people see |
 | `entityType` | `string` | Yes | Any | `"siebel_lead"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `leadNumber` | `string` | No | Any | `"L-3001"` | Number of the lead |
 | `status` | `string` | No | `New`, `Qualified`, `Converted`, `Rejected`, `Retired`; default `"New"` | `"Converted"` | State of the lead |
 | `quality` | `string` | No | `Excellent`, `High`, `Fair`, `Poor` | `"High"` | How promising it is |
@@ -147,4 +155,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

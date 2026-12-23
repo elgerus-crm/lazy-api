@@ -745,5 +745,11 @@
         }
       }
     ]
+  },
+  {
+    "id": "responsibility-view-object",
+    "name": "View access",
+    "main": "responsibility_view",
+    "items": []
   }
 ]

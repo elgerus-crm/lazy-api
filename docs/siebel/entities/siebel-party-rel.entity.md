@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - partyId
   - relatedPartyId
 properties:
@@ -29,6 +30,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   partyId:
     type: string
     description: First party
@@ -98,6 +105,7 @@ Any other relationship between two parties
 | `name` | `string` | Yes | matches `\S` | `"Valve Factory supplies Own Company"` | Name that people see; the table in Siebel has no such column |
 | `entityType` | `string` | Yes | Any | `"siebel_party_rel"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `partyId` | `string` | Yes | Any | `"1-ORG0"` | First party |
 | `relatedPartyId` | `string` | Yes | Any | `"1-ORG3"` | Second party |
 | `relationType` | `string` | No | `Supplier`, `Partner`, `Subsidiary`, `Household member` | `"Supplier"` | What the second party is to the first |
@@ -119,4 +127,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

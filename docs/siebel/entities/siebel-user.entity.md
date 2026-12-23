@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - parRowId
   - login
 properties:
@@ -29,6 +30,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   parRowId:
     type: string
     description: Party that this row extends
@@ -72,6 +79,7 @@ Login of a person in Siebel. Example data only; it does not give access to this 
 | `name` | `string` | Yes | matches `\S` | `"Sasha Iturbe"` | Name that people see; the table in Siebel has no such column |
 | `entityType` | `string` | Yes | Any | `"siebel_user"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `parRowId` | `string` | Yes | Any | `"1-EMP1"` | Party that this row extends |
 | `login` | `string` | Yes | matches `\S` | `"SITURBE"` | Name for signing in to Siebel |
 | `createdAt` | `string` (date-time) | No | Valid date-time | `"2026-01-15T09:30:00Z"` | Creation date and time, assigned by the server |
@@ -90,4 +98,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

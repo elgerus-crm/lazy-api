@@ -9,6 +9,7 @@ export const QUOTE = 'quote';
 
 export type QuoteAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'accountId'
   | 'contactId'
   | 'opportunityId'
@@ -28,6 +29,10 @@ export type QuoteAttributeName =
  * Offer with fixed prices that is sent to an account
  */
 export interface IQuote extends BusinessModelItemEntityMetadata<QuoteAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Account that receives the offer
    */

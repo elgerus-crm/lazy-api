@@ -7,12 +7,22 @@ import { BusinessModelItemEntityMetadata } from '@api/model/metadata/model/busin
 export const SIEBEL_PRI_LST_ITEM = 'siebel_pri_lst_item';
 
 export type SiebelPriLstItemAttributeName =
-  EntityAttributeName | 'priceListId' | 'productId' | 'listPrice' | 'minimumPrice' | 'createdAt';
+  | EntityAttributeName
+  | 'ownerOrganizationId'
+  | 'priceListId'
+  | 'productId'
+  | 'listPrice'
+  | 'minimumPrice'
+  | 'createdAt';
 
 /**
  * Price of a product in a price list
  */
 export interface ISiebelPriLstItem extends BusinessModelItemEntityMetadata<SiebelPriLstItemAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Price list
    */

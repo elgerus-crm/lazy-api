@@ -85,9 +85,7 @@ export function findWrongReferences(metadata: EntityMetadata, schemas: EntitySch
     if (entityType === undefined) continue;
     checkField(`control ${id}`, entityType, attributeName);
     if (controlType !== 'select' || !schemas.hasField(entityType, attributeName)) continue;
-    const hasChoices =
-      schemas.getEnum(entityType, attributeName) !== undefined ||
-      schemas.getReferences(entityType).some(([field]) => field === attributeName);
+    const hasChoices = schemas.hasChoices(entityType, attributeName);
     check(hasChoices, `control ${id}`, `${attributeName} has no choices for a select field`);
   }
   for (const { id, targetEntity, targetField, rule } of events) {

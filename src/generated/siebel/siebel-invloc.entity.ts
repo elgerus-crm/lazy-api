@@ -8,6 +8,7 @@ export const SIEBEL_INVLOC = 'siebel_invloc';
 
 export type SiebelInvlocAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'locationType'
   | 'parentLocationId'
   | 'organizationId'
@@ -18,6 +19,10 @@ export type SiebelInvlocAttributeName =
  * Place with products, such as a warehouse or the van of an engineer
  */
 export interface ISiebelInvloc extends BusinessModelItemEntityMetadata<SiebelInvlocAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Kind of place
    */

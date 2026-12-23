@@ -13,6 +13,9 @@ import { ModelRegistry, MODEL_SOURCES } from '@api/service/model-registry.ts';
 import type { IModelSource } from '@api/service/model-registry.ts';
 import { MetadataService } from '@api/service/metadata.service.ts';
 import { UiViewService } from '@api/service/ui-view.service.ts';
+import { ViewCatalog } from '@api/service/view-catalog.ts';
+import { VIEW_CATALOG } from '@api/service/view-choices.service.ts';
+import type { LoadViews } from '@api/service/view-choices.service.ts';
 import type { IocContainer, ServiceIdentifier } from '@tsoa/runtime';
 import type { InjectionToken } from 'tsyringe';
 import type { IDataFolders } from '@api/service/data-folders.ts';
@@ -38,6 +41,9 @@ container.register<IDataFolders>(DATA_FOLDERS, {
 container.register(EntitySchemas, { useFactory: () => entitySchemas });
 container.register<IModelSource[]>(MODEL_SOURCES, { useFactory: () => modelSources });
 container.registerSingleton(ModelRegistry);
+container.register<LoadViews>(VIEW_CATALOG, {
+  useFactory: (services) => () => services.resolve(ViewCatalog).load(),
+});
 // Replace this adapter to keep the entities in a database.
 container.registerSingleton(DATA_SOURCE_ADAPTER, LocalJsonAdapter);
 container.registerSingleton(GenericDataSourceService);

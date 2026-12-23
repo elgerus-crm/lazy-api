@@ -8,6 +8,7 @@ export const ASSET = 'asset';
 
 export type AssetAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'accountId'
   | 'contactId'
   | 'productId'
@@ -24,6 +25,10 @@ export type AssetAttributeName =
  * Product that is installed at a customer, often with a serial number
  */
 export interface IAsset extends BusinessModelItemEntityMetadata<AssetAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Customer who has the product
    */

@@ -8,6 +8,7 @@ export const PRICE_LIST_ITEM = 'price_list_item';
 
 export type PriceListItemAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'priceListId'
   | 'productId'
   | 'unitPrice'
@@ -18,6 +19,10 @@ export type PriceListItemAttributeName =
  * Price of a product in a price list
  */
 export interface IPriceListItem extends BusinessModelItemEntityMetadata<PriceListItemAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * List that has the price
    */

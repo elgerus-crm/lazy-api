@@ -9,6 +9,7 @@ export const PROJECT_TASK = 'project_task';
 
 export type ProjectTaskAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'projectId'
   | 'assigneeId'
   | 'status'
@@ -24,6 +25,10 @@ export type ProjectTaskAttributeName =
  * Part of the work in a project
  */
 export interface IProjectTask extends BusinessModelItemEntityMetadata<ProjectTaskAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Project that has the task
    */

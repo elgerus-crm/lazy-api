@@ -11,6 +11,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - accountId
   - status
   - startDate
@@ -32,6 +33,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   accountId:
     type: string
     description: Customer who has the right
@@ -115,6 +122,7 @@ Right of a customer to support, with the time in which the own company must answ
 | `name` | `string` | Yes | matches `\S` | `"Answer within one working day"` | Name that people see |
 | `entityType` | `string` | Yes | Any | `"entitlement"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `accountId` | `string` | Yes | Any | `"acc_67890"` | Customer who has the right |
 | `contractId` | `string` | No | Any | `"ctr_1"` | Contract that gives the right |
 | `productId` | `string` | No | Any | `"prd_1"` | Product that is covered; all products if empty |
@@ -140,4 +148,4 @@ None.
 
 ## Business Rules
 
-None defined in `openapi.yaml`.
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.

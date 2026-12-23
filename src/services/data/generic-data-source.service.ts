@@ -4,9 +4,12 @@ import type { EntityRow } from '@api/model/metadata/general/entity-row.ts';
 import { describeProblems } from '@api/model/metadata/general/problem.ts';
 import type { Result } from '@api/model/metadata/general/result.ts';
 import type { BaseEntity } from '@api/model/metadata/model/entity.entity.metadata.ts';
+import { getOwner, limitToOwners, OWNER_FIELD } from './data-access.ts';
+import type { DataAccess } from './data-access.ts';
 import { DATA_SOURCE_ADAPTER, fail, failWithProblems } from './data-source.adapter.ts';
 import { EntitySchemas } from './entity-schemas.ts';
 import { parseFilter } from './rsql-filter.ts';
+import type { Filter } from './rsql-filter.ts';
 import type {
   DataSourceError,
   EntityChanges,
@@ -24,16 +27,20 @@ export interface IQuery {
   limit?: number;
 }
 
-const FIXED_FIELDS = ['id', 'entityType'];
+const FIXED_FIELDS = ['id', 'entityType', OWNER_FIELD];
 
 /**
  * Reads and writes every entity. It checks types, filters and data against `openapi.yaml`, and leaves
  * the storage to an adapter. Callers name the type `T` that belongs to the entity type.
+ *
+ * Business records need `withAccess` first. WHY: a request that forgets to limit the records then fails,
+ * instead of showing those of other organizations.
  */
 @injectable()
 export class GenericDataSourceService {
   private readonly adapter: IDataSourceAdapter;
   private readonly schemas: EntitySchemas;
+  private access?: DataAccess;
 
   constructor(
     @inject(DATA_SOURCE_ADAPTER) adapter: IDataSourceAdapter,
@@ -41,6 +48,13 @@ export class GenericDataSourceService {
   ) {
     this.adapter = adapter;
     this.schemas = schemas;
+  }
+
+  /** The same data, limited to the business records that someone can reach. */
+  withAccess(access: DataAccess): GenericDataSourceService {
+    const limited = new GenericDataSourceService(this.adapter, this.schemas);
+    limited.access = access;
+    return limited;
   }
 
   async find<T extends BaseEntity = EntityRow>(
@@ -77,8 +91,12 @@ export class GenericDataSourceService {
     id: string,
   ): Promise<Result<T, DataSourceError>> {
     if (!this.schemas.has(entityType)) return this.unknownType(entityType);
+    const access = this.getAccess(entityType);
     const row = await this.adapter.get(entityType, id);
-    return row.isOk ? this.checkStored(entityType, row.data) : row;
+    if (!row.isOk) return row;
+    return this.isVisible(access, row.data)
+      ? this.checkStored(entityType, row.data)
+      : this.notFound(entityType, id);
   }
 
   /** Returns `conflict` if the id exists. */
@@ -86,9 +104,14 @@ export class GenericDataSourceService {
     entityType: string,
     entity: unknown,
   ): Promise<Result<T, DataSourceError>> {
+    const access = this.getAccess(entityType);
+    if (access !== 'all' && !access.visible.has(access.own)) {
+      return fail('invalid_data', 'You need an organization to create a record');
+    }
     const row = this.checkNew(entityType, entity);
     if (!row.isOk) return row;
-    const created = await this.adapter.create(entityType, row.data);
+    const owned = access === 'all' ? row.data : { ...row.data, [OWNER_FIELD]: access.own };
+    const created = await this.adapter.create(entityType, owned);
     return created.isOk ? this.checkStored(entityType, created.data) : created;
   }
 
@@ -103,6 +126,7 @@ export class GenericDataSourceService {
     check?: EntityCheck,
   ): Promise<Result<T, DataSourceError>> {
     if (!this.schemas.has(entityType)) return this.unknownType(entityType);
+    const access = this.getAccess(entityType);
     const checked: Record<string, unknown> = {};
     for (const [field, value] of Object.entries(changes)) {
       if (FIXED_FIELDS.includes(field))
@@ -112,6 +136,7 @@ export class GenericDataSourceService {
       checked[field] = result.data;
     }
     const updated = await this.adapter.update(entityType, id, checked, (row) => {
+      if (!this.isVisible(access, row)) return this.notFound(entityType, id);
       const entity = this.checkStored<EntityRow>(entityType, row);
       if (!entity.isOk) return entity;
       return check?.(entity.data) ?? { isOk: true, data: undefined };
@@ -119,15 +144,32 @@ export class GenericDataSourceService {
     return updated.isOk ? this.checkStored(entityType, updated.data) : updated;
   }
 
-  /** Creates the entity, or replaces it completely if the id exists. */
+  /** Creates the entity, or replaces it completely if the id exists. Not for the requests of users. */
   async upsert<T extends BaseEntity = EntityRow>(
     entityType: string,
     entity: unknown,
   ): Promise<Result<T, DataSourceError>> {
+    const access = this.getAccess(entityType);
+    if (access !== 'all') throw new Error(`Only the server itself can replace a ${entityType}`);
     const row = this.checkNew(entityType, entity);
     if (!row.isOk) return row;
     const saved = await this.adapter.upsert(entityType, row.data);
     return saved.isOk ? this.checkStored(entityType, saved.data) : saved;
+  }
+
+  /** System tables belong to no organization; the role decides who reaches them. */
+  private getAccess(entityType: string): DataAccess {
+    if (!this.schemas.has(entityType) || this.schemas.isSystem(entityType)) return 'all';
+    if (this.access === undefined) throw new Error(`${entityType} needs withAccess`);
+    return this.access;
+  }
+
+  private isVisible(access: DataAccess, row: EntityRow): boolean {
+    return access === 'all' || access.visible.has(getOwner(row));
+  }
+
+  private notFound(entityType: string, id: string): { isOk: false; error: DataSourceError } {
+    return fail('not_found', `${entityType} ${id} not found`);
   }
 
   private unknownType(entityType: string): { isOk: false; error: DataSourceError } {
@@ -162,14 +204,17 @@ export class GenericDataSourceService {
     if (limit !== undefined && !(Number.isInteger(limit) && limit >= 1)) {
       return fail('invalid_query', 'limit must be 1 or more');
     }
-    if (filter === undefined) return { isOk: true, data: { offset, limit } };
+    const access = this.getAccess(entityType);
+    const limitAccess = (parsed?: Filter): Filter | undefined =>
+      access === 'all' ? parsed : limitToOwners(access.visible, parsed);
+    if (filter === undefined) return { isOk: true, data: { offset, limit, filter: limitAccess() } };
     const parsed = parseFilter(filter, (path) =>
       fields === undefined || fields.has(path[0] ?? '')
         ? this.schemas.getFieldKind(entityType, path)
         : undefined,
     );
     return parsed.isOk
-      ? { isOk: true, data: { offset, limit, filter: parsed.data } }
+      ? { isOk: true, data: { offset, limit, filter: limitAccess(parsed.data) } }
       : fail('invalid_query', parsed.error);
   }
 }

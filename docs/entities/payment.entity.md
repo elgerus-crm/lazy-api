@@ -12,6 +12,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - accountId
   - direction
   - status
@@ -36,6 +37,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   accountId:
     type: string
     description: Who paid or was paid
@@ -113,6 +120,7 @@ Money that was received or paid
 | `name` | `string` | Yes | matches `\S` | `"PAY-2026-0001"` | Number of the document |
 | `entityType` | `string` | Yes | Any | `"payment"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `accountId` | `string` | Yes | Any | `"acc_67890"` | Who paid or was paid |
 | `invoiceId` | `string` | No | Any | `"inv_1"` | Invoice that is settled |
 | `direction` | `string` | Yes | `incoming`, `outgoing`; default `"incoming"` | `"incoming"` | Whether money comes in or goes out |
@@ -137,4 +145,4 @@ None.
 
 ## Business Rules
 
-None defined in `openapi.yaml`.
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.

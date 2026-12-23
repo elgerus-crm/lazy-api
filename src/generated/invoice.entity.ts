@@ -9,6 +9,7 @@ export const INVOICE = 'invoice';
 
 export type InvoiceAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'accountId'
   | 'contactId'
   | 'salesOrderId'
@@ -30,6 +31,10 @@ export type InvoiceAttributeName =
  * Bill to a customer or from a supplier, or a credit
  */
 export interface IInvoice extends BusinessModelItemEntityMetadata<InvoiceAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Customer or supplier
    */

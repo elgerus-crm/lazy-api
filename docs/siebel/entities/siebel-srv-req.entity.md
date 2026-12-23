@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - requestNumber
   - accountId
 properties:
@@ -31,6 +32,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   requestNumber:
     type: string
     pattern: \S
@@ -189,6 +196,7 @@ Question or problem of a customer, handled through activities
 | `name` | `string` | Yes | matches `\S` | `"Valve reports a leak"` | Name that people see |
 | `entityType` | `string` | Yes | Any | `"siebel_srv_req"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `requestNumber` | `string` | Yes | matches `\S` | `"SR-8001"` | Number of the request |
 | `accountId` | `string` | Yes | Any | `"1-ORG1"` | Customer |
 | `contactId` | `string` | No | Any | `"1-CON1"` | Person who reported it |
@@ -220,4 +228,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

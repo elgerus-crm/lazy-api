@@ -8,6 +8,7 @@ export const SALES_ORDER_LINE = 'sales_order_line';
 
 export type SalesOrderLineAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'salesOrderId'
   | 'productId'
   | 'description'
@@ -23,6 +24,10 @@ export type SalesOrderLineAttributeName =
  * Product in a sales order
  */
 export interface ISalesOrderLine extends BusinessModelItemEntityMetadata<SalesOrderLineAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Document that has the line
    */

@@ -7,12 +7,16 @@ import { BusinessModelItemEntityMetadata } from '@api/model/metadata/model/busin
 export const SIEBEL_PARTY_PER = 'siebel_party_per';
 
 export type SiebelPartyPerAttributeName =
-  EntityAttributeName | 'partyId' | 'personId' | 'createdAt';
+  EntityAttributeName | 'ownerOrganizationId' | 'partyId' | 'personId' | 'createdAt';
 
 /**
  * Joins parties and their people where access rights matter, such as an account and its contacts
  */
 export interface ISiebelPartyPer extends BusinessModelItemEntityMetadata<SiebelPartyPerAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Party that has the member
    */

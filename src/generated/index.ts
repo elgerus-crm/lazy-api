@@ -38,6 +38,7 @@ export * from './purchase-order-line.entity.js';
 export * from './purchase-order.entity.js';
 export * from './quote-line.entity.js';
 export * from './quote.entity.js';
+export * from './responsibility-view.entity.js';
 export * from './responsibility.entity.js';
 export * from './role.entity.js';
 export * from './sales-order-line.entity.js';

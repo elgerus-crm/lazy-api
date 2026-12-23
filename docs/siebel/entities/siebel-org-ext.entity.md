@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - parRowId
 properties:
   id:
@@ -29,6 +30,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   parRowId:
     type: string
     description: Party that this row extends
@@ -169,6 +176,7 @@ Accounts, divisions and organizations: every group that can be sold to, or that 
 | `name` | `string` | Yes | matches `\S` | `"Own Company"` | Name that people see |
 | `entityType` | `string` | Yes | Any | `"siebel_org_ext"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `parRowId` | `string` | Yes | Any | `"1-ORG0"` | Party that this row extends |
 | `location` | `string` | No | Any | `"Bilbao"` | Site, which tells accounts with the same name apart |
 | `accountNumber` | `string` | No | Any | `"A-1001"` | Number of the account |
@@ -200,4 +208,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

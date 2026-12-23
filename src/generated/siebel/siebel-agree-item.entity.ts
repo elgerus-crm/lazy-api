@@ -8,6 +8,7 @@ export const SIEBEL_AGREE_ITEM = 'siebel_agree_item';
 
 export type SiebelAgreeItemAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'agreementId'
   | 'productId'
   | 'lineNumber'
@@ -19,6 +20,10 @@ export type SiebelAgreeItemAttributeName =
  * Product or service that an agreement covers
  */
 export interface ISiebelAgreeItem extends BusinessModelItemEntityMetadata<SiebelAgreeItemAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Agreement that has the item
    */

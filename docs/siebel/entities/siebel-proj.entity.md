@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
 properties:
   id:
     type: string
@@ -29,6 +30,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   projectNumber:
     type: string
     description: Number of the project
@@ -111,6 +118,7 @@ Work for a customer or for the own company
 | `name` | `string` | Yes | matches `\S` | `"Installation in Lisbon"` | Name that people see |
 | `entityType` | `string` | Yes | Any | `"siebel_proj"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `projectNumber` | `string` | No | Any | `"PR-9001"` | Number of the project |
 | `accountId` | `string` | No | Any | `"1-ORG1"` | Customer |
 | `opportunityId` | `string` | No | Any | `"1-OPT1"` | Opportunity from which it came |
@@ -134,4 +142,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

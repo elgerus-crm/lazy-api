@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
 properties:
   id:
     type: string
@@ -29,6 +30,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   currency:
     type: string
     description: Currency of all prices
@@ -91,6 +98,7 @@ Set of prices for some customers or a period
 | `name` | `string` | Yes | matches `\S` | `"Standard 2026"` | Name that people see |
 | `entityType` | `string` | Yes | Any | `"siebel_pri_lst"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `currency` | `string` | No | `EUR`, `USD`, `GBP`, `CHF`; default `"EUR"` | `"EUR"` | Currency of all prices |
 | `startDate` | `string` (date) | No | Valid date | `"2026-01-01"` | First day |
 | `endDate` | `string` (date) | No | Valid date | `"2026-12-31"` | Last day |
@@ -111,4 +119,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

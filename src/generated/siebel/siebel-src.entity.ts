@@ -8,6 +8,7 @@ export const SIEBEL_SRC = 'siebel_src';
 
 export type SiebelSrcAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'sourceNumber'
   | 'sourceType'
   | 'status'
@@ -21,6 +22,10 @@ export type SiebelSrcAttributeName =
  * Campaigns, events and other origins of leads and opportunities
  */
 export interface ISiebelSrc extends BusinessModelItemEntityMetadata<SiebelSrcAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Number of the source
    */

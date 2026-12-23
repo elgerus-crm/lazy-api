@@ -6,12 +6,17 @@ import { BusinessModelItemEntityMetadata } from '@api/model/metadata/model/busin
 /** Value of `entityType` in every ProductCategory. */
 export const PRODUCT_CATEGORY = 'product_category';
 
-export type ProductCategoryAttributeName = EntityAttributeName | 'parentCategoryId' | 'description';
+export type ProductCategoryAttributeName =
+  EntityAttributeName | 'ownerOrganizationId' | 'parentCategoryId' | 'description';
 
 /**
  * Group of products; groups can contain others
  */
 export interface IProductCategory extends BusinessModelItemEntityMetadata<ProductCategoryAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Group that contains this one
    */

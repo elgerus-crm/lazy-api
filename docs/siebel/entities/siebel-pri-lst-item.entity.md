@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - priceListId
   - productId
   - listPrice
@@ -30,6 +31,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   priceListId:
     type: string
     description: Price list
@@ -90,6 +97,7 @@ Price of a product in a price list
 | `name` | `string` | Yes | matches `\S` | `"Smart valve"` | Name that people see; the table in Siebel has no such column |
 | `entityType` | `string` | Yes | Any | `"siebel_pri_lst_item"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `priceListId` | `string` | Yes | Any | `"1-PL1"` | Price list |
 | `productId` | `string` | Yes | Any | `"1-PRD1"` | Product |
 | `listPrice` | `number` (double) | Yes | 0 or more | `220` | Usual price of one unit |
@@ -110,4 +118,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

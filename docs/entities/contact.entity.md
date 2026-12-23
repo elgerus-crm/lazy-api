@@ -14,6 +14,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - accountId
   - email
 properties:
@@ -31,6 +32,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   accountId:
     type: string
     description: Id of the account that owns the contact
@@ -73,6 +80,7 @@ Person linked to an account
 | `name` | `string` | Yes | Any | `"Alex Morgan"` | - |
 | `entityType` | `string` | Yes | Any | `"contact"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `accountId` | `string` | Yes | Any | `"acc_67890"` | Id of the account that owns the contact |
 | `email` | `string` (email) | Yes | Valid email | `"alex@example.com"` | - |
 | `phone` | `string` | No | can be `null` | `"+34 600 111 222"` | - |
@@ -93,4 +101,4 @@ None.
 
 ## Business Rules
 
-None defined in `openapi.yaml`.
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.

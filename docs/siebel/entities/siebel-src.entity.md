@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - sourceType
 properties:
   id:
@@ -29,6 +30,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   sourceNumber:
     type: string
     description: Number of the source
@@ -117,6 +124,7 @@ Campaigns, events and other origins of leads and opportunities
 | `name` | `string` | Yes | matches `\S` | `"Cooling 2026"` | Name that people see |
 | `entityType` | `string` | Yes | Any | `"siebel_src"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `sourceNumber` | `string` | No | Any | `"C-2026-1"` | Number of the source |
 | `sourceType` | `string` | Yes | `Campaign`, `Event`, `Website`, `Referral`; default `"Campaign"` | `"Campaign"` | Kind of source |
 | `status` | `string` | No | `Planned`, `Active`, `Completed`; default `"Planned"` | `"Completed"` | State of the source |
@@ -140,4 +148,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

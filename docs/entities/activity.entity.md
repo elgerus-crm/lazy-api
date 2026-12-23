@@ -14,6 +14,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - activityType
   - status
   - priority
@@ -35,6 +36,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   activityType:
     type: string
     description: Kind of activity
@@ -134,6 +141,7 @@ Task, call, meeting, email or note about another record
 | `name` | `string` | Yes | matches `\S` | `"Call about the quote"` | Name that people see |
 | `entityType` | `string` | Yes | Any | `"activity"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `activityType` | `string` | Yes | `task`, `call`, `meeting`, `email`, `note`; default `"task"` | `"call"` | Kind of activity |
 | `status` | `string` | Yes | `planned`, `completed`, `cancelled`; default `"planned"` | `"completed"` | State of the activity |
 | `priority` | `Priority` | Yes | `low`, `normal`, `high`, `urgent`; default `"normal"` | `"normal"` | How urgent something is |
@@ -163,4 +171,4 @@ None.
 
 ## Business Rules
 
-None defined in `openapi.yaml`.
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.

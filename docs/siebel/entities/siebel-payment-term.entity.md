@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - numberOfDays
 properties:
   id:
@@ -30,6 +31,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   numberOfDays:
     type: integer
     minimum: 0
@@ -73,6 +80,7 @@ When an amount must be paid
 | `name` | `string` | Yes | matches `\S` | `"30 days"` | Name that people see |
 | `entityType` | `string` | Yes | Any | `"siebel_payment_term"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `numberOfDays` | `integer` | Yes | 0 or more | `30` | Days until the payment |
 | `description` | `string` | No | Any | `"Payable within 30 days"` | Text for documents |
 | `createdAt` | `string` (date-time) | No | Valid date-time | `"2026-01-15T09:30:00Z"` | Creation date and time, assigned by the server |
@@ -91,4 +99,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

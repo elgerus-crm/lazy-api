@@ -10,6 +10,7 @@ export const ACCOUNT = 'account';
 
 export type AccountAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'email'
   | 'status'
   | 'isActive'
@@ -30,6 +31,10 @@ export type AccountAttributeName =
  * Company or person with whom the own company works: customer, prospect, supplier or partner
  */
 export interface IAccount extends BusinessModelItemEntityMetadata<AccountAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Primary contact email address
    */

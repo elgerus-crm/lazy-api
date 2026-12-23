@@ -12,6 +12,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - street
   - city
   - country
@@ -30,6 +31,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   street:
     type: string
     example: Gran Via 1
@@ -68,6 +75,7 @@ Postal address
 | `name` | `string` | Yes | Any | `"Head office"` | - |
 | `entityType` | `string` | Yes | Any | `"address"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `street` | `string` | Yes | Any | `"Gran Via 1"` | - |
 | `city` | `string` | Yes | Any | `"Bilbao"` | - |
 | `postalCode` | `string` | No | Any | `"48001"` | - |
@@ -87,4 +95,4 @@ None.
 
 ## Business Rules
 
-None defined in `openapi.yaml`.
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.

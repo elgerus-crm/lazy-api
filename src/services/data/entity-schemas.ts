@@ -119,10 +119,24 @@ export class EntitySchemas {
     });
   }
 
+  /** Fields whose choices the server calculates, marked with `x-choices`. The only source is `views`. */
+  hasViewChoices(entityType: string, field: string): boolean {
+    return getProperty(this.getDefinition(entityType) ?? {}, field)?.['x-choices'] === 'views';
+  }
+
   /** The allowed values of a field, or undefined if it accepts others. */
   getEnum(entityType: string, field: string): string[] | undefined {
     const values = this.resolve(getProperty(this.getDefinition(entityType) ?? {}, field))?.enum;
     return Array.isArray(values) ? values.map(String) : undefined;
+  }
+
+  /** Whether a field offers choices instead of free text. */
+  hasChoices(entityType: string, field: string): boolean {
+    return (
+      this.getEnum(entityType, field) !== undefined ||
+      this.hasViewChoices(entityType, field) ||
+      this.getReferences(entityType).some(([name]) => name === field)
+    );
   }
 
   /** Fields that a new entity must have, although the server gives them no value. */

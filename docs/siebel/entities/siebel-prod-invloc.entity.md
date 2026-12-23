@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - productId
   - locationId
 properties:
@@ -29,6 +30,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   productId:
     type: string
     description: Product
@@ -81,6 +88,7 @@ Product that is kept at an inventory location
 | `name` | `string` | Yes | matches `\S` | `"Smart valve, main warehouse"` | Name that people see; the table in Siebel has no such column |
 | `entityType` | `string` | Yes | Any | `"siebel_prod_invloc"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `productId` | `string` | Yes | Any | `"1-PRD1"` | Product |
 | `locationId` | `string` | Yes | Any | `"1-LOC1"` | Inventory location |
 | `minimumQuantity` | `number` (double) | No | 0 or more | `5` | Order again below this quantity |
@@ -100,4 +108,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

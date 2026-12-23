@@ -8,6 +8,7 @@ export const SIEBEL_INVOICE_ITEM = 'siebel_invoice_item';
 
 export type SiebelInvoiceItemAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'invoiceId'
   | 'productId'
   | 'quantity'
@@ -19,6 +20,10 @@ export type SiebelInvoiceItemAttributeName =
  * Product in an invoice
  */
 export interface ISiebelInvoiceItem extends BusinessModelItemEntityMetadata<SiebelInvoiceItemAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Invoice that has the item
    */

@@ -1,7 +1,7 @@
 ---
 type: object
 x-system: true
-description: Responsibility that a user has
+description: Responsibility that a user has. It decides which views the user can open
 required:
   - id
   - name
@@ -26,6 +26,10 @@ properties:
   description:
     type: string
     description: What it is for
+  hasAllViews:
+    type: boolean
+    description: Whether its users can open every view; otherwise only those of `ResponsibilityView`
+    example: true
 ---
 
 <!-- Generated from openapi.yaml by `npm run generate`. Do not edit. -->
@@ -37,7 +41,7 @@ properties:
 
 ## Overview
 
-Responsibility that a user has
+Responsibility that a user has. It decides which views the user can open
 
 ## Properties
 
@@ -50,6 +54,7 @@ Responsibility that a user has
 | `entityType` | `string` | Yes | Any | `"responsibility"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
 | `description` | `string` | No | Any | - | What it is for |
+| `hasAllViews` | `boolean` | No | `true`, `false` | `true` | Whether its users can open every view; otherwise only those of `ResponsibilityView` |
 
 ### Model entity fields
 

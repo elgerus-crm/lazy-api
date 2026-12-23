@@ -6,12 +6,17 @@ import { BusinessModelItemEntityMetadata } from '@api/model/metadata/model/busin
 /** Value of `entityType` in every SiebelOrderType. */
 export const SIEBEL_ORDER_TYPE = 'siebel_order_type';
 
-export type SiebelOrderTypeAttributeName = EntityAttributeName | 'category' | 'createdAt';
+export type SiebelOrderTypeAttributeName =
+  EntityAttributeName | 'ownerOrganizationId' | 'category' | 'createdAt';
 
 /**
  * Kind of order, such as a purchase order
  */
 export interface ISiebelOrderType extends BusinessModelItemEntityMetadata<SiebelOrderTypeAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Group to which the type belongs
    */

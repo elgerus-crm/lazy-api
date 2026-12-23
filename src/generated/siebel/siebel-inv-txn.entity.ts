@@ -8,6 +8,7 @@ export const SIEBEL_INV_TXN = 'siebel_inv_txn';
 
 export type SiebelInvTxnAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'transactionNumber'
   | 'transactionType'
   | 'productId'
@@ -23,6 +24,10 @@ export type SiebelInvTxnAttributeName =
  * Movement of products between locations, conditions or availabilities
  */
 export interface ISiebelInvTxn extends BusinessModelItemEntityMetadata<SiebelInvTxnAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Number of the transaction
    */

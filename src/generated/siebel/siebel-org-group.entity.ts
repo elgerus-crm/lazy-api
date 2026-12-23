@@ -7,12 +7,21 @@ import { BusinessModelItemEntityMetadata } from '@api/model/metadata/model/busin
 export const SIEBEL_ORG_GROUP = 'siebel_org_group';
 
 export type SiebelOrgGroupAttributeName =
-  EntityAttributeName | 'parRowId' | 'householdType' | 'primaryContactId' | 'createdAt';
+  | EntityAttributeName
+  | 'ownerOrganizationId'
+  | 'parRowId'
+  | 'householdType'
+  | 'primaryContactId'
+  | 'createdAt';
 
 /**
  * People who live together or buy together
  */
 export interface ISiebelOrgGroup extends BusinessModelItemEntityMetadata<SiebelOrgGroupAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Party that this row extends
    */

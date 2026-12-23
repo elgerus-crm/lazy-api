@@ -526,5 +526,29 @@
     "row": 1,
     "column": 6,
     "columnSpan": 7
+  },
+  {
+    "id": "system-responsibility-view-template-1",
+    "name": "List",
+    "template": {
+      "id": "system-responsibility-view-template",
+      "name": "View access"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-responsibility-view-template-2",
+    "name": "Selected record",
+    "template": {
+      "id": "system-responsibility-view-template",
+      "name": "View access"
+    },
+    "slotNumber": 2,
+    "row": 2,
+    "column": 1,
+    "columnSpan": 12
   }
 ]

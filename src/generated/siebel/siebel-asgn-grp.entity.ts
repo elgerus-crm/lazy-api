@@ -7,12 +7,21 @@ import { BusinessModelItemEntityMetadata } from '@api/model/metadata/model/busin
 export const SIEBEL_ASGN_GRP = 'siebel_asgn_grp';
 
 export type SiebelAsgnGrpAttributeName =
-  EntityAttributeName | 'startDate' | 'endDate' | 'description' | 'createdAt';
+  | EntityAttributeName
+  | 'ownerOrganizationId'
+  | 'startDate'
+  | 'endDate'
+  | 'description'
+  | 'createdAt';
 
 /**
  * Rules that decide who is responsible for new records
  */
 export interface ISiebelAsgnGrp extends BusinessModelItemEntityMetadata<SiebelAsgnGrpAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * First day
    */

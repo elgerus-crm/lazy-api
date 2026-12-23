@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
 properties:
   id:
     type: string
@@ -29,6 +30,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   warrantyType:
     type: string
     description: What limits the warranty
@@ -89,6 +96,7 @@ Conditions under which defects are repaired free of charge
 | `name` | `string` | Yes | matches `\S` | `"Two years from the factory"` | Name that people see |
 | `entityType` | `string` | Yes | Any | `"siebel_wrnty_cvrg"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `warrantyType` | `string` | No | `Date`, `Usage`; default `"Date"` | `"Date"` | What limits the warranty |
 | `durationMonths` | `integer` | No | 0 or more | `24` | Months after the installation |
 | `providerId` | `string` | No | Any | `"1-ORG3"` | Organization that gives the warranty |
@@ -109,4 +117,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

@@ -9,6 +9,7 @@ export const PRODUCT = 'product';
 
 export type ProductAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'sku'
   | 'productCategoryId'
   | 'productType'
@@ -29,6 +30,10 @@ export type ProductAttributeName =
  * Good or service that is bought or sold
  */
 export interface IProduct extends BusinessModelItemEntityMetadata<ProductAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Own article number
    */

@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - sequence
 properties:
   id:
@@ -30,6 +31,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   sequence:
     type: integer
     minimum: 0
@@ -82,6 +89,7 @@ Step of a sales method
 | `name` | `string` | Yes | matches `\S` | `"Qualification"` | Name that people see |
 | `entityType` | `string` | Yes | Any | `"siebel_stg"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `sequence` | `integer` | Yes | 0 or more | `1` | Position in the sales method |
 | `winProbability` | `number` (double) | No | 0 to 100 | `20` | Usual chance of winning in percent |
 | `description` | `string` | No | Any | `"Find out needs and budget"` | What must be done |
@@ -101,4 +109,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

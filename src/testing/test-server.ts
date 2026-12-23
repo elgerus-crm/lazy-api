@@ -23,6 +23,7 @@ export interface ITestResponse {
 }
 
 export interface ITestServer {
+  /** Reaches the records of all organizations. */
   dataSource: GenericDataSourceService;
   /** Sends a request as the given user, or without a session. */
   request(
@@ -73,7 +74,7 @@ export async function startTestServer({
   const { port } = server.address() as AddressInfo;
 
   return {
-    dataSource,
+    dataSource: dataSource.withAccess('all'),
     async request(userId, method, urlPath, body) {
       const cookie = userId === undefined ? '' : `session=${auth.createSession(userId)}`;
       const response = await fetch(`http://localhost:${port}${urlPath}`, {

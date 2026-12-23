@@ -9,6 +9,7 @@ export const PURCHASE_ORDER = 'purchase_order';
 
 export type PurchaseOrderAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'supplierId'
   | 'contactId'
   | 'ownerId'
@@ -30,6 +31,10 @@ export type PurchaseOrderAttributeName =
  * Order that the own company sends to a supplier
  */
 export interface IPurchaseOrder extends BusinessModelItemEntityMetadata<PurchaseOrderAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Account that delivers
    */

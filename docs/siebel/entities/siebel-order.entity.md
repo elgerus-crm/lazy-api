@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - orderNumber
   - orderTypeId
   - accountId
@@ -31,6 +32,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   orderNumber:
     type: string
     pattern: \S
@@ -177,6 +184,7 @@ Sales orders, service orders, purchase orders and returns; the type tells them a
 | `name` | `string` | Yes | matches `\S` | `"Smart valves Lisbon"` | Name that people see; the table in Siebel has no such column |
 | `entityType` | `string` | Yes | Any | `"siebel_order"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `orderNumber` | `string` | Yes | matches `\S` | `"O-5001"` | Number of the order |
 | `revision` | `integer` | No | 0 or more; default `1` | `1` | Version of the order |
 | `orderTypeId` | `string` | Yes | Any | `"1-OT1"` | Kind of order |
@@ -208,4 +216,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

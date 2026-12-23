@@ -8,6 +8,7 @@ export const INVOICE_LINE = 'invoice_line';
 
 export type InvoiceLineAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'invoiceId'
   | 'productId'
   | 'description'
@@ -21,6 +22,10 @@ export type InvoiceLineAttributeName =
  * Product in an invoice
  */
 export interface IInvoiceLine extends BusinessModelItemEntityMetadata<InvoiceLineAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Document that has the line
    */

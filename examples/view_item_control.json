@@ -8244,5 +8244,95 @@
     "attributeName": "warrantyEndDate",
     "controlType": "date",
     "label": "Warranty until"
+  },
+  {
+    "id": "responsibility-view-list-responsibilityId",
+    "name": "responsibility-view-list-responsibilityId",
+    "viewItem": {
+      "id": "responsibility-view-list",
+      "name": "View access"
+    },
+    "attributeName": "responsibilityId",
+    "controlType": "select",
+    "label": "Responsibility"
+  },
+  {
+    "id": "responsibility-view-list-viewId",
+    "name": "responsibility-view-list-viewId",
+    "viewItem": {
+      "id": "responsibility-view-list",
+      "name": "View access"
+    },
+    "attributeName": "viewId",
+    "controlType": "select",
+    "label": "View"
+  },
+  {
+    "id": "responsibilityViewResponsibilitySelect",
+    "name": "responsibilityViewResponsibilitySelect",
+    "viewItem": {
+      "id": "responsibility-view-details",
+      "name": "ResponsibilityViewDetails"
+    },
+    "attributeName": "responsibilityId",
+    "controlType": "select",
+    "label": "Responsibility",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "responsibilityViewViewSelect",
+    "name": "responsibilityViewViewSelect",
+    "viewItem": {
+      "id": "responsibility-view-details",
+      "name": "ResponsibilityViewDetails"
+    },
+    "attributeName": "viewId",
+    "controlType": "select",
+    "label": "View",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "organizationParentSelect",
+    "name": "organizationParentSelect",
+    "viewItem": {
+      "id": "organization-details",
+      "name": "OrganizationDetails"
+    },
+    "attributeName": "parentOrganizationId",
+    "controlType": "select",
+    "label": "Belongs to"
+  },
+  {
+    "id": "organization-list-parent",
+    "name": "organization-list-parent",
+    "viewItem": {
+      "id": "organization-list",
+      "name": "Organizations"
+    },
+    "attributeName": "parentOrganizationId",
+    "controlType": "select",
+    "label": "Belongs to"
+  },
+  {
+    "id": "responsibilityHasAllViewsToggle",
+    "name": "responsibilityHasAllViewsToggle",
+    "viewItem": {
+      "id": "responsibility-details",
+      "name": "ResponsibilityDetails"
+    },
+    "attributeName": "hasAllViews",
+    "controlType": "toggle",
+    "label": "Opens all views"
+  },
+  {
+    "id": "responsibility-list-hasAllViews",
+    "name": "responsibility-list-hasAllViews",
+    "viewItem": {
+      "id": "responsibility-list",
+      "name": "Responsibilities"
+    },
+    "attributeName": "hasAllViews",
+    "controlType": "toggle",
+    "label": "Opens all views"
   }
 ]

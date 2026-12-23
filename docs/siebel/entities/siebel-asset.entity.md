@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - assetNumber
   - productId
 properties:
@@ -29,6 +30,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   assetNumber:
     type: string
     pattern: \S
@@ -140,6 +147,7 @@ Single product that a customer has, often with a serial number
 | `name` | `string` | Yes | matches `\S` | `"Valve group hall A"` | Name that people see; the table in Siebel has no such column |
 | `entityType` | `string` | Yes | Any | `"siebel_asset"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `assetNumber` | `string` | Yes | matches `\S` | `"AS-7001"` | Number of the asset |
 | `serialNumber` | `string` | No | Any | `"VLV-20-0001"` | Number of this single piece |
 | `productId` | `string` | Yes | Any | `"1-PRD1"` | Product |
@@ -167,4 +175,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

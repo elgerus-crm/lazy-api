@@ -70,7 +70,10 @@ export function createAuthRoutes(auth: AuthService): Router {
   return router;
 }
 
-/** Stops requests without a valid session. Puts the user in `response.locals.user`. */
+/**
+ * Stops requests without a valid session. Puts the user in `response.locals.user`,
+ * and what the user can reach in `response.locals.access`.
+ */
 export function requireUser(auth: AuthService): RequestHandler {
   return async (request, response, next) => {
     // Shared computers must not show data from the cache after signing out.
@@ -81,6 +84,7 @@ export function requireUser(auth: AuthService): RequestHandler {
       return;
     }
     response.locals.user = user;
+    response.locals.access = await auth.getAccess(user);
     next();
   };
 }

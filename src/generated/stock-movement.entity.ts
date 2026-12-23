@@ -8,6 +8,7 @@ export const STOCK_MOVEMENT = 'stock_movement';
 
 export type StockMovementAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'productId'
   | 'movementType'
   | 'quantity'
@@ -23,6 +24,10 @@ export type StockMovementAttributeName =
  * Change of a stock level, such as a receipt or a delivery
  */
 export interface IStockMovement extends BusinessModelItemEntityMetadata<StockMovementAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Product
    */

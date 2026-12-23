@@ -1,7 +1,7 @@
 ---
 type: object
 x-system: true
-description: Organization that users belong to
+description: Organization that users and records belong to. Organizations form a tree
 required:
   - id
   - name
@@ -26,6 +26,11 @@ properties:
   description:
     type: string
     description: What it is for
+  parentOrganizationId:
+    type: string
+    x-references: organization
+    description: Id of the organization above this one, whose users also see the records of this one
+    example: default-organization
 ---
 
 <!-- Generated from openapi.yaml by `npm run generate`. Do not edit. -->
@@ -37,7 +42,7 @@ properties:
 
 ## Overview
 
-Organization that users belong to
+Organization that users and records belong to. Organizations form a tree
 
 ## Properties
 
@@ -50,6 +55,7 @@ Organization that users belong to
 | `entityType` | `string` | Yes | Any | `"organization"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
 | `description` | `string` | No | Any | - | What it is for |
+| `parentOrganizationId` | `string` | No | Any | `"default-organization"` | Id of the organization above this one, whose users also see the records of this one |
 
 ### Model entity fields
 

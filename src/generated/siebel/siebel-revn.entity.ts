@@ -8,6 +8,7 @@ export const SIEBEL_REVN = 'siebel_revn';
 
 export type SiebelRevnAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'opportunityId'
   | 'productId'
   | 'quantity'
@@ -20,6 +21,10 @@ export type SiebelRevnAttributeName =
  * Expected revenue of an opportunity for a product, also the base of forecasts
  */
 export interface ISiebelRevn extends BusinessModelItemEntityMetadata<SiebelRevnAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Opportunity
    */

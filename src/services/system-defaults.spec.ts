@@ -50,11 +50,29 @@ describe('ensureSystemDefaults', () => {
   });
 });
 
+describe('the default responsibility', () => {
+  const read = (): Promise<unknown> => dataSource.get('responsibility', 'default-responsibility');
+
+  it('opens all views, also if its row is older than this field', async () => {
+    await dataSource.create('responsibility', { id: 'default-responsibility', name: 'Old' });
+    await ensureSystemDefaults(dataSource);
+    expect(await read()).toMatchObject({ data: { name: 'Old', hasAllViews: true } });
+  });
+
+  it('stays limited if an administrator limits it', async () => {
+    await ensureSystemDefaults(dataSource);
+    await dataSource.update('responsibility', 'default-responsibility', { hasAllViews: false });
+    await ensureSystemDefaults(dataSource);
+    expect(await read()).toMatchObject({ data: { hasAllViews: false } });
+  });
+});
+
 describe('system tables', () => {
   it('are all tables with settings, and no business data', () => {
     const tables = [
       ...DEFAULT_ROWS.map(([entityType]) => entityType),
       'user',
+      'responsibility_view',
       'business_model_object',
       'view',
       'view_template_slot',

@@ -14,6 +14,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - companyName
   - status
   - createdAt
@@ -35,6 +36,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   companyName:
     type: string
     pattern: \S
@@ -148,6 +155,7 @@ Possible customer who is not checked yet. A good lead becomes an account, a cont
 | `name` | `string` | Yes | matches `\S` | `"Temperature monitoring for a warehouse"` | Name that people see |
 | `entityType` | `string` | Yes | Any | `"lead"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `companyName` | `string` | Yes | matches `\S` | `"Acme Corporation"` | Company of the person |
 | `contactName` | `string` | No | Any | `"Alex Morgan"` | Name of the person |
 | `jobTitle` | `string` | No | Any | `"Operations manager"` | Job of the person |
@@ -179,4 +187,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

@@ -8,6 +8,7 @@ export const OPPORTUNITY_LINE = 'opportunity_line';
 
 export type OpportunityLineAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'opportunityId'
   | 'productId'
   | 'description'
@@ -20,6 +21,10 @@ export type OpportunityLineAttributeName =
  * Product in an opportunity
  */
 export interface IOpportunityLine extends BusinessModelItemEntityMetadata<OpportunityLineAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Document that has the line
    */

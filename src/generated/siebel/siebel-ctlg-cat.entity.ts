@@ -7,12 +7,21 @@ import { BusinessModelItemEntityMetadata } from '@api/model/metadata/model/busin
 export const SIEBEL_CTLG_CAT = 'siebel_ctlg_cat';
 
 export type SiebelCtlgCatAttributeName =
-  EntityAttributeName | 'catalogId' | 'parentCategoryId' | 'endDate' | 'createdAt';
+  | EntityAttributeName
+  | 'ownerOrganizationId'
+  | 'catalogId'
+  | 'parentCategoryId'
+  | 'endDate'
+  | 'createdAt';
 
 /**
  * Group of products in a catalog
  */
 export interface ISiebelCtlgCat extends BusinessModelItemEntityMetadata<SiebelCtlgCatAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Catalog that has the category
    */

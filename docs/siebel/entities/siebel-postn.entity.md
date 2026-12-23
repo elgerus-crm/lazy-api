@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - parRowId
 properties:
   id:
@@ -30,6 +31,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   parRowId:
     type: string
     description: Party that this row extends
@@ -102,6 +109,7 @@ Job in a division. Records belong to positions, so they stay when an employee le
 | `name` | `string` | Yes | matches `\S` | `"Sales manager Iberia"` | Name that people see |
 | `entityType` | `string` | Yes | Any | `"siebel_postn"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `parRowId` | `string` | Yes | Any | `"1-POS1"` | Party that this row extends |
 | `positionType` | `string` | No | `Sales Manager`, `Sales Representative`, `Service Engineer`, `Buyer` | `"Sales Manager"` | Kind of position |
 | `parentPositionId` | `string` | No | Any | `"1-POS1"` | Position to which this one reports |
@@ -124,4 +132,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

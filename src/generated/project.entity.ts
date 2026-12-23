@@ -9,6 +9,7 @@ export const PROJECT = 'project';
 
 export type ProjectAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'accountId'
   | 'salesOrderId'
   | 'contractId'
@@ -26,6 +27,10 @@ export type ProjectAttributeName =
  * Work with a goal, a period and a budget, often for a customer
  */
 export interface IProject extends BusinessModelItemEntityMetadata<ProjectAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Customer; empty for internal projects
    */

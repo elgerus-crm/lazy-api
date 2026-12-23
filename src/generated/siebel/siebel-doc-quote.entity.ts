@@ -8,6 +8,7 @@ export const SIEBEL_DOC_QUOTE = 'siebel_doc_quote';
 
 export type SiebelDocQuoteAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'quoteNumber'
   | 'revision'
   | 'accountId'
@@ -25,6 +26,10 @@ export type SiebelDocQuoteAttributeName =
  * Offer with a guaranteed price
  */
 export interface ISiebelDocQuote extends BusinessModelItemEntityMetadata<SiebelDocQuoteAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Number of the quote
    */

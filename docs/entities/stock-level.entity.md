@@ -11,6 +11,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - productId
   - warehouseId
   - onHandQuantity
@@ -32,6 +33,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   productId:
     type: string
     description: Product
@@ -88,6 +95,7 @@ Quantity of a product in a warehouse
 | `name` | `string` | Yes | matches `\S` | `"Temperature sensor, Central warehouse"` | Name that people see |
 | `entityType` | `string` | Yes | Any | `"stock_level"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `productId` | `string` | Yes | Any | `"prd_1"` | Product |
 | `warehouseId` | `string` | Yes | Any | `"whs_1"` | Warehouse |
 | `onHandQuantity` | `number` (double) | Yes | 0 or more | `160` | Quantity in the warehouse |
@@ -109,4 +117,4 @@ None.
 
 ## Business Rules
 
-None defined in `openapi.yaml`.
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.

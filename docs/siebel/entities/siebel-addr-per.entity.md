@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - street
   - city
   - country
@@ -32,6 +33,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   partyId:
     type: string
     description: Party that has the address
@@ -102,6 +109,7 @@ Addresses of people and, in the industry applications, of accounts
 | `name` | `string` | Yes | matches `\S` | `"Main warehouse"` | Name that people see |
 | `entityType` | `string` | Yes | Any | `"siebel_addr_per"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `partyId` | `string` | No | Any | `"1-ORG0"` | Party that has the address |
 | `street` | `string` | Yes | matches `\S` | `"Calle del Puerto 8"` | Street and number |
 | `city` | `string` | Yes | matches `\S` | `"Bilbao"` | City |
@@ -124,4 +132,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - locationType
 properties:
   id:
@@ -30,6 +31,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   locationType:
     type: string
     description: Kind of place
@@ -93,6 +100,7 @@ Place with products, such as a warehouse or the van of an engineer
 | `name` | `string` | Yes | matches `\S` | `"Main warehouse"` | Name that people see |
 | `entityType` | `string` | Yes | Any | `"siebel_invloc"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `locationType` | `string` | Yes | `Warehouse`, `Trunk`, `Supplier`, `Customer`; default `"Warehouse"` | `"Warehouse"` | Kind of place |
 | `parentLocationId` | `string` | No | Any | `"1-LOC1"` | Place from which it is filled |
 | `organizationId` | `string` | No | Any | `"1-ORG0"` | Account or division that owns it |
@@ -113,4 +121,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

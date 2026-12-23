@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - activityType
 properties:
   id:
@@ -30,6 +31,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   activityType:
     type: string
     description: Kind of activity
@@ -173,6 +180,7 @@ Tasks, calls, meetings and visits, for every other record
 | `name` | `string` | Yes | matches `\S` | `"Call about the quote"` | Name that people see |
 | `entityType` | `string` | Yes | Any | `"siebel_evt_act"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `activityType` | `string` | Yes | `Call - Outbound`, `Call - Inbound`, `Meeting`, `Field Visit`, `To Do`; default `"To Do"` | `"Call - Outbound"` | Kind of activity |
 | `status` | `string` | No | `Not Started`, `In Progress`, `Done`, `Cancelled`; default `"Not Started"` | `"Done"` | State of the activity |
 | `priority` | `string` | No | `1-ASAP`, `2-High`, `3-Medium`, `4-Low`; default `"3-Medium"` | `"3-Medium"` | How urgent it is |
@@ -203,4 +211,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

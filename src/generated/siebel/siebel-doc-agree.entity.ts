@@ -8,6 +8,7 @@ export const SIEBEL_DOC_AGREE = 'siebel_doc_agree';
 
 export type SiebelDocAgreeAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'agreementNumber'
   | 'agreementType'
   | 'accountId'
@@ -23,6 +24,10 @@ export type SiebelDocAgreeAttributeName =
  * Contract with an account, such as a service agreement
  */
 export interface ISiebelDocAgree extends BusinessModelItemEntityMetadata<SiebelDocAgreeAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Number of the agreement
    */

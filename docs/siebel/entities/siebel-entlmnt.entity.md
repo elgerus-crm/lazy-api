@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - agreementId
   - startDate
 properties:
@@ -31,6 +32,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   agreementId:
     type: string
     description: Agreement that gives the right
@@ -100,6 +107,7 @@ Right to support that an agreement gives
 | `name` | `string` | Yes | matches `\S` | `"Replacement on site"` | Name that people see |
 | `entityType` | `string` | Yes | Any | `"siebel_entlmnt"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `agreementId` | `string` | Yes | Any | `"1-AGR1"` | Agreement that gives the right |
 | `accountId` | `string` | No | Any | `"1-ORG1"` | Customer who has the right |
 | `serviceType` | `string` | No | `Phone`, `Email`, `On site`, `Replacement` | `"On site"` | Kind of support |
@@ -121,4 +129,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

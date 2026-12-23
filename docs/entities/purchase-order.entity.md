@@ -11,6 +11,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - supplierId
   - status
   - receiptStatus
@@ -35,6 +36,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   supplierId:
     type: string
     description: Account that delivers
@@ -154,6 +161,7 @@ Order that the own company sends to a supplier
 | `name` | `string` | Yes | matches `\S` | `"PO-2026-0001"` | Number of the document |
 | `entityType` | `string` | Yes | Any | `"purchase_order"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `supplierId` | `string` | Yes | Any | `"acc_67892"` | Account that delivers |
 | `contactId` | `string` | No | Any | `"con_67893"` | Person at the supplier |
 | `ownerId` | `string` | No | Any | `"emp_4"` | Employee who orders |
@@ -185,4 +193,4 @@ None.
 
 ## Business Rules
 
-None defined in `openapi.yaml`.
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.

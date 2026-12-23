@@ -8,6 +8,7 @@ export const SIEBEL_ORG_EXT = 'siebel_org_ext';
 
 export type SiebelOrgExtAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'parRowId'
   | 'location'
   | 'accountNumber'
@@ -29,6 +30,10 @@ export type SiebelOrgExtAttributeName =
  * Accounts, divisions and organizations: every group that can be sold to, or that belongs to the own company
  */
 export interface ISiebelOrgExt extends BusinessModelItemEntityMetadata<SiebelOrgExtAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Party that this row extends
    */

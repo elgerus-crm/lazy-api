@@ -6,6 +6,7 @@ import { fail } from '@api/service/data/data-source.adapter.ts';
 import type { DataSourceError } from '@api/service/data/data-source.adapter.ts';
 import type { Result } from '@api/model/metadata/general/result.ts';
 import type { IViewRequest, UiViewService } from '@api/service/ui-view.service.ts';
+import type { IUserAccess } from '@api/service/user-access.ts';
 import type { ViewArea } from '@api/service/view-area.ts';
 import { ApiController } from './api-controller.ts';
 
@@ -95,9 +96,10 @@ export abstract class ViewController extends ApiController {
     successStatus?: number,
   ): Promise<object> {
     if (views === undefined) return this.respond(fail('not_found', 'Data model not found'));
-    // `requireUser` in src/auth puts the user here.
-    const user = request.res?.locals.user as User;
-    const viewRequest = { area: this.area, viewId, userId: user.id };
+    // `requireUser` in src/auth puts the user and the access here.
+    const locals = request.res?.locals as { user: User; access: IUserAccess };
+    const { user, access } = locals;
+    const viewRequest = { area: this.area, viewId, userId: user.id, access };
     return this.respond(await action(views, viewRequest), successStatus);
   }
 }

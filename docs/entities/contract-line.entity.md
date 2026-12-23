@@ -11,6 +11,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - contractId
   - productId
   - quantity
@@ -33,6 +34,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   contractId:
     type: string
     description: Contract that has the line
@@ -96,6 +103,7 @@ Product or service in a contract
 | `name` | `string` | Yes | matches `\S` | `"Monitoring subscription"` | Name of the product |
 | `entityType` | `string` | Yes | Any | `"contract_line"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `contractId` | `string` | Yes | Any | `"ctr_1"` | Contract that has the line |
 | `productId` | `string` | Yes | Any | `"prd_4"` | Product or service |
 | `assetId` | `string` | No | Any | `"ast_1"` | Installed product that is covered |
@@ -118,4 +126,4 @@ None.
 
 ## Business Rules
 
-None defined in `openapi.yaml`.
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.

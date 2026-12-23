@@ -14,6 +14,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - email
 properties:
   id:
@@ -33,6 +34,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   email:
     type: string
     format: email
@@ -92,6 +99,7 @@ Person who works for the own company; owner of records. Not the same as a user w
 | `name` | `string` | Yes | matches `\S` | `"Morgan Vidal"` | Name that people see |
 | `entityType` | `string` | Yes | Any | `"employee"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `email` | `string` (email) | Yes | Valid email | `"morgan@example.com"` | Business email address |
 | `jobTitle` | `string` | No | Any | `"General manager"` | Title of the job |
 | `department` | `string` | No | `management`, `sales`, `marketing`, `service`, `purchasing`, `logistics`, `finance`, `projects` | `"management"` | Part of the company |
@@ -113,4 +121,4 @@ None.
 
 ## Business Rules
 
-None defined in `openapi.yaml`.
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.

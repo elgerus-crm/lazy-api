@@ -8,6 +8,7 @@ export const SIEBEL_PROD_INT = 'siebel_prod_int';
 
 export type SiebelProdIntAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'partNumber'
   | 'productType'
   | 'unit'
@@ -23,6 +24,10 @@ export type SiebelProdIntAttributeName =
  * Goods and services of the own company
  */
 export interface ISiebelProdInt extends BusinessModelItemEntityMetadata<SiebelProdIntAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Article number
    */

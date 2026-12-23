@@ -7,12 +7,21 @@ import { BusinessModelItemEntityMetadata } from '@api/model/metadata/model/busin
 export const SIEBEL_STG = 'siebel_stg';
 
 export type SiebelStgAttributeName =
-  EntityAttributeName | 'sequence' | 'winProbability' | 'description' | 'createdAt';
+  | EntityAttributeName
+  | 'ownerOrganizationId'
+  | 'sequence'
+  | 'winProbability'
+  | 'description'
+  | 'createdAt';
 
 /**
  * Step of a sales method
  */
 export interface ISiebelStg extends BusinessModelItemEntityMetadata<SiebelStgAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Position in the sales method
    */

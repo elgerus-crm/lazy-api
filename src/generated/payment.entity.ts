@@ -9,6 +9,7 @@ export const PAYMENT = 'payment';
 
 export type PaymentAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'accountId'
   | 'invoiceId'
   | 'direction'
@@ -23,6 +24,10 @@ export type PaymentAttributeName =
  * Money that was received or paid
  */
 export interface IPayment extends BusinessModelItemEntityMetadata<PaymentAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Who paid or was paid
    */

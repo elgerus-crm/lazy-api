@@ -14,6 +14,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - sku
   - productType
   - status
@@ -37,6 +38,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   sku:
     type: string
     pattern: \S
@@ -151,6 +158,7 @@ Good or service that is bought or sold
 | `name` | `string` | Yes | matches `\S` | `"Temperature sensor"` | Name that people see |
 | `entityType` | `string` | Yes | Any | `"product"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `sku` | `string` | Yes | matches `\S` | `"SEN-100"` | Own article number |
 | `productCategoryId` | `string` | No | Any | `"cat_2"` | Group of the product |
 | `productType` | `string` | Yes | `goods`, `service`, `subscription`; default `"goods"` | `"goods"` | Kind of product |
@@ -181,4 +189,4 @@ None.
 
 ## Business Rules
 
-None defined in `openapi.yaml`.
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.

@@ -8,6 +8,7 @@ export const SIEBEL_CONTACT = 'siebel_contact';
 
 export type SiebelContactAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'parRowId'
   | 'firstName'
   | 'lastName'
@@ -24,6 +25,10 @@ export type SiebelContactAttributeName =
  * People: contacts at accounts, and also employees
  */
 export interface ISiebelContact extends BusinessModelItemEntityMetadata<SiebelContactAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Party that this row extends
    */

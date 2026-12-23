@@ -6,12 +6,17 @@ import { BusinessModelItemEntityMetadata } from '@api/model/metadata/model/busin
 /** Value of `entityType` in every AccountAddress. */
 export const ACCOUNT_ADDRESS = 'account_address';
 
-export type AccountAddressAttributeName = EntityAttributeName | 'accountId' | 'addressId';
+export type AccountAddressAttributeName =
+  EntityAttributeName | 'ownerOrganizationId' | 'accountId' | 'addressId';
 
 /**
  * Joins an account and an address
  */
 export interface IAccountAddress extends BusinessModelItemEntityMetadata<AccountAddressAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Id of the account
    */

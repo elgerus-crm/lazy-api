@@ -8,6 +8,7 @@ export const SIEBEL_PARTY_REL = 'siebel_party_rel';
 
 export type SiebelPartyRelAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'partyId'
   | 'relatedPartyId'
   | 'relationType'
@@ -19,6 +20,10 @@ export type SiebelPartyRelAttributeName =
  * Any other relationship between two parties
  */
 export interface ISiebelPartyRel extends BusinessModelItemEntityMetadata<SiebelPartyRelAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * First party
    */

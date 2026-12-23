@@ -7,12 +7,16 @@ import { BusinessModelItemEntityMetadata } from '@api/model/metadata/model/busin
 export const SIEBEL_CAMP_CON = 'siebel_camp_con';
 
 export type SiebelCampConAttributeName =
-  EntityAttributeName | 'sourceId' | 'contactId' | 'outcome' | 'createdAt';
+  EntityAttributeName | 'ownerOrganizationId' | 'sourceId' | 'contactId' | 'outcome' | 'createdAt';
 
 /**
  * Person whom a campaign addresses
  */
 export interface ISiebelCampCon extends BusinessModelItemEntityMetadata<SiebelCampConAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Campaign
    */

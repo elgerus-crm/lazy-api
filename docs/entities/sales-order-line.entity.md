@@ -14,6 +14,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - salesOrderId
   - productId
   - quantity
@@ -36,6 +37,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   salesOrderId:
     type: string
     description: Document that has the line
@@ -117,6 +124,7 @@ Product in a sales order
 | `name` | `string` | Yes | matches `\S` | `"Temperature sensor"` | Name of the product |
 | `entityType` | `string` | Yes | Any | `"sales_order_line"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `salesOrderId` | `string` | Yes | Any | `"sor_1"` | Document that has the line |
 | `productId` | `string` | Yes | Any | `"prd_1"` | Product or service |
 | `description` | `string` | No | Any | `"With mounting plate"` | Text that replaces the product name |
@@ -142,4 +150,4 @@ None.
 
 ## Business Rules
 
-None defined in `openapi.yaml`.
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.

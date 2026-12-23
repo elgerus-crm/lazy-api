@@ -8,6 +8,7 @@ export const ENTITLEMENT = 'entitlement';
 
 export type EntitlementAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'accountId'
   | 'contractId'
   | 'productId'
@@ -23,6 +24,10 @@ export type EntitlementAttributeName =
  * Right of a customer to support, with the time in which the own company must answer
  */
 export interface IEntitlement extends BusinessModelItemEntityMetadata<EntitlementAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Customer who has the right
    */

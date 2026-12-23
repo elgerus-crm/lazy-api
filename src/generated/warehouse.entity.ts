@@ -7,12 +7,22 @@ import { BusinessModelItemEntityMetadata } from '@api/model/metadata/model/busin
 export const WAREHOUSE = 'warehouse';
 
 export type WarehouseAttributeName =
-  EntityAttributeName | 'code' | 'warehouseType' | 'addressId' | 'managerId' | 'isActive';
+  | EntityAttributeName
+  | 'ownerOrganizationId'
+  | 'code'
+  | 'warehouseType'
+  | 'addressId'
+  | 'managerId'
+  | 'isActive';
 
 /**
  * Place where products are stored
  */
 export interface IWarehouse extends BusinessModelItemEntityMetadata<WarehouseAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Short name
    */

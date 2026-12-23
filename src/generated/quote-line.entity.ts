@@ -8,6 +8,7 @@ export const QUOTE_LINE = 'quote_line';
 
 export type QuoteLineAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'quoteId'
   | 'productId'
   | 'description'
@@ -21,6 +22,10 @@ export type QuoteLineAttributeName =
  * Product in a quote
  */
 export interface IQuoteLine extends BusinessModelItemEntityMetadata<QuoteLineAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Document that has the line
    */

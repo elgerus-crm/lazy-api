@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - projectId
   - role
 properties:
@@ -29,6 +30,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   projectId:
     type: string
     description: Project
@@ -91,6 +98,7 @@ Role in a project, and the person who has it
 | `name` | `string` | Yes | matches `\S` | `"Kim Olsen as engineer"` | Name that people see; the table in Siebel has no such column |
 | `entityType` | `string` | Yes | Any | `"siebel_proj_rsrc"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `projectId` | `string` | Yes | Any | `"1-PRJ1"` | Project |
 | `employeeId` | `string` | No | Any | `"1-EMP3"` | Person who has the role |
 | `role` | `string` | Yes | `Project manager`, `Engineer`, `Consultant` | `"Engineer"` | Role |
@@ -111,4 +119,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - productLocationId
   - availability
   - condition
@@ -31,6 +32,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   productLocationId:
     type: string
     description: Product at a location
@@ -97,6 +104,7 @@ Quantity of a product at a location, by condition and availability. Only transac
 | `name` | `string` | Yes | matches `\S` | `"Smart valve, main warehouse, good"` | Name that people see; the table in Siebel has no such column |
 | `entityType` | `string` | Yes | Any | `"siebel_prod_inv"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `productLocationId` | `string` | Yes | Any | `"1-PIL1"` | Product at a location |
 | `availability` | `string` | Yes | `On Hand`, `Reserved`, `On Order`; default `"On Hand"` | `"On Hand"` | Whether it can be used |
 | `condition` | `string` | Yes | `Good`, `Defective`; default `"Good"` | `"Good"` | Condition of the products |
@@ -117,4 +125,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

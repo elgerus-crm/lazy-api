@@ -13,6 +13,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - priceListId
   - productId
   - unitPrice
@@ -34,6 +35,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   priceListId:
     type: string
     description: List that has the price
@@ -86,6 +93,7 @@ Price of a product in a price list
 | `name` | `string` | Yes | matches `\S` | `"Temperature sensor"` | Name of the product |
 | `entityType` | `string` | Yes | Any | `"price_list_item"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `priceListId` | `string` | Yes | Any | `"prl_1"` | List that has the price |
 | `productId` | `string` | Yes | Any | `"prd_1"` | Product |
 | `unitPrice` | `number` (double) | Yes | 0 or more | `49` | Price of one unit without tax |
@@ -106,4 +114,4 @@ None.
 
 ## Business Rules
 
-None defined in `openapi.yaml`.
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.

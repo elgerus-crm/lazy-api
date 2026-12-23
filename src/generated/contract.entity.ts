@@ -9,6 +9,7 @@ export const CONTRACT = 'contract';
 
 export type ContractAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'accountId'
   | 'contactId'
   | 'salesOrderId'
@@ -27,6 +28,10 @@ export type ContractAttributeName =
  * Agreement with an account over a period, such as a subscription
  */
 export interface IContract extends BusinessModelItemEntityMetadata<ContractAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Other party
    */

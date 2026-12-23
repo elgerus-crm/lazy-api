@@ -9,6 +9,7 @@ export const CAMPAIGN = 'campaign';
 
 export type CampaignAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'campaignType'
   | 'status'
   | 'startDate'
@@ -24,6 +25,10 @@ export type CampaignAttributeName =
  * Marketing action that creates leads
  */
 export interface ICampaign extends BusinessModelItemEntityMetadata<CampaignAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Kind of campaign
    */

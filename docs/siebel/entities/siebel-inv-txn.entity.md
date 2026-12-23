@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - transactionType
   - productId
   - quantity
@@ -31,6 +32,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   transactionNumber:
     type: string
     description: Number of the transaction
@@ -128,6 +135,7 @@ Movement of products between locations, conditions or availabilities
 | `name` | `string` | Yes | matches `\S` | `"Valves from the factory"` | Name that people see; the table in Siebel has no such column |
 | `entityType` | `string` | Yes | Any | `"siebel_inv_txn"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `transactionNumber` | `string` | No | Any | `"T-1201"` | Number of the transaction |
 | `transactionType` | `string` | Yes | `Receive`, `Ship`, `Transfer`, `Adjustment` | `"Receive"` | Kind of movement |
 | `productId` | `string` | Yes | Any | `"1-PRD1"` | Product |
@@ -153,4 +161,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

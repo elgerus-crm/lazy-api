@@ -8,6 +8,7 @@ export const SIEBEL_LEAD = 'siebel_lead';
 
 export type SiebelLeadAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'leadNumber'
   | 'status'
   | 'quality'
@@ -22,6 +23,10 @@ export type SiebelLeadAttributeName =
  * Interest of a new or existing customer, which can become an opportunity
  */
 export interface ISiebelLead extends BusinessModelItemEntityMetadata<SiebelLeadAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Number of the lead
    */

@@ -8,6 +8,7 @@ export const STOCK_LEVEL = 'stock_level';
 
 export type StockLevelAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'productId'
   | 'warehouseId'
   | 'onHandQuantity'
@@ -19,6 +20,10 @@ export type StockLevelAttributeName =
  * Quantity of a product in a warehouse
  */
 export interface IStockLevel extends BusinessModelItemEntityMetadata<StockLevelAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Product
    */

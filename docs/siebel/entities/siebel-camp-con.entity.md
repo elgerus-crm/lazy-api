@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - sourceId
   - contactId
 properties:
@@ -29,6 +30,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   sourceId:
     type: string
     description: Campaign
@@ -83,6 +90,7 @@ Person whom a campaign addresses
 | `name` | `string` | Yes | matches `\S` | `"Robin Mendes at the fair"` | Name that people see; the table in Siebel has no such column |
 | `entityType` | `string` | Yes | Any | `"siebel_camp_con"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `sourceId` | `string` | Yes | Any | `"1-SRC2"` | Campaign |
 | `contactId` | `string` | Yes | Any | `"1-CON1"` | Person |
 | `outcome` | `string` | No | `Interested`, `Not interested`, `No answer` | `"Interested"` | Result of the contact |
@@ -102,4 +110,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

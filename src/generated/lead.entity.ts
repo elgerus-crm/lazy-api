@@ -9,6 +9,7 @@ export const LEAD = 'lead';
 
 export type LeadAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'companyName'
   | 'contactName'
   | 'jobTitle'
@@ -30,6 +31,10 @@ export type LeadAttributeName =
  * Possible customer who is not checked yet. A good lead becomes an account, a contact and an opportunity
  */
 export interface ILead extends BusinessModelItemEntityMetadata<LeadAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Company of the person
    */

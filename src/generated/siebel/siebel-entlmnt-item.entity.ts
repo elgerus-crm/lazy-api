@@ -7,12 +7,21 @@ import { BusinessModelItemEntityMetadata } from '@api/model/metadata/model/busin
 export const SIEBEL_ENTLMNT_ITEM = 'siebel_entlmnt_item';
 
 export type SiebelEntlmntItemAttributeName =
-  EntityAttributeName | 'entitlementId' | 'productId' | 'assetId' | 'createdAt';
+  | EntityAttributeName
+  | 'ownerOrganizationId'
+  | 'entitlementId'
+  | 'productId'
+  | 'assetId'
+  | 'createdAt';
 
 /**
  * Product or asset that an entitlement covers
  */
 export interface ISiebelEntlmntItem extends BusinessModelItemEntityMetadata<SiebelEntlmntItemAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Entitlement
    */

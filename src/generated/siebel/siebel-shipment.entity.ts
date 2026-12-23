@@ -8,6 +8,7 @@ export const SIEBEL_SHIPMENT = 'siebel_shipment';
 
 export type SiebelShipmentAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'shipmentNumber'
   | 'orderId'
   | 'sourceLocationId'
@@ -21,6 +22,10 @@ export type SiebelShipmentAttributeName =
  * Products of an order that travel together
  */
 export interface ISiebelShipment extends BusinessModelItemEntityMetadata<SiebelShipmentAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Number of the shipment
    */

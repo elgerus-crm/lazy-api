@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - category
 properties:
   id:
@@ -30,6 +31,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   category:
     type: string
     description: Group to which the type belongs
@@ -71,6 +78,7 @@ Kind of order, such as a purchase order
 | `name` | `string` | Yes | matches `\S` | `"Sales Order"` | Name that people see |
 | `entityType` | `string` | Yes | Any | `"siebel_order_type"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `category` | `string` | Yes | `Sales Order`, `Service Order`, `Purchase Order`, `Return Order` | `"Sales Order"` | Group to which the type belongs |
 | `createdAt` | `string` (date-time) | No | Valid date-time | `"2026-01-15T09:30:00Z"` | Creation date and time, assigned by the server |
 
@@ -88,4 +96,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

@@ -8,6 +8,7 @@ export const PURCHASE_ORDER_LINE = 'purchase_order_line';
 
 export type PurchaseOrderLineAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'purchaseOrderId'
   | 'productId'
   | 'description'
@@ -23,6 +24,10 @@ export type PurchaseOrderLineAttributeName =
  * Product in a purchase order
  */
 export interface IPurchaseOrderLine extends BusinessModelItemEntityMetadata<PurchaseOrderLineAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Document that has the line
    */

@@ -14,6 +14,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - email
   - status
   - isActive
@@ -37,6 +38,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   email:
     type: string
     format: email
@@ -144,6 +151,7 @@ Company or person with whom the own company works: customer, prospect, supplier 
 | `name` | `string` | Yes | matches `\S` | `"Acme Corporation"` | Display name of the account; not blank |
 | `entityType` | `string` | Yes | Any | `"account"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `email` | `string` (email) | Yes | Valid email | `"contact@example.com"` | Primary contact email address |
 | `status` | `AccountStatus` | Yes | `pending`, `active`, `suspended`, `closed`; default `"pending"` | `"active"` | Lifecycle state of the account |
 | `isActive` | `boolean` | Yes | `true`, `false`; default `false` | `true` | Whether the account can currently be used |
@@ -175,4 +183,5 @@ None.
 ## Business Rules
 
 - **`id`:** Read-only. Clients cannot set it.
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

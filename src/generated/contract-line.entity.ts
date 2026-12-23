@@ -8,6 +8,7 @@ export const CONTRACT_LINE = 'contract_line';
 
 export type ContractLineAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'contractId'
   | 'productId'
   | 'assetId'
@@ -20,6 +21,10 @@ export type ContractLineAttributeName =
  * Product or service in a contract
  */
 export interface IContractLine extends BusinessModelItemEntityMetadata<ContractLineAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Contract that has the line
    */

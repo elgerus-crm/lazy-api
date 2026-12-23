@@ -7,12 +7,22 @@ import { BusinessModelItemEntityMetadata } from '@api/model/metadata/model/busin
 export const CONTACT = 'contact';
 
 export type ContactAttributeName =
-  EntityAttributeName | 'accountId' | 'email' | 'phone' | 'role' | 'isPrimary';
+  | EntityAttributeName
+  | 'ownerOrganizationId'
+  | 'accountId'
+  | 'email'
+  | 'phone'
+  | 'role'
+  | 'isPrimary';
 
 /**
  * Person linked to an account
  */
 export interface IContact extends BusinessModelItemEntityMetadata<ContactAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Id of the account that owns the contact
    */

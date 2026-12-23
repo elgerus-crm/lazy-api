@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - agreementId
   - productId
   - lineNumber
@@ -32,6 +33,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   agreementId:
     type: string
     description: Agreement that has the item
@@ -99,6 +106,7 @@ Product or service that an agreement covers
 | `name` | `string` | Yes | matches `\S` | `"Monitoring month"` | Name that people see; the table in Siebel has no such column |
 | `entityType` | `string` | Yes | Any | `"siebel_agree_item"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `agreementId` | `string` | Yes | Any | `"1-AGR1"` | Agreement that has the item |
 | `productId` | `string` | Yes | Any | `"1-PRD3"` | Product or service |
 | `lineNumber` | `integer` | Yes | 0 or more | `1` | Position in the agreement |
@@ -120,4 +128,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

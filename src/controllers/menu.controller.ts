@@ -6,6 +6,7 @@ import { Get, Request, Route, Tags } from '@tsoa/runtime';
 import type { User } from '@api/auth/users.ts';
 import { MenuService } from '@api/service/menu.service.ts';
 import { ADMINISTRATOR_ROLE } from '@api/service/system-defaults.ts';
+import type { IUserAccess } from '@api/service/user-access.ts';
 import { ApiController } from './api-controller.ts';
 
 /** The views that the signed-in user may open. */
@@ -22,8 +23,9 @@ export class MenuController extends ApiController {
 
   @Get()
   public async getMenu(@Request() request: ExpressRequest): Promise<object> {
-    // `requireUser` in src/auth puts the user here.
+    // `requireUser` in src/auth puts the user and the access here.
     const user = request.res?.locals.user as User;
-    return this.respond(await this.menuService.list(user.role === ADMINISTRATOR_ROLE));
+    const access = request.res?.locals.access as IUserAccess;
+    return this.respond(await this.menuService.list(access, user.role === ADMINISTRATOR_ROLE));
   }
 }

@@ -9,6 +9,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - accountId
   - addressId
 properties:
@@ -26,6 +27,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   accountId:
     type: string
     description: Id of the account
@@ -59,6 +66,7 @@ Joins an account and an address
 | `name` | `string` | Yes | Any | `"Acme head office"` | - |
 | `entityType` | `string` | Yes | Any | `"account_address"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `accountId` | `string` | Yes | Any | `"acc_67890"` | Id of the account |
 | `addressId` | `string` | Yes | Any | `"adr_12345"` | Id of the address |
 
@@ -76,4 +84,4 @@ None.
 
 ## Business Rules
 
-None defined in `openapi.yaml`.
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.

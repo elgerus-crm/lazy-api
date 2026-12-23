@@ -14,6 +14,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - accountId
   - status
   - quoteDate
@@ -36,6 +37,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   accountId:
     type: string
     description: Account that receives the offer
@@ -139,6 +146,7 @@ Offer with fixed prices that is sent to an account
 | `name` | `string` | Yes | matches `\S` | `"QT-2026-0001"` | Number of the document |
 | `entityType` | `string` | Yes | Any | `"quote"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `accountId` | `string` | Yes | Any | `"acc_67890"` | Account that receives the offer |
 | `contactId` | `string` | No | Any | `"con_67890"` | Person who receives the offer |
 | `opportunityId` | `string` | No | Any | `"opp_1"` | Opportunity to which it belongs |
@@ -168,4 +176,4 @@ None.
 
 ## Business Rules
 
-None defined in `openapi.yaml`.
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.

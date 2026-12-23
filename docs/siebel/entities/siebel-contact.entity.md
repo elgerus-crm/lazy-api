@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - parRowId
   - firstName
   - lastName
@@ -30,6 +31,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   parRowId:
     type: string
     description: Party that this row extends
@@ -124,6 +131,7 @@ People: contacts at accounts, and also employees
 | `name` | `string` | Yes | matches `\S` | `"Robin Mendes"` | Name that people see; the table in Siebel has no such column |
 | `entityType` | `string` | Yes | Any | `"siebel_contact"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `parRowId` | `string` | Yes | Any | `"1-CON1"` | Party that this row extends |
 | `firstName` | `string` | Yes | matches `\S` | `"Robin"` | First name |
 | `lastName` | `string` | Yes | matches `\S` | `"Mendes"` | Last name |
@@ -150,4 +158,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

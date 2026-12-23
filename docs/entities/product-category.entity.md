@@ -12,6 +12,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
 properties:
   id:
     type: string
@@ -30,6 +31,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   parentCategoryId:
     type: string
     description: Group that contains this one
@@ -62,6 +69,7 @@ Group of products; groups can contain others
 | `name` | `string` | Yes | matches `\S` | `"Devices"` | Name that people see |
 | `entityType` | `string` | Yes | Any | `"product_category"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `parentCategoryId` | `string` | No | Any | `"cat_1"` | Group that contains this one |
 | `description` | `string` | No | Any | `"Everything that is installed at the customer"` | What belongs to the group |
 
@@ -79,4 +87,4 @@ None.
 
 ## Business Rules
 
-None defined in `openapi.yaml`.
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.

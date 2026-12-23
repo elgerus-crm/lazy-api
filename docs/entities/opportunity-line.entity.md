@@ -13,6 +13,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - opportunityId
   - productId
   - quantity
@@ -35,6 +36,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   opportunityId:
     type: string
     description: Document that has the line
@@ -97,6 +104,7 @@ Product in an opportunity
 | `name` | `string` | Yes | matches `\S` | `"Temperature sensor"` | Name of the product |
 | `entityType` | `string` | Yes | Any | `"opportunity_line"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `opportunityId` | `string` | Yes | Any | `"opp_1"` | Document that has the line |
 | `productId` | `string` | Yes | Any | `"prd_1"` | Product or service |
 | `description` | `string` | No | Any | `"With mounting plate"` | Text that replaces the product name |
@@ -119,4 +127,4 @@ None.
 
 ## Business Rules
 
-None defined in `openapi.yaml`.
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.

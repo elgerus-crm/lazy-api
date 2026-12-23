@@ -7,12 +7,16 @@ import { BusinessModelItemEntityMetadata } from '@api/model/metadata/model/busin
 export const SIEBEL_PROD_LN = 'siebel_prod_ln';
 
 export type SiebelProdLnAttributeName =
-  EntityAttributeName | 'parentLineId' | 'description' | 'createdAt';
+  EntityAttributeName | 'ownerOrganizationId' | 'parentLineId' | 'description' | 'createdAt';
 
 /**
  * Products that belong together
  */
 export interface ISiebelProdLn extends BusinessModelItemEntityMetadata<SiebelProdLnAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Larger product line
    */

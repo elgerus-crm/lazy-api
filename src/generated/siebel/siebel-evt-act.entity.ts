@@ -8,6 +8,7 @@ export const SIEBEL_EVT_ACT = 'siebel_evt_act';
 
 export type SiebelEvtActAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'activityType'
   | 'status'
   | 'priority'
@@ -28,6 +29,10 @@ export type SiebelEvtActAttributeName =
  * Tasks, calls, meetings and visits, for every other record
  */
 export interface ISiebelEvtAct extends BusinessModelItemEntityMetadata<SiebelEvtActAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Kind of activity
    */

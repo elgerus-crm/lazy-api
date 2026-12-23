@@ -6,6 +6,7 @@ import type { EntityData } from '@api/model/metadata/general/entity.data.ts';
 import type { EntityRow } from '@api/model/metadata/general/entity-row.ts';
 import type { Result } from '@api/model/metadata/general/result.ts';
 import type { EntityMetadata } from '@api/model/metadata/model/entity.metadata.ts';
+import type { DataAccess } from '../data/data-access.ts';
 import type { DataSourceError } from '../data/data-source.adapter.ts';
 import { GenericDataSourceService } from '../data/generic-data-source.service.ts';
 import { quoteValue } from '../data/rsql-filter.ts';
@@ -60,16 +61,18 @@ export class EntityLinkService {
   async load(
     object: EntityData<IBusinessModelObject>,
     id: string,
+    access: DataAccess,
     itemIds?: ReadonlySet<string>,
   ): Promise<Result<ILoadedObject, DataSourceError>> {
-    const main = await this.dataSource.get(object.main, id);
+    const dataSource = this.dataSource.withAccess(access);
+    const main = await dataSource.get(object.main, id);
     if (!main.isOk) return main;
 
     const items: Record<string, EntityRow[]> = {};
     const totals: Record<string, number> = {};
     for (const item of object.items) {
       if (itemIds !== undefined && !itemIds.has(item.id)) continue;
-      const linked = await this.findLinked(item.link, main.data);
+      const linked = await this.findLinked(dataSource, item.link, main.data);
       if (!linked.isOk) return linked;
       items[item.id] = linked.data.rows;
       totals[item.id] = linked.data.total;
@@ -98,6 +101,7 @@ export class EntityLinkService {
   }
 
   private async findLinked(
+    dataSource: GenericDataSourceService,
     link: EntityData<IBusinessModelObjectLink>,
     source: EntityRow,
   ): Promise<Result<ILinkedRows, DataSourceError>> {
@@ -111,15 +115,15 @@ export class EntityLinkService {
     ) {
       const filter = toKeyFilter(intermediateSourceField, keys);
       if (filter === undefined) return { isOk: true, data: { rows: [], total: 0 } };
-      const joins = await this.dataSource.find(intermediateEntity, { filter });
+      const joins = await dataSource.find(intermediateEntity, { filter });
       if (!joins.isOk) return joins;
       keys = joins.data.map((join) => join[intermediateTargetField]);
     }
     const filter = toKeyFilter(link.targetField, keys, link.filter);
     if (filter === undefined) return { isOk: true, data: { rows: [], total: 0 } };
-    const rows = await this.dataSource.find(link.target, { filter, limit: LINKED_LIMIT });
+    const rows = await dataSource.find(link.target, { filter, limit: LINKED_LIMIT });
     if (!rows.isOk) return rows;
-    const total = await this.dataSource.count(link.target, { filter });
+    const total = await dataSource.count(link.target, { filter });
     return total.isOk ? { isOk: true, data: { rows: rows.data, total: total.data } } : total;
   }
 }

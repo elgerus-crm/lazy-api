@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - entitlementId
 properties:
   id:
@@ -28,6 +29,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   entitlementId:
     type: string
     description: Entitlement
@@ -79,6 +86,7 @@ Product or asset that an entitlement covers
 | `name` | `string` | Yes | matches `\S` | `"All smart valves"` | Name that people see; the table in Siebel has no such column |
 | `entityType` | `string` | Yes | Any | `"siebel_entlmnt_item"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `entitlementId` | `string` | Yes | Any | `"1-ENT1"` | Entitlement |
 | `productId` | `string` | No | Any | `"1-PRD1"` | Product that is covered |
 | `assetId` | `string` | No | Any | `"1-AST2"` | Single asset that is covered |
@@ -98,4 +106,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

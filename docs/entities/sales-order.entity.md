@@ -14,6 +14,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - accountId
   - status
   - deliveryStatus
@@ -38,6 +39,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   accountId:
     type: string
     description: Customer
@@ -177,6 +184,7 @@ Order of a customer that must be delivered and invoiced
 | `name` | `string` | Yes | matches `\S` | `"SO-2026-0001"` | Number of the document |
 | `entityType` | `string` | Yes | Any | `"sales_order"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `accountId` | `string` | Yes | Any | `"acc_67890"` | Customer |
 | `contactId` | `string` | No | Any | `"con_67890"` | Person who ordered |
 | `quoteId` | `string` | No | Any | `"quo_1"` | Quote that was accepted |
@@ -212,4 +220,4 @@ None.
 
 ## Business Rules
 
-None defined in `openapi.yaml`.
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.

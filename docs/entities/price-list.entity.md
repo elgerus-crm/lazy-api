@@ -13,6 +13,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - priceListType
   - currency
 properties:
@@ -33,6 +34,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   priceListType:
     type: string
     description: Whether the prices are for selling or buying
@@ -85,6 +92,7 @@ Set of prices for a group of customers or a period
 | `name` | `string` | Yes | matches `\S` | `"Standard 2026"` | Name that people see |
 | `entityType` | `string` | Yes | Any | `"price_list"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `priceListType` | `string` | Yes | `sales`, `purchase`; default `"sales"` | `"sales"` | Whether the prices are for selling or buying |
 | `currency` | `CurrencyCode` | Yes | `EUR`, `USD`, `GBP`, `CHF`, `SEK`; default `"EUR"` | `"EUR"` | Three-letter ISO 4217 code of a currency |
 | `validFrom` | `string` (date) | No | Valid date | `"2026-01-01"` | First day |
@@ -106,4 +114,4 @@ None.
 
 ## Business Rules
 
-None defined in `openapi.yaml`.
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.

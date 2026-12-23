@@ -7,12 +7,16 @@ import { BusinessModelItemEntityMetadata } from '@api/model/metadata/model/busin
 export const ADDRESS = 'address';
 
 export type AddressAttributeName =
-  EntityAttributeName | 'street' | 'city' | 'postalCode' | 'country';
+  EntityAttributeName | 'ownerOrganizationId' | 'street' | 'city' | 'postalCode' | 'country';
 
 /**
  * Postal address
  */
 export interface IAddress extends BusinessModelItemEntityMetadata<AddressAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   street: string;
   city: string;
   postalCode?: string;

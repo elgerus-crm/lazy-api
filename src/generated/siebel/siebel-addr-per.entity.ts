@@ -8,6 +8,7 @@ export const SIEBEL_ADDR_PER = 'siebel_addr_per';
 
 export type SiebelAddrPerAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'partyId'
   | 'street'
   | 'city'
@@ -20,6 +21,10 @@ export type SiebelAddrPerAttributeName =
  * Addresses of people and, in the industry applications, of accounts
  */
 export interface ISiebelAddrPer extends BusinessModelItemEntityMetadata<SiebelAddrPerAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Party that has the address
    */

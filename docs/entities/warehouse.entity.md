@@ -11,6 +11,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - code
   - warehouseType
 properties:
@@ -31,6 +32,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   code:
     type: string
     pattern: \S
@@ -84,6 +91,7 @@ Place where products are stored
 | `name` | `string` | Yes | matches `\S` | `"Central warehouse"` | Name that people see |
 | `entityType` | `string` | Yes | Any | `"warehouse"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `code` | `string` | Yes | matches `\S` | `"BIO"` | Short name |
 | `warehouseType` | `string` | Yes | `main`, `store`, `transit`, `returns`; default `"main"` | `"main"` | What it is used for |
 | `addressId` | `string` | No | Any | `"adr_12347"` | Where it is |
@@ -104,4 +112,4 @@ None.
 
 ## Business Rules
 
-None defined in `openapi.yaml`.
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.

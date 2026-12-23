@@ -59,6 +59,7 @@ export class ModelRegistry {
         new UiEventTranslationService(metadata, links),
         new ViewChoicesService(dataSource, schemas),
         schemas,
+        id,
       );
       return { id, name, schemas, metadata, views };
     });

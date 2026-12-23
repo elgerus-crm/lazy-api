@@ -27,10 +27,10 @@ In the diagrams, `||` marks a required reference and `|o` an optional one.
 
 | Entity | Purpose | Own fields | Based on |
 | --- | --- | --- | --- |
-| [Account](entities/account.entity.md) | Company or person with whom the own company works: customer, prospect, supplier or partner | 15 | Salesforce Account<br>Dynamics 365 Account<br>HubSpot Company<br>Odoo res.partner (company)<br>ERPNext Customer and Supplier<br>Siebel Account (S_ORG_EXT) |
-| [Contact](entities/contact.entity.md) | Person linked to an account | 5 | Salesforce Contact<br>Dynamics 365 Contact<br>HubSpot Contact<br>Odoo res.partner (person)<br>ERPNext Contact<br>Siebel Contact (S_CONTACT) |
-| [Address](entities/address.entity.md) | Postal address | 4 | Dynamics 365 CustomerAddress<br>Odoo res.partner (address)<br>ERPNext Address<br>Siebel Address (S_ADDR_ORG and S_ADDR_PER) |
-| [AccountAddress](entities/account-address.entity.md) | Joins an account and an address | 2 | ERPNext Dynamic Link |
+| [Account](entities/account.entity.md) | Company or person with whom the own company works: customer, prospect, supplier or partner | 16 | Salesforce Account<br>Dynamics 365 Account<br>HubSpot Company<br>Odoo res.partner (company)<br>ERPNext Customer and Supplier<br>Siebel Account (S_ORG_EXT) |
+| [Contact](entities/contact.entity.md) | Person linked to an account | 6 | Salesforce Contact<br>Dynamics 365 Contact<br>HubSpot Contact<br>Odoo res.partner (person)<br>ERPNext Contact<br>Siebel Contact (S_CONTACT) |
+| [Address](entities/address.entity.md) | Postal address | 5 | Dynamics 365 CustomerAddress<br>Odoo res.partner (address)<br>ERPNext Address<br>Siebel Address (S_ADDR_ORG and S_ADDR_PER) |
+| [AccountAddress](entities/account-address.entity.md) | Joins an account and an address | 3 | ERPNext Dynamic Link |
 
 ```mermaid
 erDiagram
@@ -45,7 +45,7 @@ erDiagram
 
 | Entity | Purpose | Own fields | Based on |
 | --- | --- | --- | --- |
-| [Campaign](entities/campaign.entity.md) | Marketing action that creates leads | 10 | Salesforce Campaign<br>Dynamics 365 Campaign<br>HubSpot Marketing event<br>Odoo utm.campaign<br>ERPNext Campaign<br>Siebel Campaign and source (S_SRC) |
+| [Campaign](entities/campaign.entity.md) | Marketing action that creates leads | 11 | Salesforce Campaign<br>Dynamics 365 Campaign<br>HubSpot Marketing event<br>Odoo utm.campaign<br>ERPNext Campaign<br>Siebel Campaign and source (S_SRC) |
 
 ```mermaid
 erDiagram
@@ -56,15 +56,15 @@ erDiagram
 
 | Entity | Purpose | Own fields | Based on |
 | --- | --- | --- | --- |
-| [Lead](entities/lead.entity.md) | Possible customer who is not checked yet. A good lead becomes an account, a contact and an opportunity | 16 | Salesforce Lead<br>Dynamics 365 Lead<br>HubSpot Lead<br>Odoo crm.lead (type lead)<br>ERPNext Lead<br>Siebel Lead (S_LEAD) |
-| [Opportunity](entities/opportunity.entity.md) | Possible sale to an account, followed through the stages of the sales process | 16 | Salesforce Opportunity<br>Dynamics 365 Opportunity<br>HubSpot Deal<br>Odoo crm.lead (type opportunity)<br>ERPNext Opportunity<br>Siebel Opportunity (S_OPTY) |
-| [OpportunityLine](entities/opportunity-line.entity.md) | Product in an opportunity | 7 | Salesforce OpportunityLineItem<br>Dynamics 365 OpportunityProduct<br>HubSpot Line item<br>ERPNext Opportunity Item<br>Siebel Opportunity Product (S_REVN) |
-| [Quote](entities/quote.entity.md) | Offer with fixed prices that is sent to an account | 14 | Salesforce Quote<br>Dynamics 365 Quote<br>HubSpot Quote<br>Odoo sale.order (state draft or sent)<br>ERPNext Quotation<br>Siebel Quote (S_DOC_QUOTE) |
-| [QuoteLine](entities/quote-line.entity.md) | Product in a quote | 8 | Salesforce QuoteLineItem<br>Dynamics 365 QuoteProduct<br>HubSpot Line item<br>Odoo sale.order.line<br>ERPNext Quotation Item<br>Siebel Quote Item (S_QUOTE_ITEM) |
-| [SalesOrder](entities/sales-order.entity.md) | Order of a customer that must be delivered and invoiced | 20 | Salesforce Order<br>Dynamics 365 Order<br>HubSpot Order<br>Odoo sale.order<br>ERPNext Sales Order<br>Siebel Order (S_ORDER) |
-| [SalesOrderLine](entities/sales-order-line.entity.md) | Product in a sales order | 10 | Salesforce OrderItem<br>Dynamics 365 OrderProduct<br>HubSpot Line item<br>Odoo sale.order.line<br>ERPNext Sales Order Item<br>Siebel Order Item (S_ORDER_ITEM) |
-| [Contract](entities/contract.entity.md) | Agreement with an account over a period, such as a subscription | 13 | Salesforce Contract<br>Dynamics 365 Contract<br>HubSpot Subscription<br>ERPNext Contract<br>Siebel Agreement (S_DOC_AGREE) |
-| [ContractLine](entities/contract-line.entity.md) | Product or service in a contract | 7 | Salesforce ContractLineItem<br>Dynamics 365 ContractDetail<br>Siebel Agreement Line Item (S_AGREE_ITEM) |
+| [Lead](entities/lead.entity.md) | Possible customer who is not checked yet. A good lead becomes an account, a contact and an opportunity | 17 | Salesforce Lead<br>Dynamics 365 Lead<br>HubSpot Lead<br>Odoo crm.lead (type lead)<br>ERPNext Lead<br>Siebel Lead (S_LEAD) |
+| [Opportunity](entities/opportunity.entity.md) | Possible sale to an account, followed through the stages of the sales process | 17 | Salesforce Opportunity<br>Dynamics 365 Opportunity<br>HubSpot Deal<br>Odoo crm.lead (type opportunity)<br>ERPNext Opportunity<br>Siebel Opportunity (S_OPTY) |
+| [OpportunityLine](entities/opportunity-line.entity.md) | Product in an opportunity | 8 | Salesforce OpportunityLineItem<br>Dynamics 365 OpportunityProduct<br>HubSpot Line item<br>ERPNext Opportunity Item<br>Siebel Opportunity Product (S_REVN) |
+| [Quote](entities/quote.entity.md) | Offer with fixed prices that is sent to an account | 15 | Salesforce Quote<br>Dynamics 365 Quote<br>HubSpot Quote<br>Odoo sale.order (state draft or sent)<br>ERPNext Quotation<br>Siebel Quote (S_DOC_QUOTE) |
+| [QuoteLine](entities/quote-line.entity.md) | Product in a quote | 9 | Salesforce QuoteLineItem<br>Dynamics 365 QuoteProduct<br>HubSpot Line item<br>Odoo sale.order.line<br>ERPNext Quotation Item<br>Siebel Quote Item (S_QUOTE_ITEM) |
+| [SalesOrder](entities/sales-order.entity.md) | Order of a customer that must be delivered and invoiced | 21 | Salesforce Order<br>Dynamics 365 Order<br>HubSpot Order<br>Odoo sale.order<br>ERPNext Sales Order<br>Siebel Order (S_ORDER) |
+| [SalesOrderLine](entities/sales-order-line.entity.md) | Product in a sales order | 11 | Salesforce OrderItem<br>Dynamics 365 OrderProduct<br>HubSpot Line item<br>Odoo sale.order.line<br>ERPNext Sales Order Item<br>Siebel Order Item (S_ORDER_ITEM) |
+| [Contract](entities/contract.entity.md) | Agreement with an account over a period, such as a subscription | 14 | Salesforce Contract<br>Dynamics 365 Contract<br>HubSpot Subscription<br>ERPNext Contract<br>Siebel Agreement (S_DOC_AGREE) |
+| [ContractLine](entities/contract-line.entity.md) | Product or service in a contract | 8 | Salesforce ContractLineItem<br>Dynamics 365 ContractDetail<br>Siebel Agreement Line Item (S_AGREE_ITEM) |
 
 ```mermaid
 erDiagram
@@ -110,10 +110,10 @@ erDiagram
 
 | Entity | Purpose | Own fields | Based on |
 | --- | --- | --- | --- |
-| [SupportCase](entities/support-case.entity.md) | Question, problem or request of a customer | 16 | Salesforce Case<br>Dynamics 365 Case<br>HubSpot Ticket<br>Odoo helpdesk.ticket<br>ERPNext Issue<br>Siebel Service Request (S_SRV_REQ) |
-| [Activity](entities/activity.entity.md) | Task, call, meeting, email or note about another record | 14 | Salesforce Task and Event<br>Dynamics 365 Activity<br>HubSpot Call, Meeting, Task, Email and Note<br>Odoo mail.activity<br>ERPNext ToDo and Event<br>Siebel Activity (S_EVT_ACT) |
-| [Asset](entities/asset.entity.md) | Product that is installed at a customer, often with a serial number | 11 | Salesforce Asset<br>Dynamics 365 Customer Asset<br>Odoo stock.lot<br>ERPNext Serial No<br>Siebel Asset (S_ASSET) |
-| [Entitlement](entities/entitlement.entity.md) | Right of a customer to support, with the time in which the own company must answer | 10 | Salesforce Entitlement<br>Dynamics 365 Entitlement<br>Siebel Agreement Entitlement (S_ENTLMNT) |
+| [SupportCase](entities/support-case.entity.md) | Question, problem or request of a customer | 17 | Salesforce Case<br>Dynamics 365 Case<br>HubSpot Ticket<br>Odoo helpdesk.ticket<br>ERPNext Issue<br>Siebel Service Request (S_SRV_REQ) |
+| [Activity](entities/activity.entity.md) | Task, call, meeting, email or note about another record | 15 | Salesforce Task and Event<br>Dynamics 365 Activity<br>HubSpot Call, Meeting, Task, Email and Note<br>Odoo mail.activity<br>ERPNext ToDo and Event<br>Siebel Activity (S_EVT_ACT) |
+| [Asset](entities/asset.entity.md) | Product that is installed at a customer, often with a serial number | 12 | Salesforce Asset<br>Dynamics 365 Customer Asset<br>Odoo stock.lot<br>ERPNext Serial No<br>Siebel Asset (S_ASSET) |
+| [Entitlement](entities/entitlement.entity.md) | Right of a customer to support, with the time in which the own company must answer | 11 | Salesforce Entitlement<br>Dynamics 365 Entitlement<br>Siebel Agreement Entitlement (S_ENTLMNT) |
 
 ```mermaid
 erDiagram
@@ -146,10 +146,10 @@ erDiagram
 
 | Entity | Purpose | Own fields | Based on |
 | --- | --- | --- | --- |
-| [ProductCategory](entities/product-category.entity.md) | Group of products; groups can contain others | 2 | Dynamics 365 Product (family)<br>Odoo product.category<br>ERPNext Item Group<br>Siebel Catalog Category (S_CTLG_CAT) |
-| [Product](entities/product.entity.md) | Good or service that is bought or sold | 15 | Salesforce Product2<br>Dynamics 365 Product<br>HubSpot Product<br>Odoo product.template<br>ERPNext Item<br>Siebel Internal Product (S_PROD_INT) |
-| [PriceList](entities/price-list.entity.md) | Set of prices for a group of customers or a period | 6 | Salesforce Pricebook2<br>Dynamics 365 Price list<br>Odoo product.pricelist<br>ERPNext Price List<br>Siebel Price List (S_PRI_LST) |
-| [PriceListItem](entities/price-list-item.entity.md) | Price of a product in a price list | 5 | Salesforce PricebookEntry<br>Dynamics 365 PriceListItem<br>Odoo product.pricelist.item<br>ERPNext Item Price<br>Siebel Price List Item (S_PRI_LST_ITEM) |
+| [ProductCategory](entities/product-category.entity.md) | Group of products; groups can contain others | 3 | Dynamics 365 Product (family)<br>Odoo product.category<br>ERPNext Item Group<br>Siebel Catalog Category (S_CTLG_CAT) |
+| [Product](entities/product.entity.md) | Good or service that is bought or sold | 16 | Salesforce Product2<br>Dynamics 365 Product<br>HubSpot Product<br>Odoo product.template<br>ERPNext Item<br>Siebel Internal Product (S_PROD_INT) |
+| [PriceList](entities/price-list.entity.md) | Set of prices for a group of customers or a period | 7 | Salesforce Pricebook2<br>Dynamics 365 Price list<br>Odoo product.pricelist<br>ERPNext Price List<br>Siebel Price List (S_PRI_LST) |
+| [PriceListItem](entities/price-list-item.entity.md) | Price of a product in a price list | 6 | Salesforce PricebookEntry<br>Dynamics 365 PriceListItem<br>Odoo product.pricelist.item<br>ERPNext Item Price<br>Siebel Price List Item (S_PRI_LST_ITEM) |
 
 ```mermaid
 erDiagram
@@ -164,8 +164,8 @@ erDiagram
 
 | Entity | Purpose | Own fields | Based on |
 | --- | --- | --- | --- |
-| [PurchaseOrder](entities/purchase-order.entity.md) | Order that the own company sends to a supplier | 16 | Odoo purchase.order<br>ERPNext Purchase Order<br>Siebel Order of type purchase order (S_ORDER) |
-| [PurchaseOrderLine](entities/purchase-order-line.entity.md) | Product in a purchase order | 10 | Odoo purchase.order.line<br>ERPNext Purchase Order Item<br>Siebel Order Item (S_ORDER_ITEM) |
+| [PurchaseOrder](entities/purchase-order.entity.md) | Order that the own company sends to a supplier | 17 | Odoo purchase.order<br>ERPNext Purchase Order<br>Siebel Order of type purchase order (S_ORDER) |
+| [PurchaseOrderLine](entities/purchase-order-line.entity.md) | Product in a purchase order | 11 | Odoo purchase.order.line<br>ERPNext Purchase Order Item<br>Siebel Order Item (S_ORDER_ITEM) |
 
 ```mermaid
 erDiagram
@@ -181,10 +181,10 @@ erDiagram
 
 | Entity | Purpose | Own fields | Based on |
 | --- | --- | --- | --- |
-| [Warehouse](entities/warehouse.entity.md) | Place where products are stored | 5 | Odoo stock.warehouse<br>ERPNext Warehouse<br>Siebel Inventory Location (S_INVLOC) |
-| [StockLevel](entities/stock-level.entity.md) | Quantity of a product in a warehouse | 6 | Odoo stock.quant<br>ERPNext Bin<br>Siebel Product Inventory (S_PROD_INV) |
-| [StockMovement](entities/stock-movement.entity.md) | Change of a stock level, such as a receipt or a delivery | 10 | Odoo stock.move<br>ERPNext Stock Entry and Delivery Note<br>Siebel Inventory Transaction (S_INV_TXN) |
-| [Shipment](entities/shipment.entity.md) | Products that leave a warehouse together for a customer | 10 | Salesforce Shipment<br>Odoo stock.picking<br>ERPNext Delivery Note and Shipment<br>Siebel Shipment (S_SHIPMENT) |
+| [Warehouse](entities/warehouse.entity.md) | Place where products are stored | 6 | Odoo stock.warehouse<br>ERPNext Warehouse<br>Siebel Inventory Location (S_INVLOC) |
+| [StockLevel](entities/stock-level.entity.md) | Quantity of a product in a warehouse | 7 | Odoo stock.quant<br>ERPNext Bin<br>Siebel Product Inventory (S_PROD_INV) |
+| [StockMovement](entities/stock-movement.entity.md) | Change of a stock level, such as a receipt or a delivery | 11 | Odoo stock.move<br>ERPNext Stock Entry and Delivery Note<br>Siebel Inventory Transaction (S_INV_TXN) |
+| [Shipment](entities/shipment.entity.md) | Products that leave a warehouse together for a customer | 11 | Salesforce Shipment<br>Odoo stock.picking<br>ERPNext Delivery Note and Shipment<br>Siebel Shipment (S_SHIPMENT) |
 
 ```mermaid
 erDiagram
@@ -207,9 +207,9 @@ erDiagram
 
 | Entity | Purpose | Own fields | Based on |
 | --- | --- | --- | --- |
-| [Invoice](entities/invoice.entity.md) | Bill to a customer or from a supplier, or a credit | 16 | Dynamics 365 Invoice<br>HubSpot Invoice<br>Odoo account.move<br>ERPNext Sales Invoice and Purchase Invoice<br>Siebel Invoice (S_INVOICE) |
-| [InvoiceLine](entities/invoice-line.entity.md) | Product in an invoice | 8 | Dynamics 365 InvoiceProduct<br>HubSpot Line item<br>Odoo account.move.line<br>ERPNext Sales Invoice Item<br>Siebel Invoice Item (S_INVOICE_ITEM) |
-| [Payment](entities/payment.entity.md) | Money that was received or paid | 9 | HubSpot Payment<br>Odoo account.payment<br>ERPNext Payment Entry<br>Siebel Payment (S_SRC_PAYMENT) |
+| [Invoice](entities/invoice.entity.md) | Bill to a customer or from a supplier, or a credit | 17 | Dynamics 365 Invoice<br>HubSpot Invoice<br>Odoo account.move<br>ERPNext Sales Invoice and Purchase Invoice<br>Siebel Invoice (S_INVOICE) |
+| [InvoiceLine](entities/invoice-line.entity.md) | Product in an invoice | 9 | Dynamics 365 InvoiceProduct<br>HubSpot Line item<br>Odoo account.move.line<br>ERPNext Sales Invoice Item<br>Siebel Invoice Item (S_INVOICE_ITEM) |
+| [Payment](entities/payment.entity.md) | Money that was received or paid | 10 | HubSpot Payment<br>Odoo account.payment<br>ERPNext Payment Entry<br>Siebel Payment (S_SRC_PAYMENT) |
 
 ```mermaid
 erDiagram
@@ -228,8 +228,8 @@ erDiagram
 
 | Entity | Purpose | Own fields | Based on |
 | --- | --- | --- | --- |
-| [Project](entities/project.entity.md) | Work with a goal, a period and a budget, often for a customer | 12 | HubSpot Project<br>Odoo project.project<br>ERPNext Project<br>Siebel Project (S_PROJ) |
-| [ProjectTask](entities/project-task.entity.md) | Part of the work in a project | 10 | HubSpot Task<br>Odoo project.task<br>ERPNext Task<br>Siebel Activity (S_EVT_ACT) |
+| [Project](entities/project.entity.md) | Work with a goal, a period and a budget, often for a customer | 13 | HubSpot Project<br>Odoo project.project<br>ERPNext Project<br>Siebel Project (S_PROJ) |
+| [ProjectTask](entities/project-task.entity.md) | Part of the work in a project | 11 | HubSpot Task<br>Odoo project.task<br>ERPNext Task<br>Siebel Activity (S_EVT_ACT) |
 
 ```mermaid
 erDiagram
@@ -245,7 +245,7 @@ erDiagram
 
 | Entity | Purpose | Own fields | Based on |
 | --- | --- | --- | --- |
-| [Employee](entities/employee.entity.md) | Person who works for the own company; owner of records. Not the same as a user who signs in | 6 | Salesforce User<br>Dynamics 365 User<br>HubSpot User<br>Odoo hr.employee<br>ERPNext Employee<br>Siebel Employee (S_EMP_PER and S_CONTACT) |
+| [Employee](entities/employee.entity.md) | Person who works for the own company; owner of records. Not the same as a user who signs in | 7 | Salesforce User<br>Dynamics 365 User<br>HubSpot User<br>Odoo hr.employee<br>ERPNext Employee<br>Siebel Employee (S_EMP_PER and S_CONTACT) |
 
 ```mermaid
 erDiagram

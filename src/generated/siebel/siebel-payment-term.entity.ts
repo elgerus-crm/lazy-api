@@ -7,12 +7,16 @@ import { BusinessModelItemEntityMetadata } from '@api/model/metadata/model/busin
 export const SIEBEL_PAYMENT_TERM = 'siebel_payment_term';
 
 export type SiebelPaymentTermAttributeName =
-  EntityAttributeName | 'numberOfDays' | 'description' | 'createdAt';
+  EntityAttributeName | 'ownerOrganizationId' | 'numberOfDays' | 'description' | 'createdAt';
 
 /**
  * When an amount must be paid
  */
 export interface ISiebelPaymentTerm extends BusinessModelItemEntityMetadata<SiebelPaymentTermAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Days until the payment
    */

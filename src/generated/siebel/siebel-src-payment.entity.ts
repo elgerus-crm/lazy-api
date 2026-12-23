@@ -8,6 +8,7 @@ export const SIEBEL_SRC_PAYMENT = 'siebel_src_payment';
 
 export type SiebelSrcPaymentAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'accountId'
   | 'invoiceId'
   | 'orderId'
@@ -22,6 +23,10 @@ export type SiebelSrcPaymentAttributeName =
  * Money that was received or paid, for invoices or directly for an order
  */
 export interface ISiebelSrcPayment extends BusinessModelItemEntityMetadata<SiebelSrcPaymentAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Who paid or was paid
    */

@@ -8,6 +8,7 @@ export const SIEBEL_ENTLMNT = 'siebel_entlmnt';
 
 export type SiebelEntlmntAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'agreementId'
   | 'accountId'
   | 'serviceType'
@@ -19,6 +20,10 @@ export type SiebelEntlmntAttributeName =
  * Right to support that an agreement gives
  */
 export interface ISiebelEntlmnt extends BusinessModelItemEntityMetadata<SiebelEntlmntAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Agreement that gives the right
    */

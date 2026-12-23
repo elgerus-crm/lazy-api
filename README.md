@@ -19,6 +19,7 @@ editing and when saving. Saved data goes to a JSON file. A database is planned, 
   - [Tables and rules](#tables-and-rules)
   - [Sign-in](#sign-in)
   - [System tables](#system-tables)
+  - [Access to views and records](#access-to-views-and-records)
   - [Storage](#storage)
   - [Entities](#entities)
   - [Page layout](#page-layout)
@@ -187,12 +188,29 @@ Administrators manage them on pages with a list and a form, at `/system/view/<vi
 
 - When the server starts, it creates the roles `user` and `administrator`, and a default organization, position
   and responsibility, unless they exist. Every new user belongs to them. You can rename them.
-- Only the role with the id `administrator` gives rights. Organizations, positions and responsibilities are
-  stored, but have no effect yet.
+- Only the role with the id `administrator` opens the system tables. Positions are stored, but have no effect yet.
 - A field marked with `x-references` must contain the id of a row in the named table.
 - Nobody can change their own role.
 - New users are added only with `npm run user:add`, because their id is the number of their GitHub account. New
   views need more than the page offers. These two pages therefore have no "New" button.
+
+### Access to views and records
+
+Administrators manage this on the system pages. A change works with the next request.
+
+- **Views:** the responsibility of a user decides which views the user can open. "Opens all views" on the
+  responsibility gives all of them; otherwise "View access" (`responsibility_view`) lists them. A list and the page of
+  its records are two views, so a user normally needs both.
+- **Records:** every business record belongs to an organization (`ownerOrganizationId`). Users reach the records of
+  their own organization and of all organizations below it (`parentOrganizationId`). A new record belongs to the
+  organization of the user who creates it.
+- Views and records that a user cannot reach answer with 404, as if they did not exist. A field that refers to such a
+  record shows "Not available".
+- Administrators follow the same rules for business records. The default responsibility opens all views, and the
+  default organization owns the example records.
+
+`loadUserAccess` reads the rights, and `GenericDataSourceService.withAccess` applies them to every request for business
+records. Without `withAccess`, such a request fails, so a new endpoint cannot forget them.
 
 ### Storage
 
@@ -352,7 +370,7 @@ of the selected record (`selections`); selectors calculate `isSelected` for each
 | ----------------------------------------- | ------ | --------------------------------------------------------------- |
 | `/api/v1/auth`                            | Exists | Sign in with GitHub, sign out, and the current user             |
 | `/api/v1/menu`                            | Exists | Views that the signed-in user may open                          |
-| `/api/v1/metadata`                        | Exists | Metadata tables                                                 |
+| `/api/v1/metadata`                        | Exists | Metadata tables; administrators only                            |
 | `/api/v1/view/{viewId}`                   | Exists | Empty record with defaults and choices; `POST` creates a record |
 | `/api/v1/view/{viewId}/records`           | Exists | List of records, with filter and paging                         |
 | `/api/v1/view/{viewId}/{entityId}`        | Exists | Read and change one record                                      |

@@ -8,6 +8,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - invoiceNumber
   - invoiceType
   - accountId
@@ -31,6 +32,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   invoiceNumber:
     type: string
     pattern: \S
@@ -153,6 +160,7 @@ Amount that a customer owes, or that the own company owes
 | `name` | `string` | Yes | matches `\S` | `"Valves and installation in Lisbon"` | Name that people see; the table in Siebel has no such column |
 | `entityType` | `string` | Yes | Any | `"siebel_invoice"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `invoiceNumber` | `string` | Yes | matches `\S` | `"I-1301"` | Number of the invoice |
 | `invoiceType` | `string` | Yes | `Receivable`, `Payable`; default `"Receivable"` | `"Receivable"` | Who must pay |
 | `accountId` | `string` | Yes | Any | `"1-ORG1"` | Customer or supplier |
@@ -180,4 +188,5 @@ None.
 
 ## Business Rules
 
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
 - **`createdAt`:** Read-only. Clients cannot set it.

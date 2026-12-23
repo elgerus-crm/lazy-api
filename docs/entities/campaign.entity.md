@@ -14,6 +14,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - campaignType
   - status
   - currency
@@ -35,6 +36,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   campaignType:
     type: string
     description: Kind of campaign
@@ -118,6 +125,7 @@ Marketing action that creates leads
 | `name` | `string` | Yes | matches `\S` | `"Smart warehouse 2026"` | Name that people see |
 | `entityType` | `string` | Yes | Any | `"campaign"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `campaignType` | `string` | Yes | `email`, `event`, `webinar`, `advertising`, `referral`; default `"email"` | `"webinar"` | Kind of campaign |
 | `status` | `string` | Yes | `planned`, `active`, `completed`, `cancelled`; default `"planned"` | `"completed"` | State of the campaign |
 | `startDate` | `string` (date) | No | Valid date | `"2026-02-02"` | First day |
@@ -143,4 +151,4 @@ None.
 
 ## Business Rules
 
-None defined in `openapi.yaml`.
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.

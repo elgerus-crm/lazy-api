@@ -8,6 +8,7 @@ export const SIEBEL_ORDER = 'siebel_order';
 
 export type SiebelOrderAttributeName =
   | EntityAttributeName
+  | 'ownerOrganizationId'
   | 'orderNumber'
   | 'revision'
   | 'orderTypeId'
@@ -29,6 +30,10 @@ export type SiebelOrderAttributeName =
  * Sales orders, service orders, purchase orders and returns; the type tells them apart
  */
 export interface ISiebelOrder extends BusinessModelItemEntityMetadata<SiebelOrderAttributeName> {
+  /**
+   * Id of the organization that owns the record; the server sets it
+   */
+  ownerOrganizationId: string;
   /**
    * Number of the order
    */

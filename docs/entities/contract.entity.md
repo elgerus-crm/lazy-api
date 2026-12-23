@@ -13,6 +13,7 @@ required:
   - name
   - entityType
   - attributes
+  - ownerOrganizationId
   - accountId
   - contractType
   - status
@@ -36,6 +37,12 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  ownerOrganizationId:
+    type: string
+    readOnly: true
+    description: Id of the organization that owns the record; the server sets it
+    default: default-organization
+    example: default-organization
   accountId:
     type: string
     description: Other party
@@ -135,6 +142,7 @@ Agreement with an account over a period, such as a subscription
 | `name` | `string` | Yes | matches `\S` | `"CT-2026-0001"` | Number of the document |
 | `entityType` | `string` | Yes | Any | `"contract"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `ownerOrganizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization that owns the record; the server sets it |
 | `accountId` | `string` | Yes | Any | `"acc_67890"` | Other party |
 | `contactId` | `string` | No | Any | `"con_67890"` | Person who signed |
 | `salesOrderId` | `string` | No | Any | `"sor_2"` | Order that started the contract |
@@ -163,4 +171,4 @@ None.
 
 ## Business Rules
 
-None defined in `openapi.yaml`.
+- **`ownerOrganizationId`:** Read-only. Clients cannot set it.
