@@ -22,7 +22,7 @@ import { SessionFacade } from './session.facade';
       align-items: center;
     }
 
-    /* The bar has the primary color, which a button uses for its text. */
+    /* Keep the button readable on the integrated header surface. */
     ion-button {
       --color: currentColor;
     }

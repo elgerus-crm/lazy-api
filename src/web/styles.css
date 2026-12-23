@@ -63,3 +63,20 @@ ion-button {
   font-weight: 600;
   letter-spacing: 0;
 }
+
+ion-header,
+ion-footer,
+ion-toolbar,
+ion-content,
+ion-card,
+ion-list,
+ion-item,
+ion-input,
+ion-textarea,
+ion-select {
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
