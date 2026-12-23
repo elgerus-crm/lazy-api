@@ -15,10 +15,11 @@ import { ensureSystemDefaults } from '@api/services/system-defaults.ts';
 import { MetadataService } from '@api/services/metadata.service.ts';
 import { ModelRegistry } from '@api/services/model-registry.ts';
 import { GenericDataSourceService } from '@api/services/data/generic-data-source.service.ts';
-import { createApp } from './app.ts';
+import { createApp, redirectRootToDocs } from './app.ts';
 import { readAuthConfig } from './auth/auth-config.ts';
 import { AuthService } from './auth/auth.service.ts';
 import { GithubClient } from './auth/github-client.ts';
+import { hostMarkdownDocs } from './server/host-markdown-docs.ts';
 import { hostWebApp, NOT_BUILT_MESSAGE } from './server/host-web-app.ts';
 
 type SwaggerDocument = Record<string, unknown>;
@@ -37,11 +38,14 @@ async function readSwaggerDocument(): Promise<SwaggerDocument> {
 }
 
 const WEB_ROOT = path.resolve(import.meta.dirname, '..', 'dist-web');
+const DOCS_ROOT = path.resolve(import.meta.dirname, '..', 'docs');
 
 /** Pages that exist only in development: the API documentation and the web application. */
 function addDevelopmentPages(document: SwaggerDocument): (app: Express) => void {
   return (app) => {
-    app.use('/docs', swaggerUi.serve, swaggerUi.setup(document));
+    redirectRootToDocs(app);
+    hostMarkdownDocs(app, DOCS_ROOT);
+    app.use('/docs/swagger', swaggerUi.serve, swaggerUi.setup(document));
     if (!hostWebApp(app, WEB_ROOT)) console.warn(NOT_BUILT_MESSAGE);
   };
 }

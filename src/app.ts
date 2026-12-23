@@ -55,3 +55,10 @@ export function createApp(auth: AuthService, addRoutes?: (app: Express) => void)
   app.use(handleError);
   return app;
 }
+
+/** Sends development visitors from the server root to the API documentation. */
+export function redirectRootToDocs(app: Express): void {
+  app.get('/', (_request, response) => {
+    response.redirect('/docs/swagger');
+  });
+}

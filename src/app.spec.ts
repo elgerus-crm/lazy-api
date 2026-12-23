@@ -12,7 +12,7 @@ import type { IUiViewEntity } from '@api/model/entity/ui-view-entity.entity.ts';
 import type { IUiView } from '@api/model/entity/ui-view.entity.ts';
 import type { EntityData } from '@api/model/metadata/general/entity.data.ts';
 
-import { createApp } from './app.ts';
+import { createApp, redirectRootToDocs } from './app.ts';
 import { createTestAuth, USER_ROW } from './auth/testing/test-auth.ts';
 import { GenericDataSourceService } from './services/data/generic-data-source.service.ts';
 
@@ -26,7 +26,9 @@ let folder: string;
 let server: Server;
 let cookie: string;
 
-async function start(): Promise<void> {
+type AddRoutes = Parameters<typeof createApp>[1];
+
+async function start(addRoutes?: AddRoutes): Promise<void> {
   container.clearInstances();
   container.register(DATA_FOLDERS, {
     useValue: { examples: path.join(folder, 'examples'), data: path.join(folder, 'data') },
@@ -36,7 +38,7 @@ async function start(): Promise<void> {
   const auth = createTestAuth(dataSource);
   cookie = `session=${auth.createSession(USER_ROW.id)}`;
   await new Promise<void>((resolve) => {
-    server = createApp(auth).listen(0, () => resolve());
+    server = createApp(auth, addRoutes).listen(0, () => resolve());
   });
 }
 
@@ -54,6 +56,14 @@ async function request(
     headers: { ...init?.headers, cookie },
   });
   return { status: response.status, body: await response.json() };
+}
+
+async function requestRaw(urlPath: string): Promise<Response> {
+  const { port } = server.address() as AddressInfo;
+  return fetch(`http://localhost:${port}${urlPath}`, {
+    headers: { cookie },
+    redirect: 'manual',
+  });
 }
 
 function put(body: unknown): RequestInit {
@@ -108,6 +118,18 @@ beforeEach(async () => {
 afterEach(async () => {
   await stop();
   await rm(folder, { recursive: true, force: true });
+});
+
+describe('GET /', () => {
+  it('redirects to the Swagger UI', async () => {
+    await stop();
+    await start(redirectRootToDocs);
+
+    const response = await requestRaw('/');
+
+    expect(response.status).toBe(302);
+    expect(response.headers.get('location')).toBe('/docs/swagger');
+  });
 });
 
 describe('GET /api/v1/view', () => {

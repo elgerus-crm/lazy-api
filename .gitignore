@@ -7,3 +7,5 @@ npm-debug.log*
 coverage/
 testResources
 .env
+# Copies of the Markdown files; npm run docs:repository writes them.
+/docs/repository/

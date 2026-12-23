@@ -151,11 +151,11 @@ positions, responsibilities, and all metadata tables. Only administrators can re
 
 Administrators manage them on pages with a list and a form, at `/system/view/<viewId>`:
 
-| View | Fields |
-| --- | --- |
-| `system-user-view` | Name, role, organization, position and responsibility |
-| `system-role-view`, `system-organization-view`, `system-position-view`, `system-responsibility-view` | Name and description |
-| `system-view-view` | Name and description of a view |
+| View                                                                                                 | Fields                                                |
+| ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| `system-user-view`                                                                                   | Name, role, organization, position and responsibility |
+| `system-role-view`, `system-organization-view`, `system-position-view`, `system-responsibility-view` | Name and description                                  |
+| `system-view-view`                                                                                   | Name and description of a view                        |
 
 - When the server starts, it creates the roles `user` and `administrator`, and a default organization, position
   and responsibility, unless they exist. Every new user belongs to them. You can rename them.
@@ -181,18 +181,18 @@ against `openapi.yaml`, which the server therefore needs when it runs.
 
 ### Entities
 
-| Class | Written | State | Purpose |
-| --- | --- | --- | --- |
-| `BaseEntity` | By hand | Exists | Interface with only `id` and `name` |
-| `EntityEntityMetadata` | By hand | Exists | Root class: adds `attributes` |
-| `BusinessModelItemEntityMetadata` | By hand | Exists | Adds `entityType`; base of business entities such as `Account` |
-| `UiEntity` | By hand | Exists | Adds UI events and UI logic; base of every `Ui...` entity |
-| `Account`, `UiView`, `UiViewItem`... | Generated | Exists | One per object schema in `openapi.yaml`, each with its own `entityType` |
-| `View`, `ViewItem`, `ViewItemControl`, `ViewTemplateSlot` | Generated | Exists | Rows of the view tables |
-| `User`, `Role`, `Organization`, `Position`, `Responsibility` | Generated | Exists | Rows of the system tables |
-| `EntityEvent` | Generated | Exists | Row of the event table: which rule runs when |
-| `BusinessModelObject` | Generated | Exists | Groups a main item with its linked items |
-| `EntityMetadata` | By hand | Exists | All metadata tables; response of `/api/v1/metadata`; described in `openapi.yaml` but not generated |
+| Class                                                        | Written   | State  | Purpose                                                                                            |
+| ------------------------------------------------------------ | --------- | ------ | -------------------------------------------------------------------------------------------------- |
+| `BaseEntity`                                                 | By hand   | Exists | Interface with only `id` and `name`                                                                |
+| `EntityEntityMetadata`                                       | By hand   | Exists | Root class: adds `attributes`                                                                      |
+| `BusinessModelItemEntityMetadata`                            | By hand   | Exists | Adds `entityType`; base of business entities such as `Account`                                     |
+| `UiEntity`                                                   | By hand   | Exists | Adds UI events and UI logic; base of every `Ui...` entity                                          |
+| `Account`, `UiView`, `UiViewItem`...                         | Generated | Exists | One per object schema in `openapi.yaml`, each with its own `entityType`                            |
+| `View`, `ViewItem`, `ViewItemControl`, `ViewTemplateSlot`    | Generated | Exists | Rows of the view tables                                                                            |
+| `User`, `Role`, `Organization`, `Position`, `Responsibility` | Generated | Exists | Rows of the system tables                                                                          |
+| `EntityEvent`                                                | Generated | Exists | Row of the event table: which rule runs when                                                       |
+| `BusinessModelObject`                                        | Generated | Exists | Groups a main item with its linked items                                                           |
+| `EntityMetadata`                                             | By hand   | Exists | All metadata tables; response of `/api/v1/metadata`; described in `openapi.yaml` but not generated |
 
 Generated entities are listed by schema name: `Account` becomes the class `BusinessModelAccountEntity`
 and the interface `IAccount`.
@@ -209,12 +209,12 @@ A view has a header, a central area and a footer. The central area has numbered 
 item is placed in the slot with its number. A row has 12 columns; on small screens, the slots are below each other. An
 item without a matching slot is shown at the end, with a warning in the console of the browser.
 
-| Address | Shows |
-| --- | --- |
-| `/view/contact-list-view` | A list. `?record=<id>` opens a record below it |
-| `/view/contact-main-view/<id>` | One record, with buttons for the previous and next one |
-| `/view/contact-main-view` | The first record |
-| `/system/view/system-role-view` | A list of a system table; administrators only |
+| Address                         | Shows                                                  |
+| ------------------------------- | ------------------------------------------------------ |
+| `/view/contact-list-view`       | A list. `?record=<id>` opens a record below it         |
+| `/view/contact-main-view/<id>`  | One record, with buttons for the previous and next one |
+| `/view/contact-main-view`       | The first record                                       |
+| `/system/view/system-role-view` | A list of a system table; administrators only          |
 
 `new` instead of an id creates a record. The "New" button appears only if the forms of the view have every field
 that a new record needs; the server reports this in `canCreate`. The page asks before unsaved changes are lost. The
@@ -245,40 +245,48 @@ plain data: during development, NgRx reports class instances and direct changes 
 
 ### API
 
-| Path | State | Purpose |
-| --- | --- | --- |
-| `/api/v1/auth` | Exists | Sign in with GitHub, sign out, and the current user |
-| `/api/v1/menu` | Exists | Views that the signed-in user may open |
-| `/api/v1/metadata` | Exists | Metadata tables |
-| `/api/v1/view/{viewId}` | Exists | Empty record with defaults and choices; `POST` creates a record |
-| `/api/v1/view/{viewId}/records` | Exists | List of records, with filter and paging |
-| `/api/v1/view/{viewId}/{entityId}` | Exists | Read and change one record |
-| `/api/v1/view/{viewId}/{entityId}/events` | Exists | Run the rules of a UI event without saving |
-| `/api/v1/model/{modelId}/view/...` | Exists | The same for another data model, such as `siebel` |
-| `/api/v1/system/view/...` | Exists | The same for system tables; administrators only |
+| Path                                      | State  | Purpose                                                         |
+| ----------------------------------------- | ------ | --------------------------------------------------------------- |
+| `/api/v1/auth`                            | Exists | Sign in with GitHub, sign out, and the current user             |
+| `/api/v1/menu`                            | Exists | Views that the signed-in user may open                          |
+| `/api/v1/metadata`                        | Exists | Metadata tables                                                 |
+| `/api/v1/view/{viewId}`                   | Exists | Empty record with defaults and choices; `POST` creates a record |
+| `/api/v1/view/{viewId}/records`           | Exists | List of records, with filter and paging                         |
+| `/api/v1/view/{viewId}/{entityId}`        | Exists | Read and change one record                                      |
+| `/api/v1/view/{viewId}/{entityId}/events` | Exists | Run the rules of a UI event without saving                      |
+| `/api/v1/model/{modelId}/view/...`        | Exists | The same for another data model, such as `siebel`               |
+| `/api/v1/system/view/...`                 | Exists | The same for system tables; administrators only                 |
 
 ## Scripts
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Build the application, start the server and open port 3000; the API documentation is at `/docs` |
-| `npm run dev:web` | Also show the application on port 4200, where it reloads after each change; needs `npm run dev` |
-| `npm run user:add -- <github-username> [administrator]` | Let someone sign in, or change their role |
-| `npm run prepare:web-app` | Add Account/Contact data, two default views and examples, then regenerate the model |
-| `npm start` | Run the compiled server; run `npm run build` first |
-| `npm run generate` | Validate `openapi.yaml`, generate the model and its documentation, and type-check it |
-| `npm run report:business-model` | Write the report on the business entities to `docs/business-model-report.md` |
-| `npm run report:siebel` | Write the report on the Siebel tables to `docs/siebel/data-model-report.md` |
-| `npm run lint:api` | Validate `openapi.yaml`; the rules are in `redocly.yaml` |
-| `npm run check` | Format check, lint, type check and tests |
-| `npm test` | Jest tests of the server and scripts (`test:watch`, `test:coverage`) |
-| `npm run test:web` | Jest tests of the web application |
-| `npm run lint` | Report lint problems without changing files |
-| `npm run lint:fix` / `npm run format` | Fix lint and formatting problems |
-| `npm run build` | Compile the server to `dist` |
-| `npm run build:web` | Build the web application in `dist-web` |
-| `npm run docs:html` | Build the API documentation in `docs/api.html` |
-| `npm run build:api` | Generate, document and build |
+| Command                                                 | Purpose                                                                                         |
+| ------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `npm run dev`                                           | Build the application, start the server and open port 3000; the API documentation is at `/docs` |
+| `npm run dev:stop`                                      | Stop this repository's local Angular and server development processes                           |
+| `npm run dev:web`                                       | Also show the application on port 4200, where it reloads after each change; needs `npm run dev` |
+| `npm run user:add -- <github-username> [administrator]` | Let someone sign in, or change their role                                                       |
+| `npm run prepare:web-app`                               | Add Account/Contact data, two default views and examples, then regenerate the model             |
+| `npm start`                                             | Run the compiled server; run `npm run build` first                                              |
+| `npm run generate`                                      | Validate `openapi.yaml`, generate the model and its documentation, and type-check it            |
+| `npm run report:business-model`                         | Write the report on the business entities to `docs/business-model-report.md`                    |
+| `npm run report:siebel`                                 | Write the report on the Siebel tables to `docs/siebel/data-model-report.md`                     |
+| `npm run lint:api`                                      | Validate `openapi.yaml`; the rules are in `redocly.yaml`                                        |
+| `npm run check`                                         | Format check, lint, type check and tests                                                        |
+| `npm test`                                              | Jest tests of the server and scripts (`test:watch`, `test:coverage`)                            |
+| `npm run test:web`                                      | Jest tests of the web application                                                               |
+| `npm run lint`                                          | Report lint problems without changing files                                                     |
+| `npm run lint:fix` / `npm run format`                   | Fix lint and formatting problems                                                                |
+| `npm run build`                                         | Compile the server to `dist`                                                                    |
+| `npm run build:web`                                     | Build the web application in `dist-web`                                                         |
+| `npm run docs:html`                                     | Build the API documentation in `docs/api.html`                                                  |
+| `npm run docs:repository`                               | Copy the Markdown files of the repository to `docs/repository/`                                 |
+| `npm run build:api`                                     | Generate, document and build                                                                    |
+
+In development, `/docs` opens this README. It is a copy: `npm run docs:repository` copies the Markdown files of the
+repository to `docs/repository/`, and `npm run dev` does that at its start. Git ignores the copies, so change only the
+originals.
+`/docs/swagger` opens Swagger UI. The other files in `docs` have the same path in the browser, for example
+`/docs/entities/contact.entity.md` and `/docs/business-model-report.md`.
 
 ## Import aliases
 
@@ -289,14 +297,14 @@ file extension:
 import { UiLabelsService } from '@api/service/ui.label.service.ts';
 ```
 
-| Alias | Folder |
-| --- | --- |
-| `@api/model/metadata/` | `src/model/metadata/` |
-| `@api/service/`, `@api/services/` | `src/services/` |
-| `@api/model/entity/` | `src/generated/` |
-| `@api/routes/` | `src/routes/` |
-| `@api/rules/` | `src/rules/` |
-| `@api/auth/` | `src/auth/` |
+| Alias                             | Folder                |
+| --------------------------------- | --------------------- |
+| `@api/model/metadata/`            | `src/model/metadata/` |
+| `@api/service/`, `@api/services/` | `src/services/`       |
+| `@api/model/entity/`              | `src/generated/`      |
+| `@api/routes/`                    | `src/routes/`         |
+| `@api/rules/`                     | `src/rules/`          |
+| `@api/auth/`                      | `src/auth/`           |
 
 The web application can use only the first and third of these, to import types. They are defined again in
 `src/web/tsconfig.json` and `jest.web.config.js`. It must not import server code.
