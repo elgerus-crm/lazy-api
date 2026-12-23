@@ -217,6 +217,39 @@ export function describeDataSource(
       expect(await adapter.delete(TYPE, '2')).toMatchObject({ error: { code: 'not_found' } });
     });
 
+    it('finds the rows before and after another one, in the order of `find`', async () => {
+      const labels = { 1: 'b', 2: undefined, 3: 'a', 4: 'B', 5: 'c', 6: undefined, 7: 'c' };
+      for (const [id, label] of Object.entries(labels)) {
+        const fields = { isActive: id !== '7', ...(label === undefined ? {} : { label }) };
+        await adapter.create(TYPE, createRow(id, fields));
+      }
+      const filter: Filter = {
+        type: 'condition',
+        path: ['isActive'],
+        kind: 'boolean',
+        operator: '==',
+        values: [true],
+      };
+      const queries = [
+        {},
+        { filter },
+        { filter, sort: { field: 'label', isDescending: false } },
+        { filter, sort: { field: 'label', isDescending: true } },
+      ];
+      for (const query of queries) {
+        const rows = await adapter.find(TYPE, query);
+        const ids = rows.isOk ? rows.data.map(({ id }) => id) : [];
+        for (const [index, id] of ids.entries()) {
+          const found = await adapter.findNeighbours(TYPE, id, query);
+          const { previousId, nextId } = found.isOk ? found.data : {};
+          expect([id, previousId, nextId]).toEqual([id, ids[index - 1], ids[index + 1]]);
+        }
+      }
+      const none = { isOk: true, data: {} };
+      expect(await adapter.findNeighbours(TYPE, '7', { filter })).toEqual(none);
+      expect(await adapter.findNeighbours(TYPE, 'x', {})).toEqual(none);
+    });
+
     it('counts all matches', async () => {
       for (const id of ['1', '2', '3']) await adapter.create(TYPE, createRow(id));
       const filter = {

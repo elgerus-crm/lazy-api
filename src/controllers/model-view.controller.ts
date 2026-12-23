@@ -69,6 +69,43 @@ export class ModelViewController extends ViewController {
     );
   }
 
+  // This must stay before `{viewId}/{entityId}/neighbours`, for a field with that name.
+  @Get('{viewId}/choices/{field}')
+  public listModelViewChoices(
+    @Request() request: ExpressRequest,
+    @Path() modelId: string,
+    @Path() viewId: string,
+    @Path() field: string,
+    @QueryParam() query?: string,
+    @QueryParam() limit?: number,
+  ): Promise<object> {
+    return this.searchChoices(
+      request,
+      viewId,
+      field,
+      { text: query, limit },
+      this.findViews(modelId),
+    );
+  }
+
+  @Get('{viewId}/{entityId}/neighbours')
+  public getModelViewNeighbours(
+    @Request() request: ExpressRequest,
+    @Path() modelId: string,
+    @Path() viewId: string,
+    @Path() entityId: string,
+    @QueryParam() query?: string,
+    @QueryParam() sort?: string,
+  ): Promise<object> {
+    return this.findNeighbours(
+      request,
+      viewId,
+      entityId,
+      { filter: query, sort },
+      this.findViews(modelId),
+    );
+  }
+
   @Get('{viewId}/{entityId}')
   public getModelViewByEntity(
     @Request() request: ExpressRequest,

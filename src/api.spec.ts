@@ -115,7 +115,7 @@ describe('GET records', () => {
   it.each([
     ['a field that the view does not show', 'query=status==active', 'Unknown filter field status'],
     ['a wrong filter', 'query=name', 'Invalid filter'],
-    ['too many records', 'limit=201', 'limit must be 200 or less'],
+    ['too many records', 'limit=201', 'limit must be from 1 to 200'],
     ['no records', 'limit=0', 'limit must be 1 or more'],
     ['a fraction', 'offset=0.5', 'offset must be 0 or more'],
     ['text as number', 'limit=many', ''],
@@ -453,18 +453,18 @@ describe('contacts', () => {
   it('offers every account in a form, and only the chosen one in a list', async () => {
     const accounts = [
       ['acc_67890', 'Acme Corporation'],
+      ['acc_67893', 'Acme Logistics'],
       ['acc_67891', expect.any(String)],
       ['acc_67892', 'Nordic Components'],
-      ['acc_67893', 'Acme Logistics'],
     ];
     expect(getChoices(await asUser('GET', `${LIST}/con_67890`), 'accountId')).toEqual([accounts]);
     expect(getChoices(await asUser('GET', LIST), 'accountId')).toEqual([accounts]);
     expect(getChoices(await asUser('GET', `${LIST}/records`), 'accountId')).toEqual([
       [accounts[0]],
       [accounts[0]],
-      [accounts[1]],
       [accounts[2]],
       [accounts[3]],
+      [accounts[1]],
     ]);
   });
 

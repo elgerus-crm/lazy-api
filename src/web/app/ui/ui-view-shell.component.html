@@ -107,6 +107,7 @@
                     [takesFocus]="hasChosen()"
                     (valueChange)="valueChange.emit($event)"
                     (used)="used.emit($event)"
+                    (choicesSearched)="choicesSearched.emit($event)"
                   />
                 } @else if (page().viewType === 'list' && page().status === 'ready') {
                   <p class="empty">

@@ -16,7 +16,8 @@ import { selectViewState } from './view.selectors';
 import type { View, ViewEntity } from './view-api.service';
 
 const URL = '/api/v1/view/account-view/acc_67890';
-const RECORDS_URL = '/api/v1/view/account-view/records?offset=0&limit=200';
+const OTHER_URL = '/api/v1/view/account-view/acc_67891';
+const NEIGHBOURS_URL = `${URL}/neighbours`;
 const EVENTS_URL = `${URL}/events`;
 /** Position of the only field in the example that has a rule. */
 const CREDIT_LIMIT = 2;
@@ -63,17 +64,17 @@ function getMessages(): (string | undefined)[] {
   return getInputs().map((input) => input.errorText);
 }
 
-/** Answers the requests for the record and for the list with its neighbours. */
+/** Answers the requests for the record and for its neighbours. */
 async function open(view = createView()): Promise<void> {
   http.expectOne(URL).flush(view);
   await fixture.whenStable();
-  http.expectOne(RECORDS_URL).flush(createView());
+  http.expectOne(NEIGHBOURS_URL).flush({});
   await fixture.whenStable();
 }
 
-/** After saving, the list is loaded again. */
-function answerList(): void {
-  http.expectOne(RECORDS_URL).flush(createView());
+/** After saving, the record can have another place in its list. */
+function answerNeighbours(url = NEIGHBOURS_URL): void {
+  http.expectOne(url).flush({});
 }
 
 function submit(): void {
@@ -149,7 +150,7 @@ describe('ViewPage', () => {
     expect(sent?.map(({ id, value }) => [id, value])).toEqual([['email', 'new@example.com']]);
 
     request.flush(createView());
-    answerList();
+    answerNeighbours();
     await fixture.whenStable();
     expect(getText('status')).toBe('Saved');
   });
@@ -193,7 +194,7 @@ describe('ViewPage', () => {
     submit();
     submit();
     http.expectOne({ method: 'PUT', url: URL }).flush(createView());
-    answerList();
+    answerNeighbours();
   });
 
   it('shows an error when the view cannot be loaded, and can open another one', async () => {
@@ -205,9 +206,9 @@ describe('ViewPage', () => {
 
     fixture.componentRef.setInput('entityId', 'acc_67891');
     await fixture.whenStable();
-    http.expectOne('/api/v1/view/account-view/acc_67891').flush(createView());
+    http.expectOne(OTHER_URL).flush(createView());
     await fixture.whenStable();
-    answerList();
+    answerNeighbours(`${OTHER_URL}/neighbours`);
     await fixture.whenStable();
     expect(getInputs()).toHaveLength(3);
   });
@@ -319,9 +320,9 @@ describe('ViewPage', () => {
     fixture.componentRef.setInput('entityId', 'acc_67891');
     await fixture.whenStable();
     expect(http.expectOne(URL).cancelled).toBe(true);
-    http.expectOne('/api/v1/view/account-view/acc_67891').flush(createView());
+    http.expectOne(OTHER_URL).flush(createView());
     await fixture.whenStable();
-    answerList();
+    answerNeighbours(`${OTHER_URL}/neighbours`);
     await fixture.whenStable();
 
     submit();
@@ -329,9 +330,121 @@ describe('ViewPage', () => {
     fixture.destroy();
     expect(save.cancelled).toBe(false);
     save.flush(createView());
-    answerList();
 
     const store = TestBed.inject(Store);
     expect(store.selectSignal(selectViewState)()).toEqual(initialViewState);
+  });
+});
+
+describe('a field with many choices', () => {
+  const CHOICES_URL = '/api/v1/view/account-view/choices/parentAccountId';
+  const getPanel = (): HTMLInputElement | null => getElement().querySelector('[role=combobox]');
+  const getField = (): HTMLIonInputElement | undefined =>
+    getInputs().find((input) => input.name === 'parentAccountId');
+  const getOptions = (): string[] =>
+    [...getElement().querySelectorAll('app-search-select-control [role=option]')].map((option) =>
+      option.textContent.trim(),
+    );
+
+  beforeEach(() => {
+    // The test browser has no layout.
+    Element.prototype.scrollIntoView = () => undefined;
+  });
+
+  /** The field in the example, as if there were more accounts. */
+  async function openPanel(): Promise<void> {
+    await open(
+      createView((view) => {
+        const items = Object.values(view.viewItems).filter(({ itemType }) => itemType === 'form');
+        const [control] = Object.values(items[0]?.controls ?? {});
+        Object.assign(control ?? {}, {
+          attributeName: 'parentAccountId',
+          controlType: 'select',
+          label: 'Parent',
+          requiredLevel: undefined,
+        });
+        const attributes = view.entityObject.account?.uiEntityItems[0]?.uiAttributes ?? [];
+        const field = {
+          ...attributes[0],
+          id: 'parentAccountId',
+          value: 'a',
+          hasMoreChoices: true,
+          choices: [
+            { id: 'a', label: 'First' },
+            { id: 'b', label: 'Second' },
+          ],
+        };
+        const others = attributes.filter(({ id }) => id !== 'parentAccountId');
+        others.push(field as unknown as (typeof attributes)[number]);
+        Object.assign(view.entityObject.account?.uiEntityItems[0] ?? {}, { uiAttributes: others });
+      }),
+    );
+    getField()?.click();
+    await fixture.whenStable();
+  }
+
+  async function search(text: string): Promise<void> {
+    const panel = getPanel();
+    if (panel === null) throw new Error('There is no search field');
+    panel.value = text;
+    panel.dispatchEvent(new Event('input'));
+    await new Promise((resolve) => setTimeout(resolve, 350));
+    await fixture.whenStable();
+  }
+
+  async function press(key: string): Promise<void> {
+    getPanel()?.dispatchEvent(new KeyboardEvent('keydown', { key, cancelable: true }));
+    await fixture.whenStable();
+  }
+
+  it('offers the first choices, finds others, and shows the chosen one', async () => {
+    await openPanel();
+    expect(getField()?.value).toBe('First');
+    expect(getOptions()).toEqual(['None', 'First', 'Second']);
+
+    await search('thi');
+    const found = { choices: [{ id: 'c', label: 'Third' }], hasMore: false };
+    http.expectOne(`${CHOICES_URL}?query=thi`).flush(found);
+    await fixture.whenStable();
+    expect(getOptions()).toEqual(['Third']);
+    await press('Enter');
+    expect(getPanel()).toBeNull();
+    expect(getField()?.value).toBe('Third');
+
+    submit();
+    const request = http.expectOne(URL);
+    expect((request.request.body as ViewEntity).uiEntityItems[0]?.uiAttributes).toMatchObject([
+      { id: 'parentAccountId', value: 'c' },
+    ]);
+    request.flush(createView());
+    answerNeighbours();
+  });
+
+  it('can be used with the keyboard', async () => {
+    await openPanel();
+    await press('ArrowDown');
+    await press('Enter');
+    expect(getField()?.value).toBe('Second');
+    getField()?.click();
+    await fixture.whenStable();
+    await press('Escape');
+    expect(getPanel()).toBeNull();
+    expect(getField()?.value).toBe('Second');
+  });
+
+  it('says when nothing is found, and when the search fails', async () => {
+    await openPanel();
+    const getMessage = (): string | undefined =>
+      getElement().querySelector('app-search-select-control [role=status]')?.textContent.trim();
+    await search('x');
+    http.expectOne(`${CHOICES_URL}?query=x`).flush({ choices: [], hasMore: false });
+    await fixture.whenStable();
+    expect(getMessage()).toBe('Nothing found.');
+    await search('xy');
+    http
+      .expectOne(`${CHOICES_URL}?query=xy`)
+      .flush({}, { status: 500, statusText: 'Internal Server Error' });
+    await fixture.whenStable();
+    expect(getMessage()).toBe('The search failed. Try again.');
   });
 });

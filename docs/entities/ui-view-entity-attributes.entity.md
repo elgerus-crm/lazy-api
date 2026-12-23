@@ -34,6 +34,10 @@ properties:
     description: Options of a select field. A list row contains only the chosen one
     items:
       $ref: '#/components/schemas/UiViewEntityAttributeChoices'
+  hasMoreChoices:
+    type: boolean
+    description: Whether `choices` leaves some out, so that the user has to search for them
+    example: false
   businessLogic:
     type: array
     items:
@@ -64,6 +68,7 @@ UI view entity data
 | `value` | `string` | Yes | Any | `"anything can come here"` | - |
 | `type` | `UiViewEntityAttributesTypes` | Yes | `string`, `single-select`, `multi-select`, `number`, `boolean`, `lookup` | - | - |
 | `choices` | array of [UiViewEntityAttributeChoices](ui-view-entity-attribute-choices.entity.md) | No | Any | - | Options of a select field. A list row contains only the chosen one |
+| `hasMoreChoices` | `boolean` | No | `true`, `false` | `false` | Whether `choices` leaves some out, so that the user has to search for them |
 | `businessLogic` | array of [UiViewEntityBusinessLogic](ui-view-entity-business-logic.entity.md) | Yes | Any | - | - |
 
 ### Model entity fields

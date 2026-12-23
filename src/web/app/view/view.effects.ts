@@ -2,9 +2,23 @@ import { inject, Injectable } from '@angular/core';
 
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
-import { catchError, EMPTY, from, map, mergeMap, of, switchMap, withLatestFrom } from 'rxjs';
+import {
+  catchError,
+  debounceTime,
+  EMPTY,
+  filter,
+  from,
+  map,
+  mergeMap,
+  of,
+  switchMap,
+  withLatestFrom,
+} from 'rxjs';
 import type { Observable } from 'rxjs';
 
+import { SEARCH_DELAY } from './list.actions';
+import { toSelectionKey } from './list.reducer';
+import { selectListState } from './list.selectors';
 import { ViewApiService } from './view-api.service';
 import { toFailure } from './view-failure';
 import { NEW_RECORD, ViewActions } from './view.actions';
@@ -82,6 +96,41 @@ export class ViewEffects {
               catchError((error: unknown) =>
                 of(ViewActions.saveFailed({ address, failure: toFailure(error) })),
               ),
+            ),
+      ),
+    ),
+  );
+
+  /** Saving can move the record to another place in its list. */
+  readonly findNeighbours = createEffect(() =>
+    this.actions.pipe(
+      ofType(ViewActions.loaded, ViewActions.saved),
+      withLatestFrom(this.store.select(selectViewState), this.store.select(selectListState)),
+      // An answer can also belong to a page that the user has left.
+      filter(([{ view }, state]) => state.view === view),
+      switchMap(([{ view }, { address, list }, { criteria }]) => {
+        if (address === null || address.entityId === NEW_RECORD) return EMPTY;
+        if (list === null || view.viewType !== 'main') return EMPTY;
+        return this.api.findNeighbours(list, address.entityId, criteria[toSelectionKey(list)]).pipe(
+          map((neighbours) => ViewActions.neighboursFound({ address, neighbours })),
+          // Without an answer, the buttons stay disabled.
+          catchError(() => EMPTY),
+        );
+      }),
+    ),
+  );
+
+  readonly searchChoices = createEffect(() =>
+    this.actions.pipe(
+      ofType(ViewActions.choicesSearched),
+      debounceTime(SEARCH_DELAY),
+      withLatestFrom(this.store.select(selectAddress)),
+      switchMap(([{ attribute, query }, address]) =>
+        address === null
+          ? EMPTY
+          : this.api.searchChoices(address, attribute, query).pipe(
+              map((found) => ViewActions.choicesFound({ address, attribute, query, found })),
+              catchError(() => of(ViewActions.choicesFailed({ address, attribute, query }))),
             ),
       ),
     ),

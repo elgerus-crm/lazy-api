@@ -760,6 +760,15 @@
                     "isVisible": true
                   },
                   {
+                    "id": "acc_67893",
+                    "name": "Acme Logistics",
+                    "entityType": "ui_view_entity_attribute_choices",
+                    "attributes": {},
+                    "label": "Acme Logistics",
+                    "isInactive": false,
+                    "isVisible": true
+                  },
+                  {
                     "id": "acc_67891",
                     "name": "Example Studio",
                     "entityType": "ui_view_entity_attribute_choices",
@@ -776,15 +785,6 @@
                     "label": "Nordic Components",
                     "isInactive": false,
                     "isVisible": true
-                  },
-                  {
-                    "id": "acc_67893",
-                    "name": "Acme Logistics",
-                    "entityType": "ui_view_entity_attribute_choices",
-                    "attributes": {},
-                    "label": "Acme Logistics",
-                    "isInactive": false,
-                    "isVisible": true
                   }
                 ]
               },
@@ -798,15 +798,6 @@
                 "businessLogic": [],
                 "choices": [
                   {
-                    "id": "emp_1",
-                    "name": "Morgan Vidal",
-                    "entityType": "ui_view_entity_attribute_choices",
-                    "attributes": {},
-                    "label": "Morgan Vidal",
-                    "isInactive": false,
-                    "isVisible": true
-                  },
-                  {
                     "id": "emp_2",
                     "name": "Ariel Costa",
                     "entityType": "ui_view_entity_attribute_choices",
@@ -816,20 +807,29 @@
                     "isVisible": true
                   },
                   {
-                    "id": "emp_3",
-                    "name": "Noa Lindgren",
-                    "entityType": "ui_view_entity_attribute_choices",
-                    "attributes": {},
-                    "label": "Noa Lindgren",
-                    "isInactive": false,
-                    "isVisible": true
-                  },
-                  {
                     "id": "emp_4",
                     "name": "Kai Romero",
                     "entityType": "ui_view_entity_attribute_choices",
                     "attributes": {},
                     "label": "Kai Romero",
+                    "isInactive": false,
+                    "isVisible": true
+                  },
+                  {
+                    "id": "emp_1",
+                    "name": "Morgan Vidal",
+                    "entityType": "ui_view_entity_attribute_choices",
+                    "attributes": {},
+                    "label": "Morgan Vidal",
+                    "isInactive": false,
+                    "isVisible": true
+                  },
+                  {
+                    "id": "emp_3",
+                    "name": "Noa Lindgren",
+                    "entityType": "ui_view_entity_attribute_choices",
+                    "attributes": {},
+                    "label": "Noa Lindgren",
                     "isInactive": false,
                     "isVisible": true
                   }

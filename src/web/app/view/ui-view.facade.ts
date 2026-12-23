@@ -3,6 +3,7 @@ import { computed, inject, Injectable } from '@angular/core';
 import { Store } from '@ngrx/store';
 
 import type {
+  IChoiceQuery,
   IControlUse,
   IListCriteria,
   IPageState,
@@ -12,7 +13,7 @@ import type {
 import { ListActions } from './list.actions';
 import { toQuery, toSort } from './list-query';
 import { toSelectionKey } from './list.reducer';
-import { selectListState, selectRows, selectTotal } from './list.selectors';
+import { selectListState, selectRows } from './list.selectors';
 import { selectLayout, selectPage, toLinkedKey } from './page.selectors';
 import { isSameView } from './view-key';
 import { NEW_RECORD, ViewActions } from './view.actions';
@@ -28,8 +29,6 @@ import type { IViewKey } from './view-key';
 import type { IViewAddress } from './view.actions';
 
 const PAGE_LIMIT = 50;
-/** The most records that the server sends at once. */
-const MAXIMUM_LIMIT = 200;
 
 /** The open view for pages, which do not use the store themselves. */
 @Injectable({ providedIn: 'root' })
@@ -42,7 +41,6 @@ export class UiViewFacade {
   private readonly layout = this.store.selectSignal(selectLayout);
   private readonly list = this.store.selectSignal(selectListState);
   private readonly rows = this.store.selectSignal(selectRows);
-  private readonly total = this.store.selectSignal(selectTotal);
   /** WHY: Ionic creates the next page before it removes the last one. */
   private currentPage: object | undefined;
 
@@ -86,31 +84,24 @@ export class UiViewFacade {
 
   /**
    * Shows the record on the given page, and loads it unless it is open already. Without an address, no
-   * record is open.
+   * record is open. `list` leads to the previous and the next record.
    */
-  open(page: object, address?: IViewAddress): void {
+  open(page: object, address?: IViewAddress, list?: IViewKey): void {
     this.currentPage = page;
     if (address === undefined) return this.closeRecord();
     if (!isSameAddress(this.address(), address)) {
-      this.store.dispatch(ViewActions.opened({ address }));
+      this.store.dispatch(ViewActions.opened({ address, list }));
     }
   }
 
-  /** Loads the first page of the list, unless the list is open already. */
+  /** Loads the first page of the list, or the same one again if its records may have changed. */
   openList(view: IViewKey): void {
-    const { request, status } = this.list();
-    if (!isSameView(request, view) || status === 'error') this.loadList(view, 0, PAGE_LIMIT);
-  }
-
-  /** Loads enough records to find the previous and the next one. */
-  openNeighbours(view: IViewKey): void {
-    const { request, status } = this.list();
-    const isEnough =
-      request !== null &&
-      isSameView(request, view) &&
-      (request.limit === MAXIMUM_LIMIT ||
-        (status === 'ready' && this.rows().length === this.total()));
-    if (!isEnough) this.loadList(view, 0, MAXIMUM_LIMIT);
+    const { request, status, isOutdated } = this.list();
+    if (request === null || !isSameView(request, view) || status === 'error') {
+      this.loadList(view, 0, PAGE_LIMIT);
+    } else if (isOutdated) {
+      this.loadList(view, request.offset, PAGE_LIMIT);
+    }
   }
 
   turnPage(view: IViewKey, offset: number): void {
@@ -138,6 +129,11 @@ export class UiViewFacade {
 
   change({ control, value }: IValueChange): void {
     this.store.dispatch(ViewActions.valueChanged({ attribute: control.attributeName, value }));
+  }
+
+  searchChoices({ control, query }: IChoiceQuery): void {
+    const { attributeName } = control;
+    this.store.dispatch(ViewActions.choicesSearched({ attribute: attributeName, query }));
   }
 
   /** Reports what the user did with a control. Its rules run if there are any for this event. */

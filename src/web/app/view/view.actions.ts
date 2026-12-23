@@ -3,7 +3,7 @@ import { createActionGroup, emptyProps, props } from '@ngrx/store';
 import type { UiEventType } from '@api/model/entity/ui-event-type.type.ts';
 import type { IProblem } from '@api/model/metadata/general/problem.ts';
 
-import type { View } from './view-api.service';
+import type { IFoundChoices, INeighbours, View } from './view-api.service';
 import type { IFailure } from './view-failure';
 import type { IViewKey } from './view-key';
 import type { ViewValues } from './view-values';
@@ -27,7 +27,8 @@ export interface IControlAction {
 export const ViewActions = createActionGroup({
   source: 'View',
   events: {
-    Opened: props<{ address: IViewAddress }>(),
+    /** `list` names the list with the records before and after this one, if the page leads to them. */
+    Opened: props<{ address: IViewAddress; list?: IViewKey }>(),
     Loaded: props<{ address: IViewAddress; view: View }>(),
     'Load Failed': props<{ address: IViewAddress; failure: IFailure }>(),
     'Value Changed': props<{ attribute: string; value: string }>(),
@@ -41,6 +42,16 @@ export const ViewActions = createActionGroup({
     'Save Requested': emptyProps(),
     Saved: props<{ address: IViewAddress; view: View }>(),
     'Save Failed': props<{ address: IViewAddress; failure: IFailure }>(),
+    'Neighbours Found': props<{ address: IViewAddress; neighbours: INeighbours }>(),
+    /** The server is asked once the user stops typing. */
+    'Choices Searched': props<{ attribute: string; query: string }>(),
+    'Choices Found': props<{
+      address: IViewAddress;
+      attribute: string;
+      query: string;
+      found: IFoundChoices;
+    }>(),
+    'Choices Failed': props<{ address: IViewAddress; attribute: string; query: string }>(),
     'Delete Requested': emptyProps(),
     Deleted: props<{ address: IViewAddress }>(),
     'Delete Failed': props<{ address: IViewAddress; failure: IFailure }>(),

@@ -10,6 +10,14 @@ export interface IChoice {
   label: string;
 }
 
+/** What the user searches among the choices of a field, and what the server found. */
+export interface IChoiceSearch {
+  query: string;
+  choices: readonly IChoice[];
+  hasMore: boolean;
+  status: 'loading' | 'ready' | 'error';
+}
+
 /** Everything that is needed to draw one control. */
 export interface IControlState {
   id: string;
@@ -22,6 +30,9 @@ export interface IControlState {
   isRequired: boolean;
   isDisabled: boolean;
   choices: readonly IChoice[];
+  /** Whether the server has other choices, which the user can search. */
+  hasMoreChoices?: boolean;
+  search?: IChoiceSearch;
   /** What is wrong with the value, if anything. */
   message: string;
 }
@@ -29,6 +40,11 @@ export interface IControlState {
 export interface IValueChange {
   control: IControlState;
   value: string;
+}
+
+export interface IChoiceQuery {
+  control: IControlState;
+  query: string;
 }
 
 export interface IControlUse {

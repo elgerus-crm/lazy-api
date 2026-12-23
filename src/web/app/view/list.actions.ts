@@ -5,6 +5,9 @@ import type { View } from './view-api.service';
 import type { IFailure } from './view-failure';
 import type { IViewKey } from './view-key';
 
+/** Milliseconds without another change, so that not every key sends a request. */
+export const SEARCH_DELAY = 300;
+
 /** Which records of a view are shown. */
 export interface IListRequest extends IViewKey {
   offset: number;

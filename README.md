@@ -332,7 +332,10 @@ item without a matching slot is shown at the end, with a warning in the console 
 
 `new` instead of an id creates a record. The "New" button appears only if the forms of the view have every field
 that a new record needs; the server reports this in `canCreate`. The page asks before unsaved changes are lost. The
-buttons for the previous and next record reach only the first 200 records.
+buttons for the previous and next record follow the search and the order of the list from which the user came.
+
+A select field shows the first 50 choices, sorted by name. If there are more (`hasMoreChoices`), the user searches them
+by typing, and the server answers.
 
 The server searches, filters and sorts a list, so this covers all records and not only the shown page. The search field
 looks in every column with text, and in number columns if the text is a number. "Filters" opens a field for each column;
@@ -386,7 +389,9 @@ of the selected record (`selections`); selectors calculate `isSelected` for each
 | `/api/v1/view/{viewId}`                   | Exists | Empty record with defaults and choices; `POST` creates a record |
 | `/api/v1/view/{viewId}/records`           | Exists | List of records, with filter, order and paging                  |
 | `/api/v1/view/{viewId}/{entityId}`        | Exists | Read, change and delete one record                              |
+| `/api/v1/view/{viewId}/choices/{field}`   | Exists | Search the choices of a select field                            |
 | `/api/v1/view/{viewId}/{entityId}/events` | Exists | Run the rules of a UI event without saving                      |
+| `.../{viewId}/{entityId}/neighbours`      | Exists | Ids of the previous and next record in a list                   |
 | `/api/v1/model/{modelId}/view/...`        | Exists | The same for another data model, such as `siebel`               |
 | `/api/v1/system/view/...`                 | Exists | The same for system tables; administrators only                 |
 

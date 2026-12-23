@@ -209,6 +209,25 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UiView'
+  /api/v1/view/{viewId}/choices/{field}:
+    get:
+      summary: Search the choices of a field
+      description: For fields with more choices than the view contains, which `hasMoreChoices` says.
+      operationId: listViewChoices
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/FieldParam'
+        - $ref: '#/components/parameters/SearchParam'
+        - $ref: '#/components/parameters/LimitParam'
+      responses:
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '200':
+          $ref: '#/components/responses/Choices'
   /api/v1/view/{viewId}/{entityId}:
     get:
       summary: Get view for a specific entity
@@ -285,6 +304,25 @@ paths:
           $ref: '#/components/responses/Conflict'
         '204':
           description: The entity is deleted
+  /api/v1/view/{viewId}/{entityId}/neighbours:
+    get:
+      summary: Find the records before and after an entity
+      description: Uses the filter and the order of the list in this view, which `/records` describes.
+      operationId: getViewNeighbours
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+        - $ref: '#/components/parameters/FilterParam'
+        - $ref: '#/components/parameters/SortParam'
+      responses:
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '200':
+          $ref: '#/components/responses/Neighbours'
   /api/v1/view/{viewId}/{entityId}/events:
     post:
       summary: Run the rules of a UI event
@@ -390,6 +428,27 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UiView'
+  /api/v1/system/view/{viewId}/choices/{field}:
+    get:
+      summary: Search the choices of a field
+      description: For fields with more choices than the view contains, which `hasMoreChoices` says.
+      operationId: listSystemViewChoices
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/FieldParam'
+        - $ref: '#/components/parameters/SearchParam'
+        - $ref: '#/components/parameters/LimitParam'
+      responses:
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '403':
+          $ref: '#/components/responses/NotAllowed'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '200':
+          $ref: '#/components/responses/Choices'
   /api/v1/system/view/{viewId}/{entityId}:
     get:
       summary: Get a system view for a specific entity
@@ -458,6 +517,27 @@ paths:
           $ref: '#/components/responses/Conflict'
         '204':
           description: The entity is deleted
+  /api/v1/system/view/{viewId}/{entityId}/neighbours:
+    get:
+      summary: Find the records before and after an entity
+      description: Uses the filter and the order of the list in this view, which `/records` describes.
+      operationId: getSystemViewNeighbours
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+        - $ref: '#/components/parameters/FilterParam'
+        - $ref: '#/components/parameters/SortParam'
+      responses:
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '403':
+          $ref: '#/components/responses/NotAllowed'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '200':
+          $ref: '#/components/responses/Neighbours'
   /api/v1/system/view/{viewId}/{entityId}/events:
     post:
       summary: Run the rules of a UI event in a system view
@@ -548,6 +628,26 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/UiView'
+  /api/v1/model/{modelId}/view/{viewId}/choices/{field}:
+    get:
+      summary: Search the choices of a field, in another data model
+      description: For fields with more choices than the view contains, which `hasMoreChoices` says.
+      operationId: listModelViewChoices
+      parameters:
+        - $ref: '#/components/parameters/ModelIdParam'
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/FieldParam'
+        - $ref: '#/components/parameters/SearchParam'
+        - $ref: '#/components/parameters/LimitParam'
+      responses:
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '200':
+          $ref: '#/components/responses/Choices'
   /api/v1/model/{modelId}/view/{viewId}/{entityId}:
     get:
       summary: Get view for a specific entity, in another data model
@@ -624,6 +724,26 @@ paths:
           $ref: '#/components/responses/Conflict'
         '204':
           description: The entity is deleted
+  /api/v1/model/{modelId}/view/{viewId}/{entityId}/neighbours:
+    get:
+      summary: Find the records before and after an entity, in another data model
+      description: Uses the filter and the order of the list in this view, which `/records` describes.
+      operationId: getModelViewNeighbours
+      parameters:
+        - $ref: '#/components/parameters/ModelIdParam'
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+        - $ref: '#/components/parameters/FilterParam'
+        - $ref: '#/components/parameters/SortParam'
+      responses:
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '200':
+          $ref: '#/components/responses/Neighbours'
   /api/v1/model/{modelId}/view/{viewId}/{entityId}/events:
     post:
       summary: Run the rules of a UI event, in another data model
@@ -683,6 +803,46 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/Error'
+    Choices:
+      description: The first choices that match, sorted by their label
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - choices
+              - hasMore
+            properties:
+              choices:
+                type: array
+                items:
+                  type: object
+                  required:
+                    - id
+                    - label
+                  properties:
+                    id:
+                      type: string
+                      example: acc_67890
+                    label:
+                      type: string
+                      example: Acme Corporation
+              hasMore:
+                type: boolean
+                description: Whether more choices match than the answer contains
+    Neighbours:
+      description: The ids; without one at the ends of the list, or if the list does not contain the entity
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              previousId:
+                type: string
+                example: acc_67889
+              nextId:
+                type: string
+                example: acc_67891
     EventResult:
       description: What the rules found; an empty list if everything is fine
       content:
@@ -819,6 +979,22 @@ components:
       description: The unique identifier of the view
       schema:
         type: string
+    FieldParam:
+      name: field
+      in: path
+      required: true
+      description: Field with a `select` control in the view
+      schema:
+        type: string
+      example: accountId
+    SearchParam:
+      name: query
+      in: query
+      required: false
+      description: Text that the label of the choice contains, in upper or lower case
+      schema:
+        type: string
+      example: acme
     EntityIdParam:
       name: entityId
       in: path
@@ -4861,6 +5037,10 @@ components:
           description: Options of a select field. A list row contains only the chosen one
           items:
             $ref: '#/components/schemas/UiViewEntityAttributeChoices'
+        hasMoreChoices:
+          type: boolean
+          description: Whether `choices` leaves some out, so that the user has to search for them
+          example: false
         businessLogic:
           type: array
           items:

@@ -59,8 +59,15 @@ export interface IViewData {
   canDelete?: boolean;
 }
 
-/** Labels by value. */
-export type ViewChoices = ReadonlyMap<string, ReadonlyMap<string, string>>;
+export interface IFieldChoices {
+  /** Labels by value. */
+  labels: ReadonlyMap<string, string>;
+  /** Whether some options are left out. */
+  hasMore: boolean;
+}
+
+/** Options by attribute. */
+export type ViewChoices = ReadonlyMap<string, IFieldChoices>;
 
 /** Id of the view that opens the rows of the main list, if the list does not have a form of its own. */
 export function getRecordView(items: readonly EntityData<IViewItem>[]): string | undefined {
@@ -267,14 +274,15 @@ function toAttribute(
   row: EntityRow,
   kind: FieldKind | undefined,
   businessLogic: EntityData<IUiViewEntityBusinessLogic>[],
-  choices: ReadonlyMap<string, string> | undefined,
+  choices: IFieldChoices | undefined,
 ): EntityData<IUiViewEntityAttributes> {
   return {
     ...toEntity(UI_VIEW_ENTITY_ATTRIBUTES, { id: name, name }),
     value: toText(row[name]),
     type: kind === 'number' || kind === 'boolean' ? kind : 'string',
     businessLogic,
-    ...(choices === undefined ? {} : { choices: toChoices(choices) }),
+    ...(choices === undefined ? {} : { choices: toChoices(choices.labels) }),
+    ...(choices?.hasMore === true ? { hasMoreChoices: true } : {}),
   };
 }
 
@@ -286,12 +294,12 @@ export function toView(
 ): EntityData<IUiView> {
   const { object } = definition;
   /** A row of a list only needs the label of its own value. */
-  const getChoices = (name: string, row: EntityRow): ReadonlyMap<string, string> | undefined => {
-    const labels = data?.choices?.get(name);
-    if (labels === undefined || data?.total === undefined) return labels;
+  const getChoices = (name: string, row: EntityRow): IFieldChoices | undefined => {
+    const choices = data?.choices?.get(name);
+    if (choices === undefined || data?.total === undefined) return choices;
     const value = toText(row[name]);
-    const label = labels.get(value);
-    return new Map(label === undefined ? [] : [[value, label]]);
+    const label = choices.labels.get(value);
+    return { labels: new Map(label === undefined ? [] : [[value, label]]), hasMore: false };
   };
   const toItem = (
     row: EntityRow,

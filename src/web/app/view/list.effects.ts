@@ -15,7 +15,7 @@ import {
 } from 'rxjs';
 
 import { SessionActions } from '../auth/session.actions';
-import { ListActions } from './list.actions';
+import { ListActions, SEARCH_DELAY } from './list.actions';
 import { selectListState, selectRows } from './list.selectors';
 import { selectMissingSelections } from './page.selectors';
 import { ViewApiService } from './view-api.service';
@@ -23,9 +23,6 @@ import { toFailure } from './view-failure';
 import { isSameView } from './view-key';
 import { ViewActions } from './view.actions';
 import { selectAddress } from './view.selectors';
-
-/** Milliseconds without another change, so that not every key sends a request. */
-const SEARCH_DELAY = 300;
 
 /** Loads the records of a view, and selects the first one when a list opens. */
 @Injectable()

@@ -17,6 +17,8 @@ export interface IListState {
   failure: IFailure | null;
   /** Whether the list was just opened or searched, so that a row has to be selected. Not true for its other pages. */
   isFresh: boolean;
+  /** Whether the user has opened a record elsewhere, so that the list can show old values. */
+  isOutdated: boolean;
   /** Ids of the selected records by the key of their list, also for lists that the user has left. */
   selections: Readonly<Record<string, string>>;
   /** Search, filters and order by the key of their list, also for lists that the user has left. */
@@ -29,6 +31,7 @@ export const initialListState: IListState = {
   status: 'idle',
   failure: null,
   isFresh: false,
+  isOutdated: false,
   selections: {},
   criteria: {},
 };
@@ -65,6 +68,7 @@ export const listReducer = createReducer(
     view: isSameView(state.request, request) ? state.view : null,
     status: 'loading',
     failure: null,
+    isOutdated: false,
     isFresh: !isSameSelection(state.request, request) || state.view === null,
   })),
   on(ListActions.loaded, (state, { request, view }): IListState =>
@@ -102,8 +106,12 @@ export const listReducer = createReducer(
   })),
   on(ListActions.recordSelected, (state, { list, recordId }) => select(state, list, recordId)),
   // The open record is the selected one, if the same page has a list.
-  on(ViewActions.opened, (state, { address: { area, viewId, entityId } }) =>
-    select(state, { area, viewId }, entityId),
+  on(ViewActions.opened, (state, { address }) =>
+    select(
+      isSameView(state.request, address) ? state : { ...state, isOutdated: true },
+      { area: address.area, viewId: address.viewId },
+      address.entityId,
+    ),
   ),
   on(SessionActions.signedOut, () => initialListState),
 );

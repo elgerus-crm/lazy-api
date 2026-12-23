@@ -9,6 +9,7 @@ import type { EntityData } from '@api/model/metadata/general/entity.data.ts';
 import type { IProblem } from '@api/model/metadata/general/problem.ts';
 
 import type { IListRequest } from './list.actions';
+import type { IChoice } from '../ui/ui.types';
 import { getAreaPath } from './view-key';
 import type { IViewKey } from './view-key';
 
@@ -21,6 +22,18 @@ export interface IControlEvent {
   controlId: string;
   event: UiEventType;
   attributes: { id: string; value: string }[];
+}
+
+/** Ids of the records before and after another one. */
+export interface INeighbours {
+  previousId?: string;
+  nextId?: string;
+}
+
+export interface IFoundChoices {
+  choices: IChoice[];
+  /** Whether more of them match. */
+  hasMore: boolean;
 }
 
 /** HTTP access to the view endpoints. */
@@ -42,6 +55,24 @@ export class ViewApiService {
       ...(sort === undefined ? {} : { sort }),
     };
     return this.http.get<View>(`${this.getViewUrl(request)}/records`, { params });
+  }
+
+  /** The records around one, in a list with the given search and order. */
+  findNeighbours(
+    list: IViewKey,
+    entityId: string,
+    { query, sort }: { query?: string; sort?: string } = {},
+  ): Observable<INeighbours> {
+    const params = {
+      ...(query === undefined ? {} : { query }),
+      ...(sort === undefined ? {} : { sort }),
+    };
+    return this.http.get<INeighbours>(`${this.getUrl(list, entityId)}/neighbours`, { params });
+  }
+
+  searchChoices(view: IViewKey, attribute: string, query: string): Observable<IFoundChoices> {
+    const url = `${this.getViewUrl(view)}/choices/${encodeURIComponent(attribute)}`;
+    return this.http.get<IFoundChoices>(url, { params: { query } });
   }
 
   /** The server sets the id, and returns the view with the new record. */

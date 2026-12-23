@@ -17,6 +17,7 @@ import type {
   EntityChanges,
   EntityCheck,
   IDataSourceAdapter,
+  INeighbours,
   IParsedQuery,
 } from './data-source.adapter.ts';
 
@@ -67,6 +68,26 @@ export class LocalJsonAdapter implements IDataSourceAdapter {
   ): Promise<Result<number, DataSourceError>> {
     const rows = await this.find(entityType, { filter });
     return rows.isOk ? { isOk: true, data: rows.data.length } : rows;
+  }
+
+  async findNeighbours(
+    entityType: string,
+    id: string,
+    { filter, sort }: Pick<IParsedQuery, 'filter' | 'sort'>,
+  ): Promise<Result<INeighbours, DataSourceError>> {
+    const rows = await this.find(entityType, { filter, sort });
+    if (!rows.isOk) return rows;
+    const index = rows.data.findIndex((row) => row.id === id);
+    if (index === -1) return { isOk: true, data: {} };
+    const previous = rows.data[index - 1];
+    const next = rows.data[index + 1];
+    return {
+      isOk: true,
+      data: {
+        ...(previous === undefined ? {} : { previousId: previous.id }),
+        ...(next === undefined ? {} : { nextId: next.id }),
+      },
+    };
   }
 
   async get(entityType: string, id: string): Promise<RowResult> {

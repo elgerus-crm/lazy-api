@@ -44,6 +44,30 @@ export abstract class ViewController extends ApiController {
     );
   }
 
+  protected findNeighbours(
+    request: Request,
+    viewId: string,
+    entityId: string,
+    query: IQuery,
+    views: UiViewService | undefined,
+  ): Promise<object> {
+    return this.run(request, viewId, views, (service, viewRequest) =>
+      service.findNeighbours(viewRequest, entityId, query),
+    );
+  }
+
+  protected searchChoices(
+    request: Request,
+    viewId: string,
+    field: string,
+    query: { text?: string; limit?: number },
+    views: UiViewService | undefined,
+  ): Promise<object> {
+    return this.run(request, viewId, views, (service, viewRequest) =>
+      service.searchChoices(viewRequest, field, query),
+    );
+  }
+
   protected create(
     request: Request,
     viewId: string,

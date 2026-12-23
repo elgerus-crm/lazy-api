@@ -129,6 +129,15 @@ async function answerFirst(url = `${LIST}/c1`): Promise<void> {
   await answer(url, createView(['c1'], 'list'));
 }
 
+/** The records before and after one of the three contacts. */
+async function answerNeighbours(id: string, list = LIST, parameters = ''): Promise<void> {
+  const ids = Object.keys(NAMES);
+  const index = ids.indexOf(id);
+  const neighbours = { previousId: ids[index - 1], nextId: ids[index + 1] };
+  http.expectOne(`${list}/${id}/neighbours${parameters}`).flush(neighbours);
+  await harness.fixture.whenStable();
+}
+
 /** Names of the selected rows; there should never be more than one in a list. */
 function getSelected(): (string | undefined)[] {
   return [...getElement().querySelectorAll('tr[aria-current=true]')].map((row) =>
@@ -487,7 +496,6 @@ describe('a view of system tables', () => {
 
 describe('linked records', () => {
   const ACCOUNT = '/api/v1/view/contacts/c1';
-  const NEIGHBOURS = `${LIST}/records?offset=0&limit=200`;
 
   /** The view of one record with two linked lists; only the rows of the first can be opened. */
   function createLinkedView(id = 'c1', total = 2): View {
@@ -510,7 +518,7 @@ describe('linked records', () => {
   async function openAccount(view: View): Promise<void> {
     await open('/view/contacts/c1');
     await answer(ACCOUNT, view);
-    await answer(NEIGHBOURS, createView(['c1'], 'main', 1));
+    await answerNeighbours('c1');
   }
 
   it('shows each list with its title, and links only where a view exists', async () => {
@@ -556,19 +564,16 @@ describe('linked records', () => {
   it('shows no lists for a new record', async () => {
     await open('/view/contacts/new');
     await answer(LIST, createLinkedView(''));
-    await answer(NEIGHBOURS, createView(['c1'], 'main', 1));
     expect(getElement().querySelector('table')).toBeNull();
     expect(getElement().querySelectorAll('ion-input')).toHaveLength(1);
   });
 });
 
 describe('a view of one record', () => {
-  const RECORDS = `${LIST}/records?offset=0&limit=200`;
-
   async function openRecord(id: string): Promise<void> {
     await open(`/view/contacts/${id}`);
     await answer(`${LIST}/${id}`, createView([id], 'main'));
-    await answer(RECORDS, createView(['c1', 'c2', 'c3'], 'main', 3));
+    await answerNeighbours(id);
   }
 
   it('opens the first record', async () => {
@@ -577,6 +582,7 @@ describe('a view of one record', () => {
     expect(getUrl()).toBe('/view/contacts/c1');
     http.expectOne('/api/v1/auth/me').flush({ id: 'github_1', name: 'The Octocat' });
     await answer(`${LIST}/c1`, createView(['c1'], 'main'));
+    await answerNeighbours('c1');
     expect(isDisabled('Previous')).toBe(true);
     expect(isDisabled('Next')).toBe(false);
   });
@@ -587,6 +593,7 @@ describe('a view of one record', () => {
     await click('Next');
     expect(getUrl()).toBe('/view/contacts/c3');
     await answer(`${LIST}/c3`, createView(['c3'], 'main'));
+    await answerNeighbours('c3');
     expect([isDisabled('Previous'), isDisabled('Next')]).toEqual([false, true]);
   });
 
@@ -598,7 +605,6 @@ describe('a view of one record', () => {
 });
 
 describe('the header', () => {
-  const RECORDS = `${LIST}/records?offset=0&limit=200`;
   const getHeader = (): [path: string[], title: string | undefined] => [
     [...getElement().querySelectorAll('.path > *')].map((part) => part.textContent.trim()),
     getElement().querySelector('h1')?.textContent,
@@ -621,7 +627,8 @@ describe('the header', () => {
     setMenu({ id: 'people', recordViewId: 'contacts', group: 'Customers' });
     await open('/view/contacts/c1');
     await answer(`${LIST}/c1`, createView(['c1'], 'main'));
-    await answer(RECORDS, createView(['c1'], 'main', 1));
+    // They come from the list, which can have another order.
+    await answerNeighbours('c1', '/api/v1/view/people');
     expect(getHeader()).toEqual([['Customers', 'All contacts'], 'Alex']);
 
     await click('All contacts');
@@ -635,7 +642,6 @@ describe('the header', () => {
     const url = '/api/v1/model/siebel/view/contacts';
     await open('/model/siebel/view/contacts/new');
     await answer(url, createView([''], 'main'));
-    await answer(`${url}/records?offset=0&limit=200`, createView(['c1'], 'main', 1));
     expect(getHeader()).toEqual([['Siebel', 'Parties', 'All contacts'], 'New record']);
     await click('All contacts');
     expect(getUrl()).toBe('/model/siebel/view/people');
@@ -647,7 +653,7 @@ describe('the header', () => {
     setMenu({ id: 'contacts', area: 'system' });
     await open('/view/contacts/c1');
     await answer(`${LIST}/c1`, createView(['c1'], 'main'));
-    await answer(RECORDS, createView(['c1'], 'main', 1));
+    await answerNeighbours('c1');
     expect(getHeader()).toEqual([['Contacts'], 'Alex']);
   });
 
@@ -655,7 +661,7 @@ describe('the header', () => {
     await open('/view/contacts/c1');
     expect(getElement().querySelector('ion-footer')?.textContent.trim()).toBe('Loading...');
     await answer(`${LIST}/c1`, createView(['c1'], 'main'));
-    await answer(RECORDS, createView(['c1'], 'main', 1));
+    await answerNeighbours('c1');
     expect(getElement().querySelector('ion-footer')).toBeNull();
   });
 });
@@ -744,6 +750,49 @@ describe('search, filters and order', () => {
   });
 });
 
+describe('a list and its records in another view', () => {
+  const PEOPLE = '/api/v1/view/people';
+  const createList = (): View => {
+    const view = createView(['c1', 'c2'], 'list', 60);
+    const { grid } = view.viewItems;
+    return {
+      ...view,
+      id: 'people',
+      viewItems: { grid: { ...grid, openView: 'contacts' } },
+    } as View;
+  };
+
+  it('uses the order of the list for the next record, and returns to the same page', async () => {
+    const items = [{ id: 'people', recordViewId: 'contacts', name: 'People', area: 'business' }];
+    TestBed.inject<Store<object>>(Store).dispatch(
+      MenuActions.loaded({ items: items as MenuItem[] }),
+    );
+    await open('/view/people');
+    await answer(`${PEOPLE}/records?offset=0&limit=50`, createList());
+    await click('Name');
+    await new Promise((resolve) => setTimeout(resolve, 350));
+    await answer(`${PEOPLE}/records?offset=0&limit=50&sort=name`, createList());
+    await click('Next page');
+    await answer(`${PEOPLE}/records?offset=50&limit=50&sort=name`, createList());
+
+    await click('Jamie');
+    expect(getUrl()).toBe('/view/contacts/c2');
+    await answer(`${LIST}/c2`, createView(['c2'], 'main'));
+    await answerNeighbours('c2', PEOPLE, '?sort=name');
+    await click('Next');
+    // The page keeps its form until the next record is there.
+    expect(getUrl()).toBe('/view/contacts/c3');
+    await answer(`${LIST}/c3`, createView(['c3'], 'main'));
+    await answerNeighbours('c3', PEOPLE, '?sort=name');
+
+    await click('People');
+    expect(getUrl()).toBe('/view/people');
+    // Someone may have changed the records meanwhile.
+    await answer(`${PEOPLE}/records?offset=50&limit=50&sort=name`, createList());
+    http.match('/api/v1/auth/me');
+  });
+});
+
 describe('deleting', () => {
   const RECORDS = `${LIST}/records?offset=0&limit=50`;
   const withDelete = (view: View): View => ({ ...view, canDelete: true });
@@ -792,16 +841,18 @@ describe('deleting', () => {
 
   it('shows the next record if no list is known', async () => {
     jest.spyOn(window, 'confirm').mockReturnValue(true);
-    const neighbours = `${LIST}/records?offset=0&limit=200`;
     await open('/view/contacts/c1');
     await answer(`${LIST}/c1`, withDelete(createView(['c1'], 'main')));
-    await answer(neighbours, createView(['c1', 'c2'], 'main'));
+    await answerNeighbours('c1');
     await click('Delete');
     http.expectOne(`${LIST}/c1`).flush(null, { status: 204, statusText: 'No Content' });
     await harness.fixture.whenStable();
-    await answer(neighbours, createView(['c2'], 'main'));
+    // The address without a record has a page of its own.
+    await new Promise((resolve) => setTimeout(resolve));
+    await answer(`${LIST}/records?offset=0&limit=50`, createView(['c2'], 'main'));
     expect(getUrl()).toBe('/view/contacts/c2');
     await answer(`${LIST}/c2`, createView(['c2'], 'main'));
+    await answerNeighbours('c2');
     // Each address without and with a record has a page of its own, which asks for the user.
     http.match('/api/v1/auth/me');
   });

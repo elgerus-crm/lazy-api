@@ -143,8 +143,9 @@ describe('records of organizations', () => {
         await as(user, 'PUT', path, toBody({ name: 'Taken' }, 'acc-parent')),
         await as(user, 'POST', `${path}/events`, event),
         await as(user, 'DELETE', path),
+        await as(user, 'GET', `${path}/neighbours`),
       ];
-      expect(answers.map(({ status }) => status)).toEqual([404, 404, 404, 404]);
+      expect(answers.map(({ status }) => status)).toEqual([404, 404, 404, 404, 404]);
       const search = await as(user, 'GET', `${VIEW}/records?query=id==acc-parent`);
       expect(getRows(search)).toEqual([]);
     }
@@ -166,6 +167,20 @@ describe('records of organizations', () => {
       ['acc-grandchild', 'grandchild'],
       ['acc-parent', 'Not available'],
     ]);
+  });
+
+  it('shows only visible records as neighbours and in the search for choices', async () => {
+    const path = `${VIEW}/acc-child/neighbours?sort=-name`;
+    // In reverse order: parent, grandchild, child.
+    expect((await as('parent', 'GET', path)).body).toEqual({ previousId: 'acc-grandchild' });
+    const middle = `${VIEW}/acc-grandchild/neighbours?sort=-name`;
+    expect((await as('child', 'GET', middle)).body).toEqual({ nextId: 'acc-child' });
+
+    const search = '/api/v1/view/contact-main-view/choices/accountId?query=CHILD';
+    expect((await as('grandchild', 'GET', search)).body).toEqual({
+      choices: [{ id: 'acc-grandchild', label: 'grandchild' }],
+      hasMore: false,
+    });
   });
 
   it('refuses a reference to a foreign record', async () => {
@@ -224,11 +239,13 @@ describe('views of a responsibility', () => {
       await as('limited', 'PUT', `${VIEW}/${id}`, body),
       await as('limited', 'POST', `${VIEW}/${id}/events`, {}),
       await as('limited', 'DELETE', `${VIEW}/${id}`),
+      await as('limited', 'GET', `${VIEW}/${id}/neighbours`),
+      await as('limited', 'GET', '/api/v1/view/contact-main-view/choices/accountId'),
       // The same id as an allowed view, but in the other data model.
       await as('limited', 'GET', '/api/v1/view/contact-list-view/records'),
       await as('limited', 'GET', '/api/v1/model/siebel/view/account-list-view/records'),
     ];
-    expect(answers.map(({ status }) => status)).toEqual(Array(9).fill(404));
+    expect(answers.map(({ status }) => status)).toEqual(Array(11).fill(404));
     const allowed = await as('limited', 'GET', '/api/v1/view/account-list-view/records');
     expect(getRows(allowed).map(({ name }) => name)).toContain('parent');
   });
@@ -261,10 +278,9 @@ describe('administration of access', () => {
   });
 
   it('offers the views of all data models, but no system views', async () => {
-    const { body } = await asAdministrator('GET', ACCESS_VIEW);
-    const [row] =
-      (body as EntityData<IUiView>).entityObject.responsibility_view?.uiEntityItems ?? [];
-    const choices = row?.uiAttributes.find(({ id }) => id === 'viewId')?.choices ?? [];
+    const { body } = await asAdministrator('GET', `${ACCESS_VIEW}/choices/viewId?limit=200`);
+    const { choices, hasMore } = body as { choices: { id: string }[]; hasMore: boolean };
+    expect(hasMore).toBe(false);
     const ids = choices.map(({ id }) => id);
     expect(ids).toEqual(expect.arrayContaining(['account-view', 'siebel/contact-list-view']));
     expect(ids.filter((id) => id.startsWith('system'))).toEqual([]);

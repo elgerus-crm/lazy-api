@@ -6,7 +6,9 @@ import { SessionActions } from '../auth/session.actions';
 import { getEntity, getValues } from './view-values';
 import { isSameView } from './view-key';
 import { NEW_RECORD, ViewActions } from './view.actions';
-import type { View } from './view-api.service';
+import type { IChoice, IChoiceSearch } from '../ui/ui.types';
+import type { INeighbours, View } from './view-api.service';
+import type { IViewKey } from './view-key';
 import type { IFailure } from './view-failure';
 import type { ViewValues } from './view-values';
 import type { IControlAction, IViewAddress } from './view.actions';
@@ -32,6 +34,15 @@ export interface IViewState {
   leftAttributes: readonly string[];
   /** The last answer for each control and event. */
   checks: readonly ICheck[];
+  /** The list to which the record belongs, if the page leads to its other records. */
+  list: IViewKey | null;
+  neighbours: INeighbours;
+  /** The last search in each field with many choices. */
+  searches: Readonly<Record<string, IChoiceSearch>>;
+  /** What the user chose in such a field. The view does not know its label. */
+  chosen: Readonly<Record<string, IChoice>>;
+  /** The last view, which describes the page until the next record of the same view is loaded. */
+  layout: View | null;
   /** Set while the status is `error`. */
   failure: IFailure | null;
 }
@@ -43,6 +54,11 @@ export const initialViewState: IViewState = {
   status: 'loading',
   leftAttributes: [],
   checks: [],
+  list: null,
+  neighbours: {},
+  searches: {},
+  chosen: {},
+  layout: null,
   failure: null,
 };
 
@@ -58,6 +74,8 @@ function show(state: IViewState, view: View, status: ViewStatus): IViewState {
     status,
     leftAttributes: [],
     checks: [],
+    searches: {},
+    chosen: {},
     failure: null,
   };
 }
@@ -88,9 +106,35 @@ function withoutProblems(state: IViewState, attribute: string): IViewState {
     : { ...state, checks, failure: null, status: 'ready' };
 }
 
+function choose(
+  { chosen, searches }: IViewState,
+  attribute: string,
+  value: string,
+): IViewState['chosen'] {
+  const choice = searches[attribute]?.choices.find(({ id }) => id === value);
+  return choice === undefined ? chosen : { ...chosen, [attribute]: choice };
+}
+
+/** Only the last search of a field counts. */
+function finishSearch(
+  state: IViewState,
+  { address, attribute, query }: { address: IViewAddress; attribute: string; query: string },
+  result: Partial<IChoiceSearch>,
+): IViewState {
+  const search = state.searches[attribute];
+  if (search?.query !== query || !isSameAddress(state.address, address)) return state;
+  const finished = { ...search, ...result };
+  return { ...state, searches: { ...state.searches, [attribute]: finished } };
+}
+
 export const viewReducer = createReducer(
   initialViewState,
-  on(ViewActions.opened, (_state, { address }) => ({ ...initialViewState, address })),
+  on(ViewActions.opened, (state, { address, list }): IViewState => ({
+    ...initialViewState,
+    address,
+    list: list ?? null,
+    layout: isSameView(state.address, address) ? (state.view ?? state.layout) : null,
+  })),
   on(ViewActions.loaded, (state, { address, view }) =>
     state.status === 'loading' && isSameAddress(state.address, address)
       ? show(state, view, 'ready')
@@ -104,6 +148,7 @@ export const viewReducer = createReducer(
   on(ViewActions.valueChanged, (state, { attribute, value }): IViewState => ({
     ...withoutProblems(state, attribute),
     values: { ...state.values, [attribute]: value },
+    chosen: choose(state, attribute, value),
     ...(state.status === 'saved' ? { status: 'ready' as const } : {}),
   })),
   on(ViewActions.controlUsed, (state, { action }) =>
@@ -140,6 +185,21 @@ export const viewReducer = createReducer(
       ? { ...state, status: 'error', failure }
       : state,
   ),
+  on(ViewActions.neighboursFound, (state, { address, neighbours }) =>
+    isSameAddress(state.address, address) ? { ...state, neighbours } : state,
+  ),
+  on(ViewActions.choicesSearched, (state, { attribute, query }): IViewState => {
+    // The last choices stay visible until the new ones are there.
+    const { choices = [], hasMore = false } = state.searches[attribute] ?? {};
+    const search: IChoiceSearch = { query, choices, hasMore, status: 'loading' };
+    return { ...state, searches: { ...state.searches, [attribute]: search } };
+  }),
+  on(ViewActions.choicesFound, (state, { found, ...search }) =>
+    finishSearch(state, search, { ...found, status: 'ready' }),
+  ),
+  on(ViewActions.choicesFailed, (state, search) =>
+    finishSearch(state, search, { choices: [], hasMore: false, status: 'error' }),
+  ),
   on(ViewActions.deleteRequested, (state): IViewState => ({
     ...state,
     status: 'deleting',
@@ -148,7 +208,7 @@ export const viewReducer = createReducer(
   // The page still needs the address, to leave the record.
   on(ViewActions.deleted, (state, { address }): IViewState =>
     isSameAddress(state.address, address)
-      ? { ...initialViewState, address, status: 'deleted' }
+      ? { ...initialViewState, address, layout: state.view, status: 'deleted' }
       : state,
   ),
   on(ViewActions.deleteFailed, (state, { address, failure }): IViewState =>

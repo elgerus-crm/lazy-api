@@ -33,6 +33,7 @@ import {
   fromText,
   getAttributeNames,
   getRequiredAttributes,
+  getSelectAttributes,
   getShownItems,
   toText,
   toView,
@@ -41,7 +42,7 @@ import { isInArea } from './view-area.ts';
 import { ViewChoicesService } from './view-choices.service.ts';
 import type { ViewArea } from './view-area.ts';
 import type { IViewData, IViewDefinition } from './view-builder.ts';
-import type { DataSourceError } from './data/data-source.adapter.ts';
+import type { DataSourceError, INeighbours } from './data/data-source.adapter.ts';
 import type { IQuery } from './data/generic-data-source.service.ts';
 
 export interface IViewRequest {
@@ -67,17 +68,26 @@ interface IOpenView {
 /** Id of the data model of a `UiViewService`; the application itself has none. */
 export const MODEL_ID = Symbol('MODEL_ID');
 
+export interface IChoiceList {
+  choices: { id: string; label: string }[];
+  hasMore: boolean;
+}
+
 const DEFAULT_LIMIT = 50;
 const MAXIMUM_LIMIT = 200;
+
+function failWithLimit(): { isOk: false; error: DataSourceError } {
+  return fail('invalid_query', `limit must be from 1 to ${MAXIMUM_LIMIT}`);
+}
 
 const AttributesSchema = z.array(z.object({ id: z.string(), value: z.string() }));
 const ItemsSchema = z.array(z.object({ uiAttributes: AttributesSchema }));
 const SavedEntitySchema = z.object({ id: z.string(), uiEntityItems: ItemsSchema });
 const NewEntitySchema = z.object({
-  // WHY: `records` is a path of the API and `new` one of the page, so no entity can have these ids.
+  // WHY: `records` and `choices` are paths of the API and `new` one of the page, so no entity can have these ids.
   id: z
     .string()
-    .regex(/^(?!(records|new)$)[\w-]+$/, 'may contain only letters, digits, - and _')
+    .regex(/^(?!(records|choices|new)$)[\w-]+$/, 'may contain only letters, digits, - and _')
     .optional(),
   uiEntityItems: ItemsSchema,
 });
@@ -88,6 +98,11 @@ const EventSchema = z.object({
   event: z.enum(UI_EVENTS satisfies readonly UiEventType[]),
   attributes: AttributesSchema,
 });
+
+/** WHY only these: a filter or an order by a field that the view does not show would reveal its value. */
+function getListFields(definition: IViewDefinition): ReadonlySet<string> {
+  return new Set(['id', 'name', ...getAttributeNames(definition)]);
+}
 
 /** Builds views from the metadata tables, and changes the entity that they show. */
 @injectable()
@@ -144,11 +159,9 @@ export class UiViewService {
     if (!view.isOk) return view;
     const { definition, object, dataSource } = view.data;
     const { filter, sort, offset = 0, limit = DEFAULT_LIMIT } = query;
-    if (limit > MAXIMUM_LIMIT)
-      return fail('invalid_query', `limit must be ${MAXIMUM_LIMIT} or less`);
+    if (limit > MAXIMUM_LIMIT) return failWithLimit();
 
-    // WHY: a filter on a field that the view does not show would reveal its value.
-    const fields = new Set(['id', 'name', ...getAttributeNames(definition)]);
+    const fields = getListFields(definition);
     const [rows, total] = await Promise.all([
       dataSource.find(object.main, { filter, sort, offset, limit, fields }),
       dataSource.count(object.main, { filter, fields }),
@@ -156,6 +169,44 @@ export class UiViewService {
     if (!rows.isOk) return rows;
     if (!total.isOk) return total;
     return this.build(request, definition, { main: rows.data, items: {}, total: total.data });
+  }
+
+  /** The records before and after one, in the list that `list` returns for the same query. */
+  public async findNeighbours(
+    request: IViewRequest,
+    entityId: string,
+    { filter, sort }: IQuery,
+  ): Promise<Result<INeighbours, DataSourceError>> {
+    const view = await this.openView(request);
+    if (!view.isOk) return view;
+    const { definition, object, dataSource } = view.data;
+    const current = await dataSource.get(object.main, entityId);
+    if (!current.isOk) return current;
+    const fields = getListFields(definition);
+    return dataSource.findNeighbours(object.main, entityId, { filter, sort, fields });
+  }
+
+  /** The choices of a field whose label contains the text. */
+  public async searchChoices(
+    request: IViewRequest,
+    field: string,
+    query: { text?: string; limit?: number },
+  ): Promise<Result<IChoiceList, DataSourceError>> {
+    const view = await this.openView(request);
+    if (!view.isOk) return view;
+    const { limit = 1 } = query;
+    if (!Number.isInteger(limit) || limit < 1 || limit > MAXIMUM_LIMIT) return failWithLimit();
+    const { definition, object } = view.data;
+    const found = getSelectAttributes(definition).has(field)
+      ? await this.choicesService.search(object.main, field, query, request.access.data)
+      : undefined;
+    if (found?.isOk === false) return found;
+    if (found?.data === undefined) {
+      return fail('not_found', `View ${request.viewId} has no choices for ${field}`);
+    }
+    const { labels, hasMore } = found.data;
+    const choices = [...labels].map(([id, label]) => ({ id, label }));
+    return { isOk: true, data: { choices, hasMore } };
   }
 
   /** The server sets the id, but system tables may name their own. */

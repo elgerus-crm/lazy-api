@@ -57,6 +57,35 @@ export class UiViewController extends ViewController {
     return this.list(request, viewId, { filter: query, sort, offset, limit }, this.uiViewService);
   }
 
+  // This must stay before `{viewId}/{entityId}/neighbours`, for a field with that name.
+  @Get('{viewId}/choices/{field}')
+  public listViewChoices(
+    @Request() request: ExpressRequest,
+    @Path() viewId: string,
+    @Path() field: string,
+    @QueryParam() query?: string,
+    @QueryParam() limit?: number,
+  ): Promise<object> {
+    return this.searchChoices(request, viewId, field, { text: query, limit }, this.uiViewService);
+  }
+
+  @Get('{viewId}/{entityId}/neighbours')
+  public getViewNeighbours(
+    @Request() request: ExpressRequest,
+    @Path() viewId: string,
+    @Path() entityId: string,
+    @QueryParam() query?: string,
+    @QueryParam() sort?: string,
+  ): Promise<object> {
+    return this.findNeighbours(
+      request,
+      viewId,
+      entityId,
+      { filter: query, sort },
+      this.uiViewService,
+    );
+  }
+
   @Get('{viewId}/{entityId}')
   public getViewByEntity(
     @Request() request: ExpressRequest,

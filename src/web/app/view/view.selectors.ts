@@ -2,7 +2,7 @@ import { createFeatureSelector, createSelector } from '@ngrx/store';
 
 import type { IProblem } from '@api/model/metadata/general/problem.ts';
 
-import type { IControlState } from '../ui/ui.types';
+import type { IChoice, IControlState } from '../ui/ui.types';
 import { getEntity, getFormItems, getVisibleControls, hasRule, withChanges } from './view-values';
 import { isSameAction } from './view.reducer';
 import { NEW_RECORD } from './view.actions';
@@ -53,13 +53,19 @@ const selectProblems = createSelector(selectViewState, ({ failure, checks, leftA
     .filter(({ field }) => field === undefined || leftAttributes.includes(field)),
 ]);
 
+/** Adds a choice that the user found with a search. */
+function withChoice(choices: readonly IChoice[], choice: IChoice | undefined): readonly IChoice[] {
+  const isNew = choice !== undefined && choices.every(({ id }) => id !== choice.id);
+  return isNew ? [...choices, choice] : choices;
+}
+
 export const selectControls = createSelector(
   selectFields,
   selectAttributes,
   selectValues,
   selectProblems,
-  selectStatus,
-  (fields, attributes, values, problems, status): IControlState[] =>
+  selectViewState,
+  (fields, attributes, values, problems, { status, searches, chosen }): IControlState[] =>
     fields.map(({ viewItemId, control }) => ({
       id: control.id,
       viewItemId,
@@ -70,7 +76,12 @@ export const selectControls = createSelector(
       isNumber: attributes.get(control.attributeName)?.type === 'number',
       isRequired: control.requiredLevel === 'REQUIRED',
       isDisabled: control.isDisabled === true || isBusy(status),
-      choices: attributes.get(control.attributeName)?.choices ?? [],
+      choices: withChoice(
+        attributes.get(control.attributeName)?.choices ?? [],
+        chosen[control.attributeName],
+      ),
+      hasMoreChoices: attributes.get(control.attributeName)?.hasMoreChoices === true,
+      search: searches[control.attributeName],
       message: join(problems.filter(({ field }) => field === control.attributeName)),
     })),
 );

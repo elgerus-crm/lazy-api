@@ -23,6 +23,12 @@ export interface ISort {
   isDescending: boolean;
 }
 
+/** Ids of the rows next to another one. */
+export interface INeighbours {
+  previousId?: string;
+  nextId?: string;
+}
+
 export interface IParsedQuery {
   filter?: Filter;
   /** WHY optional: without it, the order is up to the adapter, but it must stay the same. */
@@ -41,6 +47,15 @@ export interface IDataSourceAdapter {
   find(entityType: string, query: IParsedQuery): Promise<Result<EntityRow[], DataSourceError>>;
   /** Counts the matches; it ignores offset and limit. */
   count(entityType: string, query: IParsedQuery): Promise<Result<number, DataSourceError>>;
+  /**
+   * The rows before and after a row, among those that `find` returns for the filter and the order. None if
+   * the row is not one of them.
+   */
+  findNeighbours(
+    entityType: string,
+    id: string,
+    query: Pick<IParsedQuery, 'filter' | 'sort'>,
+  ): Promise<Result<INeighbours, DataSourceError>>;
   get(entityType: string, id: string): Promise<Result<EntityRow, DataSourceError>>;
   /** Returns `conflict` if the id exists. The id of a deleted row can be used again. */
   create(entityType: string, row: EntityRow): Promise<Result<EntityRow, DataSourceError>>;

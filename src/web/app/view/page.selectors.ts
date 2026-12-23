@@ -2,6 +2,7 @@ import { createSelector } from '@ngrx/store';
 
 import { toSelectionKey } from './list.reducer';
 import { selectListState, selectRows, selectTotal, toRows } from './list.selectors';
+import { isSameView } from './view-key';
 import { getEntity, getVisibleControls } from './view-values';
 import { NEW_RECORD } from './view.actions';
 import {
@@ -18,9 +19,10 @@ import type { IItemState, IListCriteria, IListState, IPageState } from '../ui/ui
 
 /** The view that describes the page. The list and the open record both contain it. */
 export const selectLayout = createSelector(
-  selectView,
+  selectViewState,
   selectListState,
-  (view, list) => view ?? list.view,
+  ({ view, address, layout }, list) =>
+    view ?? (isSameView(list.request, address) ? list.view : null) ?? layout ?? list.view,
 );
 
 export function toLinkedKey(
@@ -107,13 +109,6 @@ const selectList = createSelector(
   }),
 );
 
-const selectNeighbours = createSelector(selectRows, selectAddress, (rows, address) => {
-  const index = rows.findIndex(({ id }) => id === address?.entityId);
-  return index === -1
-    ? { previousId: undefined, nextId: undefined }
-    : { previousId: rows[index - 1]?.id, nextId: rows[index + 1]?.id };
-});
-
 const selectRecord = createSelector(selectView, selectAddress, (view, address) => {
   const entity = view === null ? undefined : getEntity(view);
   return entity === undefined
@@ -131,21 +126,11 @@ export const selectPage = createSelector(
   selectLayout,
   selectItems,
   selectList,
-  selectNeighbours,
   selectRecord,
   selectViewState,
   selectListState,
   selectFormMessage,
-  (
-    layout,
-    items,
-    list,
-    neighbours,
-    record,
-    view,
-    { failure, status },
-    formMessage,
-  ): IPageState => ({
+  (layout, items, list, record, view, { failure, status }, formMessage): IPageState => ({
     viewId: layout?.id ?? '',
     title: layout?.name ?? '',
     viewType: layout?.viewType ?? 'main',
@@ -155,7 +140,8 @@ export const selectPage = createSelector(
     slots: layout?.slots ?? [],
     items,
     list,
-    ...neighbours,
+    previousId: view.neighbours.previousId,
+    nextId: view.neighbours.nextId,
     record,
     status: view.address === null ? toPageStatus(status) : view.status,
     message: formMessage || (failure?.message ?? ''),

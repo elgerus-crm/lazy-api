@@ -79,3 +79,34 @@ test('deletes a record after a question, and returns to its list', async ({ page
   await expect(rows).toHaveCount(total - 1);
   await expect(page.getByRole('button', { name })).toHaveCount(0);
 });
+
+test('finds one of many choices, and saves it', async ({ page }) => {
+  await signIn(page, 'user', '/view/support-case-main-view');
+  for (let number = 100; number < 160; number += 1) {
+    const values = {
+      name: `Spare part ${number}`,
+      sku: `SP-${number}`,
+      productType: 'goods',
+      status: 'active',
+      unit: 'piece',
+    };
+    const uiAttributes = Object.entries(values).map(([id, value]) => ({ id, value }));
+    const created = await page.request.post('/api/v1/view/product-main-view', {
+      data: { uiEntityItems: [{ uiAttributes }] },
+    });
+    expect(created.status(), await created.text()).toBe(201);
+  }
+  await page.reload();
+
+  await page.getByLabel('Product').first().click();
+  const search = page.getByRole('combobox', { name: 'Search Product' });
+  await expect(search).toBeFocused();
+  await search.fill('part 157');
+  await expect(page.getByRole('option')).toHaveText(['Spare part 157']);
+  await search.press('Enter');
+  await expect(search).toHaveCount(0);
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page.getByText('Saved', { exact: true })).toBeVisible();
+  await page.reload();
+  await expect(page.getByLabel('Product').first()).toHaveValue('Spare part 157');
+});

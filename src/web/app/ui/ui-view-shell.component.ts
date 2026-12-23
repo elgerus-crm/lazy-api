@@ -25,6 +25,7 @@ import { toLayout } from './slot-layout';
 import { UiFormComponent } from './ui-form.component';
 import { UiListComponent } from './ui-list.component';
 import type {
+  IChoiceQuery,
   IControlUse,
   IItemState,
   IListCriteria,
@@ -65,6 +66,7 @@ export class UiViewShellComponent {
   readonly signInAddress = input.required<string>();
   readonly valueChange = output<IValueChange>();
   readonly used = output<IControlUse>();
+  readonly choicesSearched = output<IChoiceQuery>();
   readonly saved = output();
   readonly deleted = output();
   readonly created = output();

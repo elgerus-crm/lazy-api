@@ -10,7 +10,7 @@ import type { IUiViewEntityBusinessLogic } from './ui-view-entity-business-logic
 export const UI_VIEW_ENTITY_ATTRIBUTES = 'ui_view_entity_attributes';
 
 export type UiViewEntityAttributesAttributeName =
-  EntityAttributeName | 'value' | 'type' | 'choices' | 'businessLogic';
+  EntityAttributeName | 'value' | 'type' | 'choices' | 'hasMoreChoices' | 'businessLogic';
 
 /**
  * UI view entity data
@@ -22,6 +22,10 @@ export interface IUiViewEntityAttributes extends UiEntity<UiViewEntityAttributes
    * Options of a select field. A list row contains only the chosen one
    */
   choices?: IUiViewEntityAttributeChoices[];
+  /**
+   * Whether `choices` leaves some out, so that the user has to search for them
+   */
+  hasMoreChoices?: boolean;
   businessLogic: IUiViewEntityBusinessLogic[];
 }
 

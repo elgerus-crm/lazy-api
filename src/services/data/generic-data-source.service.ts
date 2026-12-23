@@ -20,6 +20,7 @@ import type {
   EntityChanges,
   EntityCheck,
   IDataSourceAdapter,
+  INeighbours,
   IParsedQuery,
   ISort,
 } from './data-source.adapter.ts';
@@ -118,6 +119,17 @@ export class GenericDataSourceService {
     if (!this.schemas.has(entityType)) return this.unknownType(entityType);
     const query = await this.parseQuery(entityType, { filter, fields });
     return query.isOk ? this.adapter.count(entityType, query.data) : query;
+  }
+
+  /** The records before and after one, in a list with the same filter and order. */
+  async findNeighbours(
+    entityType: string,
+    id: string,
+    { filter, sort, fields }: IQuery,
+  ): Promise<Result<INeighbours, DataSourceError>> {
+    if (!this.schemas.has(entityType)) return this.unknownType(entityType);
+    const query = await this.parseQuery(entityType, { filter, sort, fields });
+    return query.isOk ? this.adapter.findNeighbours(entityType, id, query.data) : query;
   }
 
   async get<T extends BaseEntity = EntityRow>(

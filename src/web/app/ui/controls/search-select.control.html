@@ -1,0 +1,56 @@
+<ion-input
+  #shown
+  fill="outline"
+  labelPlacement="stacked"
+  readonly="true"
+  [label]="state().label"
+  [name]="state().attributeName"
+  [required]="state().isRequired"
+  [disabled]="state().isDisabled"
+  [errorText]="state().message"
+  [class]="classes()"
+  [value]="label()"
+  (ionFocus)="use('focus')"
+  (click)="open()"
+  (keydown)="openWithKey($event)"
+>
+  <svg slot="end" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+</ion-input>
+@if (isOpen()) {
+<div class="panel">
+  <input
+    #field
+    type="text"
+    role="combobox"
+    autocomplete="off"
+    placeholder="Search"
+    aria-expanded="true"
+    aria-autocomplete="list"
+    [attr.aria-label]="'Search ' + state().label"
+    [attr.aria-controls]="state().id + '-options'"
+    [attr.aria-activedescendant]="choices().length > 0 ? getOptionId(active()) : null"
+    (input)="search($event)"
+    (keydown)="useKey($event)"
+  />
+  <!-- WHY mousedown: a click must not take the focus from the search field first. -->
+  <ul
+    role="listbox"
+    [id]="state().id + '-options'"
+    [attr.aria-label]="state().label"
+    (mousedown)="$event.preventDefault()"
+  >
+    @for (choice of choices(); track choice.id) {
+    <li
+      role="option"
+      [id]="getOptionId($index)"
+      [class.active]="$index === active()"
+      [attr.aria-selected]="choice.id === state().value"
+      (click)="pick(choice)"
+    >
+      {{ choice.label }}
+    </li>
+    }
+  </ul>
+  <p role="status">{{ message() }}</p>
+</div>
+}

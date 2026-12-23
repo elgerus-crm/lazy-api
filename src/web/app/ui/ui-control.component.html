@@ -7,11 +7,20 @@
     />
   }
   @case ('select') {
-    <app-select-control
-      [state]="state()"
-      (valueChange)="valueChange.emit($event)"
-      (used)="used.emit($event)"
-    />
+    @if (state().hasMoreChoices) {
+      <app-search-select-control
+        [state]="state()"
+        (valueChange)="valueChange.emit($event)"
+        (used)="used.emit($event)"
+        (choicesSearched)="choicesSearched.emit($event)"
+      />
+    } @else {
+      <app-select-control
+        [state]="state()"
+        (valueChange)="valueChange.emit($event)"
+        (used)="used.emit($event)"
+      />
+    }
   }
   @case ('dropdown') {
     <app-select-control

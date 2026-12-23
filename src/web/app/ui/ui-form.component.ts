@@ -12,7 +12,7 @@ import type { ElementRef } from '@angular/core';
 import { IonItem, IonList } from '@ionic/angular';
 
 import { UiControlComponent } from './ui-control.component';
-import type { IControlState, IControlUse, IValueChange } from './ui.types';
+import type { IChoiceQuery, IControlState, IControlUse, IValueChange } from './ui.types';
 
 /** The controls of one form. */
 @Component({
@@ -29,6 +29,7 @@ import type { IControlState, IControlUse, IValueChange } from './ui.types';
             [state]="control"
             (valueChange)="valueChange.emit({ control, value: $event })"
             (used)="used.emit({ control, event: $event })"
+            (choicesSearched)="choicesSearched.emit({ control, query: $event })"
           />
         </ion-item>
       }
@@ -47,6 +48,7 @@ export class UiFormComponent {
   readonly recordId = input('');
   readonly valueChange = output<IValueChange>();
   readonly used = output<IControlUse>();
+  readonly choicesSearched = output<IChoiceQuery>();
 
   private readonly title = viewChild<ElementRef<HTMLElement>>('title');
 
