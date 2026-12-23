@@ -1,0 +1,18 @@
+[
+  {
+    "id": "cat_1",
+    "name": "Devices",
+    "description": "Everything that is installed at the customer"
+  },
+  {
+    "id": "cat_2",
+    "name": "Sensors",
+    "parentCategoryId": "cat_1",
+    "description": "Devices that measure"
+  },
+  {
+    "id": "cat_3",
+    "name": "Services",
+    "description": "Work and subscriptions"
+  }
+]

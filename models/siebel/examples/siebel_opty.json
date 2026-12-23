@@ -1,0 +1,31 @@
+[
+  {
+    "id": "1-OPT1",
+    "name": "Smart valves Lisbon",
+    "accountId": "1-ORG1",
+    "contactId": "1-CON1",
+    "positionId": "1-POS2",
+    "stageId": "1-STG3",
+    "sourceId": "1-SRC2",
+    "businessUnitId": "1-ORG0",
+    "status": "Won",
+    "winProbability": 100,
+    "revenueAmount": 4900,
+    "closeDate": "2026-04-15",
+    "description": "Twenty valves with installation"
+  },
+  {
+    "id": "1-OPT2",
+    "name": "Smart valves Porto",
+    "accountId": "1-ORG2",
+    "positionId": "1-POS2",
+    "stageId": "1-STG1",
+    "sourceId": "1-SRC1",
+    "parentOpportunityId": "1-OPT1",
+    "businessUnitId": "1-ORG0",
+    "status": "Pending",
+    "winProbability": 20,
+    "revenueAmount": 2200,
+    "closeDate": "2027-03-31"
+  }
+]

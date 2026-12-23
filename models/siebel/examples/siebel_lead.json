@@ -1,0 +1,23 @@
+[
+  {
+    "id": "1-LED1",
+    "name": "New valves for the cold store",
+    "leadNumber": "L-3001",
+    "status": "Converted",
+    "quality": "High",
+    "accountId": "1-ORG1",
+    "contactId": "1-CON1",
+    "sourceId": "1-SRC2",
+    "opportunityId": "1-OPT1",
+    "description": "Wants valves that report leaks"
+  },
+  {
+    "id": "1-LED2",
+    "name": "Second cold store in Porto",
+    "leadNumber": "L-3002",
+    "status": "New",
+    "quality": "Fair",
+    "accountId": "1-ORG2",
+    "sourceId": "1-SRC1"
+  }
+]

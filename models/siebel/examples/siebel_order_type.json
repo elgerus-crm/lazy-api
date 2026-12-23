@@ -1,0 +1,22 @@
+[
+  {
+    "id": "1-OT1",
+    "name": "Sales Order",
+    "category": "Sales Order"
+  },
+  {
+    "id": "1-OT2",
+    "name": "Service Order",
+    "category": "Service Order"
+  },
+  {
+    "id": "1-OT3",
+    "name": "Purchase Order",
+    "category": "Purchase Order"
+  },
+  {
+    "id": "1-OT4",
+    "name": "Return Order",
+    "category": "Return Order"
+  }
+]

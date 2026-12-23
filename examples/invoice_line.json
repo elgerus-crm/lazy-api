@@ -1,0 +1,68 @@
+[
+  {
+    "id": "inl_1_1",
+    "name": "Temperature sensor",
+    "invoiceId": "inv_1",
+    "productId": "prd_1",
+    "quantity": 120,
+    "unitPrice": 49,
+    "discountPercent": 10,
+    "taxPercent": 21,
+    "lineAmount": 5292
+  },
+  {
+    "id": "inl_1_2",
+    "name": "Gateway",
+    "invoiceId": "inv_1",
+    "productId": "prd_2",
+    "quantity": 2,
+    "unitPrice": 320,
+    "discountPercent": 0,
+    "taxPercent": 21,
+    "lineAmount": 640
+  },
+  {
+    "id": "inl_1_3",
+    "name": "Installation",
+    "invoiceId": "inv_1",
+    "productId": "prd_3",
+    "quantity": 16,
+    "unitPrice": 75,
+    "discountPercent": 0,
+    "taxPercent": 21,
+    "lineAmount": 1200
+  },
+  {
+    "id": "inl_2_1",
+    "name": "Monitoring subscription",
+    "invoiceId": "inv_2",
+    "productId": "prd_4",
+    "quantity": 3,
+    "unitPrice": 99,
+    "discountPercent": 0,
+    "taxPercent": 21,
+    "lineAmount": 297
+  },
+  {
+    "id": "inl_3_1",
+    "name": "Temperature sensor",
+    "invoiceId": "inv_3",
+    "productId": "prd_1",
+    "quantity": 200,
+    "unitPrice": 22,
+    "discountPercent": 0,
+    "taxPercent": 21,
+    "lineAmount": 4400
+  },
+  {
+    "id": "inl_3_2",
+    "name": "Gateway",
+    "invoiceId": "inv_3",
+    "productId": "prd_2",
+    "quantity": 6,
+    "unitPrice": 180,
+    "discountPercent": 0,
+    "taxPercent": 21,
+    "lineAmount": 1080
+  }
+]

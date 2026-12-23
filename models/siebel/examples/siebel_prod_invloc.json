@@ -1,0 +1,16 @@
+[
+  {
+    "id": "1-PIL1",
+    "name": "Smart valve, main warehouse",
+    "productId": "1-PRD1",
+    "locationId": "1-LOC1",
+    "minimumQuantity": 5
+  },
+  {
+    "id": "1-PIL2",
+    "name": "Smart valve, van",
+    "productId": "1-PRD1",
+    "locationId": "1-LOC2",
+    "minimumQuantity": 1
+  }
+]

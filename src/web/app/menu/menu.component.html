@@ -1,0 +1,48 @@
+<ion-content>
+  <nav aria-label="Main menu">
+    <ng-container *ngTemplateOutlet="list; context: { $implicit: groups() }" />
+    @for (tree of trees(); track tree.id) {
+      <button
+        type="button"
+        class="tree"
+        [attr.aria-expanded]="tree.isOpen"
+        [attr.aria-controls]="'tree-' + tree.id"
+        (click)="toggle(tree)"
+      >
+        <span class="arrow" aria-hidden="true"></span>
+        {{ tree.name }}
+      </button>
+      <div class="branch" [id]="'tree-' + tree.id" [hidden]="!tree.isOpen">
+        @if (tree.isOpen) {
+          <ng-container *ngTemplateOutlet="list; context: { $implicit: tree.groups }" />
+        }
+      </div>
+    }
+    <ng-container *ngTemplateOutlet="list; context: { $implicit: systemGroups() }" />
+  </nav>
+</ion-content>
+
+<ng-template #list let-groups>
+  @for (group of groups; track group.title) {
+    <ion-list lines="none">
+      @if (group.title) {
+        <ion-list-header>
+          <ion-label>{{ group.title }}</ion-label>
+        </ion-list-header>
+      }
+      @for (entry of group.entries; track entry.id) {
+        <ion-menu-toggle [autoHide]="false">
+          <ion-item
+            [routerLink]="entry.commands"
+            routerDirection="root"
+            [detail]="false"
+            [class.current]="entry.isCurrent"
+            [attr.aria-current]="entry.isCurrent ? 'page' : null"
+          >
+            <ion-label>{{ entry.name }}</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+      }
+    </ion-list>
+  }
+</ng-template>

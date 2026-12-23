@@ -1,0 +1,30 @@
+<ion-input
+  #shown
+  fill="outline"
+  labelPlacement="stacked"
+  readonly="true"
+  [label]="state().label"
+  [name]="state().attributeName"
+  [required]="state().isRequired"
+  [disabled]="state().isDisabled"
+  [errorText]="state().message"
+  [class]="classes()"
+  [value]="label()"
+  (ionFocus)="use('focus')"
+  (click)="open()"
+  (keydown)="openWithKey($event)"
+>
+  <svg slot="end" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+</ion-input>
+@if (isOpen()) {
+<app-choice-panel
+  [panelId]="state().id"
+  [label]="state().label"
+  [value]="state().value"
+  [firstChoices]="firstChoices()"
+  [search]="state().search"
+  (searched)="choicesSearched.emit($event)"
+  (picked)="pick($event)"
+  (closed)="close()"
+/>
+}

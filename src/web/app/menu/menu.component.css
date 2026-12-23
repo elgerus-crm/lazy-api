@@ -1,0 +1,80 @@
+:host {
+  display: contents;
+}
+
+ion-content {
+  --background: var(--app-panel);
+  --padding-top: 0.5rem;
+}
+
+ion-list {
+  background: transparent;
+  padding-block: var(--app-menu-group-padding);
+}
+
+ion-list-header {
+  min-height: var(--app-menu-title-height);
+  color: var(--app-muted);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+ion-item {
+  --background: transparent;
+  --border-radius: var(--app-control-radius);
+  --min-height: var(--app-menu-row-height);
+  margin-inline: 0.5rem;
+  transition: background 120ms ease;
+}
+
+ion-item:hover {
+  --background: var(--app-panel-raised);
+}
+
+.current {
+  --background: var(--app-primary-soft);
+  --color: var(--app-on-soft);
+  font-weight: 600;
+  box-shadow: inset 0.125rem 0 0 var(--ion-color-primary);
+}
+
+.tree {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: calc(100% - 1rem);
+  margin: 0.75rem 0.5rem 0;
+  padding: var(--app-menu-tree-padding) 1rem;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-control-radius);
+  background: var(--app-panel-raised);
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+}
+
+.tree:focus-visible {
+  outline: 2px solid var(--ion-color-primary);
+  outline-offset: 2px;
+}
+
+.arrow {
+  width: 0.4rem;
+  height: 0.4rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+  transition: transform 120ms ease;
+}
+
+.tree[aria-expanded='true'] .arrow {
+  transform: rotate(45deg);
+}
+
+.branch {
+  margin-inline-start: 1rem;
+  border-inline-start: 1px solid var(--app-border);
+}

@@ -1,0 +1,41 @@
+[
+  {
+    "id": "emp_1",
+    "name": "Morgan Vidal",
+    "email": "morgan@example.com",
+    "jobTitle": "General manager",
+    "department": "management",
+    "phone": "+34 600 200 001",
+    "isActive": true
+  },
+  {
+    "id": "emp_2",
+    "name": "Ariel Costa",
+    "email": "ariel@example.com",
+    "jobTitle": "Sales representative",
+    "department": "sales",
+    "phone": "+34 600 200 002",
+    "managerId": "emp_1",
+    "isActive": true
+  },
+  {
+    "id": "emp_3",
+    "name": "Noa Lindgren",
+    "email": "noa@example.com",
+    "jobTitle": "Service engineer",
+    "department": "service",
+    "phone": "+34 600 200 003",
+    "managerId": "emp_1",
+    "isActive": true
+  },
+  {
+    "id": "emp_4",
+    "name": "Kai Romero",
+    "email": "kai@example.com",
+    "jobTitle": "Buyer",
+    "department": "purchasing",
+    "phone": "+34 600 200 004",
+    "managerId": "emp_1",
+    "isActive": true
+  }
+]

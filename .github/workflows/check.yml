@@ -1,0 +1,96 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # Together, the first three are `npm run check`.
+        include:
+          - name: Format, lint and types
+            run: npm run format:check && npm run lint && npm run typecheck && npm run typecheck:web
+          - name: Server tests
+            run: npm test
+          - name: Web tests
+            run: npm run test:web
+          - name: Builds
+            run: npm run build && npm run build:web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      # The server tests download MongoDB if it is not here.
+      - uses: actions/cache@v4
+        if: matrix.name == 'Server tests'
+        with:
+          path: ~/.cache/mongodb-binaries
+          key: mongodb-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - run: npm ci
+      - run: ${{ matrix.run }}
+
+  browser:
+    name: Browser tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
+
+  hosting:
+    name: Docker and Nginx
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Create settings without real secrets
+        run: |
+          {
+            echo 'GITHUB_CLIENT_ID=check'
+            echo 'GITHUB_CLIENT_SECRET=check'
+            echo "SESSION_SECRET=$(openssl rand -hex 32)"
+            echo 'APP_URL=http://localhost:3000'
+          } > .env
+      - run: npm run docker:build
+      - run: npm run docker:up
+      - run: npm run docker:seed
+      - run: npm run docker:check
+      - name: The records are still there after a restart
+        run: |
+          npm run docker:down
+          npm run docker:up
+          npm run docker:seed | tee seed.txt
+          grep 'Nothing changed' seed.txt
+      - run: docker compose logs
+        if: failure()

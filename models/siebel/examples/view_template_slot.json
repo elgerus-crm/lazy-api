@@ -1,0 +1,122 @@
+[
+  {
+    "id": "list-template-1",
+    "name": "List",
+    "template": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "record-template-1",
+    "name": "References",
+    "template": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 6
+  },
+  {
+    "id": "record-template-2",
+    "name": "Values",
+    "template": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "slotNumber": 2,
+    "row": 1,
+    "column": 7,
+    "columnSpan": 6
+  },
+  {
+    "id": "record-template-3",
+    "name": "Texts",
+    "template": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "slotNumber": 3,
+    "row": 2,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "record-template-4",
+    "name": "Linked list 1",
+    "template": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "slotNumber": 4,
+    "row": 3,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "record-template-5",
+    "name": "Linked list 2",
+    "template": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "slotNumber": 5,
+    "row": 4,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "record-template-6",
+    "name": "Linked list 3",
+    "template": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "slotNumber": 6,
+    "row": 5,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "record-template-7",
+    "name": "Linked list 4",
+    "template": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "slotNumber": 7,
+    "row": 6,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "record-template-8",
+    "name": "Linked list 5",
+    "template": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "slotNumber": 8,
+    "row": 7,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "record-template-9",
+    "name": "Linked list 6",
+    "template": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "slotNumber": 9,
+    "row": 8,
+    "column": 1,
+    "columnSpan": 12
+  }
+]

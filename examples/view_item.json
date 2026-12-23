@@ -1,0 +1,2743 @@
+[
+  {
+    "id": "view-item-001",
+    "name": "CustomerDetails",
+    "view": {
+      "id": "customer-view",
+      "name": "Customer View"
+    },
+    "uiElement": {
+      "id": "ui-element-001",
+      "name": "CustomerDetailsPanel"
+    },
+    "slotNumber": 1
+  },
+  {
+    "id": "view-item-002",
+    "name": "OrderSummary",
+    "view": {
+      "id": "order-view",
+      "name": "Order View"
+    },
+    "uiElement": {
+      "id": "ui-element-002",
+      "name": "OrderSummaryCard"
+    },
+    "slotNumber": 1
+  },
+  {
+    "id": "account-list",
+    "name": "Accounts",
+    "view": {
+      "id": "account-list-view",
+      "name": "Accounts"
+    },
+    "uiElement": {
+      "id": "account-list",
+      "name": "AccountList"
+    },
+    "openView": {
+      "id": "account-view",
+      "name": "Account"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "view-item-003",
+    "name": "AccountDetails",
+    "view": {
+      "id": "account-view",
+      "name": "Account"
+    },
+    "uiElement": {
+      "id": "ui-element-003",
+      "name": "AccountDetailsPanel"
+    },
+    "slotNumber": 1
+  },
+  {
+    "id": "account-contact-list",
+    "name": "Contacts",
+    "view": {
+      "id": "account-view",
+      "name": "Account"
+    },
+    "uiElement": {
+      "id": "account-contact-list",
+      "name": "AccountContactList"
+    },
+    "objectItem": "account-contacts",
+    "openView": {
+      "id": "contact-main-view",
+      "name": "Contact"
+    },
+    "itemType": "list",
+    "slotNumber": 2
+  },
+  {
+    "id": "account-address-list",
+    "name": "Addresses",
+    "view": {
+      "id": "account-view",
+      "name": "Account"
+    },
+    "uiElement": {
+      "id": "account-address-list",
+      "name": "AccountAddressList"
+    },
+    "objectItem": "account-addresses",
+    "itemType": "list",
+    "slotNumber": 3
+  },
+  {
+    "id": "user-list",
+    "name": "Users",
+    "view": {
+      "id": "system-user-view",
+      "name": "Users"
+    },
+    "uiElement": {
+      "id": "user-list",
+      "name": "UserList"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "user-details",
+    "name": "UserDetails",
+    "view": {
+      "id": "system-user-view",
+      "name": "Users"
+    },
+    "uiElement": {
+      "id": "user-panel",
+      "name": "UserDetailsPanel"
+    },
+    "slotNumber": 2
+  },
+  {
+    "id": "role-list",
+    "name": "Roles",
+    "view": {
+      "id": "system-role-view",
+      "name": "Roles"
+    },
+    "uiElement": {
+      "id": "role-list",
+      "name": "RoleList"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "role-details",
+    "name": "RoleDetails",
+    "view": {
+      "id": "system-role-view",
+      "name": "Roles"
+    },
+    "uiElement": {
+      "id": "role-panel",
+      "name": "RoleDetailsPanel"
+    },
+    "slotNumber": 2
+  },
+  {
+    "id": "organization-list",
+    "name": "Organizations",
+    "view": {
+      "id": "system-organization-view",
+      "name": "Organizations"
+    },
+    "uiElement": {
+      "id": "organization-list",
+      "name": "OrganizationList"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "organization-details",
+    "name": "OrganizationDetails",
+    "view": {
+      "id": "system-organization-view",
+      "name": "Organizations"
+    },
+    "uiElement": {
+      "id": "organization-panel",
+      "name": "OrganizationDetailsPanel"
+    },
+    "slotNumber": 2
+  },
+  {
+    "id": "position-list",
+    "name": "Positions",
+    "view": {
+      "id": "system-position-view",
+      "name": "Positions"
+    },
+    "uiElement": {
+      "id": "position-list",
+      "name": "PositionList"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "position-details",
+    "name": "PositionDetails",
+    "view": {
+      "id": "system-position-view",
+      "name": "Positions"
+    },
+    "uiElement": {
+      "id": "position-panel",
+      "name": "PositionDetailsPanel"
+    },
+    "slotNumber": 2
+  },
+  {
+    "id": "responsibility-list",
+    "name": "Responsibilities",
+    "view": {
+      "id": "system-responsibility-view",
+      "name": "Responsibilities"
+    },
+    "uiElement": {
+      "id": "responsibility-list",
+      "name": "ResponsibilityList"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "responsibility-details",
+    "name": "ResponsibilityDetails",
+    "view": {
+      "id": "system-responsibility-view",
+      "name": "Responsibilities"
+    },
+    "uiElement": {
+      "id": "responsibility-panel",
+      "name": "ResponsibilityDetailsPanel"
+    },
+    "slotNumber": 2
+  },
+  {
+    "id": "contact-list-grid",
+    "name": "ContactGrid",
+    "view": {
+      "id": "contact-list-view",
+      "name": "Contacts"
+    },
+    "uiElement": {
+      "id": "contact-grid",
+      "name": "ContactGrid"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "contact-list-form",
+    "name": "ContactForm",
+    "view": {
+      "id": "contact-list-view",
+      "name": "Contacts"
+    },
+    "uiElement": {
+      "id": "contact-form",
+      "name": "ContactForm"
+    },
+    "slotNumber": 2
+  },
+  {
+    "id": "contact-main-form",
+    "name": "ContactMainForm",
+    "view": {
+      "id": "contact-main-view",
+      "name": "Contact"
+    },
+    "uiElement": {
+      "id": "contact-main-form",
+      "name": "ContactMainForm"
+    },
+    "slotNumber": 1
+  },
+  {
+    "id": "address-list",
+    "name": "Addresses",
+    "view": {
+      "id": "address-list-view",
+      "name": "Addresses"
+    },
+    "uiElement": {
+      "id": "address-list",
+      "name": "Addresses"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "address-form",
+    "name": "Address",
+    "view": {
+      "id": "address-list-view",
+      "name": "Addresses"
+    },
+    "uiElement": {
+      "id": "address-form",
+      "name": "Address"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "campaign-list",
+    "name": "Campaigns",
+    "view": {
+      "id": "campaign-list-view",
+      "name": "Campaigns"
+    },
+    "uiElement": {
+      "id": "campaign-list",
+      "name": "Campaigns"
+    },
+    "openView": {
+      "id": "campaign-main-view",
+      "name": "Campaign"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "campaign-main",
+    "name": "Campaign",
+    "view": {
+      "id": "campaign-main-view",
+      "name": "Campaign"
+    },
+    "uiElement": {
+      "id": "campaign-main",
+      "name": "Campaign"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "campaign-values",
+    "name": "State and values",
+    "view": {
+      "id": "campaign-main-view",
+      "name": "Campaign"
+    },
+    "uiElement": {
+      "id": "campaign-values",
+      "name": "State and values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "campaign-texts",
+    "name": "More information",
+    "view": {
+      "id": "campaign-main-view",
+      "name": "Campaign"
+    },
+    "uiElement": {
+      "id": "campaign-texts",
+      "name": "More information"
+    },
+    "itemType": "form",
+    "slotNumber": 3
+  },
+  {
+    "id": "campaign-leads-list",
+    "name": "Leads",
+    "view": {
+      "id": "campaign-main-view",
+      "name": "Campaign"
+    },
+    "uiElement": {
+      "id": "campaign-leads-list",
+      "name": "Leads"
+    },
+    "objectItem": "campaign-leads",
+    "openView": {
+      "id": "lead-main-view",
+      "name": "Lead"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "campaign-opportunities-list",
+    "name": "Opportunities",
+    "view": {
+      "id": "campaign-main-view",
+      "name": "Campaign"
+    },
+    "uiElement": {
+      "id": "campaign-opportunities-list",
+      "name": "Opportunities"
+    },
+    "objectItem": "campaign-opportunities",
+    "openView": {
+      "id": "opportunity-main-view",
+      "name": "Opportunity"
+    },
+    "itemType": "list",
+    "slotNumber": 5
+  },
+  {
+    "id": "lead-list",
+    "name": "Leads",
+    "view": {
+      "id": "lead-list-view",
+      "name": "Leads"
+    },
+    "uiElement": {
+      "id": "lead-list",
+      "name": "Leads"
+    },
+    "openView": {
+      "id": "lead-main-view",
+      "name": "Lead"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "lead-main",
+    "name": "Lead",
+    "view": {
+      "id": "lead-main-view",
+      "name": "Lead"
+    },
+    "uiElement": {
+      "id": "lead-main",
+      "name": "Lead"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "lead-values",
+    "name": "State and values",
+    "view": {
+      "id": "lead-main-view",
+      "name": "Lead"
+    },
+    "uiElement": {
+      "id": "lead-values",
+      "name": "State and values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "lead-texts",
+    "name": "More information",
+    "view": {
+      "id": "lead-main-view",
+      "name": "Lead"
+    },
+    "uiElement": {
+      "id": "lead-texts",
+      "name": "More information"
+    },
+    "itemType": "form",
+    "slotNumber": 3
+  },
+  {
+    "id": "lead-activities-list",
+    "name": "Activities",
+    "view": {
+      "id": "lead-main-view",
+      "name": "Lead"
+    },
+    "uiElement": {
+      "id": "lead-activities-list",
+      "name": "Activities"
+    },
+    "objectItem": "lead-activities",
+    "openView": {
+      "id": "activity-main-view",
+      "name": "Activity"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "opportunity-list",
+    "name": "Opportunities",
+    "view": {
+      "id": "opportunity-list-view",
+      "name": "Opportunities"
+    },
+    "uiElement": {
+      "id": "opportunity-list",
+      "name": "Opportunities"
+    },
+    "openView": {
+      "id": "opportunity-main-view",
+      "name": "Opportunity"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "opportunity-main",
+    "name": "Opportunity",
+    "view": {
+      "id": "opportunity-main-view",
+      "name": "Opportunity"
+    },
+    "uiElement": {
+      "id": "opportunity-main",
+      "name": "Opportunity"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "opportunity-values",
+    "name": "State and values",
+    "view": {
+      "id": "opportunity-main-view",
+      "name": "Opportunity"
+    },
+    "uiElement": {
+      "id": "opportunity-values",
+      "name": "State and values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "opportunity-texts",
+    "name": "More information",
+    "view": {
+      "id": "opportunity-main-view",
+      "name": "Opportunity"
+    },
+    "uiElement": {
+      "id": "opportunity-texts",
+      "name": "More information"
+    },
+    "itemType": "form",
+    "slotNumber": 3
+  },
+  {
+    "id": "opportunity-opportunity-lines-list",
+    "name": "Opportunity lines",
+    "view": {
+      "id": "opportunity-main-view",
+      "name": "Opportunity"
+    },
+    "uiElement": {
+      "id": "opportunity-opportunity-lines-list",
+      "name": "Opportunity lines"
+    },
+    "objectItem": "opportunity-opportunity-lines",
+    "openView": {
+      "id": "opportunity-line-main-view",
+      "name": "Opportunity line"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "opportunity-quotes-list",
+    "name": "Quotes",
+    "view": {
+      "id": "opportunity-main-view",
+      "name": "Opportunity"
+    },
+    "uiElement": {
+      "id": "opportunity-quotes-list",
+      "name": "Quotes"
+    },
+    "objectItem": "opportunity-quotes",
+    "openView": {
+      "id": "quote-main-view",
+      "name": "Quote"
+    },
+    "itemType": "list",
+    "slotNumber": 5
+  },
+  {
+    "id": "opportunity-activities-list",
+    "name": "Activities",
+    "view": {
+      "id": "opportunity-main-view",
+      "name": "Opportunity"
+    },
+    "uiElement": {
+      "id": "opportunity-activities-list",
+      "name": "Activities"
+    },
+    "objectItem": "opportunity-activities",
+    "openView": {
+      "id": "activity-main-view",
+      "name": "Activity"
+    },
+    "itemType": "list",
+    "slotNumber": 6
+  },
+  {
+    "id": "opportunity-line-list",
+    "name": "Opportunity lines",
+    "view": {
+      "id": "opportunity-line-list-view",
+      "name": "Opportunity lines"
+    },
+    "uiElement": {
+      "id": "opportunity-line-list",
+      "name": "Opportunity lines"
+    },
+    "openView": {
+      "id": "opportunity-line-main-view",
+      "name": "Opportunity line"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "opportunity-line-main",
+    "name": "Opportunity line",
+    "view": {
+      "id": "opportunity-line-main-view",
+      "name": "Opportunity line"
+    },
+    "uiElement": {
+      "id": "opportunity-line-main",
+      "name": "Opportunity line"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "opportunity-line-values",
+    "name": "State and values",
+    "view": {
+      "id": "opportunity-line-main-view",
+      "name": "Opportunity line"
+    },
+    "uiElement": {
+      "id": "opportunity-line-values",
+      "name": "State and values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "quote-list",
+    "name": "Quotes",
+    "view": {
+      "id": "quote-list-view",
+      "name": "Quotes"
+    },
+    "uiElement": {
+      "id": "quote-list",
+      "name": "Quotes"
+    },
+    "openView": {
+      "id": "quote-main-view",
+      "name": "Quote"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "quote-main",
+    "name": "Quote",
+    "view": {
+      "id": "quote-main-view",
+      "name": "Quote"
+    },
+    "uiElement": {
+      "id": "quote-main",
+      "name": "Quote"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "quote-values",
+    "name": "State and values",
+    "view": {
+      "id": "quote-main-view",
+      "name": "Quote"
+    },
+    "uiElement": {
+      "id": "quote-values",
+      "name": "State and values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "quote-texts",
+    "name": "Terms",
+    "view": {
+      "id": "quote-main-view",
+      "name": "Quote"
+    },
+    "uiElement": {
+      "id": "quote-texts",
+      "name": "Terms"
+    },
+    "itemType": "form",
+    "slotNumber": 3
+  },
+  {
+    "id": "quote-quote-lines-list",
+    "name": "Quote lines",
+    "view": {
+      "id": "quote-main-view",
+      "name": "Quote"
+    },
+    "uiElement": {
+      "id": "quote-quote-lines-list",
+      "name": "Quote lines"
+    },
+    "objectItem": "quote-quote-lines",
+    "openView": {
+      "id": "quote-line-main-view",
+      "name": "Quote line"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "quote-sales-orders-list",
+    "name": "Sales orders",
+    "view": {
+      "id": "quote-main-view",
+      "name": "Quote"
+    },
+    "uiElement": {
+      "id": "quote-sales-orders-list",
+      "name": "Sales orders"
+    },
+    "objectItem": "quote-sales-orders",
+    "openView": {
+      "id": "sales-order-main-view",
+      "name": "Sales order"
+    },
+    "itemType": "list",
+    "slotNumber": 5
+  },
+  {
+    "id": "quote-line-list",
+    "name": "Quote lines",
+    "view": {
+      "id": "quote-line-list-view",
+      "name": "Quote lines"
+    },
+    "uiElement": {
+      "id": "quote-line-list",
+      "name": "Quote lines"
+    },
+    "openView": {
+      "id": "quote-line-main-view",
+      "name": "Quote line"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "quote-line-main",
+    "name": "Quote line",
+    "view": {
+      "id": "quote-line-main-view",
+      "name": "Quote line"
+    },
+    "uiElement": {
+      "id": "quote-line-main",
+      "name": "Quote line"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "quote-line-values",
+    "name": "State and values",
+    "view": {
+      "id": "quote-line-main-view",
+      "name": "Quote line"
+    },
+    "uiElement": {
+      "id": "quote-line-values",
+      "name": "State and values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "sales-order-list",
+    "name": "Sales orders",
+    "view": {
+      "id": "sales-order-list-view",
+      "name": "Sales orders"
+    },
+    "uiElement": {
+      "id": "sales-order-list",
+      "name": "Sales orders"
+    },
+    "openView": {
+      "id": "sales-order-main-view",
+      "name": "Sales order"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "sales-order-main",
+    "name": "Sales order",
+    "view": {
+      "id": "sales-order-main-view",
+      "name": "Sales order"
+    },
+    "uiElement": {
+      "id": "sales-order-main",
+      "name": "Sales order"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "sales-order-values",
+    "name": "State and values",
+    "view": {
+      "id": "sales-order-main-view",
+      "name": "Sales order"
+    },
+    "uiElement": {
+      "id": "sales-order-values",
+      "name": "State and values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "sales-order-texts",
+    "name": "Terms",
+    "view": {
+      "id": "sales-order-main-view",
+      "name": "Sales order"
+    },
+    "uiElement": {
+      "id": "sales-order-texts",
+      "name": "Terms"
+    },
+    "itemType": "form",
+    "slotNumber": 3
+  },
+  {
+    "id": "sales-order-sales-order-lines-list",
+    "name": "Sales order lines",
+    "view": {
+      "id": "sales-order-main-view",
+      "name": "Sales order"
+    },
+    "uiElement": {
+      "id": "sales-order-sales-order-lines-list",
+      "name": "Sales order lines"
+    },
+    "objectItem": "sales-order-sales-order-lines",
+    "openView": {
+      "id": "sales-order-line-main-view",
+      "name": "Sales order line"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "sales-order-invoices-list",
+    "name": "Invoices",
+    "view": {
+      "id": "sales-order-main-view",
+      "name": "Sales order"
+    },
+    "uiElement": {
+      "id": "sales-order-invoices-list",
+      "name": "Invoices"
+    },
+    "objectItem": "sales-order-invoices",
+    "openView": {
+      "id": "invoice-main-view",
+      "name": "Invoice"
+    },
+    "itemType": "list",
+    "slotNumber": 5
+  },
+  {
+    "id": "sales-order-stock-movements-list",
+    "name": "Stock movements",
+    "view": {
+      "id": "sales-order-main-view",
+      "name": "Sales order"
+    },
+    "uiElement": {
+      "id": "sales-order-stock-movements-list",
+      "name": "Stock movements"
+    },
+    "objectItem": "sales-order-stock-movements",
+    "openView": {
+      "id": "stock-movement-main-view",
+      "name": "Stock movement"
+    },
+    "itemType": "list",
+    "slotNumber": 6
+  },
+  {
+    "id": "sales-order-line-list",
+    "name": "Sales order lines",
+    "view": {
+      "id": "sales-order-line-list-view",
+      "name": "Sales order lines"
+    },
+    "uiElement": {
+      "id": "sales-order-line-list",
+      "name": "Sales order lines"
+    },
+    "openView": {
+      "id": "sales-order-line-main-view",
+      "name": "Sales order line"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "sales-order-line-main",
+    "name": "Sales order line",
+    "view": {
+      "id": "sales-order-line-main-view",
+      "name": "Sales order line"
+    },
+    "uiElement": {
+      "id": "sales-order-line-main",
+      "name": "Sales order line"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "sales-order-line-values",
+    "name": "State and values",
+    "view": {
+      "id": "sales-order-line-main-view",
+      "name": "Sales order line"
+    },
+    "uiElement": {
+      "id": "sales-order-line-values",
+      "name": "State and values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "contract-list",
+    "name": "Contracts",
+    "view": {
+      "id": "contract-list-view",
+      "name": "Contracts"
+    },
+    "uiElement": {
+      "id": "contract-list",
+      "name": "Contracts"
+    },
+    "openView": {
+      "id": "contract-main-view",
+      "name": "Contract"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "contract-main",
+    "name": "Contract",
+    "view": {
+      "id": "contract-main-view",
+      "name": "Contract"
+    },
+    "uiElement": {
+      "id": "contract-main",
+      "name": "Contract"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "contract-values",
+    "name": "State and values",
+    "view": {
+      "id": "contract-main-view",
+      "name": "Contract"
+    },
+    "uiElement": {
+      "id": "contract-values",
+      "name": "State and values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "contract-texts",
+    "name": "More information",
+    "view": {
+      "id": "contract-main-view",
+      "name": "Contract"
+    },
+    "uiElement": {
+      "id": "contract-texts",
+      "name": "More information"
+    },
+    "itemType": "form",
+    "slotNumber": 3
+  },
+  {
+    "id": "contract-invoices-list",
+    "name": "Invoices",
+    "view": {
+      "id": "contract-main-view",
+      "name": "Contract"
+    },
+    "uiElement": {
+      "id": "contract-invoices-list",
+      "name": "Invoices"
+    },
+    "objectItem": "contract-invoices",
+    "openView": {
+      "id": "invoice-main-view",
+      "name": "Invoice"
+    },
+    "itemType": "list",
+    "slotNumber": 6
+  },
+  {
+    "id": "contract-support-cases-list",
+    "name": "Support cases",
+    "view": {
+      "id": "contract-main-view",
+      "name": "Contract"
+    },
+    "uiElement": {
+      "id": "contract-support-cases-list",
+      "name": "Support cases"
+    },
+    "objectItem": "contract-support-cases",
+    "openView": {
+      "id": "support-case-main-view",
+      "name": "Support case"
+    },
+    "itemType": "list",
+    "slotNumber": 7
+  },
+  {
+    "id": "support-case-list",
+    "name": "Support cases",
+    "view": {
+      "id": "support-case-list-view",
+      "name": "Support cases"
+    },
+    "uiElement": {
+      "id": "support-case-list",
+      "name": "Support cases"
+    },
+    "openView": {
+      "id": "support-case-main-view",
+      "name": "Support case"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "support-case-main",
+    "name": "Support case",
+    "view": {
+      "id": "support-case-main-view",
+      "name": "Support case"
+    },
+    "uiElement": {
+      "id": "support-case-main",
+      "name": "Support case"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "support-case-values",
+    "name": "State and values",
+    "view": {
+      "id": "support-case-main-view",
+      "name": "Support case"
+    },
+    "uiElement": {
+      "id": "support-case-values",
+      "name": "State and values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "support-case-texts",
+    "name": "More information",
+    "view": {
+      "id": "support-case-main-view",
+      "name": "Support case"
+    },
+    "uiElement": {
+      "id": "support-case-texts",
+      "name": "More information"
+    },
+    "itemType": "form",
+    "slotNumber": 3
+  },
+  {
+    "id": "support-case-activities-list",
+    "name": "Activities",
+    "view": {
+      "id": "support-case-main-view",
+      "name": "Support case"
+    },
+    "uiElement": {
+      "id": "support-case-activities-list",
+      "name": "Activities"
+    },
+    "objectItem": "support-case-activities",
+    "openView": {
+      "id": "activity-main-view",
+      "name": "Activity"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "activity-list",
+    "name": "Activities",
+    "view": {
+      "id": "activity-list-view",
+      "name": "Activities"
+    },
+    "uiElement": {
+      "id": "activity-list",
+      "name": "Activities"
+    },
+    "openView": {
+      "id": "activity-main-view",
+      "name": "Activity"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "activity-main",
+    "name": "Activity",
+    "view": {
+      "id": "activity-main-view",
+      "name": "Activity"
+    },
+    "uiElement": {
+      "id": "activity-main",
+      "name": "Activity"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "activity-values",
+    "name": "State and values",
+    "view": {
+      "id": "activity-main-view",
+      "name": "Activity"
+    },
+    "uiElement": {
+      "id": "activity-values",
+      "name": "State and values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "activity-texts",
+    "name": "More information",
+    "view": {
+      "id": "activity-main-view",
+      "name": "Activity"
+    },
+    "uiElement": {
+      "id": "activity-texts",
+      "name": "More information"
+    },
+    "itemType": "form",
+    "slotNumber": 3
+  },
+  {
+    "id": "product-category-list",
+    "name": "Product categories",
+    "view": {
+      "id": "product-category-list-view",
+      "name": "Product categories"
+    },
+    "uiElement": {
+      "id": "product-category-list",
+      "name": "Product categories"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "product-category-form",
+    "name": "Product category",
+    "view": {
+      "id": "product-category-list-view",
+      "name": "Product categories"
+    },
+    "uiElement": {
+      "id": "product-category-form",
+      "name": "Product category"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "product-list",
+    "name": "Products",
+    "view": {
+      "id": "product-list-view",
+      "name": "Products"
+    },
+    "uiElement": {
+      "id": "product-list",
+      "name": "Products"
+    },
+    "openView": {
+      "id": "product-main-view",
+      "name": "Product"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "product-main",
+    "name": "Product",
+    "view": {
+      "id": "product-main-view",
+      "name": "Product"
+    },
+    "uiElement": {
+      "id": "product-main",
+      "name": "Product"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "product-values",
+    "name": "State and values",
+    "view": {
+      "id": "product-main-view",
+      "name": "Product"
+    },
+    "uiElement": {
+      "id": "product-values",
+      "name": "State and values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "product-texts",
+    "name": "More information",
+    "view": {
+      "id": "product-main-view",
+      "name": "Product"
+    },
+    "uiElement": {
+      "id": "product-texts",
+      "name": "More information"
+    },
+    "itemType": "form",
+    "slotNumber": 3
+  },
+  {
+    "id": "product-price-list-items-list",
+    "name": "Price list items",
+    "view": {
+      "id": "product-main-view",
+      "name": "Product"
+    },
+    "uiElement": {
+      "id": "product-price-list-items-list",
+      "name": "Price list items"
+    },
+    "objectItem": "product-price-list-items",
+    "openView": {
+      "id": "price-list-item-main-view",
+      "name": "Price list item"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "product-stock-levels-list",
+    "name": "Stock levels",
+    "view": {
+      "id": "product-main-view",
+      "name": "Product"
+    },
+    "uiElement": {
+      "id": "product-stock-levels-list",
+      "name": "Stock levels"
+    },
+    "objectItem": "product-stock-levels",
+    "openView": {
+      "id": "stock-level-main-view",
+      "name": "Stock level"
+    },
+    "itemType": "list",
+    "slotNumber": 5
+  },
+  {
+    "id": "product-stock-movements-list",
+    "name": "Stock movements",
+    "view": {
+      "id": "product-main-view",
+      "name": "Product"
+    },
+    "uiElement": {
+      "id": "product-stock-movements-list",
+      "name": "Stock movements"
+    },
+    "objectItem": "product-stock-movements",
+    "openView": {
+      "id": "stock-movement-main-view",
+      "name": "Stock movement"
+    },
+    "itemType": "list",
+    "slotNumber": 6
+  },
+  {
+    "id": "price-list-list",
+    "name": "Price lists",
+    "view": {
+      "id": "price-list-list-view",
+      "name": "Price lists"
+    },
+    "uiElement": {
+      "id": "price-list-list",
+      "name": "Price lists"
+    },
+    "openView": {
+      "id": "price-list-main-view",
+      "name": "Price list"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "price-list-main",
+    "name": "Price list",
+    "view": {
+      "id": "price-list-main-view",
+      "name": "Price list"
+    },
+    "uiElement": {
+      "id": "price-list-main",
+      "name": "Price list"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "price-list-values",
+    "name": "State and values",
+    "view": {
+      "id": "price-list-main-view",
+      "name": "Price list"
+    },
+    "uiElement": {
+      "id": "price-list-values",
+      "name": "State and values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "price-list-texts",
+    "name": "More information",
+    "view": {
+      "id": "price-list-main-view",
+      "name": "Price list"
+    },
+    "uiElement": {
+      "id": "price-list-texts",
+      "name": "More information"
+    },
+    "itemType": "form",
+    "slotNumber": 3
+  },
+  {
+    "id": "price-list-price-list-items-list",
+    "name": "Price list items",
+    "view": {
+      "id": "price-list-main-view",
+      "name": "Price list"
+    },
+    "uiElement": {
+      "id": "price-list-price-list-items-list",
+      "name": "Price list items"
+    },
+    "objectItem": "price-list-price-list-items",
+    "openView": {
+      "id": "price-list-item-main-view",
+      "name": "Price list item"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "price-list-item-list",
+    "name": "Price list items",
+    "view": {
+      "id": "price-list-item-list-view",
+      "name": "Price list items"
+    },
+    "uiElement": {
+      "id": "price-list-item-list",
+      "name": "Price list items"
+    },
+    "openView": {
+      "id": "price-list-item-main-view",
+      "name": "Price list item"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "price-list-item-main",
+    "name": "Price list item",
+    "view": {
+      "id": "price-list-item-main-view",
+      "name": "Price list item"
+    },
+    "uiElement": {
+      "id": "price-list-item-main",
+      "name": "Price list item"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "price-list-item-values",
+    "name": "State and values",
+    "view": {
+      "id": "price-list-item-main-view",
+      "name": "Price list item"
+    },
+    "uiElement": {
+      "id": "price-list-item-values",
+      "name": "State and values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "purchase-order-list",
+    "name": "Purchase orders",
+    "view": {
+      "id": "purchase-order-list-view",
+      "name": "Purchase orders"
+    },
+    "uiElement": {
+      "id": "purchase-order-list",
+      "name": "Purchase orders"
+    },
+    "openView": {
+      "id": "purchase-order-main-view",
+      "name": "Purchase order"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "purchase-order-main",
+    "name": "Purchase order",
+    "view": {
+      "id": "purchase-order-main-view",
+      "name": "Purchase order"
+    },
+    "uiElement": {
+      "id": "purchase-order-main",
+      "name": "Purchase order"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "purchase-order-values",
+    "name": "State and values",
+    "view": {
+      "id": "purchase-order-main-view",
+      "name": "Purchase order"
+    },
+    "uiElement": {
+      "id": "purchase-order-values",
+      "name": "State and values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "purchase-order-texts",
+    "name": "Terms",
+    "view": {
+      "id": "purchase-order-main-view",
+      "name": "Purchase order"
+    },
+    "uiElement": {
+      "id": "purchase-order-texts",
+      "name": "Terms"
+    },
+    "itemType": "form",
+    "slotNumber": 3
+  },
+  {
+    "id": "purchase-order-purchase-order-lines-list",
+    "name": "Purchase order lines",
+    "view": {
+      "id": "purchase-order-main-view",
+      "name": "Purchase order"
+    },
+    "uiElement": {
+      "id": "purchase-order-purchase-order-lines-list",
+      "name": "Purchase order lines"
+    },
+    "objectItem": "purchase-order-purchase-order-lines",
+    "openView": {
+      "id": "purchase-order-line-main-view",
+      "name": "Purchase order line"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "purchase-order-invoices-list",
+    "name": "Invoices",
+    "view": {
+      "id": "purchase-order-main-view",
+      "name": "Purchase order"
+    },
+    "uiElement": {
+      "id": "purchase-order-invoices-list",
+      "name": "Invoices"
+    },
+    "objectItem": "purchase-order-invoices",
+    "openView": {
+      "id": "invoice-main-view",
+      "name": "Invoice"
+    },
+    "itemType": "list",
+    "slotNumber": 5
+  },
+  {
+    "id": "purchase-order-stock-movements-list",
+    "name": "Stock movements",
+    "view": {
+      "id": "purchase-order-main-view",
+      "name": "Purchase order"
+    },
+    "uiElement": {
+      "id": "purchase-order-stock-movements-list",
+      "name": "Stock movements"
+    },
+    "objectItem": "purchase-order-stock-movements",
+    "openView": {
+      "id": "stock-movement-main-view",
+      "name": "Stock movement"
+    },
+    "itemType": "list",
+    "slotNumber": 6
+  },
+  {
+    "id": "purchase-order-line-list",
+    "name": "Purchase order lines",
+    "view": {
+      "id": "purchase-order-line-list-view",
+      "name": "Purchase order lines"
+    },
+    "uiElement": {
+      "id": "purchase-order-line-list",
+      "name": "Purchase order lines"
+    },
+    "openView": {
+      "id": "purchase-order-line-main-view",
+      "name": "Purchase order line"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "purchase-order-line-main",
+    "name": "Purchase order line",
+    "view": {
+      "id": "purchase-order-line-main-view",
+      "name": "Purchase order line"
+    },
+    "uiElement": {
+      "id": "purchase-order-line-main",
+      "name": "Purchase order line"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "purchase-order-line-values",
+    "name": "State and values",
+    "view": {
+      "id": "purchase-order-line-main-view",
+      "name": "Purchase order line"
+    },
+    "uiElement": {
+      "id": "purchase-order-line-values",
+      "name": "State and values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "warehouse-list",
+    "name": "Warehouses",
+    "view": {
+      "id": "warehouse-list-view",
+      "name": "Warehouses"
+    },
+    "uiElement": {
+      "id": "warehouse-list",
+      "name": "Warehouses"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "warehouse-form",
+    "name": "Warehouse",
+    "view": {
+      "id": "warehouse-list-view",
+      "name": "Warehouses"
+    },
+    "uiElement": {
+      "id": "warehouse-form",
+      "name": "Warehouse"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "stock-level-list",
+    "name": "Stock levels",
+    "view": {
+      "id": "stock-level-list-view",
+      "name": "Stock levels"
+    },
+    "uiElement": {
+      "id": "stock-level-list",
+      "name": "Stock levels"
+    },
+    "openView": {
+      "id": "stock-level-main-view",
+      "name": "Stock level"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "stock-level-main",
+    "name": "Stock level",
+    "view": {
+      "id": "stock-level-main-view",
+      "name": "Stock level"
+    },
+    "uiElement": {
+      "id": "stock-level-main",
+      "name": "Stock level"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "stock-level-values",
+    "name": "State and values",
+    "view": {
+      "id": "stock-level-main-view",
+      "name": "Stock level"
+    },
+    "uiElement": {
+      "id": "stock-level-values",
+      "name": "State and values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "stock-movement-list",
+    "name": "Stock movements",
+    "view": {
+      "id": "stock-movement-list-view",
+      "name": "Stock movements"
+    },
+    "uiElement": {
+      "id": "stock-movement-list",
+      "name": "Stock movements"
+    },
+    "openView": {
+      "id": "stock-movement-main-view",
+      "name": "Stock movement"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "stock-movement-main",
+    "name": "Stock movement",
+    "view": {
+      "id": "stock-movement-main-view",
+      "name": "Stock movement"
+    },
+    "uiElement": {
+      "id": "stock-movement-main",
+      "name": "Stock movement"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "stock-movement-values",
+    "name": "State and values",
+    "view": {
+      "id": "stock-movement-main-view",
+      "name": "Stock movement"
+    },
+    "uiElement": {
+      "id": "stock-movement-values",
+      "name": "State and values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "invoice-list",
+    "name": "Invoices",
+    "view": {
+      "id": "invoice-list-view",
+      "name": "Invoices"
+    },
+    "uiElement": {
+      "id": "invoice-list",
+      "name": "Invoices"
+    },
+    "openView": {
+      "id": "invoice-main-view",
+      "name": "Invoice"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "invoice-main",
+    "name": "Invoice",
+    "view": {
+      "id": "invoice-main-view",
+      "name": "Invoice"
+    },
+    "uiElement": {
+      "id": "invoice-main",
+      "name": "Invoice"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "invoice-values",
+    "name": "State and values",
+    "view": {
+      "id": "invoice-main-view",
+      "name": "Invoice"
+    },
+    "uiElement": {
+      "id": "invoice-values",
+      "name": "State and values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "invoice-texts",
+    "name": "Terms",
+    "view": {
+      "id": "invoice-main-view",
+      "name": "Invoice"
+    },
+    "uiElement": {
+      "id": "invoice-texts",
+      "name": "Terms"
+    },
+    "itemType": "form",
+    "slotNumber": 3
+  },
+  {
+    "id": "invoice-invoice-lines-list",
+    "name": "Invoice lines",
+    "view": {
+      "id": "invoice-main-view",
+      "name": "Invoice"
+    },
+    "uiElement": {
+      "id": "invoice-invoice-lines-list",
+      "name": "Invoice lines"
+    },
+    "objectItem": "invoice-invoice-lines",
+    "openView": {
+      "id": "invoice-line-main-view",
+      "name": "Invoice line"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "invoice-payments-list",
+    "name": "Payments",
+    "view": {
+      "id": "invoice-main-view",
+      "name": "Invoice"
+    },
+    "uiElement": {
+      "id": "invoice-payments-list",
+      "name": "Payments"
+    },
+    "objectItem": "invoice-payments",
+    "openView": {
+      "id": "payment-main-view",
+      "name": "Payment"
+    },
+    "itemType": "list",
+    "slotNumber": 5
+  },
+  {
+    "id": "invoice-line-list",
+    "name": "Invoice lines",
+    "view": {
+      "id": "invoice-line-list-view",
+      "name": "Invoice lines"
+    },
+    "uiElement": {
+      "id": "invoice-line-list",
+      "name": "Invoice lines"
+    },
+    "openView": {
+      "id": "invoice-line-main-view",
+      "name": "Invoice line"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "invoice-line-main",
+    "name": "Invoice line",
+    "view": {
+      "id": "invoice-line-main-view",
+      "name": "Invoice line"
+    },
+    "uiElement": {
+      "id": "invoice-line-main",
+      "name": "Invoice line"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "invoice-line-values",
+    "name": "State and values",
+    "view": {
+      "id": "invoice-line-main-view",
+      "name": "Invoice line"
+    },
+    "uiElement": {
+      "id": "invoice-line-values",
+      "name": "State and values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "payment-list",
+    "name": "Payments",
+    "view": {
+      "id": "payment-list-view",
+      "name": "Payments"
+    },
+    "uiElement": {
+      "id": "payment-list",
+      "name": "Payments"
+    },
+    "openView": {
+      "id": "payment-main-view",
+      "name": "Payment"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "payment-main",
+    "name": "Payment",
+    "view": {
+      "id": "payment-main-view",
+      "name": "Payment"
+    },
+    "uiElement": {
+      "id": "payment-main",
+      "name": "Payment"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "payment-values",
+    "name": "State and values",
+    "view": {
+      "id": "payment-main-view",
+      "name": "Payment"
+    },
+    "uiElement": {
+      "id": "payment-values",
+      "name": "State and values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "project-list",
+    "name": "Projects",
+    "view": {
+      "id": "project-list-view",
+      "name": "Projects"
+    },
+    "uiElement": {
+      "id": "project-list",
+      "name": "Projects"
+    },
+    "openView": {
+      "id": "project-main-view",
+      "name": "Project"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "project-main",
+    "name": "Project",
+    "view": {
+      "id": "project-main-view",
+      "name": "Project"
+    },
+    "uiElement": {
+      "id": "project-main",
+      "name": "Project"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "project-values",
+    "name": "State and values",
+    "view": {
+      "id": "project-main-view",
+      "name": "Project"
+    },
+    "uiElement": {
+      "id": "project-values",
+      "name": "State and values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "project-texts",
+    "name": "More information",
+    "view": {
+      "id": "project-main-view",
+      "name": "Project"
+    },
+    "uiElement": {
+      "id": "project-texts",
+      "name": "More information"
+    },
+    "itemType": "form",
+    "slotNumber": 3
+  },
+  {
+    "id": "project-project-tasks-list",
+    "name": "Project tasks",
+    "view": {
+      "id": "project-main-view",
+      "name": "Project"
+    },
+    "uiElement": {
+      "id": "project-project-tasks-list",
+      "name": "Project tasks"
+    },
+    "objectItem": "project-project-tasks",
+    "openView": {
+      "id": "project-task-main-view",
+      "name": "Project task"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "project-task-list",
+    "name": "Project tasks",
+    "view": {
+      "id": "project-task-list-view",
+      "name": "Project tasks"
+    },
+    "uiElement": {
+      "id": "project-task-list",
+      "name": "Project tasks"
+    },
+    "openView": {
+      "id": "project-task-main-view",
+      "name": "Project task"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "project-task-main",
+    "name": "Project task",
+    "view": {
+      "id": "project-task-main-view",
+      "name": "Project task"
+    },
+    "uiElement": {
+      "id": "project-task-main",
+      "name": "Project task"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "project-task-values",
+    "name": "State and values",
+    "view": {
+      "id": "project-task-main-view",
+      "name": "Project task"
+    },
+    "uiElement": {
+      "id": "project-task-values",
+      "name": "State and values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "project-task-texts",
+    "name": "More information",
+    "view": {
+      "id": "project-task-main-view",
+      "name": "Project task"
+    },
+    "uiElement": {
+      "id": "project-task-texts",
+      "name": "More information"
+    },
+    "itemType": "form",
+    "slotNumber": 3
+  },
+  {
+    "id": "employee-list",
+    "name": "Employees",
+    "view": {
+      "id": "employee-list-view",
+      "name": "Employees"
+    },
+    "uiElement": {
+      "id": "employee-list",
+      "name": "Employees"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "employee-form",
+    "name": "Employee",
+    "view": {
+      "id": "employee-list-view",
+      "name": "Employees"
+    },
+    "uiElement": {
+      "id": "employee-form",
+      "name": "Employee"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "account-classification",
+    "name": "Classification",
+    "view": {
+      "id": "account-view",
+      "name": "Account"
+    },
+    "uiElement": {
+      "id": "account-classification",
+      "name": "Classification"
+    },
+    "itemType": "form",
+    "slotNumber": 4
+  },
+  {
+    "id": "account-opportunities-list",
+    "name": "Opportunities",
+    "view": {
+      "id": "account-view",
+      "name": "Account"
+    },
+    "uiElement": {
+      "id": "account-opportunities-list",
+      "name": "Opportunities"
+    },
+    "objectItem": "account-opportunities",
+    "openView": {
+      "id": "opportunity-main-view",
+      "name": "Opportunity"
+    },
+    "itemType": "list",
+    "slotNumber": 5
+  },
+  {
+    "id": "account-sales-orders-list",
+    "name": "Sales orders",
+    "view": {
+      "id": "account-view",
+      "name": "Account"
+    },
+    "uiElement": {
+      "id": "account-sales-orders-list",
+      "name": "Sales orders"
+    },
+    "objectItem": "account-sales-orders",
+    "openView": {
+      "id": "sales-order-main-view",
+      "name": "Sales order"
+    },
+    "itemType": "list",
+    "slotNumber": 6
+  },
+  {
+    "id": "account-invoices-list",
+    "name": "Invoices",
+    "view": {
+      "id": "account-view",
+      "name": "Account"
+    },
+    "uiElement": {
+      "id": "account-invoices-list",
+      "name": "Invoices"
+    },
+    "objectItem": "account-invoices",
+    "openView": {
+      "id": "invoice-main-view",
+      "name": "Invoice"
+    },
+    "itemType": "list",
+    "slotNumber": 7
+  },
+  {
+    "id": "account-support-cases-list",
+    "name": "Support cases",
+    "view": {
+      "id": "account-view",
+      "name": "Account"
+    },
+    "uiElement": {
+      "id": "account-support-cases-list",
+      "name": "Support cases"
+    },
+    "objectItem": "account-support-cases",
+    "openView": {
+      "id": "support-case-main-view",
+      "name": "Support case"
+    },
+    "itemType": "list",
+    "slotNumber": 8
+  },
+  {
+    "id": "contract-line-list",
+    "name": "Contract lines",
+    "view": {
+      "id": "contract-line-list-view",
+      "name": "Contract lines"
+    },
+    "uiElement": {
+      "id": "contract-line-list",
+      "name": "Contract lines"
+    },
+    "openView": {
+      "id": "contract-line-main-view",
+      "name": "Contract line"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "contract-line-main",
+    "name": "Contract line",
+    "view": {
+      "id": "contract-line-main-view",
+      "name": "Contract line"
+    },
+    "uiElement": {
+      "id": "contract-line-main",
+      "name": "Contract line"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "contract-line-values",
+    "name": "State and values",
+    "view": {
+      "id": "contract-line-main-view",
+      "name": "Contract line"
+    },
+    "uiElement": {
+      "id": "contract-line-values",
+      "name": "State and values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "asset-list",
+    "name": "Assets",
+    "view": {
+      "id": "asset-list-view",
+      "name": "Assets"
+    },
+    "uiElement": {
+      "id": "asset-list",
+      "name": "Assets"
+    },
+    "openView": {
+      "id": "asset-main-view",
+      "name": "Asset"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "asset-main",
+    "name": "Asset",
+    "view": {
+      "id": "asset-main-view",
+      "name": "Asset"
+    },
+    "uiElement": {
+      "id": "asset-main",
+      "name": "Asset"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "asset-values",
+    "name": "State and values",
+    "view": {
+      "id": "asset-main-view",
+      "name": "Asset"
+    },
+    "uiElement": {
+      "id": "asset-values",
+      "name": "State and values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "asset-texts",
+    "name": "More information",
+    "view": {
+      "id": "asset-main-view",
+      "name": "Asset"
+    },
+    "uiElement": {
+      "id": "asset-texts",
+      "name": "More information"
+    },
+    "itemType": "form",
+    "slotNumber": 3
+  },
+  {
+    "id": "entitlement-list",
+    "name": "Entitlements",
+    "view": {
+      "id": "entitlement-list-view",
+      "name": "Entitlements"
+    },
+    "uiElement": {
+      "id": "entitlement-list",
+      "name": "Entitlements"
+    },
+    "openView": {
+      "id": "entitlement-main-view",
+      "name": "Entitlement"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "entitlement-main",
+    "name": "Entitlement",
+    "view": {
+      "id": "entitlement-main-view",
+      "name": "Entitlement"
+    },
+    "uiElement": {
+      "id": "entitlement-main",
+      "name": "Entitlement"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "entitlement-values",
+    "name": "State and values",
+    "view": {
+      "id": "entitlement-main-view",
+      "name": "Entitlement"
+    },
+    "uiElement": {
+      "id": "entitlement-values",
+      "name": "State and values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "shipment-list",
+    "name": "Shipments",
+    "view": {
+      "id": "shipment-list-view",
+      "name": "Shipments"
+    },
+    "uiElement": {
+      "id": "shipment-list",
+      "name": "Shipments"
+    },
+    "openView": {
+      "id": "shipment-main-view",
+      "name": "Shipment"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "shipment-main",
+    "name": "Shipment",
+    "view": {
+      "id": "shipment-main-view",
+      "name": "Shipment"
+    },
+    "uiElement": {
+      "id": "shipment-main",
+      "name": "Shipment"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "shipment-values",
+    "name": "State and values",
+    "view": {
+      "id": "shipment-main-view",
+      "name": "Shipment"
+    },
+    "uiElement": {
+      "id": "shipment-values",
+      "name": "State and values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "asset-support-cases-list",
+    "name": "Support cases",
+    "view": {
+      "id": "asset-main-view",
+      "name": "Asset"
+    },
+    "uiElement": {
+      "id": "asset-support-cases-list",
+      "name": "Support cases"
+    },
+    "objectItem": "asset-support-cases",
+    "openView": {
+      "id": "support-case-main-view",
+      "name": "Support case"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "asset-activities-list",
+    "name": "Activities",
+    "view": {
+      "id": "asset-main-view",
+      "name": "Asset"
+    },
+    "uiElement": {
+      "id": "asset-activities-list",
+      "name": "Activities"
+    },
+    "objectItem": "asset-activities",
+    "openView": {
+      "id": "activity-main-view",
+      "name": "Activity"
+    },
+    "itemType": "list",
+    "slotNumber": 5
+  },
+  {
+    "id": "entitlement-support-cases-list",
+    "name": "Support cases",
+    "view": {
+      "id": "entitlement-main-view",
+      "name": "Entitlement"
+    },
+    "uiElement": {
+      "id": "entitlement-support-cases-list",
+      "name": "Support cases"
+    },
+    "objectItem": "entitlement-support-cases",
+    "openView": {
+      "id": "support-case-main-view",
+      "name": "Support case"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "shipment-stock-movements-list",
+    "name": "Stock movements",
+    "view": {
+      "id": "shipment-main-view",
+      "name": "Shipment"
+    },
+    "uiElement": {
+      "id": "shipment-stock-movements-list",
+      "name": "Stock movements"
+    },
+    "objectItem": "shipment-stock-movements",
+    "openView": {
+      "id": "stock-movement-main-view",
+      "name": "Stock movement"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "contract-contract-lines-list",
+    "name": "Contract lines",
+    "view": {
+      "id": "contract-main-view",
+      "name": "Contract"
+    },
+    "uiElement": {
+      "id": "contract-contract-lines-list",
+      "name": "Contract lines"
+    },
+    "objectItem": "contract-contract-lines",
+    "openView": {
+      "id": "contract-line-main-view",
+      "name": "Contract line"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "contract-entitlements-list",
+    "name": "Entitlements",
+    "view": {
+      "id": "contract-main-view",
+      "name": "Contract"
+    },
+    "uiElement": {
+      "id": "contract-entitlements-list",
+      "name": "Entitlements"
+    },
+    "objectItem": "contract-entitlements",
+    "openView": {
+      "id": "entitlement-main-view",
+      "name": "Entitlement"
+    },
+    "itemType": "list",
+    "slotNumber": 5
+  },
+  {
+    "id": "sales-order-shipments-list",
+    "name": "Shipments",
+    "view": {
+      "id": "sales-order-main-view",
+      "name": "Sales order"
+    },
+    "uiElement": {
+      "id": "sales-order-shipments-list",
+      "name": "Shipments"
+    },
+    "objectItem": "sales-order-shipments",
+    "openView": {
+      "id": "shipment-main-view",
+      "name": "Shipment"
+    },
+    "itemType": "list",
+    "slotNumber": 7
+  },
+  {
+    "id": "account-assets-list",
+    "name": "Assets",
+    "view": {
+      "id": "account-view",
+      "name": "Account"
+    },
+    "uiElement": {
+      "id": "account-assets-list",
+      "name": "Assets"
+    },
+    "objectItem": "account-assets",
+    "openView": {
+      "id": "asset-main-view",
+      "name": "Asset"
+    },
+    "itemType": "list",
+    "slotNumber": 9
+  },
+  {
+    "id": "responsibility-view-list",
+    "name": "View access",
+    "view": {
+      "id": "system-responsibility-view-view",
+      "name": "View access"
+    },
+    "uiElement": {
+      "id": "responsibility-view-list",
+      "name": "ResponsibilityViewList"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "responsibility-view-details",
+    "name": "ResponsibilityViewDetails",
+    "view": {
+      "id": "system-responsibility-view-view",
+      "name": "View access"
+    },
+    "uiElement": {
+      "id": "responsibility-view-panel",
+      "name": "ResponsibilityViewDetailsPanel"
+    },
+    "slotNumber": 2
+  },
+  {
+    "id": "metadata-business-model-object-list",
+    "name": "Business objects",
+    "view": {
+      "id": "system-business-model-object-view",
+      "name": "Business objects"
+    },
+    "uiElement": {
+      "id": "metadata-business-model-object-list",
+      "name": "MetadataList"
+    },
+    "itemType": "list",
+    "slotNumber": 1,
+    "openView": {
+      "id": "system-business-model-object-main-view",
+      "name": "Business object"
+    }
+  },
+  {
+    "id": "metadata-business-model-object-form",
+    "name": "Business objects form",
+    "view": {
+      "id": "system-business-model-object-main-view",
+      "name": "Business object"
+    },
+    "uiElement": {
+      "id": "metadata-business-model-object-form",
+      "name": "MetadataForm"
+    },
+    "slotNumber": 1
+  },
+  {
+    "id": "metadata-view-list",
+    "name": "Views",
+    "view": {
+      "id": "system-view-view",
+      "name": "Views"
+    },
+    "uiElement": {
+      "id": "metadata-view-list",
+      "name": "MetadataList"
+    },
+    "itemType": "list",
+    "slotNumber": 1,
+    "openView": {
+      "id": "system-view-main-view",
+      "name": "View"
+    }
+  },
+  {
+    "id": "metadata-view-form",
+    "name": "Views form",
+    "view": {
+      "id": "system-view-main-view",
+      "name": "View"
+    },
+    "uiElement": {
+      "id": "metadata-view-form",
+      "name": "MetadataForm"
+    },
+    "slotNumber": 1
+  },
+  {
+    "id": "metadata-view-template-slot-list",
+    "name": "Template slots",
+    "view": {
+      "id": "system-view-template-slot-view",
+      "name": "Template slots"
+    },
+    "uiElement": {
+      "id": "metadata-view-template-slot-list",
+      "name": "MetadataList"
+    },
+    "itemType": "list",
+    "slotNumber": 1,
+    "openView": {
+      "id": "system-view-template-slot-main-view",
+      "name": "Template slot"
+    }
+  },
+  {
+    "id": "metadata-view-template-slot-form",
+    "name": "Template slots form",
+    "view": {
+      "id": "system-view-template-slot-main-view",
+      "name": "Template slot"
+    },
+    "uiElement": {
+      "id": "metadata-view-template-slot-form",
+      "name": "MetadataForm"
+    },
+    "slotNumber": 1
+  },
+  {
+    "id": "metadata-view-item-list",
+    "name": "View items",
+    "view": {
+      "id": "system-view-item-view",
+      "name": "View items"
+    },
+    "uiElement": {
+      "id": "metadata-view-item-list",
+      "name": "MetadataList"
+    },
+    "itemType": "list",
+    "slotNumber": 1,
+    "openView": {
+      "id": "system-view-item-main-view",
+      "name": "View item"
+    }
+  },
+  {
+    "id": "metadata-view-item-form",
+    "name": "View items form",
+    "view": {
+      "id": "system-view-item-main-view",
+      "name": "View item"
+    },
+    "uiElement": {
+      "id": "metadata-view-item-form",
+      "name": "MetadataForm"
+    },
+    "slotNumber": 1
+  },
+  {
+    "id": "metadata-view-item-control-list",
+    "name": "Controls",
+    "view": {
+      "id": "system-view-item-control-view",
+      "name": "Controls"
+    },
+    "uiElement": {
+      "id": "metadata-view-item-control-list",
+      "name": "MetadataList"
+    },
+    "itemType": "list",
+    "slotNumber": 1,
+    "openView": {
+      "id": "system-view-item-control-main-view",
+      "name": "Control"
+    }
+  },
+  {
+    "id": "metadata-view-item-control-form",
+    "name": "Controls form",
+    "view": {
+      "id": "system-view-item-control-main-view",
+      "name": "Control"
+    },
+    "uiElement": {
+      "id": "metadata-view-item-control-form",
+      "name": "MetadataForm"
+    },
+    "slotNumber": 1
+  },
+  {
+    "id": "metadata-entity-event-list",
+    "name": "Rules of fields",
+    "view": {
+      "id": "system-entity-event-view",
+      "name": "Rules of fields"
+    },
+    "uiElement": {
+      "id": "metadata-entity-event-list",
+      "name": "MetadataList"
+    },
+    "itemType": "list",
+    "slotNumber": 1,
+    "openView": {
+      "id": "system-entity-event-main-view",
+      "name": "Rule of a field"
+    }
+  },
+  {
+    "id": "metadata-entity-event-form",
+    "name": "Rules of fields form",
+    "view": {
+      "id": "system-entity-event-main-view",
+      "name": "Rule of a field"
+    },
+    "uiElement": {
+      "id": "metadata-entity-event-form",
+      "name": "MetadataForm"
+    },
+    "slotNumber": 1
+  }
+]

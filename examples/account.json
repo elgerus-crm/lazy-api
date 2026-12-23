@@ -1,0 +1,63 @@
+[
+  {
+    "id": "acc_67890",
+    "name": "Acme Corporation",
+    "entityType": "account",
+    "attributes": {},
+    "email": "contact@example.com",
+    "status": "active",
+    "isActive": true,
+    "createdAt": "2026-01-15T09:30:00Z",
+    "phone": "+34 600 000 000",
+    "employeeCount": 250,
+    "creditLimit": 15000.5,
+    "tags": ["enterprise", "priority"],
+    "accountType": "customer",
+    "industry": "manufacturing",
+    "website": "https://example.com",
+    "taxNumber": "ESB00000000",
+    "ownerId": "emp_2"
+  },
+  {
+    "id": "acc_67891",
+    "name": "Example Studio",
+    "entityType": "account",
+    "attributes": {},
+    "email": "hello@example.org",
+    "status": "pending",
+    "isActive": false,
+    "createdAt": "2026-03-02T11:00:00Z",
+    "accountType": "prospect",
+    "industry": "services",
+    "ownerId": "emp_2"
+  },
+  {
+    "id": "acc_67892",
+    "name": "Nordic Components",
+    "entityType": "account",
+    "attributes": {},
+    "email": "sales@example.net",
+    "status": "active",
+    "isActive": true,
+    "createdAt": "2026-01-10T08:00:00Z",
+    "phone": "+46 8 000 000",
+    "accountType": "supplier",
+    "industry": "manufacturing",
+    "website": "https://example.net",
+    "ownerId": "emp_4"
+  },
+  {
+    "id": "acc_67893",
+    "name": "Acme Logistics",
+    "entityType": "account",
+    "attributes": {},
+    "email": "logistics@example.com",
+    "status": "active",
+    "isActive": true,
+    "createdAt": "2026-10-05T10:00:00Z",
+    "accountType": "customer",
+    "industry": "logistics",
+    "parentAccountId": "acc_67890",
+    "ownerId": "emp_2"
+  }
+]

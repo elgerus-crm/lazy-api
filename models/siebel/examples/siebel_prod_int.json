@@ -1,0 +1,35 @@
+[
+  {
+    "id": "1-PRD1",
+    "name": "Smart valve",
+    "partNumber": "VLV-20",
+    "productType": "Product",
+    "unit": "Each",
+    "productLineId": "1-PLN2",
+    "categoryId": "1-CAT2",
+    "vendorId": "1-ORG3",
+    "isSold": true,
+    "isServicePart": false,
+    "description": "Valve that reports leaks"
+  },
+  {
+    "id": "1-PRD2",
+    "name": "Installation hour",
+    "partNumber": "SRV-01",
+    "productType": "Service",
+    "unit": "Hour",
+    "productLineId": "1-PLN1",
+    "isSold": true,
+    "isServicePart": true
+  },
+  {
+    "id": "1-PRD3",
+    "name": "Monitoring month",
+    "partNumber": "SUB-01",
+    "productType": "Subscription",
+    "unit": "Month",
+    "productLineId": "1-PLN1",
+    "isSold": true,
+    "isServicePart": true
+  }
+]

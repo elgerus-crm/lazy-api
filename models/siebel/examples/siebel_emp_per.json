@@ -1,0 +1,23 @@
+[
+  {
+    "id": "1-EMP1",
+    "name": "Sasha Iturbe",
+    "parRowId": "1-EMP1",
+    "employmentStatus": "Active",
+    "hireDate": "2019-03-01"
+  },
+  {
+    "id": "1-EMP2",
+    "name": "Jules Pereira",
+    "parRowId": "1-EMP2",
+    "employmentStatus": "Active",
+    "hireDate": "2021-09-01"
+  },
+  {
+    "id": "1-EMP3",
+    "name": "Kim Olsen",
+    "parRowId": "1-EMP3",
+    "employmentStatus": "Active",
+    "hireDate": "2023-02-15"
+  }
+]

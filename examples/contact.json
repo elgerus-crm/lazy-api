@@ -1,0 +1,53 @@
+[
+  {
+    "id": "con_67890",
+    "name": "Alex Morgan",
+    "entityType": "contact",
+    "attributes": {},
+    "accountId": "acc_67890",
+    "email": "alex@example.com",
+    "phone": "+34 600 111 222",
+    "role": "Primary contact",
+    "isPrimary": true
+  },
+  {
+    "id": "con_67891",
+    "name": "Jamie Chen",
+    "entityType": "contact",
+    "attributes": {},
+    "accountId": "acc_67890",
+    "email": "jamie@example.com",
+    "role": "Billing contact",
+    "isPrimary": false
+  },
+  {
+    "id": "con_67892",
+    "name": "Taylor Reed",
+    "entityType": "contact",
+    "attributes": {},
+    "accountId": "acc_67891",
+    "email": "taylor@example.org",
+    "role": "Primary contact",
+    "isPrimary": true
+  },
+  {
+    "id": "con_67893",
+    "name": "Robin Berg",
+    "entityType": "contact",
+    "attributes": {},
+    "accountId": "acc_67892",
+    "email": "robin@example.net",
+    "role": "Sales contact",
+    "isPrimary": true
+  },
+  {
+    "id": "con_67894",
+    "name": "Sam Ortiz",
+    "entityType": "contact",
+    "attributes": {},
+    "accountId": "acc_67893",
+    "email": "sam@example.com",
+    "role": "Primary contact",
+    "isPrimary": true
+  }
+]

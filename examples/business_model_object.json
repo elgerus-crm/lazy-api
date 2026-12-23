@@ -1,0 +1,785 @@
+[
+  {
+    "id": "account-object",
+    "name": "Account",
+    "main": "account",
+    "items": [
+      {
+        "id": "account-addresses",
+        "name": "Addresses",
+        "item": "address",
+        "link": {
+          "id": "account-address-link",
+          "name": "Account addresses",
+          "source": "account",
+          "sourceField": "id",
+          "target": "address",
+          "targetField": "id",
+          "intermediateEntity": "account_address",
+          "intermediateSourceField": "accountId",
+          "intermediateTargetField": "addressId"
+        }
+      },
+      {
+        "id": "account-contacts",
+        "name": "Contacts",
+        "item": "contact",
+        "link": {
+          "id": "account-contact-link",
+          "name": "Account contacts",
+          "source": "account",
+          "sourceField": "id",
+          "target": "contact",
+          "targetField": "accountId"
+        }
+      },
+      {
+        "id": "account-opportunities",
+        "name": "Opportunities",
+        "item": "opportunity",
+        "link": {
+          "id": "account-opportunities-link",
+          "name": "Account opportunities",
+          "source": "account",
+          "sourceField": "id",
+          "target": "opportunity",
+          "targetField": "accountId"
+        }
+      },
+      {
+        "id": "account-sales-orders",
+        "name": "Sales orders",
+        "item": "sales_order",
+        "link": {
+          "id": "account-sales-orders-link",
+          "name": "Account sales orders",
+          "source": "account",
+          "sourceField": "id",
+          "target": "sales_order",
+          "targetField": "accountId"
+        }
+      },
+      {
+        "id": "account-invoices",
+        "name": "Invoices",
+        "item": "invoice",
+        "link": {
+          "id": "account-invoices-link",
+          "name": "Account invoices",
+          "source": "account",
+          "sourceField": "id",
+          "target": "invoice",
+          "targetField": "accountId"
+        }
+      },
+      {
+        "id": "account-support-cases",
+        "name": "Support cases",
+        "item": "support_case",
+        "link": {
+          "id": "account-support-cases-link",
+          "name": "Account support cases",
+          "source": "account",
+          "sourceField": "id",
+          "target": "support_case",
+          "targetField": "accountId"
+        }
+      },
+      {
+        "id": "account-assets",
+        "name": "Assets",
+        "item": "asset",
+        "link": {
+          "id": "account-assets-link",
+          "name": "Account assets",
+          "source": "account",
+          "sourceField": "id",
+          "target": "asset",
+          "targetField": "accountId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "user-object",
+    "name": "User",
+    "main": "user",
+    "items": []
+  },
+  {
+    "id": "role-object",
+    "name": "Role",
+    "main": "role",
+    "items": []
+  },
+  {
+    "id": "organization-object",
+    "name": "Organization",
+    "main": "organization",
+    "items": []
+  },
+  {
+    "id": "position-object",
+    "name": "Position",
+    "main": "position",
+    "items": []
+  },
+  {
+    "id": "responsibility-object",
+    "name": "Responsibility",
+    "main": "responsibility",
+    "items": []
+  },
+  {
+    "id": "view-object",
+    "name": "View",
+    "main": "view",
+    "items": []
+  },
+  {
+    "id": "contact-object",
+    "name": "Contact",
+    "main": "contact",
+    "items": []
+  },
+  {
+    "id": "address-object",
+    "name": "Address",
+    "main": "address",
+    "items": []
+  },
+  {
+    "id": "campaign-object",
+    "name": "Campaign",
+    "main": "campaign",
+    "items": [
+      {
+        "id": "campaign-leads",
+        "name": "Leads",
+        "item": "lead",
+        "link": {
+          "id": "campaign-leads-link",
+          "name": "Campaign leads",
+          "source": "campaign",
+          "sourceField": "id",
+          "target": "lead",
+          "targetField": "campaignId"
+        }
+      },
+      {
+        "id": "campaign-opportunities",
+        "name": "Opportunities",
+        "item": "opportunity",
+        "link": {
+          "id": "campaign-opportunities-link",
+          "name": "Campaign opportunities",
+          "source": "campaign",
+          "sourceField": "id",
+          "target": "opportunity",
+          "targetField": "campaignId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "lead-object",
+    "name": "Lead",
+    "main": "lead",
+    "items": [
+      {
+        "id": "lead-activities",
+        "name": "Activities",
+        "item": "activity",
+        "link": {
+          "id": "lead-activities-link",
+          "name": "Lead activities",
+          "source": "lead",
+          "sourceField": "id",
+          "target": "activity",
+          "targetField": "leadId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "opportunity-object",
+    "name": "Opportunity",
+    "main": "opportunity",
+    "items": [
+      {
+        "id": "opportunity-opportunity-lines",
+        "name": "Opportunity lines",
+        "item": "opportunity_line",
+        "link": {
+          "id": "opportunity-opportunity-lines-link",
+          "name": "Opportunity opportunity lines",
+          "source": "opportunity",
+          "sourceField": "id",
+          "target": "opportunity_line",
+          "targetField": "opportunityId"
+        }
+      },
+      {
+        "id": "opportunity-quotes",
+        "name": "Quotes",
+        "item": "quote",
+        "link": {
+          "id": "opportunity-quotes-link",
+          "name": "Opportunity quotes",
+          "source": "opportunity",
+          "sourceField": "id",
+          "target": "quote",
+          "targetField": "opportunityId"
+        }
+      },
+      {
+        "id": "opportunity-activities",
+        "name": "Activities",
+        "item": "activity",
+        "link": {
+          "id": "opportunity-activities-link",
+          "name": "Opportunity activities",
+          "source": "opportunity",
+          "sourceField": "id",
+          "target": "activity",
+          "targetField": "opportunityId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "opportunity-line-object",
+    "name": "Opportunity line",
+    "main": "opportunity_line",
+    "items": []
+  },
+  {
+    "id": "quote-object",
+    "name": "Quote",
+    "main": "quote",
+    "items": [
+      {
+        "id": "quote-quote-lines",
+        "name": "Quote lines",
+        "item": "quote_line",
+        "link": {
+          "id": "quote-quote-lines-link",
+          "name": "Quote quote lines",
+          "source": "quote",
+          "sourceField": "id",
+          "target": "quote_line",
+          "targetField": "quoteId"
+        }
+      },
+      {
+        "id": "quote-sales-orders",
+        "name": "Sales orders",
+        "item": "sales_order",
+        "link": {
+          "id": "quote-sales-orders-link",
+          "name": "Quote sales orders",
+          "source": "quote",
+          "sourceField": "id",
+          "target": "sales_order",
+          "targetField": "quoteId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quote-line-object",
+    "name": "Quote line",
+    "main": "quote_line",
+    "items": []
+  },
+  {
+    "id": "sales-order-object",
+    "name": "Sales order",
+    "main": "sales_order",
+    "items": [
+      {
+        "id": "sales-order-sales-order-lines",
+        "name": "Sales order lines",
+        "item": "sales_order_line",
+        "link": {
+          "id": "sales-order-sales-order-lines-link",
+          "name": "Sales order sales order lines",
+          "source": "sales_order",
+          "sourceField": "id",
+          "target": "sales_order_line",
+          "targetField": "salesOrderId"
+        }
+      },
+      {
+        "id": "sales-order-invoices",
+        "name": "Invoices",
+        "item": "invoice",
+        "link": {
+          "id": "sales-order-invoices-link",
+          "name": "Sales order invoices",
+          "source": "sales_order",
+          "sourceField": "id",
+          "target": "invoice",
+          "targetField": "salesOrderId"
+        }
+      },
+      {
+        "id": "sales-order-stock-movements",
+        "name": "Stock movements",
+        "item": "stock_movement",
+        "link": {
+          "id": "sales-order-stock-movements-link",
+          "name": "Sales order stock movements",
+          "source": "sales_order",
+          "sourceField": "id",
+          "target": "stock_movement",
+          "targetField": "salesOrderId"
+        }
+      },
+      {
+        "id": "sales-order-shipments",
+        "name": "Shipments",
+        "item": "shipment",
+        "link": {
+          "id": "sales-order-shipments-link",
+          "name": "Sales order shipments",
+          "source": "sales_order",
+          "sourceField": "id",
+          "target": "shipment",
+          "targetField": "salesOrderId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sales-order-line-object",
+    "name": "Sales order line",
+    "main": "sales_order_line",
+    "items": []
+  },
+  {
+    "id": "contract-object",
+    "name": "Contract",
+    "main": "contract",
+    "items": [
+      {
+        "id": "contract-invoices",
+        "name": "Invoices",
+        "item": "invoice",
+        "link": {
+          "id": "contract-invoices-link",
+          "name": "Contract invoices",
+          "source": "contract",
+          "sourceField": "id",
+          "target": "invoice",
+          "targetField": "contractId"
+        }
+      },
+      {
+        "id": "contract-support-cases",
+        "name": "Support cases",
+        "item": "support_case",
+        "link": {
+          "id": "contract-support-cases-link",
+          "name": "Contract support cases",
+          "source": "contract",
+          "sourceField": "id",
+          "target": "support_case",
+          "targetField": "contractId"
+        }
+      },
+      {
+        "id": "contract-contract-lines",
+        "name": "Contract lines",
+        "item": "contract_line",
+        "link": {
+          "id": "contract-contract-lines-link",
+          "name": "Contract contract lines",
+          "source": "contract",
+          "sourceField": "id",
+          "target": "contract_line",
+          "targetField": "contractId"
+        }
+      },
+      {
+        "id": "contract-entitlements",
+        "name": "Entitlements",
+        "item": "entitlement",
+        "link": {
+          "id": "contract-entitlements-link",
+          "name": "Contract entitlements",
+          "source": "contract",
+          "sourceField": "id",
+          "target": "entitlement",
+          "targetField": "contractId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "support-case-object",
+    "name": "Support case",
+    "main": "support_case",
+    "items": [
+      {
+        "id": "support-case-activities",
+        "name": "Activities",
+        "item": "activity",
+        "link": {
+          "id": "support-case-activities-link",
+          "name": "Support case activities",
+          "source": "support_case",
+          "sourceField": "id",
+          "target": "activity",
+          "targetField": "supportCaseId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "activity-object",
+    "name": "Activity",
+    "main": "activity",
+    "items": []
+  },
+  {
+    "id": "product-category-object",
+    "name": "Product category",
+    "main": "product_category",
+    "items": []
+  },
+  {
+    "id": "product-object",
+    "name": "Product",
+    "main": "product",
+    "items": [
+      {
+        "id": "product-price-list-items",
+        "name": "Price list items",
+        "item": "price_list_item",
+        "link": {
+          "id": "product-price-list-items-link",
+          "name": "Product price list items",
+          "source": "product",
+          "sourceField": "id",
+          "target": "price_list_item",
+          "targetField": "productId"
+        }
+      },
+      {
+        "id": "product-stock-levels",
+        "name": "Stock levels",
+        "item": "stock_level",
+        "link": {
+          "id": "product-stock-levels-link",
+          "name": "Product stock levels",
+          "source": "product",
+          "sourceField": "id",
+          "target": "stock_level",
+          "targetField": "productId"
+        }
+      },
+      {
+        "id": "product-stock-movements",
+        "name": "Stock movements",
+        "item": "stock_movement",
+        "link": {
+          "id": "product-stock-movements-link",
+          "name": "Product stock movements",
+          "source": "product",
+          "sourceField": "id",
+          "target": "stock_movement",
+          "targetField": "productId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "price-list-object",
+    "name": "Price list",
+    "main": "price_list",
+    "items": [
+      {
+        "id": "price-list-price-list-items",
+        "name": "Price list items",
+        "item": "price_list_item",
+        "link": {
+          "id": "price-list-price-list-items-link",
+          "name": "Price list price list items",
+          "source": "price_list",
+          "sourceField": "id",
+          "target": "price_list_item",
+          "targetField": "priceListId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "price-list-item-object",
+    "name": "Price list item",
+    "main": "price_list_item",
+    "items": []
+  },
+  {
+    "id": "purchase-order-object",
+    "name": "Purchase order",
+    "main": "purchase_order",
+    "items": [
+      {
+        "id": "purchase-order-purchase-order-lines",
+        "name": "Purchase order lines",
+        "item": "purchase_order_line",
+        "link": {
+          "id": "purchase-order-purchase-order-lines-link",
+          "name": "Purchase order purchase order lines",
+          "source": "purchase_order",
+          "sourceField": "id",
+          "target": "purchase_order_line",
+          "targetField": "purchaseOrderId"
+        }
+      },
+      {
+        "id": "purchase-order-invoices",
+        "name": "Invoices",
+        "item": "invoice",
+        "link": {
+          "id": "purchase-order-invoices-link",
+          "name": "Purchase order invoices",
+          "source": "purchase_order",
+          "sourceField": "id",
+          "target": "invoice",
+          "targetField": "purchaseOrderId"
+        }
+      },
+      {
+        "id": "purchase-order-stock-movements",
+        "name": "Stock movements",
+        "item": "stock_movement",
+        "link": {
+          "id": "purchase-order-stock-movements-link",
+          "name": "Purchase order stock movements",
+          "source": "purchase_order",
+          "sourceField": "id",
+          "target": "stock_movement",
+          "targetField": "purchaseOrderId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "purchase-order-line-object",
+    "name": "Purchase order line",
+    "main": "purchase_order_line",
+    "items": []
+  },
+  {
+    "id": "warehouse-object",
+    "name": "Warehouse",
+    "main": "warehouse",
+    "items": []
+  },
+  {
+    "id": "stock-level-object",
+    "name": "Stock level",
+    "main": "stock_level",
+    "items": []
+  },
+  {
+    "id": "stock-movement-object",
+    "name": "Stock movement",
+    "main": "stock_movement",
+    "items": []
+  },
+  {
+    "id": "invoice-object",
+    "name": "Invoice",
+    "main": "invoice",
+    "items": [
+      {
+        "id": "invoice-invoice-lines",
+        "name": "Invoice lines",
+        "item": "invoice_line",
+        "link": {
+          "id": "invoice-invoice-lines-link",
+          "name": "Invoice invoice lines",
+          "source": "invoice",
+          "sourceField": "id",
+          "target": "invoice_line",
+          "targetField": "invoiceId"
+        }
+      },
+      {
+        "id": "invoice-payments",
+        "name": "Payments",
+        "item": "payment",
+        "link": {
+          "id": "invoice-payments-link",
+          "name": "Invoice payments",
+          "source": "invoice",
+          "sourceField": "id",
+          "target": "payment",
+          "targetField": "invoiceId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "invoice-line-object",
+    "name": "Invoice line",
+    "main": "invoice_line",
+    "items": []
+  },
+  {
+    "id": "payment-object",
+    "name": "Payment",
+    "main": "payment",
+    "items": []
+  },
+  {
+    "id": "project-object",
+    "name": "Project",
+    "main": "project",
+    "items": [
+      {
+        "id": "project-project-tasks",
+        "name": "Project tasks",
+        "item": "project_task",
+        "link": {
+          "id": "project-project-tasks-link",
+          "name": "Project project tasks",
+          "source": "project",
+          "sourceField": "id",
+          "target": "project_task",
+          "targetField": "projectId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "project-task-object",
+    "name": "Project task",
+    "main": "project_task",
+    "items": []
+  },
+  {
+    "id": "employee-object",
+    "name": "Employee",
+    "main": "employee",
+    "items": []
+  },
+  {
+    "id": "contract-line-object",
+    "name": "Contract line",
+    "main": "contract_line",
+    "items": []
+  },
+  {
+    "id": "asset-object",
+    "name": "Asset",
+    "main": "asset",
+    "items": [
+      {
+        "id": "asset-support-cases",
+        "name": "Support cases",
+        "item": "support_case",
+        "link": {
+          "id": "asset-support-cases-link",
+          "name": "Asset support cases",
+          "source": "asset",
+          "sourceField": "id",
+          "target": "support_case",
+          "targetField": "assetId"
+        }
+      },
+      {
+        "id": "asset-activities",
+        "name": "Activities",
+        "item": "activity",
+        "link": {
+          "id": "asset-activities-link",
+          "name": "Asset activities",
+          "source": "asset",
+          "sourceField": "id",
+          "target": "activity",
+          "targetField": "assetId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "entitlement-object",
+    "name": "Entitlement",
+    "main": "entitlement",
+    "items": [
+      {
+        "id": "entitlement-support-cases",
+        "name": "Support cases",
+        "item": "support_case",
+        "link": {
+          "id": "entitlement-support-cases-link",
+          "name": "Entitlement support cases",
+          "source": "entitlement",
+          "sourceField": "id",
+          "target": "support_case",
+          "targetField": "entitlementId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "shipment-object",
+    "name": "Shipment",
+    "main": "shipment",
+    "items": [
+      {
+        "id": "shipment-stock-movements",
+        "name": "Stock movements",
+        "item": "stock_movement",
+        "link": {
+          "id": "shipment-stock-movements-link",
+          "name": "Shipment stock movements",
+          "source": "shipment",
+          "sourceField": "id",
+          "target": "stock_movement",
+          "targetField": "shipmentId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "responsibility-view-object",
+    "name": "View access",
+    "main": "responsibility_view",
+    "items": []
+  },
+  {
+    "id": "business-model-object-object",
+    "name": "Business objects",
+    "main": "business_model_object",
+    "items": []
+  },
+  {
+    "id": "view-template-slot-object",
+    "name": "Template slots",
+    "main": "view_template_slot",
+    "items": []
+  },
+  {
+    "id": "view-item-object",
+    "name": "View items",
+    "main": "view_item",
+    "items": []
+  },
+  {
+    "id": "view-item-control-object",
+    "name": "Controls",
+    "main": "view_item_control",
+    "items": []
+  },
+  {
+    "id": "entity-event-object",
+    "name": "Rules of fields",
+    "main": "entity_event",
+    "items": []
+  }
+]

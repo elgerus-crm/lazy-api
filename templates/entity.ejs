@@ -1,0 +1,52 @@
+<%
+const doc = (text) => text
+  ? `/**\n${text.split('\n').map((line) => ` * ${line}`).join('\n')}\n */\n`
+  : '';
+const declare = (field) => `${field.name}${field.isRequired ? '' : '?'}: ${field.type};`;
+// The Entity schema defines the base type itself, so it must not import it.
+const isBase = it.name === 'Entity';
+// Inherited from the base class, so the generated interface must not redeclare them.
+const ownFields = it.fields.filter((field) => !it.inheritedNames.includes(field.name));
+const attributeUnion = [
+  ...(isBase ? ["'id'", "'name'"] : ['EntityAttributeName']),
+  ...ownFields.map((field) => /^[\w$]/.test(field.name) ? `'${field.name}'` : field.name),
+].join(' | ');
+const typeConstant = it.entityType.toUpperCase();
+%>
+// Generated from openapi.yaml by `npm run generate`. Do not edit.
+
+<% if (it.isInterface && !isBase) { %>
+  import type { EntityAttributeName } from '@api/model/metadata/model/entity.entity.metadata.ts'
+<% } %>
+<% if (it.isInterface) { %>
+  import { <%~ it.baseClass.name %> } from '@api/model/metadata/model/<%~ it.baseClass.module %>.ts';
+<% } %>
+<% for (const item of it.imports) { %>
+  import type { <%~ item.symbol %> } from './<%~ item.module %>.js';
+<% } %>
+
+<% if (it.isInterface) { %>
+  /** Value of `entityType` in every <%~ it.name %>. */
+  export const <%~ typeConstant %> = '<%~ it.entityType %>';
+
+  export type <%~ it.name %>AttributeName = <%~ attributeUnion %>;
+  
+  <%~ doc(it.description) %>
+  export interface I<%~ it.name %> extends <%~ it.baseClass.name %><<%~ it.name %>AttributeName> {
+    <% for (const field of ownFields) { %>
+      <%~ doc(field.description) %>
+      <%~ declare(field) %>
+    
+    <% } %>
+    <%~ it.indexSignature %>
+  
+    }
+  
+    <%~ doc(it.description) %>
+    export class <%~ it.className %> extends <%~ it.baseClass.name %><<%~ it.name %>AttributeName> {
+      override readonly entityType = <%~ typeConstant %>;
+    }
+    <% } else { %>
+      <%~ doc(it.description) %>
+      export type <%~ it.name %> = <%~ it.type %>;
+    <% } %>

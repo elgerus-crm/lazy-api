@@ -1,0 +1,16 @@
+[
+  {
+    "id": "1-CC1",
+    "name": "Robin Mendes at the fair",
+    "sourceId": "1-SRC2",
+    "contactId": "1-CON1",
+    "outcome": "Interested"
+  },
+  {
+    "id": "1-CC2",
+    "name": "Lee Duarte at the fair",
+    "sourceId": "1-SRC2",
+    "contactId": "1-CON2",
+    "outcome": "No answer"
+  }
+]

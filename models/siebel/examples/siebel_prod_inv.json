@@ -1,0 +1,18 @@
+[
+  {
+    "id": "1-PIN1",
+    "name": "Smart valve, main warehouse, good",
+    "productLocationId": "1-PIL1",
+    "availability": "On Hand",
+    "condition": "Good",
+    "quantity": 8
+  },
+  {
+    "id": "1-PIN2",
+    "name": "Smart valve, van, good",
+    "productLocationId": "1-PIL2",
+    "availability": "On Hand",
+    "condition": "Good",
+    "quantity": 2
+  }
+]

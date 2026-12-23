@@ -1,0 +1,19 @@
+[
+  {
+    "id": "ctr_1",
+    "name": "CT-2026-0001",
+    "accountId": "acc_67890",
+    "contactId": "con_67890",
+    "salesOrderId": "sor_2",
+    "ownerId": "emp_2",
+    "contractType": "subscription",
+    "status": "active",
+    "startDate": "2026-07-01",
+    "endDate": "2027-06-30",
+    "billingFrequency": "quarterly",
+    "amount": 297,
+    "currency": "EUR",
+    "isAutoRenewed": true,
+    "description": "Monitoring of one site, with answers within one working day"
+  }
+]

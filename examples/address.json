@@ -1,0 +1,34 @@
+[
+  {
+    "id": "adr_12345",
+    "name": "Head office",
+    "street": "Gran Via 1",
+    "city": "Bilbao",
+    "postalCode": "48001",
+    "country": "ES"
+  },
+  {
+    "id": "adr_12346",
+    "name": "Warehouse",
+    "street": "Rue de la Paix 5",
+    "city": "Paris",
+    "postalCode": "75002",
+    "country": "FR"
+  },
+  {
+    "id": "adr_12347",
+    "name": "Central warehouse",
+    "street": "Calle del Puerto 8",
+    "city": "Bilbao",
+    "postalCode": "48003",
+    "country": "ES"
+  },
+  {
+    "id": "adr_12348",
+    "name": "Nordic Components office",
+    "street": "Storgatan 12",
+    "city": "Stockholm",
+    "postalCode": "11122",
+    "country": "SE"
+  }
+]

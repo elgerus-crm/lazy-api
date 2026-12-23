@@ -1,0 +1,32 @@
+[
+  {
+    "id": "stl_1",
+    "name": "Temperature sensor, Central warehouse",
+    "productId": "prd_1",
+    "warehouseId": "whs_1",
+    "onHandQuantity": 160,
+    "reservedQuantity": 0,
+    "orderedQuantity": 0,
+    "availableQuantity": 160
+  },
+  {
+    "id": "stl_2",
+    "name": "Gateway, Central warehouse",
+    "productId": "prd_2",
+    "warehouseId": "whs_1",
+    "onHandQuantity": 9,
+    "reservedQuantity": 2,
+    "orderedQuantity": 4,
+    "availableQuantity": 7
+  },
+  {
+    "id": "stl_3",
+    "name": "Temperature sensor, Service van",
+    "productId": "prd_1",
+    "warehouseId": "whs_2",
+    "onHandQuantity": 20,
+    "reservedQuantity": 0,
+    "orderedQuantity": 0,
+    "availableQuantity": 20
+  }
+]

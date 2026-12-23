@@ -1,0 +1,10 @@
+[
+  {
+    "id": "1-WAR1",
+    "name": "Two years from the factory",
+    "warrantyType": "Date",
+    "durationMonths": 24,
+    "providerId": "1-ORG3",
+    "description": "Leaks and broken electronics"
+  }
+]

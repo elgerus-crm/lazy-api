@@ -1,0 +1,175 @@
+<!-- WHY preventDefault: the Enter key in a field would save the form around the list. -->
+@if (list().criteria; as criteria) {
+  <div class="tools" role="search">
+    <input
+      type="search"
+      aria-label="Search"
+      placeholder="Search"
+      [value]="criteria.search"
+      (input)="search($event)"
+      (keydown.enter)="$event.preventDefault()"
+    />
+    <ion-button
+      type="button"
+      fill="clear"
+      [attr.aria-expanded]="hasFilters()"
+      (click)="hasFilters.set(!hasFilters())"
+      >{{ filterCount() === 0 ? 'Filters' : 'Filters (' + filterCount() + ')' }}</ion-button
+    >
+    @if (isLimited()) {
+      <ion-button type="button" fill="clear" (click)="clear()">Clear</ion-button>
+    }
+  </div>
+}
+@if (isLinked()) {
+  <div class="title">
+    <h2>{{ item().name }}</h2>
+    @if (item().parentField && item().openView) {
+      <ion-button
+        type="button"
+        fill="clear"
+        [attr.aria-label]="'Add to ' + item().name"
+        (click)="added.emit()"
+        >Add</ion-button
+      >
+    }
+    @if (item().canLink) {
+      <ion-button
+        type="button"
+        fill="clear"
+        [attr.aria-expanded]="isLinking()"
+        [attr.aria-label]="'Link to ' + item().name"
+        (click)="isLinking.set(!isLinking())"
+        >Link</ion-button
+      >
+    }
+  </div>
+  @if (isLinking()) {
+    <app-choice-panel
+      [panelId]="item().id"
+      [label]="item().name"
+      [search]="item().linkSearch"
+      (searched)="linkSearched.emit($event)"
+      (picked)="link($event)"
+      (closed)="isLinking.set(false)"
+    />
+  }
+}
+<div class="scroll">
+  <table [attr.aria-busy]="list().isLoading">
+    <caption class="hidden">
+      {{
+        item().name
+      }}
+    </caption>
+    <thead>
+      <tr>
+        @for (column of item().columns; track $index) {
+          <th scope="col" [attr.aria-sort]="getOrder(column)">
+            @if (column.isSortable && list().criteria) {
+              <button type="button" class="sort" (click)="sort(column)">
+                {{ column.label }}
+              </button>
+            } @else {
+              {{ column.label }}
+            }
+          </th>
+        }
+        @if (item().canLink) {
+          <td></td>
+        }
+      </tr>
+      @if (list().criteria; as criteria) {
+        @if (hasFilters()) {
+          <tr class="filters">
+            @for (column of item().columns; track $index) {
+              <td>
+                @switch (column.valueType) {
+                  @case ('boolean') {
+                    <select
+                      [attr.aria-label]="'Filter by ' + column.label"
+                      [value]="criteria.filters[column.attributeName] ?? ''"
+                      (change)="filter(column, $event)"
+                    >
+                      <option value="">All</option>
+                      <option value="true">Yes</option>
+                      <option value="false">No</option>
+                    </select>
+                  }
+                  @case (undefined) {}
+                  @default {
+                    <input
+                      [type]="column.valueType === 'date' ? 'date' : 'text'"
+                      [attr.aria-label]="'Filter by ' + column.label"
+                      [placeholder]="column.valueType === 'number' ? 'e.g. >100' : ''"
+                      [value]="criteria.filters[column.attributeName] ?? ''"
+                      (input)="filter(column, $event)"
+                      (keydown.enter)="$event.preventDefault()"
+                    />
+                  }
+                }
+              </td>
+            }
+          </tr>
+        }
+      }
+    </thead>
+    <tbody>
+      @for (row of rows(); track row.id) {
+        <tr
+          [class.selected]="row.isSelected"
+          [attr.aria-current]="row.isSelected ? 'true' : null"
+          [tabindex]="row.id === tabStopId() ? 0 : -1"
+          (click)="rowSelected.emit(row.id)"
+          (keydown)="useKey($event, row.id)"
+        >
+          <th scope="row">
+            @if (canOpen()) {
+              <button type="button" (click)="open($event, row.id)">
+                {{ row.first }}
+              </button>
+            } @else {
+              {{ row.first }}
+            }
+          </th>
+          @for (cell of row.others; track $index) {
+            <td>{{ cell }}</td>
+          }
+          @if (item().canLink) {
+            <td class="unlink">
+              <button
+                type="button"
+                [attr.aria-label]="'Unlink ' + row.first"
+                (click)="unlink($event, row.id)"
+              >
+                Unlink
+              </button>
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+@if (rows().length === 0 && !list().isLoading) {
+  <p>{{ isLimited() ? 'No records match.' : 'There are no records yet.' }}</p>
+}
+@if (hasMore()) {
+  <nav [attr.aria-label]="'Pages of ' + item().name">
+    <ion-button
+      type="button"
+      fill="clear"
+      [disabled]="list().offset === 0 || list().isLoading"
+      (click)="pageTurned.emit(list().offset - list().limit)"
+      >Previous page</ion-button
+    >
+    <span>{{ list().offset + 1 }}–{{ last() }} of {{ list().total }}</span>
+    <ion-button
+      type="button"
+      fill="clear"
+      [disabled]="last() >= list().total || list().isLoading"
+      (click)="pageTurned.emit(list().offset + list().limit)"
+      >Next page</ion-button
+    >
+  </nav>
+}

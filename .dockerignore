@@ -1,0 +1,15 @@
+# Only what the builds need. WHY: secrets and saved data must never get into an image.
+*
+!angular.json
+!package.json
+!package-lock.json
+!tsconfig*.json
+!tsoa.json
+!.prettierrc.json
+!openapi.yaml
+!examples/
+!models/
+!scripts/
+!src/
+!deploy/
+**/*.spec.ts

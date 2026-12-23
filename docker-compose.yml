@@ -1,0 +1,58 @@
+# The application as in production: Nginx -> API -> MongoDB. Settings and secrets come from .env.
+name: lazy-api
+
+services:
+  web:
+    build:
+      context: .
+      target: web
+    # WHY only this computer: there is no HTTPS yet. A server needs a proxy with a certificate in front.
+    ports:
+      - '127.0.0.1:${WEB_PORT:-3000}:80'
+    networks: [outside, api]
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      target: api
+    env_file: .env
+    environment:
+      DATA_SOURCE: mongodb
+      MONGODB_URL: mongodb://database:27017
+      PORT: 3000
+      TRUSTED_PROXIES: 1
+    # `outside` is for the sign-in, which asks GitHub.
+    networks: [outside, api, database]
+    depends_on:
+      database:
+        condition: service_healthy
+    restart: unless-stopped
+
+  database:
+    image: mongo:8.3
+    # WHY no password: only the API is in this network, and no port is open.
+    networks: [database]
+    volumes:
+      - database:/data/db
+    healthcheck:
+      test: ['CMD', 'mongosh', '--quiet', '--eval', 'db.adminCommand("ping").ok']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+      start_interval: 1s
+    restart: unless-stopped
+
+networks:
+  outside:
+  api:
+    internal: true
+  database:
+    internal: true
+
+volumes:
+  database:

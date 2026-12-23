@@ -1,0 +1,31 @@
+[
+  {
+    "id": "prl_1",
+    "name": "Standard 2026",
+    "priceListType": "sales",
+    "currency": "EUR",
+    "validFrom": "2026-01-01",
+    "validUntil": "2026-12-31",
+    "isActive": true,
+    "description": "Prices for all customers"
+  },
+  {
+    "id": "prl_2",
+    "name": "Key accounts 2026",
+    "priceListType": "sales",
+    "currency": "EUR",
+    "validFrom": "2026-01-01",
+    "validUntil": "2026-12-31",
+    "isActive": true,
+    "description": "Prices for customers with large orders"
+  },
+  {
+    "id": "prl_3",
+    "name": "Nordic Components 2026",
+    "priceListType": "purchase",
+    "currency": "EUR",
+    "validFrom": "2026-01-01",
+    "isActive": true,
+    "description": "Prices of the supplier"
+  }
+]

@@ -1,18 +1,28 @@
-# Copilot instructions
+# GitHub Copilot Instructions
 
-- Treat each build-request issue as the specification. Keep changes small and
-  preserve the existing HTTP and JSON contracts unless the issue explicitly
-  asks to change them.
-- Keep HTTP handling independent of storage by using the `ItemRepository`
-  interface. Do not couple domain or HTTP code to the JSON-file adapter.
-- Never add credentials, tokens, private keys, or other secrets to source,
-  tests, documentation, `journal.md`, or pull request text.
-- Run `npm test` and `npm run check:secrets`; report their results in the pull
-  request description.
-- Add one concise entry to `journal.md` for each AI coding session. Include the
-  issue, a short session summary, and the final pull request link. After opening
-  the pull request, update the journal entry with its URL and push that update
-  to the same PR branch.
-- Open a pull request targeting `main`; never merge or enable auto-merge. The
-  maintainer alone decides whether to merge.
-- Do not commit generated files, `node_modules`, or local JSON data.
+Follow [AGENTS.md](../AGENTS.md) as the single source of truth for repository architecture,
+generated and protected files, core invariants, TypeScript/ESM rules, import aliases, testing, and
+commands.
+
+For detailed coding conventions (naming, import ordering, `Result<T, E>`, Angular/Ionic/NgRx, and
+comments), follow [code-standards.instructions.md](./instructions/code-standards.instructions.md).
+
+Do not assume a monorepo layout: there is no `apps/api`, `model/`, `packages/`, `tests/`, Mongoose,
+or Stencil.js in this repository. Browser tests use Playwright and are in `e2e/`.
+
+## Reviewing pull requests
+
+Comment on the changed line, say what goes wrong and when, and suggest a fix. Look for these
+problems first:
+
+1. **Access:** business records read or written without `withAccess(...)`, `'all'` used outside
+   scripts and tests, views opened without `findView`, or `x-system` tables visible in business views.
+2. **Secrets:** content of `.env` or `data/`, tokens, or passwords in code, logs, or error messages.
+3. **Wrong results:** swallowed errors, expected failures thrown instead of returned as
+   `Result<T, E>`, and changes that work in only one of `LocalJsonAdapter` and `MongoAdapter`.
+4. **Generated files edited by hand:** the source must change too (see AGENTS.md).
+5. **Missing tests** for new behaviour.
+
+Do not comment on formatting or import style: Prettier and ESLint check them. Do not review the
+content of generated files (`src/generated/`, `docs/entities/`, `src/routes/routes.ts`,
+`example.open.api.yaml`).

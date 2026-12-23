@@ -1,0 +1,54 @@
+[
+  {
+    "id": "sol_1_1",
+    "name": "Temperature sensor",
+    "salesOrderId": "sor_1",
+    "productId": "prd_1",
+    "quantity": 120,
+    "unitPrice": 49,
+    "discountPercent": 10,
+    "taxPercent": 21,
+    "lineAmount": 5292,
+    "deliveredQuantity": 120,
+    "invoicedQuantity": 120
+  },
+  {
+    "id": "sol_1_2",
+    "name": "Gateway",
+    "salesOrderId": "sor_1",
+    "productId": "prd_2",
+    "quantity": 4,
+    "unitPrice": 320,
+    "discountPercent": 0,
+    "taxPercent": 21,
+    "lineAmount": 1280,
+    "deliveredQuantity": 2,
+    "invoicedQuantity": 2
+  },
+  {
+    "id": "sol_1_3",
+    "name": "Installation",
+    "salesOrderId": "sor_1",
+    "productId": "prd_3",
+    "quantity": 16,
+    "unitPrice": 75,
+    "discountPercent": 0,
+    "taxPercent": 21,
+    "lineAmount": 1200,
+    "deliveredQuantity": 16,
+    "invoicedQuantity": 16
+  },
+  {
+    "id": "sol_2_1",
+    "name": "Monitoring subscription",
+    "salesOrderId": "sor_2",
+    "productId": "prd_4",
+    "quantity": 3,
+    "unitPrice": 99,
+    "discountPercent": 0,
+    "taxPercent": 21,
+    "lineAmount": 297,
+    "deliveredQuantity": 3,
+    "invoicedQuantity": 3
+  }
+]

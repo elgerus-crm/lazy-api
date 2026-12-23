@@ -1,0 +1,42 @@
+[
+  {
+    "id": "sor_1",
+    "name": "SO-2026-0001",
+    "accountId": "acc_67890",
+    "contactId": "con_67890",
+    "quoteId": "quo_1",
+    "opportunityId": "opp_1",
+    "ownerId": "emp_2",
+    "warehouseId": "whs_1",
+    "billingAddressId": "adr_12345",
+    "shippingAddressId": "adr_12346",
+    "status": "confirmed",
+    "deliveryStatus": "partial",
+    "billingStatus": "partial",
+    "orderDate": "2026-04-21",
+    "requestedDeliveryDate": "2026-05-29",
+    "customerReference": "ACME-7781",
+    "paymentTerms": "30 days",
+    "currency": "EUR",
+    "subtotalAmount": 7772,
+    "taxAmount": 1632.12,
+    "totalAmount": 9404.12,
+    "notes": "Two gateways follow when the supplier delivers"
+  },
+  {
+    "id": "sor_2",
+    "name": "SO-2026-0002",
+    "accountId": "acc_67890",
+    "contactId": "con_67891",
+    "ownerId": "emp_2",
+    "status": "completed",
+    "deliveryStatus": "delivered",
+    "billingStatus": "invoiced",
+    "orderDate": "2026-06-22",
+    "paymentTerms": "on receipt",
+    "currency": "EUR",
+    "subtotalAmount": 297,
+    "taxAmount": 62.37,
+    "totalAmount": 359.37
+  }
+]

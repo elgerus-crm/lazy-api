@@ -1,0 +1,67 @@
+@switch (state().controlType) {
+  @case ('textarea') {
+    <app-textarea-control
+      [state]="state()"
+      (valueChange)="valueChange.emit($event)"
+      (used)="used.emit($event)"
+    />
+  }
+  @case ('select') {
+    @if (state().hasMoreChoices) {
+      <app-search-select-control
+        [state]="state()"
+        (valueChange)="valueChange.emit($event)"
+        (used)="used.emit($event)"
+        (choicesSearched)="choicesSearched.emit($event)"
+      />
+    } @else {
+      <app-select-control
+        [state]="state()"
+        (valueChange)="valueChange.emit($event)"
+        (used)="used.emit($event)"
+      />
+    }
+  }
+  @case ('dropdown') {
+    <app-select-control
+      [state]="state()"
+      (valueChange)="valueChange.emit($event)"
+      (used)="used.emit($event)"
+    />
+  }
+  @case ('checkbox') {
+    <app-checkbox-control
+      [state]="state()"
+      (valueChange)="valueChange.emit($event)"
+      (used)="used.emit($event)"
+    />
+  }
+  @case ('toggle') {
+    <app-toggle-control
+      [state]="state()"
+      (valueChange)="valueChange.emit($event)"
+      (used)="used.emit($event)"
+    />
+  }
+  @case ('date') {
+    <app-date-control
+      [state]="state()"
+      (valueChange)="valueChange.emit($event)"
+      (used)="used.emit($event)"
+    />
+  }
+  @case ('button') {
+    <app-button-control
+      [state]="state()"
+      (valueChange)="valueChange.emit($event)"
+      (used)="used.emit($event)"
+    />
+  }
+  @default {
+    <app-text-control
+      [state]="state()"
+      (valueChange)="valueChange.emit($event)"
+      (used)="used.emit($event)"
+    />
+  }
+}

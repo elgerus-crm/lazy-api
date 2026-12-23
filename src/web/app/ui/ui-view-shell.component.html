@@ -1,0 +1,198 @@
+<ion-header>
+  <div class="page-bar">
+    <ion-buttons>
+      <ion-back-button [defaultHref]="path().list?.address ?? '/'" text="" aria-label="Go back" />
+    </ion-buttons>
+    <div class="titles">
+      <p class="path">
+        @for (name of path().parents; track $index) {
+          <span class="parent">{{ name }}</span>
+        }
+        @if (path().list; as list) {
+          <button type="button" (click)="listOpened.emit()">{{ list.name }}</button>
+        }
+      </p>
+      <h1>{{ title() }}</h1>
+    </div>
+    <div class="actions">
+      @if (page().viewType === 'main' && page().record) {
+        <ion-button
+          type="button"
+          fill="clear"
+          class="step"
+          aria-label="Previous"
+          title="Previous"
+          [disabled]="isBusy() || page().previousId === undefined"
+          (click)="opened.emit(page().previousId ?? '')"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+        </ion-button>
+        <ion-button
+          type="button"
+          fill="clear"
+          class="step"
+          aria-label="Next"
+          title="Next"
+          [disabled]="isBusy() || page().nextId === undefined"
+          (click)="opened.emit(page().nextId ?? '')"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+        </ion-button>
+      }
+      <span class="gap"></span>
+      @if (page().canCreate) {
+        <ion-button
+          type="button"
+          fill="outline"
+          class="new"
+          [disabled]="isBusy()"
+          (click)="create()"
+          >New</ion-button
+        >
+      }
+      @if (page().record && page().canDelete) {
+        <ion-button
+          type="button"
+          fill="clear"
+          color="danger"
+          [disabled]="isBusy()"
+          (click)="deleted.emit()"
+          >Delete</ion-button
+        >
+      }
+      @if (page().record) {
+        @if (page().isMetadata) {
+          <!-- WHY no submit button: the enter key in a field must not save these tables. -->
+          <ion-button type="button" color="primary" [disabled]="isBusy()" (click)="saved.emit()">
+            Save metadata
+          </ion-button>
+        } @else {
+          <ion-button type="submit" color="primary" [form]="form" [disabled]="isBusy()">
+            Save
+          </ion-button>
+        }
+      }
+    </div>
+  </div>
+</ion-header>
+
+<ion-content>
+  <form #form novalidate (submit)="submit($event)">
+    @for (row of layout().rows; track $index) {
+      <div class="row">
+        @for (placed of row; track placed.item.id) {
+          <div
+            class="slot"
+            [style.--width]="placed.width + '%'"
+            [style.--offset]="placed.offset + '%'"
+          >
+            <ion-card class="panel">
+              <ion-card-content>
+                @if (placed.item.linked; as linked) {
+                  <app-ui-list
+                    [item]="placed.item"
+                    [list]="linked"
+                    [isLinked]="true"
+                    [canOpen]="placed.item.openView !== undefined"
+                    (opened)="open(placed.item, $event)"
+                    (rowSelected)="select(placed.item, $event)"
+                    (added)="add(placed.item)"
+                    (pageTurned)="
+                      linkChange.emit({
+                        kind: 'page',
+                        viewItemId: placed.item.id,
+                        offset: $event,
+                      })
+                    "
+                    (linkSearched)="
+                      linkChange.emit({
+                        kind: 'search',
+                        viewItemId: placed.item.id,
+                        query: $event,
+                      })
+                    "
+                    (linked)="
+                      linkChange.emit({
+                        kind: 'link',
+                        viewItemId: placed.item.id,
+                        recordId: $event,
+                      })
+                    "
+                    (unlinked)="
+                      linkChange.emit({
+                        kind: 'unlink',
+                        viewItemId: placed.item.id,
+                        recordId: $event,
+                      })
+                    "
+                  />
+                } @else if (placed.item.itemType === 'list') {
+                  <app-ui-list
+                    [item]="placed.item"
+                    [list]="page().list"
+                    (opened)="open(placed.item, $event)"
+                    (rowSelected)="select(placed.item, $event)"
+                    (pageTurned)="pageTurned.emit($event)"
+                    (criteriaChange)="criteriaChange.emit($event)"
+                  />
+                } @else if (page().record; as record) {
+                  <app-ui-form
+                    [controls]="placed.item.controls"
+                    [heading]="heading()"
+                    [recordId]="record.id"
+                    [takesFocus]="hasChosen()"
+                    (valueChange)="valueChange.emit($event)"
+                    (used)="used.emit($event)"
+                    (choicesSearched)="choicesSearched.emit($event)"
+                  />
+                } @else if (page().viewType === 'list' && page().status === 'ready') {
+                  <p class="empty">
+                    {{
+                      page().canCreate
+                        ? 'Choose a record, or create a new one.'
+                        : 'Choose a record.'
+                    }}
+                  </p>
+                }
+              </ion-card-content>
+            </ion-card>
+          </div>
+        }
+      </div>
+    }
+  </form>
+  @if (hasNoRecords()) {
+    <p>There are no records yet.</p>
+  }
+</ion-content>
+
+@if (hasMessage()) {
+  <ion-footer>
+    <div class="messages ion-padding-horizontal">
+      @switch (page().status) {
+        @case ('loading') {
+          <p role="status">Loading...</p>
+        }
+        @case ('saving') {
+          <p role="status">Saving...</p>
+        }
+        @case ('deleting') {
+          <p role="status">Deleting...</p>
+        }
+        @case ('saved') {
+          <p role="status">Saved</p>
+        }
+      }
+      @if (page().message) {
+        <ion-text color="danger">
+          <p role="alert">
+            {{ page().message }}
+            @if (page().isSignedOut) {
+              <a [href]="signInAddress()" target="_blank">Sign in in a new tab</a>, then save again.
+            }
+          </p>
+        </ion-text>
+      }
+    </div>
+  </ion-footer>
+}

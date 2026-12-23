@@ -1,0 +1,8 @@
+extends:
+  - recommended
+rules:
+  no-invalid-schema-examples: error
+  # Views reach stored entities such as Account by their type, so no path refers to their schema.
+  no-unused-components: off
+  # The package is private, so the API has no license.
+  info-license: off

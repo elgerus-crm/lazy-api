@@ -1,0 +1,198 @@
+:host {
+  display: contents;
+}
+
+.page-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  box-sizing: border-box;
+  min-height: var(--app-page-bar-height);
+  padding: var(--app-page-bar-padding) 1.5rem var(--app-page-bar-padding) 0.875rem;
+  background: var(--app-panel);
+  border-bottom: 1px solid var(--app-border);
+}
+
+ion-header {
+  box-shadow: none;
+}
+
+ion-back-button {
+  --color: var(--ion-text-color);
+  --icon-font-size: 1.375rem;
+}
+
+.titles {
+  flex: 1;
+  min-width: 0;
+}
+
+.path {
+  margin: 0;
+  overflow: hidden;
+  color: var(--app-muted);
+  font-size: 0.8125rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.parent:not(:last-child)::after {
+  content: ' / ';
+  white-space: pre;
+}
+
+.path button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--app-link);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.path button:hover {
+  text-decoration: underline;
+}
+
+.path button:focus-visible {
+  outline: 2px solid var(--ion-color-primary);
+  outline-offset: -2px;
+}
+
+/* At most two lines. */
+h1 {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  font-size: 1.35rem;
+  font-weight: 650;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.actions ion-button {
+  min-height: 2.5rem;
+  margin: 0;
+  text-transform: none;
+}
+
+.step {
+  --color: var(--ion-text-color);
+  --padding-start: 0.625rem;
+  --padding-end: 0.625rem;
+}
+
+.step svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.new {
+  --border-color: var(--app-border);
+  --border-width: 1px;
+  --color: var(--ion-text-color);
+}
+
+ion-content {
+  --padding-top: var(--app-content-top);
+  --padding-bottom: var(--app-content-bottom);
+  --padding-start: var(--app-content-side);
+  --padding-end: var(--app-content-side);
+}
+
+form {
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--app-row-gap) 0;
+}
+
+.slot {
+  box-sizing: border-box;
+  flex: 0 0 var(--width);
+  min-width: 0;
+  margin-inline-start: var(--offset);
+  padding: var(--app-slot-padding);
+}
+
+.panel {
+  --background: var(--app-panel);
+  --color: var(--ion-text-color);
+  margin: 0;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 18%);
+}
+
+.panel ion-card-content {
+  padding: var(--app-card-padding);
+}
+
+.empty {
+  margin: 0;
+  color: var(--app-muted);
+}
+
+.messages p {
+  margin: 0;
+  padding: var(--app-message-padding) 0;
+}
+
+.messages {
+  background: var(--app-panel);
+  border-top: 1px solid var(--app-border);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+@media (max-width: 768px) {
+  .page-bar {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.625rem 0.75rem;
+  }
+
+  .titles {
+    flex-basis: calc(100% - 4rem);
+  }
+
+  .actions {
+    flex: 1 0 100%;
+  }
+
+  /* An empty row would only take room. */
+  .actions:not(:has(ion-button)) {
+    display: none;
+  }
+
+  .gap {
+    flex: 1;
+  }
+
+  .slot {
+    flex-basis: 100%;
+    margin-inline-start: 0;
+    padding-inline: 0.25rem;
+  }
+}

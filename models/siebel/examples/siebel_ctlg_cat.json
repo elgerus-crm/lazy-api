@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1-CAT1",
+    "name": "Cooling technology",
+    "catalogId": "1-CTL1",
+    "endDate": "2027-12-31"
+  },
+  {
+    "id": "1-CAT2",
+    "name": "Valves",
+    "catalogId": "1-CTL1",
+    "parentCategoryId": "1-CAT1",
+    "endDate": "2027-12-31"
+  }
+]

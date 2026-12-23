@@ -1,0 +1,75 @@
+[
+  {
+    "id": "stm_1",
+    "name": "SM-2026-0001",
+    "productId": "prd_1",
+    "movementType": "adjustment",
+    "quantity": 100,
+    "movementDate": "2026-01-02",
+    "targetWarehouseId": "whs_1",
+    "reason": "First count"
+  },
+  {
+    "id": "stm_2",
+    "name": "SM-2026-0002",
+    "productId": "prd_2",
+    "movementType": "adjustment",
+    "quantity": 5,
+    "movementDate": "2026-01-02",
+    "targetWarehouseId": "whs_1",
+    "reason": "First count"
+  },
+  {
+    "id": "stm_3",
+    "name": "SM-2026-0003",
+    "productId": "prd_1",
+    "movementType": "receipt",
+    "quantity": 200,
+    "movementDate": "2026-05-15",
+    "targetWarehouseId": "whs_1",
+    "purchaseOrderId": "por_1"
+  },
+  {
+    "id": "stm_4",
+    "name": "SM-2026-0004",
+    "productId": "prd_2",
+    "movementType": "receipt",
+    "quantity": 6,
+    "movementDate": "2026-05-15",
+    "targetWarehouseId": "whs_1",
+    "purchaseOrderId": "por_1"
+  },
+  {
+    "id": "stm_5",
+    "name": "SM-2026-0005",
+    "productId": "prd_1",
+    "movementType": "delivery",
+    "quantity": 120,
+    "movementDate": "2026-05-27",
+    "sourceWarehouseId": "whs_1",
+    "salesOrderId": "sor_1",
+    "shipmentId": "shp_1"
+  },
+  {
+    "id": "stm_6",
+    "name": "SM-2026-0006",
+    "productId": "prd_2",
+    "movementType": "delivery",
+    "quantity": 2,
+    "movementDate": "2026-05-27",
+    "sourceWarehouseId": "whs_1",
+    "salesOrderId": "sor_1",
+    "shipmentId": "shp_1"
+  },
+  {
+    "id": "stm_7",
+    "name": "SM-2026-0007",
+    "productId": "prd_1",
+    "movementType": "transfer",
+    "quantity": 20,
+    "movementDate": "2026-06-10",
+    "sourceWarehouseId": "whs_1",
+    "targetWarehouseId": "whs_2",
+    "reason": "Spare parts for repairs"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "id": "1-ACT1",
+    "name": "Call about the quote",
+    "activityType": "Call - Outbound",
+    "status": "Done",
+    "priority": "3-Medium",
+    "plannedDate": "2026-04-08",
+    "completedDate": "2026-04-08",
+    "ownerId": "1-EMP2",
+    "accountId": "1-ORG1",
+    "contactId": "1-CON1",
+    "opportunityId": "1-OPT1",
+    "description": "Installation in May is fine"
+  },
+  {
+    "id": "1-ACT2",
+    "name": "Install the valves",
+    "activityType": "Field Visit",
+    "status": "Done",
+    "priority": "3-Medium",
+    "plannedDate": "2026-05-14",
+    "completedDate": "2026-05-14",
+    "ownerId": "1-EMP3",
+    "accountId": "1-ORG1",
+    "assetId": "1-AST1",
+    "projectId": "1-PRJ1"
+  },
+  {
+    "id": "1-ACT3",
+    "name": "Replace valve 2",
+    "activityType": "Field Visit",
+    "status": "Not Started",
+    "priority": "1-ASAP",
+    "plannedDate": "2026-12-28",
+    "ownerId": "1-EMP3",
+    "accountId": "1-ORG1",
+    "contactId": "1-CON1",
+    "serviceRequestId": "1-SR1",
+    "assetId": "1-AST2",
+    "description": "Take a valve from the van"
+  },
+  {
+    "id": "1-ACT4",
+    "name": "Call the site in Porto",
+    "activityType": "Call - Outbound",
+    "status": "Not Started",
+    "priority": "2-High",
+    "plannedDate": "2027-01-08",
+    "ownerId": "1-EMP2",
+    "accountId": "1-ORG2",
+    "leadId": "1-LED2"
+  }
+]

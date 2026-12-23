@@ -1,0 +1,13 @@
+[
+  {
+    "id": "ctl_1",
+    "name": "Monitoring subscription",
+    "contractId": "ctr_1",
+    "productId": "prd_4",
+    "assetId": "ast_1",
+    "quantity": 3,
+    "unitPrice": 99,
+    "discountPercent": 0,
+    "lineAmount": 297
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "1-RS1",
+    "name": "Kim Olsen as engineer",
+    "projectId": "1-PRJ1",
+    "employeeId": "1-EMP3",
+    "role": "Engineer",
+    "plannedHours": 10
+  },
+  {
+    "id": "1-RS2",
+    "name": "Sasha Iturbe as project manager",
+    "projectId": "1-PRJ1",
+    "employeeId": "1-EMP1",
+    "role": "Project manager",
+    "plannedHours": 2
+  }
+]

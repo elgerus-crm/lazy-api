@@ -1,5 +1,14 @@
 node_modules/
 dist/
-data/items.json
-data/items.json.*.tmp
+dist-web/
+dist-e2e/
+playwright-report/
+test-results/
+.angular/
+/data/
 npm-debug.log*
+coverage/
+testResources
+.env
+# Copies of the Markdown files; npm run docs:repository writes them.
+/docs/repository/

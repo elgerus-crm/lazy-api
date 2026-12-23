@@ -1,16 +1,44 @@
 {
   "compilerOptions": {
-    "target": "ES2022",
+    "target": "ES2023",
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
-    "rootDir": ".",
-    "outDir": "dist",
+    "types": ["node"],
+    "noEmit": true,
     "strict": true,
+    "esModuleInterop": true,
     "noImplicitOverride": true,
     "noFallthroughCasesInSwitch": true,
     "noUncheckedIndexedAccess": true,
     "forceConsistentCasingInFileNames": true,
-    "skipLibCheck": true
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "erasableSyntaxOnly": true,
+    "rewriteRelativeImportExtensions": true,
+    "skipLibCheck": true,
+    "paths": {
+      "@api/model/metadata/*.ts": ["./src/model/metadata/*.ts"],
+      "@api/model/metadata/*": ["./src/model/metadata/*"],
+      "@api/service/*.ts": ["./src/services/*.ts"],
+      "@api/service/*": ["./src/services/*"],
+      "@api/model/entity/*.ts": ["./src/generated/*.ts"],
+      "@api/model/entity/*": ["./src/generated/*"],
+      "@api/auth/*.ts": ["./src/auth/*.ts"],
+      "@api/auth/*": ["./src/auth/*"],
+      "@api/rules/*.ts": ["./src/rules/*.ts"],
+      "@api/rules/*": ["./src/rules/*"],
+      "@api/routes/*.ts": ["./src/routes/*.ts"],
+      "@api/routes/*": ["./src/routes/*"]
+    }
   },
-  "include": ["src/**/*.ts", "test/**/*.ts"]
+  "include": [
+    "src/**/*.ts",
+    "scripts/**/*.ts",
+    "e2e/**/*.ts",
+    "playwright.config.ts",
+    "src/model/metadata/business.model.item.metadata.ts"
+  ],
+  "exclude": ["node_modules", "src/web"]
 }

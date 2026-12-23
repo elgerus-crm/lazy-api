@@ -1,0 +1,31 @@
+[
+  {
+    "id": "1-AST1",
+    "name": "Valve group hall A",
+    "assetNumber": "AS-7001",
+    "serialNumber": "VLV-20-0001",
+    "productId": "1-PRD1",
+    "accountId": "1-ORG1",
+    "contactId": "1-CON1",
+    "rootAssetId": "1-AST1",
+    "warrantyId": "1-WAR1",
+    "status": "Active",
+    "installedDate": "2026-05-14",
+    "quantity": 1
+  },
+  {
+    "id": "1-AST2",
+    "name": "Valve 2 hall A",
+    "assetNumber": "AS-7002",
+    "serialNumber": "VLV-20-0002",
+    "productId": "1-PRD1",
+    "accountId": "1-ORG1",
+    "contactId": "1-CON1",
+    "parentAssetId": "1-AST1",
+    "rootAssetId": "1-AST1",
+    "warrantyId": "1-WAR1",
+    "status": "Defective",
+    "installedDate": "2026-05-14",
+    "quantity": 1
+  }
+]

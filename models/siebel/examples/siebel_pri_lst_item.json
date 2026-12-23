@@ -1,0 +1,18 @@
+[
+  {
+    "id": "1-PLI1",
+    "name": "Smart valve",
+    "priceListId": "1-PL1",
+    "productId": "1-PRD1",
+    "listPrice": 220,
+    "minimumPrice": 198
+  },
+  {
+    "id": "1-PLI2",
+    "name": "Installation hour",
+    "priceListId": "1-PL1",
+    "productId": "1-PRD2",
+    "listPrice": 50,
+    "minimumPrice": 45
+  }
+]

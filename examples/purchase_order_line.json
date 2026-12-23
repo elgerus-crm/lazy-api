@@ -1,0 +1,28 @@
+[
+  {
+    "id": "pol_1_1",
+    "name": "Temperature sensor",
+    "purchaseOrderId": "por_1",
+    "productId": "prd_1",
+    "quantity": 200,
+    "unitPrice": 22,
+    "discountPercent": 0,
+    "taxPercent": 21,
+    "lineAmount": 4400,
+    "receivedQuantity": 200,
+    "invoicedQuantity": 200
+  },
+  {
+    "id": "pol_1_2",
+    "name": "Gateway",
+    "purchaseOrderId": "por_1",
+    "productId": "prd_2",
+    "quantity": 10,
+    "unitPrice": 180,
+    "discountPercent": 0,
+    "taxPercent": 21,
+    "lineAmount": 1800,
+    "receivedQuantity": 6,
+    "invoicedQuantity": 6
+  }
+]

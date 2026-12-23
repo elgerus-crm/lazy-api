@@ -1,0 +1,31 @@
+[
+  {
+    "id": "1-POS1",
+    "name": "Sales manager Iberia",
+    "parRowId": "1-POS1",
+    "divisionId": "1-ORG0",
+    "businessUnitId": "1-ORG0",
+    "positionType": "Sales Manager",
+    "primaryEmployeeId": "1-EMP1"
+  },
+  {
+    "id": "1-POS2",
+    "name": "Sales representative Portugal",
+    "parRowId": "1-POS2",
+    "divisionId": "1-ORG0",
+    "businessUnitId": "1-ORG0",
+    "parentPositionId": "1-POS1",
+    "positionType": "Sales Representative",
+    "primaryEmployeeId": "1-EMP2"
+  },
+  {
+    "id": "1-POS3",
+    "name": "Service engineer",
+    "parRowId": "1-POS3",
+    "divisionId": "1-ORG0",
+    "businessUnitId": "1-ORG0",
+    "parentPositionId": "1-POS1",
+    "positionType": "Service Engineer",
+    "primaryEmployeeId": "1-EMP3"
+  }
+]

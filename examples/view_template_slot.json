@@ -1,0 +1,674 @@
+[
+  {
+    "id": "customer-view-template-1",
+    "name": "Main data",
+    "template": {
+      "id": "customer-view-template",
+      "name": "Customer View Template"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "order-view-template-1",
+    "name": "Main data",
+    "template": {
+      "id": "order-view-template",
+      "name": "Order View Template"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "account-list-template-1",
+    "name": "Accounts",
+    "template": {
+      "id": "account-list-template",
+      "name": "Accounts"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "account-view-template-1",
+    "name": "Main data",
+    "template": {
+      "id": "account-view-template",
+      "name": "Account View Template"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 6
+  },
+  {
+    "id": "account-view-template-2",
+    "name": "Contacts",
+    "template": {
+      "id": "account-view-template",
+      "name": "Account View Template"
+    },
+    "slotNumber": 2,
+    "row": 2,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "account-view-template-3",
+    "name": "Addresses",
+    "template": {
+      "id": "account-view-template",
+      "name": "Account View Template"
+    },
+    "slotNumber": 3,
+    "row": 3,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "account-view-template-4",
+    "name": "Classification",
+    "template": {
+      "id": "account-view-template",
+      "name": "Account View Template"
+    },
+    "slotNumber": 4,
+    "row": 1,
+    "column": 7,
+    "columnSpan": 6
+  },
+  {
+    "id": "account-view-template-5",
+    "name": "Opportunities",
+    "template": {
+      "id": "account-view-template",
+      "name": "Account View Template"
+    },
+    "slotNumber": 5,
+    "row": 4,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "account-view-template-6",
+    "name": "Sales orders",
+    "template": {
+      "id": "account-view-template",
+      "name": "Account View Template"
+    },
+    "slotNumber": 6,
+    "row": 5,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "account-view-template-7",
+    "name": "Invoices",
+    "template": {
+      "id": "account-view-template",
+      "name": "Account View Template"
+    },
+    "slotNumber": 7,
+    "row": 6,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "account-view-template-8",
+    "name": "Support cases",
+    "template": {
+      "id": "account-view-template",
+      "name": "Account View Template"
+    },
+    "slotNumber": 8,
+    "row": 7,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "account-view-template-9",
+    "name": "Assets",
+    "template": {
+      "id": "account-view-template",
+      "name": "Account View Template"
+    },
+    "slotNumber": 9,
+    "row": 8,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-user-template-1",
+    "name": "List",
+    "template": {
+      "id": "system-user-template",
+      "name": "User"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-user-template-2",
+    "name": "Selected record",
+    "template": {
+      "id": "system-user-template",
+      "name": "User"
+    },
+    "slotNumber": 2,
+    "row": 2,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-role-template-1",
+    "name": "List",
+    "template": {
+      "id": "system-role-template",
+      "name": "Role"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-role-template-2",
+    "name": "Selected record",
+    "template": {
+      "id": "system-role-template",
+      "name": "Role"
+    },
+    "slotNumber": 2,
+    "row": 2,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-organization-template-1",
+    "name": "List",
+    "template": {
+      "id": "system-organization-template",
+      "name": "Organization"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-organization-template-2",
+    "name": "Selected record",
+    "template": {
+      "id": "system-organization-template",
+      "name": "Organization"
+    },
+    "slotNumber": 2,
+    "row": 2,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-position-template-1",
+    "name": "List",
+    "template": {
+      "id": "system-position-template",
+      "name": "Position"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-position-template-2",
+    "name": "Selected record",
+    "template": {
+      "id": "system-position-template",
+      "name": "Position"
+    },
+    "slotNumber": 2,
+    "row": 2,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-responsibility-template-1",
+    "name": "List",
+    "template": {
+      "id": "system-responsibility-template",
+      "name": "Responsibility"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-responsibility-template-2",
+    "name": "Selected record",
+    "template": {
+      "id": "system-responsibility-template",
+      "name": "Responsibility"
+    },
+    "slotNumber": 2,
+    "row": 2,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "contact-list-template-1",
+    "name": "Contact grid",
+    "template": {
+      "id": "contact-list-template",
+      "name": "Contact List"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "contact-list-template-2",
+    "name": "Selected contact",
+    "template": {
+      "id": "contact-list-template",
+      "name": "Contact List"
+    },
+    "slotNumber": 2,
+    "row": 2,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "contact-main-template-1",
+    "name": "Contact",
+    "template": {
+      "id": "contact-main-template",
+      "name": "Contact Main"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "list-template-1",
+    "name": "List",
+    "template": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "record-template-1",
+    "name": "Main data",
+    "template": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 6
+  },
+  {
+    "id": "record-template-2",
+    "name": "State and values",
+    "template": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "slotNumber": 2,
+    "row": 1,
+    "column": 7,
+    "columnSpan": 6
+  },
+  {
+    "id": "record-template-3",
+    "name": "Texts",
+    "template": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "slotNumber": 3,
+    "row": 2,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "record-template-4",
+    "name": "Linked list 1",
+    "template": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "slotNumber": 4,
+    "row": 3,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "record-template-5",
+    "name": "Linked list 2",
+    "template": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "slotNumber": 5,
+    "row": 4,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "record-template-6",
+    "name": "Linked list 3",
+    "template": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "slotNumber": 6,
+    "row": 5,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "record-template-7",
+    "name": "Linked list 4",
+    "template": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "slotNumber": 7,
+    "row": 6,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "document-template-1",
+    "name": "Head of the document",
+    "template": {
+      "id": "document-template",
+      "name": "Document"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 8
+  },
+  {
+    "id": "document-template-2",
+    "name": "State and amounts",
+    "template": {
+      "id": "document-template",
+      "name": "Document"
+    },
+    "slotNumber": 2,
+    "row": 1,
+    "column": 9,
+    "columnSpan": 4
+  },
+  {
+    "id": "document-template-3",
+    "name": "Terms",
+    "template": {
+      "id": "document-template",
+      "name": "Document"
+    },
+    "slotNumber": 3,
+    "row": 2,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "document-template-4",
+    "name": "Lines",
+    "template": {
+      "id": "document-template",
+      "name": "Document"
+    },
+    "slotNumber": 4,
+    "row": 3,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "document-template-5",
+    "name": "Linked list 1",
+    "template": {
+      "id": "document-template",
+      "name": "Document"
+    },
+    "slotNumber": 5,
+    "row": 4,
+    "column": 1,
+    "columnSpan": 6
+  },
+  {
+    "id": "document-template-6",
+    "name": "Linked list 2",
+    "template": {
+      "id": "document-template",
+      "name": "Document"
+    },
+    "slotNumber": 6,
+    "row": 4,
+    "column": 7,
+    "columnSpan": 6
+  },
+  {
+    "id": "document-template-7",
+    "name": "Linked list 3",
+    "template": {
+      "id": "document-template",
+      "name": "Document"
+    },
+    "slotNumber": 7,
+    "row": 5,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "master-detail-template-1",
+    "name": "List",
+    "template": {
+      "id": "master-detail-template",
+      "name": "List with form"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 5
+  },
+  {
+    "id": "master-detail-template-2",
+    "name": "Selected record",
+    "template": {
+      "id": "master-detail-template",
+      "name": "List with form"
+    },
+    "slotNumber": 2,
+    "row": 1,
+    "column": 6,
+    "columnSpan": 7
+  },
+  {
+    "id": "system-responsibility-view-template-1",
+    "name": "List",
+    "template": {
+      "id": "system-responsibility-view-template",
+      "name": "View access"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-responsibility-view-template-2",
+    "name": "Selected record",
+    "template": {
+      "id": "system-responsibility-view-template",
+      "name": "View access"
+    },
+    "slotNumber": 2,
+    "row": 2,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-business-model-object-template-1",
+    "name": "List",
+    "template": {
+      "id": "system-business-model-object-template",
+      "name": "Business objects"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-business-model-object-main-template-1",
+    "name": "Main data",
+    "template": {
+      "id": "system-business-model-object-main-template",
+      "name": "Business object"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-view-template-1",
+    "name": "List",
+    "template": {
+      "id": "system-view-template",
+      "name": "Views"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-view-main-template-1",
+    "name": "Main data",
+    "template": {
+      "id": "system-view-main-template",
+      "name": "View"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-view-template-slot-template-1",
+    "name": "List",
+    "template": {
+      "id": "system-view-template-slot-template",
+      "name": "Template slots"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-view-template-slot-main-template-1",
+    "name": "Main data",
+    "template": {
+      "id": "system-view-template-slot-main-template",
+      "name": "Template slot"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-view-item-template-1",
+    "name": "List",
+    "template": {
+      "id": "system-view-item-template",
+      "name": "View items"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-view-item-main-template-1",
+    "name": "Main data",
+    "template": {
+      "id": "system-view-item-main-template",
+      "name": "View item"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-view-item-control-template-1",
+    "name": "List",
+    "template": {
+      "id": "system-view-item-control-template",
+      "name": "Controls"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-view-item-control-main-template-1",
+    "name": "Main data",
+    "template": {
+      "id": "system-view-item-control-main-template",
+      "name": "Control"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-entity-event-template-1",
+    "name": "List",
+    "template": {
+      "id": "system-entity-event-template",
+      "name": "Rules of fields"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-entity-event-main-template-1",
+    "name": "Main data",
+    "template": {
+      "id": "system-entity-event-main-template",
+      "name": "Rule of a field"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  }
+]

@@ -1,0 +1,103 @@
+[
+  {
+    "id": "1-ORG0",
+    "name": "Own Company",
+    "partyType": "Organization",
+    "partyUid": "P-101",
+    "isRootParty": true
+  },
+  {
+    "id": "1-ORG1",
+    "name": "Pacific Cooling",
+    "partyType": "Organization",
+    "partyUid": "P-102",
+    "isRootParty": true
+  },
+  {
+    "id": "1-ORG2",
+    "name": "Pacific Cooling Porto",
+    "partyType": "Organization",
+    "partyUid": "P-103",
+    "isRootParty": false,
+    "parentPartyId": "1-ORG1"
+  },
+  {
+    "id": "1-ORG3",
+    "name": "Valve Factory",
+    "partyType": "Organization",
+    "partyUid": "P-104",
+    "isRootParty": true
+  },
+  {
+    "id": "1-POS1",
+    "name": "Sales manager Iberia",
+    "partyType": "Position",
+    "partyUid": "P-105",
+    "isRootParty": true
+  },
+  {
+    "id": "1-POS2",
+    "name": "Sales representative Portugal",
+    "partyType": "Position",
+    "partyUid": "P-106",
+    "isRootParty": false,
+    "parentPartyId": "1-POS1"
+  },
+  {
+    "id": "1-POS3",
+    "name": "Service engineer",
+    "partyType": "Position",
+    "partyUid": "P-107",
+    "isRootParty": false,
+    "parentPartyId": "1-POS1"
+  },
+  {
+    "id": "1-CON1",
+    "name": "Robin Mendes",
+    "partyType": "Person",
+    "partyUid": "P-108",
+    "isRootParty": true
+  },
+  {
+    "id": "1-CON2",
+    "name": "Lee Duarte",
+    "partyType": "Person",
+    "partyUid": "P-109",
+    "isRootParty": true
+  },
+  {
+    "id": "1-CON3",
+    "name": "Andrea Greco",
+    "partyType": "Person",
+    "partyUid": "P-110",
+    "isRootParty": true
+  },
+  {
+    "id": "1-EMP1",
+    "name": "Sasha Iturbe",
+    "partyType": "Person",
+    "partyUid": "P-111",
+    "isRootParty": true
+  },
+  {
+    "id": "1-EMP2",
+    "name": "Jules Pereira",
+    "partyType": "Person",
+    "partyUid": "P-112",
+    "isRootParty": true
+  },
+  {
+    "id": "1-EMP3",
+    "name": "Kim Olsen",
+    "partyType": "Person",
+    "partyUid": "P-113",
+    "isRootParty": true
+  },
+  {
+    "id": "1-HH1",
+    "name": "Mendes household",
+    "partyType": "Household",
+    "partyUid": "P-114",
+    "isRootParty": true
+  }
+]

@@ -1,0 +1,73 @@
+[
+  {
+    "id": "1-CON1",
+    "name": "Robin Mendes",
+    "parRowId": "1-CON1",
+    "firstName": "Robin",
+    "lastName": "Mendes",
+    "email": "robin@example.com",
+    "isEmployee": false,
+    "accountId": "1-ORG1",
+    "jobTitle": "Head of maintenance",
+    "workPhone": "+351 600 000 011",
+    "mobilePhone": "+351 600 000 012"
+  },
+  {
+    "id": "1-CON2",
+    "name": "Lee Duarte",
+    "parRowId": "1-CON2",
+    "firstName": "Lee",
+    "lastName": "Duarte",
+    "email": "lee@example.com",
+    "isEmployee": false,
+    "accountId": "1-ORG1",
+    "jobTitle": "Accountant"
+  },
+  {
+    "id": "1-CON3",
+    "name": "Andrea Greco",
+    "parRowId": "1-CON3",
+    "firstName": "Andrea",
+    "lastName": "Greco",
+    "email": "andrea@example.com",
+    "isEmployee": false,
+    "accountId": "1-ORG3",
+    "jobTitle": "Export manager"
+  },
+  {
+    "id": "1-EMP1",
+    "name": "Sasha Iturbe",
+    "parRowId": "1-EMP1",
+    "firstName": "Sasha",
+    "lastName": "Iturbe",
+    "email": "sasha@example.org",
+    "isEmployee": true,
+    "jobTitle": "Sales manager",
+    "accountId": "1-ORG0",
+    "primaryPositionId": "1-POS1"
+  },
+  {
+    "id": "1-EMP2",
+    "name": "Jules Pereira",
+    "parRowId": "1-EMP2",
+    "firstName": "Jules",
+    "lastName": "Pereira",
+    "email": "jules@example.org",
+    "isEmployee": true,
+    "jobTitle": "Sales representative",
+    "accountId": "1-ORG0",
+    "primaryPositionId": "1-POS2"
+  },
+  {
+    "id": "1-EMP3",
+    "name": "Kim Olsen",
+    "parRowId": "1-EMP3",
+    "firstName": "Kim",
+    "lastName": "Olsen",
+    "email": "kim@example.org",
+    "isEmployee": true,
+    "jobTitle": "Service engineer",
+    "accountId": "1-ORG0",
+    "primaryPositionId": "1-POS3"
+  }
+]

@@ -1,0 +1,34 @@
+<input
+  #field
+  type="text"
+  role="combobox"
+  autocomplete="off"
+  placeholder="Search"
+  aria-expanded="true"
+  aria-autocomplete="list"
+  [attr.aria-label]="'Search ' + label()"
+  [attr.aria-controls]="panelId() + '-options'"
+  [attr.aria-activedescendant]="choices().length > 0 ? getOptionId(active()) : null"
+  (input)="type($event)"
+  (keydown)="useKey($event)"
+/>
+<!-- WHY mousedown: a click must not take the focus from the search field first. -->
+<ul
+  role="listbox"
+  [id]="panelId() + '-options'"
+  [attr.aria-label]="label()"
+  (mousedown)="$event.preventDefault()"
+>
+  @for (choice of choices(); track choice.id) {
+    <li
+      role="option"
+      [id]="getOptionId($index)"
+      [class.active]="$index === active()"
+      [attr.aria-selected]="choice.id === value()"
+      (click)="picked.emit(choice)"
+    >
+      {{ choice.label }}
+    </li>
+  }
+</ul>
+<p role="status">{{ message() }}</p>

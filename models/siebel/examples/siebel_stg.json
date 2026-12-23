@@ -1,0 +1,23 @@
+[
+  {
+    "id": "1-STG1",
+    "name": "Qualification",
+    "sequence": 1,
+    "winProbability": 20,
+    "description": "Find out needs and budget"
+  },
+  {
+    "id": "1-STG2",
+    "name": "Proposal",
+    "sequence": 2,
+    "winProbability": 50,
+    "description": "Send a quote"
+  },
+  {
+    "id": "1-STG3",
+    "name": "Closed",
+    "sequence": 3,
+    "winProbability": 100,
+    "description": "Order or refusal"
+  }
+]

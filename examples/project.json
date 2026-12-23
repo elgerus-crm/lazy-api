@@ -1,0 +1,29 @@
+[
+  {
+    "id": "prj_1",
+    "name": "Acme sensor installation",
+    "accountId": "acc_67890",
+    "salesOrderId": "sor_1",
+    "managerId": "emp_3",
+    "status": "active",
+    "startDate": "2026-05-04",
+    "endDate": "2027-01-29",
+    "progressPercent": 75,
+    "budgetAmount": 1500,
+    "actualCostAmount": 640,
+    "currency": "EUR",
+    "description": "Install all sensors and gateways, and train the staff"
+  },
+  {
+    "id": "prj_2",
+    "name": "New website",
+    "managerId": "emp_2",
+    "status": "planned",
+    "startDate": "2027-02-01",
+    "endDate": "2027-05-31",
+    "progressPercent": 0,
+    "budgetAmount": 12000,
+    "currency": "EUR",
+    "description": "Internal project"
+  }
+]

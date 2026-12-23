@@ -1,0 +1,11 @@
+[
+  {
+    "id": "1-AI1",
+    "name": "Monitoring month",
+    "agreementId": "1-AGR1",
+    "productId": "1-PRD3",
+    "lineNumber": 1,
+    "quantity": 12,
+    "netPrice": 35
+  }
+]
