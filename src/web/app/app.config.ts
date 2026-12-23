@@ -2,19 +2,28 @@ import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import type { ApplicationConfig } from '@angular/core';
-import type { Routes } from '@angular/router';
+import type { Route, Routes } from '@angular/router';
 
 import { provideIonicAngular } from '@ionic/angular';
 
 import { provideAppState } from './app.state';
 import { signInInterceptor } from './auth/sign-in.interceptor';
 import { SignInPage } from './auth/sign-in.page';
+import { confirmUnsavedChanges } from './view/unsaved-changes.guard';
 import { ViewPage } from './view/view.page';
 
 const EXAMPLE_VIEW = 'view/account-view/acc_67890';
 
+const VIEW_ROUTE = {
+  component: ViewPage,
+  canDeactivate: [confirmUnsavedChanges],
+  // A list view has its open record in the query.
+  runGuardsAndResolvers: 'paramsOrQueryParamsChange',
+} as const satisfies Route;
+
 export const routes: Routes = [
-  { path: 'view/:viewId/:entityId', component: ViewPage },
+  { ...VIEW_ROUTE, path: 'view/:viewId' },
+  { ...VIEW_ROUTE, path: 'view/:viewId/:entityId' },
   { path: 'sign-in', component: SignInPage },
   { path: '**', redirectTo: EXAMPLE_VIEW },
 ];

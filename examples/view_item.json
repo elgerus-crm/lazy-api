@@ -127,6 +127,7 @@
       "id": "contact-grid",
       "name": "ContactGrid"
     },
+    "itemType": "list",
     "slotNumber": 1
   },
   {

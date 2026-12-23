@@ -94,7 +94,7 @@ describe('prepareAngularWebApp', (): void => {
       { id: 'contact-main-view', viewType: 'main' },
     ]);
     expect(items).toHaveLength(3);
-    expect(controls).toHaveLength(15);
+    expect(controls).toHaveLength(18);
     expect(slots).toHaveLength(3);
   });
 

@@ -4,17 +4,27 @@ import type { EntityAttributeName } from '@api/model/metadata/model/entity.entit
 import { UiEntity } from '@api/model/metadata/model/ui.entity.ts';
 import type { IUiViewEntity } from './ui-view-entity.entity.js';
 import type { IUiViewItem } from './ui-view-item.entity.js';
+import type { IUiViewSlot } from './ui-view-slot.entity.js';
 
 /** Value of `entityType` in every UiView. */
 export const UI_VIEW = 'ui_view';
 
-export type UiViewAttributeName = EntityAttributeName | 'entityObject' | 'viewItems' | 'loading';
+export type UiViewAttributeName =
+  EntityAttributeName | 'entityObject' | 'viewType' | 'slots' | 'viewItems' | 'loading';
 
 /**
  * UI view with its loading state and keyed view items
  */
 export interface IUiView extends UiEntity<UiViewAttributeName> {
   entityObject: Record<string, IUiViewEntity>;
+  /**
+   * Whether the view starts with a list of records or shows one record
+   */
+  viewType: 'list' | 'main';
+  /**
+   * Layout of the page, ordered by row and column
+   */
+  slots: IUiViewSlot[];
   viewItems: Record<string, IUiViewItem>;
   loading: boolean;
 }

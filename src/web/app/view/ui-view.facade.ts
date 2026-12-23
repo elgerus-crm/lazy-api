@@ -2,63 +2,117 @@ import { computed, inject, Injectable } from '@angular/core';
 
 import { Store } from '@ngrx/store';
 
-import { ViewActions } from './view.actions';
+import type { IControlUse, IPageState, IValueChange } from '../ui/ui.types';
+import { ListActions } from './list.actions';
+import { selectListState, selectRows, selectTotal } from './list.selectors';
+import { selectLayout, selectPage } from './page.selectors';
+import { NEW_RECORD, ViewActions } from './view.actions';
 import { isSameAddress } from './view.reducer';
-import {
-  selectAddress,
-  selectChangedEntity,
-  selectControls,
-  selectFailure,
-  selectFormMessage,
-  selectStatus,
-  selectView,
-} from './view.selectors';
-import type { UiEventType } from '@api/model/entity/ui-event-type.type.ts';
+import { selectAddress, selectChangedEntity, selectChanges, selectStatus } from './view.selectors';
 import type { IViewAddress } from './view.actions';
-import type { IControlState } from './view.selectors';
+
+const PAGE_LIMIT = 50;
+/** The most records that the server sends at once. */
+const MAXIMUM_LIMIT = 200;
 
 /** The open view for pages, which do not use the store themselves. */
 @Injectable({ providedIn: 'root' })
 export class UiViewFacade {
   private readonly store = inject(Store);
   private readonly address = this.store.selectSignal(selectAddress);
-  private readonly failure = this.store.selectSignal(selectFailure);
+  private readonly status = this.store.selectSignal(selectStatus);
   private readonly changedEntity = this.store.selectSignal(selectChangedEntity);
+  private readonly changes = this.store.selectSignal(selectChanges);
+  private readonly layout = this.store.selectSignal(selectLayout);
+  private readonly list = this.store.selectSignal(selectListState);
+  private readonly rows = this.store.selectSignal(selectRows);
+  private readonly total = this.store.selectSignal(selectTotal);
+  /** WHY: Ionic creates the next page before it removes the last one. */
+  private currentPage: object | undefined;
 
-  readonly view = this.store.selectSignal(selectView);
-  readonly controls = this.store.selectSignal(selectControls);
-  readonly status = this.store.selectSignal(selectStatus);
-  readonly message = this.store.selectSignal(selectFormMessage);
-  readonly isSignedOut = computed(() => this.failure()?.isSignedOut === true);
-  readonly isSaving = computed(() => this.status() === 'saving');
+  readonly page = this.store.selectSignal(selectPage);
+  readonly hasChanges = computed(() => this.changes().length > 0);
 
-  /** Loads the entity, unless it is open already. */
-  open(address: IViewAddress): void {
+  /** Undefined until the view is loaded. */
+  getViewType(viewId: string): IPageState['viewType'] | undefined {
+    const layout = this.layout();
+    return layout?.id === viewId ? layout.viewType : undefined;
+  }
+
+  getFirstId(viewId: string): string | undefined {
+    return this.list().view?.id === viewId ? this.rows()[0]?.id : undefined;
+  }
+
+  /** The id that the server gave to the new record on this page. */
+  getCreatedId(viewId: string): string | undefined {
+    const address = this.address();
+    return this.status() === 'saved' &&
+      address?.viewId === viewId &&
+      address.entityId !== NEW_RECORD
+      ? address.entityId
+      : undefined;
+  }
+
+  /**
+   * Shows the record on the given page, and loads it unless it is open already. Without an address, no
+   * record is open.
+   */
+  open(page: object, address?: IViewAddress): void {
+    this.currentPage = page;
+    if (address === undefined) return this.closeRecord();
     if (!isSameAddress(this.address(), address)) {
       this.store.dispatch(ViewActions.opened({ address }));
     }
   }
 
-  change(item: IControlState, value: string): void {
-    const attribute = item.control.attributeName;
-    this.store.dispatch(ViewActions.valueChanged({ attribute, value }));
-    this.use(item, 'keyChange');
+  /** Loads the first page of the list, unless the list is open already. */
+  openList(viewId: string): void {
+    const { request, status } = this.list();
+    if (request?.viewId !== viewId || status === 'error') this.loadList(viewId, 0, PAGE_LIMIT);
+  }
+
+  /** Loads enough records to find the previous and the next one. */
+  openNeighbours(viewId: string): void {
+    const { request, status } = this.list();
+    const isEnough =
+      request?.viewId === viewId &&
+      (request.limit === MAXIMUM_LIMIT ||
+        (status === 'ready' && this.rows().length === this.total()));
+    if (!isEnough) this.loadList(viewId, 0, MAXIMUM_LIMIT);
+  }
+
+  turnPage(viewId: string, offset: number): void {
+    this.loadList(viewId, Math.max(offset, 0), PAGE_LIMIT);
+  }
+
+  change({ control, value }: IValueChange): void {
+    this.store.dispatch(ViewActions.valueChanged({ attribute: control.attributeName, value }));
   }
 
   /** Reports what the user did with a control. Its rules run if there are any for this event. */
-  use({ viewItemId, control }: IControlState, event: UiEventType): void {
-    const { id: controlId, attributeName } = control;
+  use({ control, event }: IControlUse): void {
+    const { id: controlId, viewItemId, attributeName } = control;
     this.store.dispatch(
       ViewActions.controlUsed({ action: { viewItemId, controlId, attributeName, event } }),
     );
   }
 
   save(): void {
-    if (this.changedEntity() === undefined || this.isSaving()) return;
+    if (this.changedEntity() === undefined || this.status() === 'saving') return;
     this.store.dispatch(ViewActions.saveRequested());
   }
 
-  close(address: IViewAddress): void {
-    this.store.dispatch(ViewActions.closed({ address }));
+  /** Forgets the record of a page that ends, unless another page shows one already. */
+  close(page: object): void {
+    if (this.currentPage === page) this.closeRecord();
+  }
+
+  private closeRecord(): void {
+    const address = this.address();
+    if (address !== null) this.store.dispatch(ViewActions.closed({ address }));
+  }
+
+  private loadList(viewId: string, offset: number, limit: number): void {
+    this.store.dispatch(ListActions.opened({ request: { viewId, offset, limit } }));
   }
 }

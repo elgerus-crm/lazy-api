@@ -1,20 +1,26 @@
 import { UI_VIEW_ENTITY_ATTRIBUTES } from '@api/model/entity/ui-view-entity-attributes.entity.ts';
+import { UI_VIEW_ENTITY_ATTRIBUTE_CHOICES } from '@api/model/entity/ui-view-entity-attribute-choices.entity.ts';
 import { UI_VIEW_ENTITY_BUSINESS_LOGIC } from '@api/model/entity/ui-view-entity-business-logic.entity.ts';
 import { UI_VIEW_ENTITY_ITEM } from '@api/model/entity/ui-view-entity-item.entity.ts';
 import { UI_VIEW_ENTITY } from '@api/model/entity/ui-view-entity.entity.ts';
 import { UI_VIEW_ITEM_CONTROL } from '@api/model/entity/ui-view-item-control.entity.ts';
 import { UI_VIEW_ITEM } from '@api/model/entity/ui-view-item.entity.ts';
+import { UI_VIEW_SLOT } from '@api/model/entity/ui-view-slot.entity.ts';
 import { UI_VIEW } from '@api/model/entity/ui-view.entity.ts';
 import type { IBusinessModelObject } from '@api/model/entity/business-model-object.entity.ts';
 import type { IEntityEvent } from '@api/model/entity/entity-event.entity.ts';
+import type { IUiViewEntityAttributeChoices } from '@api/model/entity/ui-view-entity-attribute-choices.entity.ts';
 import type { IUiViewEntityAttributes } from '@api/model/entity/ui-view-entity-attributes.entity.ts';
 import type { IUiViewEntityBusinessLogic } from '@api/model/entity/ui-view-entity-business-logic.entity.ts';
 import type { IUiViewEntityItem } from '@api/model/entity/ui-view-entity-item.entity.ts';
 import type { IUiViewEntity } from '@api/model/entity/ui-view-entity.entity.ts';
 import type { IUiViewItem } from '@api/model/entity/ui-view-item.entity.ts';
+import type { IUiViewSlot } from '@api/model/entity/ui-view-slot.entity.ts';
 import type { IUiView } from '@api/model/entity/ui-view.entity.ts';
 import type { IViewItemControl } from '@api/model/entity/view-item-control.entity.ts';
 import type { IViewItem } from '@api/model/entity/view-item.entity.ts';
+import type { IViewTemplateSlot } from '@api/model/entity/view-template-slot.entity.ts';
+import type { IView } from '@api/model/entity/view.entity.ts';
 import type { EntityRow } from '@api/model/metadata/general/entity-row.ts';
 import type { EntityData } from '@api/model/metadata/general/entity.data.ts';
 import type { EntityMetadata } from '@api/model/metadata/model/entity.metadata.ts';
@@ -25,6 +31,8 @@ import type { FieldKind } from './data/rsql-filter.ts';
 export interface IViewDefinition {
   id: string;
   name: string;
+  viewType: NonNullable<IView['viewType']>;
+  slots: EntityData<IViewTemplateSlot>[];
   /** Business object that the view shows. */
   object: EntityData<IBusinessModelObject> | undefined;
   items: EntityData<IViewItem>[];
@@ -37,9 +45,14 @@ export interface IViewData {
   main: EntityRow[];
   /** Linked entities by the id of the item in the business object. */
   items: Record<string, EntityRow[]>;
+  /** Options by attribute of the main entity, for fields with a fixed set of values. */
+  choices?: ViewChoices;
   /** Number of all matches, if `main` is one page of a list. */
   total?: number;
 }
+
+/** Labels by value. */
+export type ViewChoices = ReadonlyMap<string, ReadonlyMap<string, string>>;
 
 export type GetFieldKind = (entityType: string, path: readonly string[]) => FieldKind | undefined;
 
@@ -47,7 +60,7 @@ export function findDefinition(
   metadata: EntityMetadata,
   viewId: string,
 ): IViewDefinition | undefined {
-  const { objects, views, viewItems, controls, events } = metadata;
+  const { objects, views, viewItems, controls, events, templateSlots } = metadata;
   const view = views.find((candidate) => candidate.id === viewId);
   if (view === undefined) return undefined;
   const items = viewItems.filter((item) => item.view.id === viewId);
@@ -56,6 +69,10 @@ export function findDefinition(
   return {
     id: view.id,
     name: view.name,
+    viewType: view.viewType ?? 'main',
+    slots: templateSlots
+      .filter(({ template }) => template.id === view.viewUiTemplate.id)
+      .toSorted((left, right) => left.row - right.row || left.column - right.column),
     object,
     items,
     controls: controls.filter((control) => itemIds.has(control.viewItem.id)),
@@ -78,6 +95,29 @@ export function getAttributeNames(
       .filter((control) => itemIds.has(control.viewItem.id))
       .map((control) => control.attributeName),
   );
+}
+
+/** Attributes of the main entity with a control that matches. */
+function findAttributes(
+  { items, controls }: IViewDefinition,
+  isMatch: (control: EntityData<IViewItemControl>) => boolean,
+): ReadonlySet<string> {
+  const itemIds = new Set(
+    items.filter((item) => item.objectItem === undefined).map((item) => item.id),
+  );
+  return new Set(
+    controls
+      .filter((control) => itemIds.has(control.viewItem.id) && isMatch(control))
+      .map((control) => control.attributeName),
+  );
+}
+
+export function getSelectAttributes(definition: IViewDefinition): ReadonlySet<string> {
+  return findAttributes(definition, ({ controlType }) => controlType === 'select');
+}
+
+export function getRequiredAttributes(definition: IViewDefinition): ReadonlySet<string> {
+  return findAttributes(definition, ({ requiredLevel }) => requiredLevel === 'REQUIRED');
 }
 
 /** Ids of the linked items that the view shows. */
@@ -120,10 +160,34 @@ function toViewItems(definition: IViewDefinition): Record<string, EntityData<IUi
           ...toEntity(UI_VIEW_ITEM, item),
           controls: Object.fromEntries(controls.map((control) => [control.id, control])),
           viewItemMode: 'ENABLED',
+          itemType: item.itemType ?? 'form',
+          slotNumber: item.slotNumber,
+          ...(item.objectItem === undefined ? {} : { objectItem: item.objectItem }),
         },
       ];
     }),
   );
+}
+
+function toSlots({ slots }: IViewDefinition): EntityData<IUiViewSlot>[] {
+  return slots.map((slot) => ({
+    ...toEntity(UI_VIEW_SLOT, slot),
+    slotNumber: slot.slotNumber,
+    row: slot.row,
+    column: slot.column,
+    columnSpan: slot.columnSpan,
+  }));
+}
+
+function toChoices(
+  labels: ReadonlyMap<string, string>,
+): EntityData<IUiViewEntityAttributeChoices>[] {
+  return [...labels].map(([id, label]) => ({
+    ...toEntity(UI_VIEW_ENTITY_ATTRIBUTE_CHOICES, { id, name: label }),
+    label,
+    isInactive: false,
+    isVisible: true,
+  }));
 }
 
 function toBusinessLogic(
@@ -139,19 +203,26 @@ function toBusinessLogic(
     }));
 }
 
+/** Pages receive every value as text. A list or an object has none. */
+export function toText(value: unknown): string {
+  return typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean'
+    ? String(value)
+    : '';
+}
+
 function toAttribute(
   name: string,
   row: EntityRow,
   kind: FieldKind | undefined,
   businessLogic: EntityData<IUiViewEntityBusinessLogic>[],
+  choices: ReadonlyMap<string, string> | undefined,
 ): EntityData<IUiViewEntityAttributes> {
-  const value = row[name];
-  const hasText = ['string', 'number', 'boolean'].includes(typeof value);
   return {
     ...toEntity(UI_VIEW_ENTITY_ATTRIBUTES, { id: name, name }),
-    value: hasText ? String(value) : '',
+    value: toText(row[name]),
     type: kind === 'number' || kind === 'boolean' ? kind : 'string',
     businessLogic,
+    ...(choices === undefined ? {} : { choices: toChoices(choices) }),
   };
 }
 
@@ -161,6 +232,14 @@ export function toView(
   getFieldKind: GetFieldKind,
 ): EntityData<IUiView> {
   const { object } = definition;
+  /** A row of a list only needs the label of its own value. */
+  const getChoices = (name: string, row: EntityRow): ReadonlyMap<string, string> | undefined => {
+    const labels = data?.choices?.get(name);
+    if (labels === undefined || data?.total === undefined) return labels;
+    const value = toText(row[name]);
+    const label = labels.get(value);
+    return new Map(label === undefined ? [] : [[value, label]]);
+  };
   const toItem = (
     row: EntityRow,
     entityType: string,
@@ -174,6 +253,7 @@ export function toView(
         getFieldKind(entityType, [name]),
         // Linked entities cannot be edited, so they need no rules.
         objectItem === undefined ? toBusinessLogic(definition, name) : [],
+        objectItem === undefined ? getChoices(name, row) : undefined,
       ),
     ),
     // Only the main entity can be saved.
@@ -201,6 +281,8 @@ export function toView(
   }
   return {
     ...toEntity(UI_VIEW, definition),
+    viewType: definition.viewType,
+    slots: toSlots(definition),
     viewItems: toViewItems(definition),
     entityObject,
     loading: false,

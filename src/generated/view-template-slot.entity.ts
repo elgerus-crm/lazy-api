@@ -35,7 +35,7 @@ export interface IViewTemplateSlot extends BusinessModelItemEntityMetadata<ViewT
    */
   column: number;
   /**
-   * Number of columns that the slot takes
+   * Number of columns that the slot takes, out of 12
    */
   columnSpan: number;
 }

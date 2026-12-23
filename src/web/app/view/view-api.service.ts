@@ -24,6 +24,20 @@ export interface IControlEvent {
 export class ViewApiService {
   private readonly http = inject(HttpClient);
 
+  /** An empty record with the fields, defaults and choices of the view. */
+  loadEmpty(viewId: string): Observable<View> {
+    return this.http.get<View>(this.getViewUrl(viewId));
+  }
+
+  list(viewId: string, offset: number, limit: number): Observable<View> {
+    return this.http.get<View>(`${this.getViewUrl(viewId)}/records`, { params: { offset, limit } });
+  }
+
+  /** The server sets the id, and returns the view with the new record. */
+  create(viewId: string, { uiEntityItems }: ViewEntity): Observable<View> {
+    return this.http.post<View>(this.getViewUrl(viewId), { uiEntityItems });
+  }
+
   load(viewId: string, entityId: string): Observable<View> {
     return this.http.get<View>(this.getUrl(viewId, entityId));
   }
@@ -42,6 +56,10 @@ export class ViewApiService {
   }
 
   private getUrl(viewId: string, entityId: string): string {
-    return `/api/v1/view/${encodeURIComponent(viewId)}/${encodeURIComponent(entityId)}`;
+    return `${this.getViewUrl(viewId)}/${encodeURIComponent(entityId)}`;
+  }
+
+  private getViewUrl(viewId: string): string {
+    return `/api/v1/view/${encodeURIComponent(viewId)}`;
   }
 }

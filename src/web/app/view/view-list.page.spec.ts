@@ -1,0 +1,266 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideZonelessChangeDetection } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter, Router, withComponentInputBinding } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
+
+import { provideIonicAngular } from '@ionic/angular';
+import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
+
+import { routes } from '../app.config';
+import { provideAppState } from '../app.state';
+import type { View, ViewEntity } from './view-api.service';
+
+const LIST = '/api/v1/view/contacts';
+const ACCOUNTS = [
+  { id: 'a1', label: 'Acme' },
+  { id: 'a2', label: 'Studio' },
+];
+const NAMES: Record<string, string> = { c1: 'Alex', c2: 'Jamie', c3: 'Taylor' };
+
+let harness: RouterTestingHarness;
+let http: HttpTestingController;
+
+/** A view that exists only as data, as if someone had added rows to the tables. */
+function createView(ids: string[], viewType: 'list' | 'main', total?: number): View {
+  const entity = (id: string): object => ({ id, name: NAMES[id] ?? '' });
+  const controls = {
+    name: { ...entity('name'), attributeName: 'name', label: 'Name', controlType: 'text' },
+    account: { id: 'account', attributeName: 'account', label: 'Account', controlType: 'select' },
+    main: { id: 'main', attributeName: 'main', label: 'Main', controlType: 'toggle' },
+  };
+  const form = { id: 'form', name: 'Form', itemType: 'form', slotNumber: 2, controls };
+  const grid = { id: 'grid', name: 'Contacts', itemType: 'list', slotNumber: 1, controls };
+  const attribute = (id: string, value: string, more = {}): object => ({
+    id,
+    value,
+    type: 'string',
+    businessLogic: [],
+    ...more,
+  });
+  return {
+    id: 'contacts',
+    name: 'Contacts',
+    viewType,
+    slots: [
+      { slotNumber: 1, row: 1, column: 1, columnSpan: 12 },
+      { slotNumber: 2, row: 2, column: 1, columnSpan: 6 },
+    ],
+    viewItems: viewType === 'list' ? { grid, form } : { form },
+    entityObject: {
+      contact: {
+        ...entity(ids[0] ?? ''),
+        total,
+        uiEntityItems: ids.map((id) => ({
+          ...entity(id),
+          uiAttributes: [
+            attribute('name', NAMES[id] ?? ''),
+            attribute('account', id === '' ? '' : 'a1', { choices: ACCOUNTS }),
+            attribute('main', String(id === 'c1'), { type: 'boolean' }),
+          ],
+        })),
+      },
+    },
+  } as unknown as View;
+}
+
+const getElement = (): HTMLElement => harness.fixture.nativeElement as HTMLElement;
+const getUrl = (): string => TestBed.inject(Router).url;
+
+function getRows(): string[][] {
+  return [...getElement().querySelectorAll('tbody tr')].map((row) =>
+    [...row.children].map((cell) => cell.textContent.trim()),
+  );
+}
+
+async function click(text: string): Promise<void> {
+  const buttons = [...getElement().querySelectorAll<HTMLElement>('button, ion-button')];
+  const button = buttons.find((candidate) => candidate.textContent.trim() === text);
+  if (button === undefined) throw new Error(`There is no button ${text}`);
+  button.click();
+  await harness.fixture.whenStable();
+}
+
+function isDisabled(text: string): boolean | undefined {
+  const buttons = [...getElement().querySelectorAll('ion-button')];
+  return buttons.find((candidate) => candidate.textContent.trim() === text)?.disabled;
+}
+
+async function answer(url: string, view: View): Promise<void> {
+  http.expectOne(url).flush(view);
+  await harness.fixture.whenStable();
+}
+
+async function open(url: string): Promise<void> {
+  // The page asks for its data before the navigation ends.
+  await harness.navigateByUrl(url);
+  await harness.fixture.whenStable();
+  http.expectOne('/api/v1/auth/me').flush({ id: 'github_1', name: 'The Octocat' });
+}
+
+async function typeName(value: string): Promise<void> {
+  getElement()
+    .querySelector('ion-input')
+    ?.dispatchEvent(new CustomEvent('ionInput', { detail: { value } }));
+  await harness.fixture.whenStable();
+}
+
+async function submit(): Promise<void> {
+  const event = new Event('submit', { cancelable: true });
+  getElement().querySelector('form')?.dispatchEvent(event);
+  await harness.fixture.whenStable();
+}
+
+beforeEach(async () => {
+  TestBed.configureTestingModule({
+    providers: [
+      provideZonelessChangeDetection(),
+      provideRouter(routes, withComponentInputBinding()),
+      provideIonicAngular(),
+      provideHttpClient(),
+      provideHttpClientTesting(),
+      provideAppState(),
+    ],
+  });
+  http = TestBed.inject(HttpTestingController);
+  harness = await RouterTestingHarness.create();
+});
+
+afterEach(() => {
+  http.verify();
+  jest.restoreAllMocks();
+});
+
+describe('a list view', () => {
+  const FIRST_PAGE = `${LIST}/records?offset=0&limit=50`;
+
+  it('shows the records with the names of their choices', async () => {
+    await open('/view/contacts');
+    await answer(FIRST_PAGE, createView(['c1', 'c2'], 'list', 2));
+    expect(getRows()).toEqual([
+      ['Alex', 'Acme', 'Yes'],
+      ['Jamie', 'Acme', 'No'],
+    ]);
+    expect(getElement().textContent).toContain('Choose a record');
+    expect(getElement().querySelector('ion-input')).toBeNull();
+  });
+
+  it('keeps the list while a record opens, and shows new names after saving', async () => {
+    await open('/view/contacts');
+    await answer(FIRST_PAGE, createView(['c1', 'c2'], 'list', 2));
+    await click('Jamie');
+    expect(getUrl()).toBe('/view/contacts?record=c2');
+    expect(getRows()).toHaveLength(2);
+    await answer(`${LIST}/c2`, createView(['c2'], 'list'));
+    expect(getElement().querySelector('h2')?.textContent).toBe('Jamie');
+    expect(getElement().querySelector('[aria-current=true]')?.textContent.trim()).toBe('Jamie');
+
+    await typeName('Jim');
+    await submit();
+    http.expectOne({ method: 'PUT', url: `${LIST}/c2` }).flush(createView(['c2'], 'list'));
+    await answer(FIRST_PAGE, createView(['c1', 'c3'], 'list', 2));
+    expect(getRows().map(([name]) => name)).toEqual(['Alex', 'Taylor']);
+  });
+
+  it('turns pages', async () => {
+    await open('/view/contacts');
+    await answer(FIRST_PAGE, createView(['c1'], 'list', 120));
+    await click('Next page');
+    await answer(`${LIST}/records?offset=50&limit=50`, createView(['c2'], 'list', 120));
+    expect(getRows().map(([name]) => name)).toEqual(['Jamie']);
+    expect(isDisabled('Previous page')).toBe(false);
+  });
+
+  it('creates a record and opens it', async () => {
+    await open('/view/contacts');
+    await answer(FIRST_PAGE, createView(['c1'], 'list', 1));
+    await click('New');
+    expect(getUrl()).toBe('/view/contacts?record=new');
+    await answer(LIST, createView([''], 'list'));
+    expect(getElement().querySelector('h2')?.textContent).toBe('New record');
+
+    await typeName('Jamie');
+    await submit();
+    const request = http.expectOne({ method: 'POST', url: LIST });
+    const { uiEntityItems } = request.request.body as ViewEntity;
+    expect(request.request.body).not.toHaveProperty('id');
+    expect(uiEntityItems[0]?.uiAttributes.map(({ id, value }) => [id, value])).toEqual([
+      ['name', 'Jamie'],
+    ]);
+    request.flush(createView(['c2'], 'list'));
+    await answer(FIRST_PAGE, createView(['c1', 'c2'], 'list', 2));
+    expect(getUrl()).toBe('/view/contacts?record=c2');
+    expect(getElement().querySelector('p[role=status]')?.textContent.trim()).toBe('Saved');
+  });
+
+  it('asks before changes are lost', async () => {
+    const confirm = jest.spyOn(window, 'confirm').mockReturnValue(false);
+    await open('/view/contacts?record=c1');
+    http.expectOne(FIRST_PAGE).flush(createView(['c1', 'c2'], 'list', 2));
+    await answer(`${LIST}/c1`, createView(['c1'], 'list'));
+    await typeName('Other');
+    await click('Jamie');
+    expect(confirm).toHaveBeenCalledTimes(1);
+    expect(getUrl()).toBe('/view/contacts?record=c1');
+
+    confirm.mockReturnValue(true);
+    await click('Jamie');
+    expect(getUrl()).toBe('/view/contacts?record=c2');
+    await answer(`${LIST}/c2`, createView(['c2'], 'list'));
+  });
+
+  it('moves a record from the path to the query', async () => {
+    await open('/view/contacts/c1');
+    await answer(`${LIST}/c1`, createView(['c1'], 'list'));
+    expect(getUrl()).toBe('/view/contacts?record=c1');
+    // The other address has a page of its own, which loads its data.
+    http.expectOne('/api/v1/auth/me').flush({ id: 'github_1', name: 'The Octocat' });
+    await answer(FIRST_PAGE, createView(['c1'], 'list', 1));
+    await answer(`${LIST}/c1`, createView(['c1'], 'list'));
+    expect(getElement().querySelector('h2')?.textContent).toBe('Alex');
+  });
+
+  it('shows why the list cannot be loaded', async () => {
+    await open('/view/contacts');
+    const error = { status: 403, statusText: 'Forbidden' };
+    http.expectOne(FIRST_PAGE).flush({ message: 'Not allowed' }, error);
+    await harness.fixture.whenStable();
+    expect(getElement().querySelector('p[role=alert]')?.textContent.trim()).toBe('Not allowed');
+  });
+});
+
+describe('a view of one record', () => {
+  const RECORDS = `${LIST}/records?offset=0&limit=200`;
+
+  async function openRecord(id: string): Promise<void> {
+    await open(`/view/contacts/${id}`);
+    await answer(`${LIST}/${id}`, createView([id], 'main'));
+    await answer(RECORDS, createView(['c1', 'c2', 'c3'], 'main', 3));
+  }
+
+  it('opens the first record', async () => {
+    await open('/view/contacts');
+    await answer(`${LIST}/records?offset=0&limit=50`, createView(['c1', 'c2'], 'main', 2));
+    expect(getUrl()).toBe('/view/contacts/c1');
+    http.expectOne('/api/v1/auth/me').flush({ id: 'github_1', name: 'The Octocat' });
+    await answer(`${LIST}/c1`, createView(['c1'], 'main'));
+    expect(isDisabled('Previous')).toBe(true);
+    expect(isDisabled('Next')).toBe(false);
+  });
+
+  it('goes to the next record until the last one', async () => {
+    await openRecord('c2');
+    expect([isDisabled('Previous'), isDisabled('Next')]).toEqual([false, false]);
+    await click('Next');
+    expect(getUrl()).toBe('/view/contacts/c3');
+    await answer(`${LIST}/c3`, createView(['c3'], 'main'));
+    expect([isDisabled('Previous'), isDisabled('Next')]).toEqual([false, true]);
+  });
+
+  it('says when there are no records', async () => {
+    await open('/view/contacts');
+    await answer(`${LIST}/records?offset=0&limit=50`, createView([], 'main', 0));
+    expect(getElement().textContent).toContain('There are no records yet.');
+  });
+});

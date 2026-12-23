@@ -3,17 +3,21 @@ import { inject, Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
 import { catchError, EMPTY, from, map, mergeMap, of, switchMap, withLatestFrom } from 'rxjs';
+import type { Observable } from 'rxjs';
 
 import { ViewApiService } from './view-api.service';
 import { toFailure } from './view-failure';
-import { ViewActions } from './view.actions';
+import { NEW_RECORD, ViewActions } from './view.actions';
 import {
   getActionsToCheck,
   selectAddress,
   selectChangedEntity,
   selectChanges,
+  selectLoadingAddress,
   selectViewState,
 } from './view.selectors';
+import type { View } from './view-api.service';
+import type { IViewAddress } from './view.actions';
 
 /** Requests of the open view. */
 @Injectable()
@@ -22,13 +26,13 @@ export class ViewEffects {
   private readonly store = inject(Store);
   private readonly api = inject(ViewApiService);
 
-  /** Follows the open address, so opening another view or leaving the page cancels the request. */
+  /** Follows the address while it is loading, so opening another view or leaving the page cancels the request. */
   readonly load = createEffect(() =>
-    this.store.select(selectAddress).pipe(
+    this.store.select(selectLoadingAddress).pipe(
       switchMap((address) =>
         address === null
           ? EMPTY
-          : this.api.load(address.viewId, address.entityId).pipe(
+          : this.request(address).pipe(
               map((view) => ViewActions.loaded({ address, view })),
               catchError((error: unknown) =>
                 of(ViewActions.loadFailed({ address, failure: toFailure(error) })),
@@ -70,7 +74,10 @@ export class ViewEffects {
       mergeMap(([, address, entity]) =>
         address === null || entity === undefined
           ? EMPTY
-          : this.api.save(address.viewId, entity).pipe(
+          : (address.entityId === NEW_RECORD
+              ? this.api.create(address.viewId, entity)
+              : this.api.save(address.viewId, entity)
+            ).pipe(
               map((view) => ViewActions.saved({ address, view })),
               catchError((error: unknown) =>
                 of(ViewActions.saveFailed({ address, failure: toFailure(error) })),
@@ -79,4 +86,8 @@ export class ViewEffects {
       ),
     ),
   );
+
+  private request({ viewId, entityId }: IViewAddress): Observable<View> {
+    return entityId === NEW_RECORD ? this.api.loadEmpty(viewId) : this.api.load(viewId, entityId);
+  }
 }

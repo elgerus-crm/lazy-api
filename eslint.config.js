@@ -28,5 +28,30 @@ export default defineConfig(
       'no-var': 'error',
     },
   },
+  {
+    files: ['src/web/app/ui/**/*.ts'],
+    ignores: ['**/*.spec.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: [
+                '@ngrx/*',
+                '@angular/common/http',
+                '@angular/router',
+                '../view/*',
+                '../auth/*',
+                '../../view/*',
+                '../../auth/*',
+              ],
+              message: 'Components in ui/ only receive data and report events.',
+            },
+          ],
+        },
+      ],
+    },
+  },
   prettier,
 );

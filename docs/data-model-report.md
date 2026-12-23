@@ -12,6 +12,8 @@ classDiagram
     class IUiView {
         <<interface>>
         entityObject: Record<string, IUiViewEntity>
+        viewType: 'list' | 'main'
+        slots: IUiViewSlot[]
         viewItems: Record<string, IUiViewItem>
         loading: boolean
     }
@@ -40,6 +42,9 @@ classDiagram
 
     class IUiViewItem {
         <<interface>>
+        itemType: ViewItemType
+        slotNumber: number
+        objectItem?: string
         controls: Record<string, IUiViewItemControl>
         isLoading?: boolean
         isVisible?: boolean

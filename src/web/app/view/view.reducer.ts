@@ -3,8 +3,8 @@ import { createReducer, on } from '@ngrx/store';
 import type { IProblem } from '@api/model/metadata/general/problem.ts';
 
 import { SessionActions } from '../auth/session.actions';
-import { getValues } from './view-values';
-import { ViewActions } from './view.actions';
+import { getEntity, getValues } from './view-values';
+import { NEW_RECORD, ViewActions } from './view.actions';
 import type { View } from './view-api.service';
 import type { IFailure } from './view-failure';
 import type { ViewValues } from './view-values';
@@ -58,6 +58,13 @@ function show(state: IViewState, view: View, status: ViewStatus): IViewState {
     checks: [],
     failure: null,
   };
+}
+
+function getSavedAddress(address: IViewAddress, view: View): IViewAddress {
+  const id = getEntity(view)?.id;
+  return address.entityId === NEW_RECORD && id !== undefined
+    ? { ...address, entityId: id }
+    : address;
 }
 
 export function isSameAction(left: IControlAction, right: IControlAction): boolean {
@@ -122,7 +129,8 @@ export const viewReducer = createReducer(
   // Someone may have left the page while it was saving, and even opened it again.
   on(ViewActions.saved, (state, { address, view }) =>
     state.status === 'saving' && isSameAddress(state.address, address)
-      ? show(state, view, 'saved')
+      ? // A new record has an id from now on.
+        { ...show(state, view, 'saved'), address: getSavedAddress(address, view) }
       : state,
   ),
   on(ViewActions.saveFailed, (state, { address, failure }): IViewState =>

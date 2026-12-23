@@ -55,7 +55,7 @@ export function findWrongReferences(metadata: EntityMetadata, schemas: EntitySch
       objectItem === undefined || findObject(view.id)?.items.some((item) => item.id === objectItem);
     check(isKnown === true, `view item ${id}`, `unknown linked item ${objectItem}`);
   }
-  for (const { id, viewItem, attributeName } of controls) {
+  for (const { id, viewItem, attributeName, controlType } of controls) {
     const parent = viewItems.find((candidate) => candidate.id === viewItem.id);
     check(parent !== undefined, `control ${id}`, `unknown view item ${viewItem.id}`);
     const object = parent && findObject(parent.view.id);
@@ -64,7 +64,13 @@ export function findWrongReferences(metadata: EntityMetadata, schemas: EntitySch
         ? object?.main
         : object?.items.find((item) => item.id === parent.objectItem)?.item;
     // Without an entity, the view shows no data or its own row is already reported.
-    if (entityType !== undefined) checkField(`control ${id}`, entityType, attributeName);
+    if (entityType === undefined) continue;
+    checkField(`control ${id}`, entityType, attributeName);
+    if (controlType !== 'select' || !schemas.hasField(entityType, attributeName)) continue;
+    const hasChoices =
+      schemas.getEnum(entityType, attributeName) !== undefined ||
+      schemas.getReferences(entityType).some(([field]) => field === attributeName);
+    check(hasChoices, `control ${id}`, `${attributeName} has no choices for a select field`);
   }
   for (const { id, targetEntity, targetField, rule } of events) {
     const row = `event ${id}`;

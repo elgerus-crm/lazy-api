@@ -31,7 +31,7 @@ properties:
     $ref: '#/components/schemas/UiViewEntityAttributesTypes'
   choices:
     type: array
-    description: Options of a selection; left out for other types
+    description: Options of a select field. A list row contains only the chosen one
     items:
       $ref: '#/components/schemas/UiViewEntityAttributeChoices'
   businessLogic:
@@ -63,7 +63,7 @@ UI view entity data
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
 | `value` | `string` | Yes | Any | `"anything can come here"` | - |
 | `type` | `UiViewEntityAttributesTypes` | Yes | `string`, `single-select`, `multi-select`, `number`, `boolean`, `lookup` | - | - |
-| `choices` | array of [UiViewEntityAttributeChoices](ui-view-entity-attribute-choices.entity.md) | No | Any | - | Options of a selection; left out for other types |
+| `choices` | array of [UiViewEntityAttributeChoices](ui-view-entity-attribute-choices.entity.md) | No | Any | - | Options of a select field. A list row contains only the chosen one |
 | `businessLogic` | array of [UiViewEntityBusinessLogic](ui-view-entity-business-logic.entity.md) | Yes | Any | - | - |
 
 ### Model entity fields

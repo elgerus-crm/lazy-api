@@ -26,6 +26,7 @@ properties:
   accountId:
     type: string
     description: Id of the account that owns the contact
+    x-references: account
     example: acc_67890
   email:
     type: string

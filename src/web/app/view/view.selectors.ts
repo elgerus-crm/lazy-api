@@ -2,20 +2,12 @@ import { createFeatureSelector, createSelector } from '@ngrx/store';
 
 import type { IProblem } from '@api/model/metadata/general/problem.ts';
 
-import { getEntity, getVisibleControls, hasRule, withChanges } from './view-values';
-import type { ViewControl } from './view-values';
+import type { IControlState } from '../ui/ui.types';
+import { getEntity, getFormItems, getVisibleControls, hasRule, withChanges } from './view-values';
 import { isSameAction } from './view.reducer';
+import { NEW_RECORD } from './view.actions';
 import type { IControlAction } from './view.actions';
 import type { IViewState } from './view.reducer';
-
-/** A control with everything that is needed to draw it. */
-export interface IControlState {
-  viewItemId: string;
-  control: ViewControl;
-  value: string;
-  /** What is wrong with the value, if anything. */
-  message: string;
-}
 
 export const VIEW_FEATURE = 'view';
 
@@ -24,6 +16,10 @@ export const selectAddress = createSelector(selectViewState, ({ address }) => ad
 export const selectView = createSelector(selectViewState, ({ view }) => view);
 export const selectValues = createSelector(selectViewState, ({ values }) => values);
 export const selectStatus = createSelector(selectViewState, ({ status }) => status);
+/** The address whose record is not loaded yet. */
+export const selectLoadingAddress = createSelector(selectViewState, ({ address, status }) =>
+  status === 'loading' ? address : null,
+);
 export const selectFailure = createSelector(selectViewState, ({ failure }) => failure);
 
 /** Messages without repeating those that several checks report. */
@@ -32,8 +28,17 @@ function join(problems: readonly IProblem[]): string {
 }
 
 const selectFields = createSelector(selectView, (view) =>
-  view === null ? [] : getVisibleControls(view),
+  view === null
+    ? []
+    : getFormItems(view).flatMap((item) =>
+        getVisibleControls(item).map((control) => ({ viewItemId: item.id, control })),
+      ),
 );
+
+const selectAttributes = createSelector(selectView, (view) => {
+  const items = view === null ? [] : (getEntity(view)?.uiEntityItems ?? []);
+  return new Map(items.flatMap((item) => item.uiAttributes).map((item) => [item.id, item]));
+});
 
 /** Problems by field. Before saving, only fields that the user has left have any. */
 const selectProblems = createSelector(selectViewState, ({ failure, checks, leftAttributes }) => [
@@ -45,13 +50,22 @@ const selectProblems = createSelector(selectViewState, ({ failure, checks, leftA
 
 export const selectControls = createSelector(
   selectFields,
+  selectAttributes,
   selectValues,
   selectProblems,
-  (fields, values, problems): IControlState[] =>
+  selectStatus,
+  (fields, attributes, values, problems, status): IControlState[] =>
     fields.map(({ viewItemId, control }) => ({
+      id: control.id,
       viewItemId,
-      control,
+      attributeName: control.attributeName,
+      controlType: control.controlType,
+      label: control.label,
       value: values[control.attributeName] ?? '',
+      isNumber: attributes.get(control.attributeName)?.type === 'number',
+      isRequired: control.requiredLevel === 'REQUIRED',
+      isDisabled: control.isDisabled === true || status === 'saving',
+      choices: attributes.get(control.attributeName)?.choices ?? [],
       message: join(problems.filter(({ field }) => field === control.attributeName)),
     })),
 );
@@ -71,11 +85,11 @@ export const selectFormMessage = createSelector(
 
 /** The checks that an event needs. */
 export function getActionsToCheck(
-  { view, status, values, checks }: IViewState,
+  { address, view, status, values, checks }: IViewState,
   action: IControlAction,
 ): IControlAction[] {
-  // Saving checks everything.
-  if (view === null || status === 'saving') return [];
+  // Saving checks everything, and the server can check only saved records.
+  if (view === null || status === 'saving' || address?.entityId === NEW_RECORD) return [];
   // WHY: a rule can compare two fields, so a message may be outdated after a change in another one.
   const outdated =
     action.event === 'blur'

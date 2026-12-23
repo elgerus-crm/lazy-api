@@ -1,10 +1,14 @@
 import type { UiEventType } from '@api/model/entity/ui-event-type.type.ts';
 import type { EntityData } from '@api/model/metadata/general/entity.data.ts';
+import type { IUiViewEntityAttributes } from '@api/model/entity/ui-view-entity-attributes.entity.ts';
+import type { IUiViewItem } from '@api/model/entity/ui-view-item.entity.ts';
 import type { IUiViewItemControl } from '@api/model/entity/ui-view-item-control.entity.ts';
 
 import type { View, ViewEntity } from './view-api.service';
 
 export type ViewControl = EntityData<IUiViewItemControl>;
+export type ViewItem = EntityData<IUiViewItem>;
+export type ViewAttribute = EntityData<IUiViewEntityAttributes>;
 
 /** Values by attribute name. */
 export type ViewValues = Readonly<Record<string, string>>;
@@ -13,13 +17,23 @@ export function getEntity(view: View): ViewEntity | undefined {
   return Object.values(view.entityObject)[0];
 }
 
-/** The visible controls with the id of their view item. */
-export function getVisibleControls(view: View): { viewItemId: string; control: ViewControl }[] {
-  return Object.values(view.viewItems).flatMap(({ id, controls }) =>
-    Object.values(controls)
-      .filter((control) => control.isVisible !== false)
-      .map((control) => ({ viewItemId: id, control })),
+export function getVisibleControls(item: ViewItem): ViewControl[] {
+  return Object.values(item.controls).filter((control) => control.isVisible !== false);
+}
+
+/** Items in which the user edits the main record. */
+export function getFormItems(view: View): ViewItem[] {
+  return Object.values(view.viewItems).filter(
+    ({ itemType, objectItem }) => itemType === 'form' && objectItem === undefined,
   );
+}
+
+/** The value of an attribute as the user reads it in a list. */
+export function toCellText(attribute: ViewAttribute | undefined): string {
+  if (attribute === undefined) return '';
+  const { value, type, choices } = attribute;
+  if (type === 'boolean') return value === 'true' ? 'Yes' : 'No';
+  return choices?.find(({ id }) => id === value)?.label ?? value;
 }
 
 /** Whether a rule of this attribute runs on the event. */

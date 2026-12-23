@@ -8,6 +8,8 @@ required:
   - attributes
   - controls
   - viewItemMode
+  - itemType
+  - slotNumber
 properties:
   id:
     type: string
@@ -23,6 +25,16 @@ properties:
     type: object
     description: Additional values without a field of their own
     additionalProperties: true
+  itemType:
+    $ref: '#/components/schemas/ViewItemType'
+  slotNumber:
+    type: integer
+    description: Number of the slot in which the item is placed
+    example: 1
+  objectItem:
+    type: string
+    description: Id of the linked item that is shown; left out for the main record
+    example: account-addresses
   controls:
     type: object
     additionalProperties:
@@ -65,6 +77,9 @@ A keyed UI view item and its controls
 | `name` | `string` | Yes | Any | `"Customer Details"` | - |
 | `entityType` | `string` | Yes | Any | `"ui_view_item"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `itemType` | `ViewItemType` | Yes | `form`, `list` | `"form"` | Shows the fields of one record, or several records in rows |
+| `slotNumber` | `integer` | Yes | Any | `1` | Number of the slot in which the item is placed |
+| `objectItem` | `string` | No | Any | `"account-addresses"` | Id of the linked item that is shown; left out for the main record |
 | `controls` | `object` | Yes | Any | - | - |
 | `isLoading` | `boolean` | No | `true`, `false` | `false` | - |
 | `isVisible` | `boolean` | No | `true`, `false` | `true` | - |

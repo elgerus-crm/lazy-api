@@ -9,6 +9,8 @@ required:
   - viewItems
   - loading
   - entityObject
+  - viewType
+  - slots
 properties:
   id:
     type: string
@@ -28,6 +30,18 @@ properties:
     type: object
     additionalProperties:
       $ref: '#/components/schemas/UiViewEntity'
+  viewType:
+    type: string
+    description: Whether the view starts with a list of records or shows one record
+    enum:
+      - list
+      - main
+    example: main
+  slots:
+    type: array
+    description: Layout of the page, ordered by row and column
+    items:
+      $ref: '#/components/schemas/UiViewSlot'
   viewItems:
     type: object
     additionalProperties:
@@ -59,6 +73,8 @@ UI view with its loading state and keyed view items
 | `entityType` | `string` | Yes | Any | `"ui_view"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
 | `entityObject` | `object` | Yes | Any | - | - |
+| `viewType` | `string` | Yes | `list`, `main` | `"main"` | Whether the view starts with a list of records or shows one record |
+| `slots` | array of [UiViewSlot](ui-view-slot.entity.md) | Yes | Any | - | Layout of the page, ordered by row and column |
 | `viewItems` | `object` | Yes | Any | - | - |
 | `loading` | `boolean` | Yes | `true`, `false` | `false` | - |
 

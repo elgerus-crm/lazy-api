@@ -2,12 +2,13 @@
 
 import type { EntityAttributeName } from '@api/model/metadata/model/entity.entity.metadata.ts';
 import { BusinessModelItemEntityMetadata } from '@api/model/metadata/model/business.model.item.metadata.ts';
+import type { ViewItemType } from './view-item-type.type.js';
 
 /** Value of `entityType` in every ViewItem. */
 export const VIEW_ITEM = 'view_item';
 
 export type ViewItemAttributeName =
-  EntityAttributeName | 'view' | 'uiElement' | 'objectItem' | 'slotNumber';
+  EntityAttributeName | 'view' | 'uiElement' | 'objectItem' | 'itemType' | 'slotNumber';
 
 /**
  * Table row that defines a part of a view
@@ -35,6 +36,10 @@ export interface IViewItem extends BusinessModelItemEntityMetadata<ViewItemAttri
    * Id of the linked item in the business object; left out for the main item
    */
   objectItem?: string;
+  /**
+   * A form if left out
+   */
+  itemType?: ViewItemType;
   /**
    * Number of the slot in the page template
    */

@@ -55,6 +55,10 @@ properties:
     type: string
     description: Id of the linked item in the business object; left out for the main item
     example: account-addresses
+  itemType:
+    description: A form if left out
+    allOf:
+      - $ref: '#/components/schemas/ViewItemType'
   slotNumber:
     type: integer
     minimum: 1
@@ -86,6 +90,7 @@ Table row that defines a part of a view
 | `view` | `object` | Yes | Any | - | View that has the item |
 | `uiElement` | `object` | Yes | Any | - | Element that draws the item |
 | `objectItem` | `string` | No | Any | `"account-addresses"` | Id of the linked item in the business object; left out for the main item |
+| `itemType` | `unknown` | No | Any | - | A form if left out |
 | `slotNumber` | `integer` | Yes | 1 or more | `1` | Number of the slot in the page template |
 
 ### Model entity fields

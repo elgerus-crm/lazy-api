@@ -1,6 +1,6 @@
 # Phase 8: Angular and Ionic components
 
-- **Status:** draft
+- **Status:** done, see `docs/plans/2026-12-23-phase-8-controls-layout-lists-and-new-records.md`
 
 ## Goal and prerequisites
 
@@ -50,50 +50,38 @@ Draw any view from its metadata. Needs phase 7.
 
 ## Detailed design
 
-Every component uses `OnPush`, receives data through `input()` and reports events through `output()`.
-None uses the store, HTTP or business rules. The only exception is the routed page, which connects the
-facade to the components; the brief calls this a container.
+Every component in `src/web/app/ui` receives data through `input()` and reports events through `output()`. A lint rule
+forbids the store, the router and HTTP there. `ViewPage` connects the components to the address and to
+`UiViewFacade`.
 
 | Component | Purpose |
 | --- | --- |
-| `ViewPage` | Container: reads the route and uses the facade |
-| `UiViewShellComponent` | `ion-header`, central flexbox area and `ion-footer` |
-| `UiViewItemComponent` | One view item in its slot |
-| `UiControlComponent` | Chooses the control for a `controlType` |
-| `TextControl`, `SelectControl`... | One small component per Ionic control |
+| `UiViewShellComponent` | Header, slots, and a footer with buttons and messages |
+| `UiFormComponent` | The controls of a form |
+| `UiListComponent` | Records as a table, with pages |
+| `UiControlComponent` | Chooses the component for a `controlType` |
+| `controls/*.control.ts` | One per `controlType`; `UiControlDirective` has what they share |
 
-```ts
-export class UiViewShellComponent {
-  readonly view = input.required<EntityData<IUiView>>();
-  readonly slots = input.required<ITemplateSlot[]>();
-  readonly controlEvent = output<IControlEvent>();
-}
-
-export const CONTROL_COMPONENTS: Record<ControlType, Type<unknown>> = {
-  text: TextControl,
-  textarea: TextareaControl,
-  select: SelectControl,
-  checkbox: CheckboxControl,
-  toggle: ToggleControl,
-  date: DateControl,
-  button: ButtonControl,
-};
-```
-
-- **Slots:** items are placed by `slotNumber`, not by their position in the array. An item without a
-  valid slot is reported in the console and shown at the end, never dropped.
-- **Small screens:** slots stack in one column.
-- **Accessibility:** every control has a label, and error messages are linked to their control.
-- **Stencil:** Ionic's controls are already Stencil components with Angular wrappers. A separate Stencil
-  library is only needed if we write our own controls.
+- **Data:** `selectPage` combines the open record and the list into one `IPageState`. The components draw only this.
+- **Layout:** `toLayout` places items by `slotNumber`. Items without a slot come last and are reported.
+- **Selected record:** in a list view it is in the query. Ionic builds a new page for each path, which would replace
+  the list.
+- **Previous and next:** the page loads the first 200 records of the view. Every page replaces the one before it, so
+  that Ionic does not keep one for each record.
+- **Closing:** Ionic creates the next page before it removes the last. A page therefore closes the open record only if
+  no other page has taken over.
+- **Choices:** `ViewChoicesService` on the server loads them. A list row gets only its own.
+- **New records:** the server sends an empty record with the id `''`; the address contains `new`.
 
 ## Files to create or modify
 
 - `src/web/app/ui/`: the components above, with specs
+- `src/web/app/view/`: `list.*.ts`, `page.selectors.ts`, `view-path.ts`, `unsaved-changes.guard.ts`
+- `openapi.yaml`, `src/services/view-builder.ts`, `src/services/view-choices.service.ts`
 
 ## Acceptance criteria
 
-- [ ] A new view with existing control types needs only new table rows.
-- [ ] No component in `ui/` imports the store, `HttpClient` or a facade.
-- [ ] Each control type has a test for its value and its events.
-- [ ] The page can be used with only the keyboard.
+- [x] A new view with existing control types needs only new table rows.
+- [x] No component in `ui/` imports the store, `HttpClient` or a facade.
+- [x] Each control type has a test for its value and its events.
+- [x] The page can be used with only the keyboard.

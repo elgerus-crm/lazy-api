@@ -19,7 +19,7 @@ export interface IUiViewEntityAttributes extends UiEntity<UiViewEntityAttributes
   value: string;
   type: UiViewEntityAttributesTypes;
   /**
-   * Options of a selection; left out for other types
+   * Options of a select field. A list row contains only the chosen one
    */
   choices?: IUiViewEntityAttributeChoices[];
   businessLogic: IUiViewEntityBusinessLogic[];

@@ -107,7 +107,8 @@ paths:
                 $ref: '#/components/schemas/EntityMetadata'
   /api/v1/view/{viewId}:
     get:
-      summary: Get view without entity ID
+      summary: Get a view with an empty record
+      description: The record contains the fields, defaults and choices that a page needs to create one.
       operationId: getView
       parameters:
         - $ref: '#/components/parameters/ViewIdParam'
@@ -264,7 +265,7 @@ paths:
           $ref: '#/components/responses/EventResult'
   /api/v1/system/view/{viewId}:
     get:
-      summary: Get a system view without entity ID
+      summary: Get a system view with an empty record
       operationId: getSystemView
       parameters:
         - $ref: '#/components/parameters/ViewIdParam'
@@ -688,6 +689,7 @@ components:
         accountId:
           type: string
           description: Id of the account that owns the contact
+          x-references: account
           example: 'acc_67890'
         email:
           type: string
@@ -967,6 +969,8 @@ components:
         - viewItems
         - loading
         - entityObject
+        - viewType
+        - slots
       properties:
         id:
           type: string
@@ -986,6 +990,18 @@ components:
           type: object
           additionalProperties:
             $ref: '#/components/schemas/UiViewEntity'
+        viewType:
+          type: string
+          description: Whether the view starts with a list of records or shows one record
+          enum:
+            - list
+            - main
+          example: main
+        slots:
+          type: array
+          description: Layout of the page, ordered by row and column
+          items:
+            $ref: '#/components/schemas/UiViewSlot'
         viewItems:
           type: object
           additionalProperties:
@@ -993,6 +1009,55 @@ components:
         loading:
           type: boolean
           example: false
+
+    UiViewSlot:
+      type: object
+      description: Place in the layout of a page
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - slotNumber
+        - row
+        - column
+        - columnSpan
+      properties:
+        id:
+          type: string
+          example: 'account-view-template-1'
+        name:
+          type: string
+          example: 'Main data'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'ui_view_slot'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        slotNumber:
+          type: integer
+          example: 1
+        row:
+          type: integer
+          example: 1
+        column:
+          type: integer
+          example: 1
+        columnSpan:
+          type: integer
+          description: Width of the slot; a row has 12 columns
+          example: 12
+
+    ViewItemType:
+      type: string
+      description: Shows the fields of one record, or several records in rows
+      enum:
+        - form
+        - list
+      example: form
 
     UiViewItem:
       type: object
@@ -1004,6 +1069,8 @@ components:
         - attributes
         - controls
         - viewItemMode
+        - itemType
+        - slotNumber
       properties:
         id:
           type: string
@@ -1019,6 +1086,16 @@ components:
           type: object
           description: Additional values without a field of their own
           additionalProperties: true
+        itemType:
+          $ref: '#/components/schemas/ViewItemType'
+        slotNumber:
+          type: integer
+          description: Number of the slot in which the item is placed
+          example: 1
+        objectItem:
+          type: string
+          description: Id of the linked item that is shown; left out for the main record
+          example: 'account-addresses'
         controls:
           type: object
           additionalProperties:
@@ -1143,7 +1220,7 @@ components:
           $ref: '#/components/schemas/UiViewEntityAttributesTypes'
         choices:
           type: array
-          description: Options of a selection; left out for other types
+          description: Options of a select field. A list row contains only the chosen one
           items:
             $ref: '#/components/schemas/UiViewEntityAttributeChoices'
         businessLogic:
@@ -1561,7 +1638,7 @@ components:
         columnSpan:
           type: integer
           minimum: 1
-          description: Number of columns that the slot takes
+          description: Number of columns that the slot takes, out of 12
           example: 1
 
     ViewItem:
@@ -1621,6 +1698,10 @@ components:
           type: string
           description: Id of the linked item in the business object; left out for the main item
           example: 'account-addresses'
+        itemType:
+          description: A form if left out
+          allOf:
+            - $ref: '#/components/schemas/ViewItemType'
         slotNumber:
           type: integer
           minimum: 1

@@ -24,9 +24,12 @@ import {
   findDefinition,
   fromText,
   getAttributeNames,
+  getRequiredAttributes,
   getShownItems,
+  toText,
   toView,
 } from './view-builder.ts';
+import { ViewChoicesService } from './view-choices.service.ts';
 import type { IViewData, IViewDefinition } from './view-builder.ts';
 import type { DataSourceError } from './data/data-source.adapter.ts';
 import type { IQuery } from './data/generic-data-source.service.ts';
@@ -58,10 +61,10 @@ const AttributesSchema = z.array(z.object({ id: z.string(), value: z.string() })
 const ItemsSchema = z.array(z.object({ uiAttributes: AttributesSchema }));
 const SavedEntitySchema = z.object({ id: z.string(), uiEntityItems: ItemsSchema });
 const NewEntitySchema = z.object({
-  // WHY: `/records` is a path of its own, so no entity can have this id.
+  // WHY: `records` is a path of the API and `new` one of the page, so no entity can have these ids.
   id: z
     .string()
-    .regex(/^(?!records$)[\w-]+$/, 'may contain only letters, digits, - and _')
+    .regex(/^(?!(records|new)$)[\w-]+$/, 'may contain only letters, digits, - and _')
     .optional(),
   uiEntityItems: ItemsSchema,
 });
@@ -80,6 +83,7 @@ export class UiViewService {
   private readonly metadataService: MetadataService;
   private readonly linkService: EntityLinkService;
   private readonly eventService: UiEventTranslationService;
+  private readonly choicesService: ViewChoicesService;
   private readonly schemas: EntitySchemas;
 
   constructor(
@@ -87,19 +91,26 @@ export class UiViewService {
     @inject(MetadataService) metadataService: MetadataService,
     @inject(EntityLinkService) linkService: EntityLinkService,
     @inject(UiEventTranslationService) eventService: UiEventTranslationService,
+    @inject(ViewChoicesService) choicesService: ViewChoicesService,
     @inject(EntitySchemas) schemas: EntitySchemas,
   ) {
     this.dataSource = dataSource;
     this.metadataService = metadataService;
     this.linkService = linkService;
     this.eventService = eventService;
+    this.choicesService = choicesService;
     this.schemas = schemas;
   }
 
-  /** The view without an entity, which a page needs to create one. */
+  /** The view with an empty entity, which a page needs to create one. */
   public async getEmptyView(request: IViewRequest): Promise<ViewResult> {
     const found = await this.findView(request);
-    return found.isOk ? this.build(found.data.definition) : found;
+    if (!found.isOk) return found;
+    const { definition } = found.data;
+    const { object } = definition;
+    if (object === undefined) return this.build(definition);
+    const row = { ...this.schemas.getDefaults(object.main), id: '', name: '' };
+    return this.build(definition, { main: [row], items: {} });
   }
 
   public async getView(request: IViewRequest, entityId: string): Promise<ViewResult> {
@@ -138,11 +149,13 @@ export class UiViewService {
     if (parsed.data.id !== undefined && request.area !== 'system') {
       return failWithProblems([{ field: 'id', message: 'is set by the server' }]);
     }
-    const values = this.toValues(
-      view.data,
-      uiEntityItems.flatMap((item) => item.uiAttributes),
-    );
+    const attributes = uiEntityItems.flatMap((item) => item.uiAttributes);
+    const values = this.toValues(view.data, attributes);
     if (!values.isOk) return values;
+    const filled = { ...this.schemas.getDefaults(main), ...values.data };
+    const required = [...getRequiredAttributes(view.data.definition)];
+    const empty = this.findEmpty(required, filled);
+    if (empty.length > 0) return failWithProblems(empty);
 
     const row = this.schemas.parse(main, {
       ...values.data,
@@ -180,6 +193,10 @@ export class UiViewService {
       parsed.data.uiEntityItems.flatMap((item) => item.uiAttributes),
     );
     if (!changes.isOk) return changes;
+    const required = getRequiredAttributes(view.data.definition);
+    const changed = Object.keys(changes.data).filter((name) => required.has(name));
+    const empty = this.findEmpty(changed, changes.data);
+    if (empty.length > 0) return failWithProblems(empty);
     const { role } = changes.data;
     if (
       main === USER &&
@@ -239,6 +256,12 @@ export class UiViewService {
     ];
   }
 
+  private findEmpty(names: string[], values: Readonly<Record<string, unknown>>): IProblem[] {
+    return names
+      .filter((name) => toText(values[name]).trim() === '')
+      .map((field) => ({ field, message: 'is required' }));
+  }
+
   /** Values such as `organizationId` must be the id of a row in another table. */
   private async findMissingRows(
     entityType: string,
@@ -268,15 +291,24 @@ export class UiViewService {
         `Attribute ${unknown.id} cannot be changed in view ${definition.id}`,
       );
     }
-    const values = attributes.map(({ id, value }) => [
-      id,
-      fromText(value, this.schemas.getFieldKind(object.main, [id])),
-    ]);
+    const references = new Map(this.schemas.getReferences(object.main));
+    const values = attributes.map(({ id, value }) => {
+      // The empty option of a select field removes the value.
+      const isChoice = references.has(id) || this.schemas.getEnum(object.main, id) !== undefined;
+      if (isChoice && value === '') return [id, undefined];
+      return [id, fromText(value, this.schemas.getFieldKind(object.main, [id]))];
+    });
     return { isOk: true, data: Object.fromEntries(values) as Record<string, unknown> };
   }
 
-  private build(definition: IViewDefinition, data?: IViewData): ViewResult {
-    const view = toView(definition, data, (type, path) => this.schemas.getFieldKind(type, path));
+  private async build(definition: IViewDefinition, data?: IViewData): Promise<ViewResult> {
+    const rows = data?.main ?? [];
+    const isForm = data?.total === undefined;
+    const choices = await this.choicesService.load(definition, rows, isForm);
+    if (!choices.isOk) return choices;
+    const view = toView(definition, data && { ...data, choices: choices.data }, (type, path) =>
+      this.schemas.getFieldKind(type, path),
+    );
     return { isOk: true, data: view };
   }
 

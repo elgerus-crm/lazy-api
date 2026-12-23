@@ -1,0 +1,105 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ page().title }}</ion-title>
+    <ng-content />
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form #form novalidate (submit)="$event.preventDefault(); saved.emit()">
+    @for (row of layout().rows; track $index) {
+      <div class="row">
+        @for (placed of row; track placed.item.id) {
+          <div
+            class="slot"
+            [style.--width]="placed.width + '%'"
+            [style.--offset]="placed.offset + '%'"
+          >
+            @if (placed.item.itemType === 'list') {
+              <app-ui-list
+                [item]="placed.item"
+                [list]="page().list"
+                [selectedId]="page().record?.id"
+                (opened)="opened.emit($event)"
+                (pageTurned)="pageTurned.emit($event)"
+              />
+            } @else if (page().record; as record) {
+              <app-ui-form
+                [controls]="placed.item.controls"
+                [heading]="heading()"
+                [recordId]="record.id"
+                (valueChange)="valueChange.emit($event)"
+                (used)="used.emit($event)"
+              />
+            } @else if (page().viewType === 'list' && page().status === 'ready') {
+              <p>Choose a record, or create a new one.</p>
+            }
+          </div>
+        }
+      </div>
+    }
+  </form>
+  @if (hasNoRecords()) {
+    <p>There are no records yet.</p>
+  }
+</ion-content>
+
+<ion-footer>
+  <div class="messages ion-padding-horizontal">
+    @switch (page().status) {
+      @case ('loading') {
+        <p role="status">Loading...</p>
+      }
+      @case ('saving') {
+        <p role="status">Saving...</p>
+      }
+      @case ('saved') {
+        <p role="status">Saved</p>
+      }
+    }
+    @if (page().message) {
+      <ion-text color="danger">
+        <p role="alert">
+          {{ page().message }}
+          @if (page().isSignedOut) {
+            <a [href]="signInAddress()" target="_blank">Sign in in a new tab</a>, then save again.
+          }
+        </p>
+      </ion-text>
+    }
+  </div>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      @if (page().record) {
+        <ion-button
+          type="submit"
+          fill="solid"
+          color="primary"
+          [form]="form"
+          [disabled]="isSaving()"
+        >
+          Save
+        </ion-button>
+      }
+      @if (page().title) {
+        <ion-button type="button" [disabled]="isSaving()" (click)="created.emit()">New</ion-button>
+      }
+    </ion-buttons>
+    @if (page().viewType === 'main' && page().record) {
+      <ion-buttons slot="end">
+        <ion-button
+          type="button"
+          [disabled]="isSaving() || page().previousId === undefined"
+          (click)="opened.emit(page().previousId ?? '')"
+          >Previous</ion-button
+        >
+        <ion-button
+          type="button"
+          [disabled]="isSaving() || page().nextId === undefined"
+          (click)="opened.emit(page().nextId ?? '')"
+          >Next</ion-button
+        >
+      </ion-buttons>
+    }
+  </ion-toolbar>
+</ion-footer>

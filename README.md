@@ -92,6 +92,18 @@ To add a rule:
 
 Rules with the event `validate` or `save` run before an entity is written. A broken rule stops the save.
 
+To add a screen, add only table rows:
+
+1. `business_model_object.json`: which entity the screen shows, unless a row exists.
+2. `view.json`: the view. With the `viewType` `list` it starts with a list of records; with `main` it shows one.
+3. `view_template_slot.json`: the places on the page. See "Page layout" below.
+4. `view_item.json`: the parts of the view. The `itemType` is `form` or `list`.
+5. `view_item_control.json`: the fields of each part. A list shows them as columns.
+
+A field with the control `select` needs either fixed values (`enum`) or `x-references` in `openapi.yaml`. The server
+sends up to 200 choices. Fields that refer to a system table have choices only in views of system tables, because
+other users must not see the names of users and roles.
+
 ### Sign-in
 
 Every path below `/api` needs a signed-in user, apart from the sign-in itself. `createApp` checks this in
@@ -158,12 +170,25 @@ and the interface `IAccount`.
 A link in a `BusinessModelObject` names the fields that join two entities, never record ids.
 Many-to-many links also name an intermediate entity, such as `AccountAddress`. `EntityLinkService` loads
 the linked entities. A view contains them if one of its items names the link in `objectItem`; they cannot
-be edited, and the page does not show them until phase 8.
+be edited, and the page does not show them yet.
 
 ### Page layout
 
 A view has a header, a central area and a footer. The central area has numbered slots, and each view
-item is placed in the slot with its number. This arrives in phase 8.
+item is placed in the slot with its number. A row has 12 columns; on small screens, the slots are below each other. An
+item without a matching slot is shown at the end, with a warning in the console of the browser.
+
+| Address | Shows |
+| --- | --- |
+| `/view/contact-list-view` | A list. `?record=<id>` opens a record below it |
+| `/view/contact-main-view/<id>` | One record, with buttons for the previous and next one |
+| `/view/contact-main-view` | The first record |
+
+`new` instead of an id creates a record. The page asks before unsaved changes are lost. The buttons for the previous
+and next record reach only the first 200 records.
+
+The components in `src/web/app/ui` draw all this. They only receive data and report events; a lint rule prevents them
+from using the store or HTTP. `ViewPage` connects them to the store.
 
 ### Events
 
@@ -186,7 +211,7 @@ plain data: during development, NgRx reports class instances and direct changes 
 | --- | --- | --- |
 | `/api/v1/auth` | Exists | Sign in with GitHub, sign out, and the current user |
 | `/api/v1/metadata` | Exists | Metadata tables |
-| `/api/v1/view/{viewId}` | Exists | Empty view; `POST` creates a record |
+| `/api/v1/view/{viewId}` | Exists | Empty record with defaults and choices; `POST` creates a record |
 | `/api/v1/view/{viewId}/records` | Exists | List of records, with filter and paging |
 | `/api/v1/view/{viewId}/{entityId}` | Exists | Read and change one record |
 | `/api/v1/view/{viewId}/{entityId}/events` | Exists | Run the rules of a UI event without saving |

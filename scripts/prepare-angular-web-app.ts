@@ -32,6 +32,7 @@ const CONTACT_SCHEMA = `    Contact:
         accountId:
           type: string
           description: Id of the account that owns the contact
+          x-references: account
           example: 'acc_67890'
         email:
           type: string
@@ -130,6 +131,7 @@ const CONTACT_VIEW_ITEMS = [
     name: 'ContactGrid',
     view: { id: 'contact-list-view', name: 'Contact List' },
     uiElement: { id: 'contact-grid', name: 'ContactGrid' },
+    itemType: 'list',
     slotNumber: 1,
   },
   {
@@ -151,6 +153,7 @@ const CONTACT_VIEW_ITEMS = [
 const CONTACT_FIELDS = [
   { attributeName: 'name', label: 'Name', controlType: 'text', required: true },
   { attributeName: 'email', label: 'Email', controlType: 'text', required: true },
+  { attributeName: 'accountId', label: 'Account', controlType: 'select', required: true },
   { attributeName: 'phone', label: 'Phone', controlType: 'text' },
   { attributeName: 'role', label: 'Role', controlType: 'text' },
   { attributeName: 'isPrimary', label: 'Primary contact', controlType: 'toggle' },

@@ -7,6 +7,9 @@ import type { Router } from 'express';
 import type { IUiViewEntity } from '@api/model/entity/ui-view-entity.entity.ts';
 import type { IUiView } from '@api/model/entity/ui-view.entity.ts';
 import type { EntityData } from '@api/model/metadata/general/entity.data.ts';
+import type { EntitySchemas } from '@api/services/data/entity-schemas.ts';
+import { ViewChoicesService } from '@api/services/view-choices.service.ts';
+import type { IViewDefinition } from '@api/services/view-builder.ts';
 import { createTestAuth } from './auth/testing/test-auth.ts';
 import { createApp } from './app.ts';
 import { ADMINISTRATOR_ID, startTestServer, USER_ID } from './testing/test-server.ts';
@@ -259,6 +262,139 @@ describe('access to system tables', () => {
   });
 });
 
+describe('contacts', () => {
+  const LIST = '/api/v1/view/contact-list-view';
+  const CONTACT = { name: 'Kim', email: 'kim@example.com', accountId: 'acc_67891' };
+
+  function getChoices(response: ITestResponse, name: string, entity = 'contact'): unknown[] {
+    return getEntity(response, entity).uiEntityItems.map(({ uiAttributes }) =>
+      uiAttributes.find(({ id }) => id === name)?.choices?.map(({ id, label }) => [id, label]),
+    );
+  }
+
+  it('describes the layout of a list view', async () => {
+    const { body } = await asUser('GET', `${LIST}/records`);
+    const view = body as EntityData<IUiView>;
+    expect(view.viewType).toBe('list');
+    expect(
+      view.slots.map(({ slotNumber, row, columnSpan }) => [slotNumber, row, columnSpan]),
+    ).toEqual([
+      [1, 1, 12],
+      [2, 2, 12],
+    ]);
+    expect(
+      Object.values(view.viewItems).map(({ id, itemType, slotNumber }) => [
+        id,
+        itemType,
+        slotNumber,
+      ]),
+    ).toEqual([
+      ['contact-list-grid', 'list', 1],
+      ['contact-list-form', 'form', 2],
+    ]);
+  });
+
+  it('describes a new screen that exists only as table rows', async () => {
+    const view = { id: 'address-view', name: 'Addresses' };
+    const template = { id: 'address-template', name: 'Addresses' };
+    const object = { id: 'address-object', name: 'Address' };
+    const row = (id: string): object => ({ id, name: id });
+    await server.editTable('business_model_object', (rows) =>
+      rows.push({ ...object, main: 'address', items: [] }),
+    );
+    await server.editTable('view', (rows) =>
+      rows.push({ ...view, object, viewType: 'list', viewUiTemplate: template }),
+    );
+    await server.editTable('view_template_slot', (rows) =>
+      rows.push({ ...row('slot'), template, slotNumber: 1, row: 1, column: 1, columnSpan: 6 }),
+    );
+    await server.editTable('view_item', (rows) =>
+      rows.push({ ...row('grid'), view, uiElement: row('g'), itemType: 'list', slotNumber: 1 }),
+    );
+    await server.editTable('view_item_control', (rows) =>
+      rows.push({
+        ...row('city'),
+        viewItem: row('grid'),
+        attributeName: 'city',
+        controlType: 'text',
+        label: 'City',
+      }),
+    );
+    const response = await asUser('GET', '/api/v1/view/address-view/records');
+    expect(response).toMatchObject({
+      status: 200,
+      body: {
+        viewType: 'list',
+        slots: [{ slotNumber: 1, columnSpan: 6 }],
+        viewItems: { grid: { itemType: 'list', controls: { city: { label: 'City' } } } },
+      },
+    });
+    expect(getValues(response, 'address')).toEqual({ city: 'Bilbao' });
+  });
+
+  it('offers every account in a form, and only the chosen one in a list', async () => {
+    const accounts = [
+      ['acc_67890', 'Acme Corporation'],
+      ['acc_67891', expect.any(String)],
+    ];
+    expect(getChoices(await asUser('GET', `${LIST}/con_67890`), 'accountId')).toEqual([accounts]);
+    expect(getChoices(await asUser('GET', LIST), 'accountId')).toEqual([accounts]);
+    expect(getChoices(await asUser('GET', `${LIST}/records`), 'accountId')).toEqual([
+      [accounts[0]],
+      [accounts[0]],
+      [accounts[1]],
+    ]);
+  });
+
+  it('offers the fixed values of a field and its default', async () => {
+    await server.editTable('view_item_control', (rows) =>
+      rows.push({
+        id: 'statusSelect',
+        name: 'statusSelect',
+        viewItem: { id: 'view-item-003', name: 'AccountDetails' },
+        attributeName: 'status',
+        controlType: 'select',
+      }),
+    );
+    const empty = await asUser('GET', VIEW);
+    expect(getValues(empty, 'account')).toMatchObject({ status: 'pending' });
+    const values = ['active', 'pending'].map((value) => [value, value]);
+    expect(getChoices(empty, 'status', 'account')).toEqual([expect.arrayContaining(values)]);
+  });
+
+  it('never offers rows of a system table in a business view', async () => {
+    const schemas = {
+      isSystem: (type: string) => type === 'user',
+      getReferences: () => [['ownerId', 'user']] as [string, string][],
+      getEnum: () => undefined,
+    };
+    const service = new ViewChoicesService(server.dataSource, schemas as unknown as EntitySchemas);
+    const definition = {
+      object: { main: 'account' },
+      items: [{ id: 'form' }],
+      controls: [{ viewItem: { id: 'form' }, attributeName: 'ownerId', controlType: 'select' }],
+    } as unknown as IViewDefinition;
+    expect(await service.load(definition, [], true)).toEqual({ isOk: true, data: new Map() });
+  });
+
+  it('creates a contact for an account', async () => {
+    const created = await asUser('POST', LIST, toBody({ ...CONTACT, isPrimary: 'true' }));
+    expect(created.status).toBe(201);
+    expect(getValues(created, 'contact')).toMatchObject({ ...CONTACT, isPrimary: 'true' });
+  });
+
+  it.each([
+    ['an unknown account', { accountId: 'x' }, 'accountId', 'there is no account x'],
+    ['no account', { accountId: '' }, 'accountId', 'is required'],
+    ['a blank name', { name: ' ' }, 'name', 'is required'],
+  ])('refuses %s', async (_case, change, field, message) => {
+    const expected = { status: 400, body: { errors: [{ field, message }] } };
+    expect(await asUser('POST', LIST, toBody({ ...CONTACT, ...change }))).toMatchObject(expected);
+    const changed = toBody(change, 'con_67890');
+    expect(await asUser('PUT', `${LIST}/con_67890`, changed)).toMatchObject(expected);
+  });
+});
+
 describe('system administration', () => {
   const USERS = `${SYSTEM}/system-user-view`;
 
@@ -298,7 +434,7 @@ describe('system administration', () => {
     expect(getValues(moved, 'user')).toMatchObject({ organizationId: 'sales' });
   });
 
-  it.each(['records', '../x', ''])('refuses the id %j', async (id) => {
+  it.each(['records', 'new', '../x', ''])('refuses the id %j', async (id) => {
     const body = toBody({ name: 'A' }, id);
     const response = await asAdministrator('POST', `${SYSTEM}/system-role-view`, body);
     expect(response).toMatchObject({ status: 400, body: { errors: [{ field: 'id' }] } });
@@ -307,7 +443,7 @@ describe('system administration', () => {
   it.each([
     ['role', 'boss', 'there is no role boss'],
     ['organizationId', 'x', 'there is no organization x'],
-    ['positionId', '', 'there is no position '],
+    ['positionId', '', 'is required'],
     ['responsibilityId', 'x', 'there is no responsibility x'],
   ])('refuses an unknown %s', async (field, value, message) => {
     const body = toBody({ [field]: value }, USER_ID);

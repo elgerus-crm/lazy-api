@@ -116,10 +116,11 @@ describe('GET /api/v1/view', () => {
     expect(await request(ACCOUNT_PATH)).toEqual({ status: 200, body: examples[0] });
   });
 
-  it('returns a view without an entity', async () => {
+  it('returns a view with an empty entity', async () => {
     const { status, body } = await request('/api/v1/view/account-view');
     expect(status).toBe(200);
-    expect(body).toMatchObject({ id: 'account-view', entityObject: {} });
+    expect(body).toMatchObject({ id: 'account-view', entityObject: { account: { id: '' } } });
+    expect(getValues(body)).toMatchObject({ name: '', creditLimit: '' });
   });
 
   it.each([

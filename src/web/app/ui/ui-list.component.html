@@ -1,0 +1,56 @@
+<div class="scroll">
+  <table [attr.aria-busy]="list().isLoading">
+    <caption class="hidden">
+      {{
+        item().name
+      }}
+    </caption>
+    <thead>
+      <tr>
+        @for (column of item().columns; track $index) {
+          <th scope="col">{{ column }}</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track row.id) {
+        <tr [class.selected]="row.id === selectedId()">
+          <th scope="row">
+            <button
+              type="button"
+              [attr.aria-current]="row.id === selectedId() ? 'true' : null"
+              (click)="opened.emit(row.id)"
+            >
+              {{ row.first }}
+            </button>
+          </th>
+          @for (cell of row.others; track $index) {
+            <td>{{ cell }}</td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+@if (rows().length === 0 && !list().isLoading) {
+  <p>There are no records yet.</p>
+}
+@if (hasPages()) {
+  <nav aria-label="Pages of the list">
+    <ion-button
+      type="button"
+      fill="clear"
+      [disabled]="list().offset === 0 || list().isLoading"
+      (click)="pageTurned.emit(list().offset - list().limit)"
+      >Previous page</ion-button
+    >
+    <span>{{ list().offset + 1 }}–{{ last() }} of {{ list().total }}</span>
+    <ion-button
+      type="button"
+      fill="clear"
+      [disabled]="last() >= list().total || list().isLoading"
+      (click)="pageTurned.emit(list().offset + list().limit)"
+      >Next page</ion-button
+    >
+  </nav>
+}

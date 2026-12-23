@@ -56,6 +56,12 @@ describe('assertMetadata', () => {
     ['view_item', '"slotNumber"', '"objectItem": "x", "slotNumber"', 'unknown linked item x'],
     ['view_item_control', '"view-item-003"', '"x"', 'unknown view item x'],
     ['view_item_control', '"creditLimit"', '"x"', 'account has no field x'],
+    [
+      'view_item_control',
+      '"attributeName": "accountId"',
+      '"attributeName": "phone"',
+      'phone has no choices for a select field',
+    ],
     ['entity_event', '"account"', '"x"', 'unknown entity x'],
     ['entity_event', '"creditLimit"', '"x"', 'account has no field x'],
     ['entity_event', '"creditNeedsActiveAccount"', '"x"', 'unknown rule x'],

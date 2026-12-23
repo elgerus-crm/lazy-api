@@ -24,6 +24,11 @@ Start the API and the web application with one command and use both from the sam
   `http://localhost:3000`, and so does the callback address in the GitHub app.
 - The web files must stay reachable without a session; only `/api` is protected.
 
+## Learned in phase 8
+
+- Addresses of the application look like `/view/<viewId>/<id>` and `/view/<viewId>?record=<id>`.
+- The web application opens an example account by default (`EXAMPLE_VIEW` in `src/web/app/app.config.ts`).
+
 ## Detailed design
 
 In development, Express serves the built Angular files. `npm run dev` runs three processes: the Angular

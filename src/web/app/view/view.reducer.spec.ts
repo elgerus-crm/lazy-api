@@ -3,7 +3,7 @@ import { describe, expect, it } from '@jest/globals';
 import examples from '../../../../examples/ui-view.json';
 
 import { SessionActions } from '../auth/session.actions';
-import { ViewActions } from './view.actions';
+import { NEW_RECORD, ViewActions } from './view.actions';
 import { initialViewState, viewReducer } from './view.reducer';
 import {
   getActionsToCheck,
@@ -68,6 +68,18 @@ describe('viewReducer', () => {
     expect(reduce(loaded, SessionActions.signedOut())).toEqual(initialViewState);
   });
 
+  it('knows the id of a new record after saving it', () => {
+    const created = { ...address, entityId: NEW_RECORD };
+    const state = reduce(
+      initialViewState,
+      ViewActions.opened({ address: created }),
+      ViewActions.loaded({ address: created, view }),
+      ViewActions.saveRequested(),
+      ViewActions.saved({ address: created, view }),
+    );
+    expect(state).toMatchObject({ address, status: 'saved' });
+  });
+
   it('keeps the last answer for each control and event', () => {
     const problems = [{ field: 'creditLimit', message: 'x' }];
     const answer = { action, values: loaded.values };
@@ -86,6 +98,8 @@ describe('selectors', () => {
     expect(getActionsToCheck(loaded, { ...action, event: 'keyChange' })).toEqual([]);
     expect(getActionsToCheck(loaded, { ...action, attributeName: 'email' })).toEqual([]);
     expect(getActionsToCheck(saving, action)).toEqual([]);
+    const created = { ...loaded, address: { ...address, entityId: NEW_RECORD } };
+    expect(getActionsToCheck(created, action)).toEqual([]);
   });
 
   it('finds only changed values', () => {

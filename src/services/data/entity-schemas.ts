@@ -94,6 +94,23 @@ export class EntitySchemas {
     });
   }
 
+  /** The allowed values of a field, or undefined if it accepts others. */
+  getEnum(entityType: string, field: string): string[] | undefined {
+    const values = this.resolve(getProperty(this.getDefinition(entityType) ?? {}, field))?.enum;
+    return Array.isArray(values) ? values.map(String) : undefined;
+  }
+
+  /** The values of a new entity, from the `default` of each field. */
+  getDefaults(entityType: string): Record<string, unknown> {
+    const properties = this.getDefinition(entityType)?.properties;
+    return Object.fromEntries(
+      Object.entries(isRecord(properties) ? properties : {}).flatMap(([field, property]) => {
+        const value = this.resolve(isRecord(property) ? property : undefined)?.default;
+        return value === undefined ? [] : [[field, value]];
+      }),
+    );
+  }
+
   /** Checks a complete entity and adds `entityType` and `attributes` where they are missing. */
   parse(entityType: string, value: unknown): Result<EntityRow, IProblem[]> {
     const checked = this.getCheck(entityType).safeParse(value);

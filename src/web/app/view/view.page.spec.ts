@@ -16,6 +16,7 @@ import { selectViewState } from './view.selectors';
 import type { View, ViewEntity } from './view-api.service';
 
 const URL = '/api/v1/view/account-view/acc_67890';
+const RECORDS_URL = '/api/v1/view/account-view/records?offset=0&limit=200';
 const EVENTS_URL = `${URL}/events`;
 /** Position of the only field in the example that has a rule. */
 const CREDIT_LIMIT = 2;
@@ -54,9 +55,17 @@ function getMessages(): (string | undefined)[] {
   return getInputs().map((input) => input.errorText);
 }
 
-async function open(): Promise<void> {
-  http.expectOne(URL).flush(createView());
+/** Answers the requests for the record and for the list with its neighbours. */
+async function open(view = createView()): Promise<void> {
+  http.expectOne(URL).flush(view);
   await fixture.whenStable();
+  http.expectOne(RECORDS_URL).flush(createView());
+  await fixture.whenStable();
+}
+
+/** After saving, the list is loaded again. */
+function answerList(): void {
+  http.expectOne(RECORDS_URL).flush(createView());
 }
 
 function submit(): void {
@@ -90,8 +99,7 @@ afterEach(() => {
 describe('ViewPage', () => {
   it('draws the controls it receives', async () => {
     expect(getText('status')).toBe('Loading...');
-    http.expectOne(URL).flush(createView());
-    await fixture.whenStable();
+    await open();
 
     expect(getInputs().map((input) => [input.label, input.value])).toEqual([
       ['Name', 'Acme Corporation'],
@@ -106,8 +114,7 @@ describe('ViewPage', () => {
       controls[0]!.isVisible = false;
       controls[1]!.isDisabled = true;
     });
-    http.expectOne(URL).flush(view);
-    await fixture.whenStable();
+    await open(view);
 
     expect(getInputs().map((input) => [input.label, input.disabled])).toEqual([
       ['Email', true],
@@ -116,8 +123,7 @@ describe('ViewPage', () => {
   });
 
   it('saves only the changed values', async () => {
-    http.expectOne(URL).flush(createView());
-    await fixture.whenStable();
+    await open();
 
     type(1, 'new@example.com');
     submit();
@@ -126,13 +132,13 @@ describe('ViewPage', () => {
     expect(sent?.map(({ id, value }) => [id, value])).toEqual([['email', 'new@example.com']]);
 
     request.flush(createView());
+    answerList();
     await fixture.whenStable();
     expect(getText('status')).toBe('Saved');
   });
 
   it('keeps what the user typed when saving fails', async () => {
-    http.expectOne(URL).flush(createView());
-    await fixture.whenStable();
+    await open();
 
     type(1, 'no-email');
     submit();
@@ -146,8 +152,7 @@ describe('ViewPage', () => {
   });
 
   it('keeps what the user typed when the session has ended, and offers to sign in', async () => {
-    http.expectOne(URL).flush(createView());
-    await fixture.whenStable();
+    await open();
 
     type(1, 'new@example.com');
     submit();
@@ -166,12 +171,12 @@ describe('ViewPage', () => {
   });
 
   it('does not send a second request while saving', async () => {
-    http.expectOne(URL).flush(createView());
-    await fixture.whenStable();
+    await open();
 
     submit();
     submit();
     http.expectOne({ method: 'PUT', url: URL }).flush(createView());
+    answerList();
   });
 
   it('shows an error when the view cannot be loaded, and can open another one', async () => {
@@ -184,6 +189,8 @@ describe('ViewPage', () => {
     fixture.componentRef.setInput('entityId', 'acc_67891');
     await fixture.whenStable();
     http.expectOne('/api/v1/view/account-view/acc_67891').flush(createView());
+    await fixture.whenStable();
+    answerList();
     await fixture.whenStable();
     expect(getInputs()).toHaveLength(3);
   });
@@ -297,12 +304,15 @@ describe('ViewPage', () => {
     expect(http.expectOne(URL).cancelled).toBe(true);
     http.expectOne('/api/v1/view/account-view/acc_67891').flush(createView());
     await fixture.whenStable();
+    answerList();
+    await fixture.whenStable();
 
     submit();
     const save = http.expectOne({ method: 'PUT', url: URL });
     fixture.destroy();
     expect(save.cancelled).toBe(false);
     save.flush(createView());
+    answerList();
 
     const store = TestBed.inject(Store);
     expect(store.selectSignal(selectViewState)()).toEqual(initialViewState);

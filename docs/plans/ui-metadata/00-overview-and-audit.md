@@ -27,6 +27,7 @@ ends with something that can be checked.
 | Sign-in | With GitHub, for people on a list in the application. See `docs/plans/2026-12-23-sign-in-with-github.md` |
 | State in the browser | Classic NgRx store, as in the brief. The standards are updated |
 | Rules while editing | Run on the server through the events endpoint, because a rule can need fields that the page does not have |
+| Choices | The server sends them, from `x-references` or `enum`. Business views never offer rows of system tables |
 | Location of plans | `docs/plans/ui-metadata/` |
 | README | May be corrected, not only extended |
 | Order | A thin example from end to end is the first build phase |
@@ -44,6 +45,9 @@ ends with something that can be checked.
 | `07-ngrx-store-and-reactive-view-services.md` | Client state and reactions to changes | 06 |
 | `08-pure-angular-ionic-components.md` | Page shell and all controls | 07 |
 | `09-dev-web-hosting.md` | One development command and one origin | 08 |
+| `10-administration-pages.md` | Pages for users, roles and the other system tables | 08 |
+| `11-linked-records.md` | Contacts and addresses on the page of an account | 08 |
+| `12-navigation.md` | A way to reach every view without typing its address | 08 |
 
 ## What exists
 
@@ -61,7 +65,7 @@ ends with something that can be checked.
 | View endpoints | `src/controllers`, `src/services/ui-view.service.ts`, `src/services/view-builder.ts` | List, create, read, change and run events; separate areas for normal and system tables |
 | System tables | `src/services/system-defaults.ts`, `x-system` in `openapi.yaml` | Users, roles, organizations, positions, responsibilities and views; no pages yet |
 | Sample data | `examples/*.json` | Metadata tables, accounts, and one API response (`ui-view.json`) |
-| Frontend | `src/web` | One page that draws text fields from a view. Its state is in an NgRx store |
+| Frontend | `src/web` | Draws any view from its tables: layout, lists, forms, all control types, new records. Its state is in an NgRx store |
 | Storage | `src/services/data` | One service for all entities, with checks from `openapi.yaml`, filters, and an adapter for JSON files. No database adapter |
 | Sign-in | `src/auth`, `src/web/app/auth` | GitHub accounts on the list in `data/user.json`; protects every endpoint |
 

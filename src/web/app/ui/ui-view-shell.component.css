@@ -1,0 +1,26 @@
+:host {
+  display: contents;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.slot {
+  box-sizing: border-box;
+  flex: 0 0 var(--width);
+  min-width: 0;
+  margin-inline-start: var(--offset);
+}
+
+.messages p {
+  margin: 0.5rem 0;
+}
+
+@media (max-width: 768px) {
+  .slot {
+    flex-basis: 100%;
+    margin-inline-start: 0;
+  }
+}

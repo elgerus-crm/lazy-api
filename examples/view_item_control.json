@@ -254,6 +254,18 @@
     "requiredLevel": "REQUIRED"
   },
   {
+    "id": "contact-list-grid-accountId",
+    "name": "contact-list-grid-accountId",
+    "viewItem": {
+      "id": "contact-list-grid",
+      "name": "ContactGrid"
+    },
+    "attributeName": "accountId",
+    "controlType": "select",
+    "label": "Account",
+    "requiredLevel": "REQUIRED"
+  },
+  {
     "id": "contact-list-grid-phone",
     "name": "contact-list-grid-phone",
     "viewItem": {
@@ -311,6 +323,18 @@
     "requiredLevel": "REQUIRED"
   },
   {
+    "id": "contact-list-form-accountId",
+    "name": "contact-list-form-accountId",
+    "viewItem": {
+      "id": "contact-list-form",
+      "name": "ContactForm"
+    },
+    "attributeName": "accountId",
+    "controlType": "select",
+    "label": "Account",
+    "requiredLevel": "REQUIRED"
+  },
+  {
     "id": "contact-list-form-phone",
     "name": "contact-list-form-phone",
     "viewItem": {
@@ -365,6 +389,18 @@
     "attributeName": "email",
     "controlType": "text",
     "label": "Email",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "contact-main-form-accountId",
+    "name": "contact-main-form-accountId",
+    "viewItem": {
+      "id": "contact-main-form",
+      "name": "ContactMainForm"
+    },
+    "attributeName": "accountId",
+    "controlType": "select",
+    "label": "Account",
     "requiredLevel": "REQUIRED"
   },
   {

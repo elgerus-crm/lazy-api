@@ -58,7 +58,7 @@ properties:
   columnSpan:
     type: integer
     minimum: 1
-    description: Number of columns that the slot takes
+    description: Number of columns that the slot takes, out of 12
     example: 1
 ---
 
@@ -87,7 +87,7 @@ Table row that places a numbered slot in a page template
 | `slotNumber` | `integer` | Yes | 1 or more | `1` | Number of the slot in its template |
 | `row` | `integer` | Yes | 1 or more | `1` | Row of the slot |
 | `column` | `integer` | Yes | 1 or more | `1` | First column of the slot |
-| `columnSpan` | `integer` | Yes | 1 or more | `1` | Number of columns that the slot takes |
+| `columnSpan` | `integer` | Yes | 1 or more | `1` | Number of columns that the slot takes, out of 12 |
 
 ### Model entity fields
 

@@ -3,17 +3,38 @@
 import type { EntityAttributeName } from '@api/model/metadata/model/entity.entity.metadata.ts';
 import { UiEntity } from '@api/model/metadata/model/ui.entity.ts';
 import type { IUiViewItemControl } from './ui-view-item-control.entity.js';
+import type { ViewItemType } from './view-item-type.type.js';
 
 /** Value of `entityType` in every UiViewItem. */
 export const UI_VIEW_ITEM = 'ui_view_item';
 
 export type UiViewItemAttributeName =
-  EntityAttributeName | 'controls' | 'isLoading' | 'isVisible' | 'isValid' | 'viewItemMode';
+  | EntityAttributeName
+  | 'itemType'
+  | 'slotNumber'
+  | 'objectItem'
+  | 'controls'
+  | 'isLoading'
+  | 'isVisible'
+  | 'isValid'
+  | 'viewItemMode';
 
 /**
  * A keyed UI view item and its controls
  */
 export interface IUiViewItem extends UiEntity<UiViewItemAttributeName> {
+  /**
+   * Shows the fields of one record, or several records in rows
+   */
+  itemType: ViewItemType;
+  /**
+   * Number of the slot in which the item is placed
+   */
+  slotNumber: number;
+  /**
+   * Id of the linked item that is shown; left out for the main record
+   */
+  objectItem?: string;
   controls: Record<string, IUiViewItemControl>;
   isLoading?: boolean;
   isVisible?: boolean;
