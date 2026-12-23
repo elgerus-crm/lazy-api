@@ -18,5 +18,255 @@
     "event": "validate",
     "rule": "creditNeedsActiveAccount",
     "order": 20
+  },
+  {
+    "id": "quote-quote-date",
+    "name": "Check validity of a quote",
+    "targetEntity": "quote",
+    "targetField": "quoteDate",
+    "uiEvents": ["blur"],
+    "event": "validate",
+    "rule": "validityFollowsQuoteDate",
+    "order": 10
+  },
+  {
+    "id": "quote-valid-until",
+    "name": "Check validity of a quote",
+    "targetEntity": "quote",
+    "targetField": "validUntil",
+    "uiEvents": ["blur"],
+    "event": "validate",
+    "rule": "validityFollowsQuoteDate",
+    "order": 20
+  },
+  {
+    "id": "contract-start-date",
+    "name": "Check end of a contract",
+    "targetEntity": "contract",
+    "targetField": "startDate",
+    "uiEvents": ["blur"],
+    "event": "validate",
+    "rule": "endFollowsStart",
+    "order": 10
+  },
+  {
+    "id": "contract-end-date",
+    "name": "Check end of a contract",
+    "targetEntity": "contract",
+    "targetField": "endDate",
+    "uiEvents": ["blur"],
+    "event": "validate",
+    "rule": "endFollowsStart",
+    "order": 20
+  },
+  {
+    "id": "project-start-date",
+    "name": "Check end of a project",
+    "targetEntity": "project",
+    "targetField": "startDate",
+    "uiEvents": ["blur"],
+    "event": "validate",
+    "rule": "endFollowsStart",
+    "order": 10
+  },
+  {
+    "id": "project-end-date",
+    "name": "Check end of a project",
+    "targetEntity": "project",
+    "targetField": "endDate",
+    "uiEvents": ["blur"],
+    "event": "validate",
+    "rule": "endFollowsStart",
+    "order": 20
+  },
+  {
+    "id": "price-list-valid-from",
+    "name": "Check end of a price list",
+    "targetEntity": "price_list",
+    "targetField": "validFrom",
+    "uiEvents": ["blur"],
+    "event": "validate",
+    "rule": "endFollowsStart",
+    "order": 10
+  },
+  {
+    "id": "price-list-valid-until",
+    "name": "Check end of a price list",
+    "targetEntity": "price_list",
+    "targetField": "validUntil",
+    "uiEvents": ["blur"],
+    "event": "validate",
+    "rule": "endFollowsStart",
+    "order": 20
+  },
+  {
+    "id": "sales-order-order-date",
+    "name": "Check requested delivery",
+    "targetEntity": "sales_order",
+    "targetField": "orderDate",
+    "uiEvents": ["blur"],
+    "event": "validate",
+    "rule": "deliveryFollowsOrder",
+    "order": 10
+  },
+  {
+    "id": "sales-order-requested-delivery-date",
+    "name": "Check requested delivery",
+    "targetEntity": "sales_order",
+    "targetField": "requestedDeliveryDate",
+    "uiEvents": ["blur"],
+    "event": "validate",
+    "rule": "deliveryFollowsOrder",
+    "order": 20
+  },
+  {
+    "id": "purchase-order-order-date",
+    "name": "Check expected delivery",
+    "targetEntity": "purchase_order",
+    "targetField": "orderDate",
+    "uiEvents": ["blur"],
+    "event": "validate",
+    "rule": "deliveryFollowsOrder",
+    "order": 10
+  },
+  {
+    "id": "purchase-order-expected-date",
+    "name": "Check expected delivery",
+    "targetEntity": "purchase_order",
+    "targetField": "expectedDate",
+    "uiEvents": ["blur"],
+    "event": "validate",
+    "rule": "deliveryFollowsOrder",
+    "order": 20
+  },
+  {
+    "id": "invoice-invoice-date",
+    "name": "Check due date",
+    "targetEntity": "invoice",
+    "targetField": "invoiceDate",
+    "uiEvents": ["blur"],
+    "event": "validate",
+    "rule": "dueDateFollowsInvoiceDate",
+    "order": 10
+  },
+  {
+    "id": "invoice-due-date",
+    "name": "Check due date",
+    "targetEntity": "invoice",
+    "targetField": "dueDate",
+    "uiEvents": ["blur"],
+    "event": "validate",
+    "rule": "dueDateFollowsInvoiceDate",
+    "order": 20
+  },
+  {
+    "id": "opportunity-line-quantity",
+    "name": "Check quantity",
+    "targetEntity": "opportunity_line",
+    "targetField": "quantity",
+    "uiEvents": ["blur"],
+    "event": "validate",
+    "rule": "quantityIsPositive",
+    "order": 10
+  },
+  {
+    "id": "quote-line-quantity",
+    "name": "Check quantity",
+    "targetEntity": "quote_line",
+    "targetField": "quantity",
+    "uiEvents": ["blur"],
+    "event": "validate",
+    "rule": "quantityIsPositive",
+    "order": 10
+  },
+  {
+    "id": "sales-order-line-quantity",
+    "name": "Check quantity",
+    "targetEntity": "sales_order_line",
+    "targetField": "quantity",
+    "uiEvents": ["blur"],
+    "event": "validate",
+    "rule": "quantityIsPositive",
+    "order": 10
+  },
+  {
+    "id": "purchase-order-line-quantity",
+    "name": "Check quantity",
+    "targetEntity": "purchase_order_line",
+    "targetField": "quantity",
+    "uiEvents": ["blur"],
+    "event": "validate",
+    "rule": "quantityIsPositive",
+    "order": 10
+  },
+  {
+    "id": "invoice-line-quantity",
+    "name": "Check quantity",
+    "targetEntity": "invoice_line",
+    "targetField": "quantity",
+    "uiEvents": ["blur"],
+    "event": "validate",
+    "rule": "quantityIsPositive",
+    "order": 10
+  },
+  {
+    "id": "contract-line-quantity",
+    "name": "Check quantity",
+    "targetEntity": "contract_line",
+    "targetField": "quantity",
+    "uiEvents": ["blur"],
+    "event": "validate",
+    "rule": "quantityIsPositive",
+    "order": 10
+  },
+  {
+    "id": "lead-status",
+    "name": "Check account of a converted lead",
+    "targetEntity": "lead",
+    "targetField": "status",
+    "uiEvents": ["change"],
+    "event": "validate",
+    "rule": "convertedNeedsAccount",
+    "order": 10
+  },
+  {
+    "id": "lead-converted-account-id",
+    "name": "Check account of a converted lead",
+    "targetEntity": "lead",
+    "targetField": "convertedAccountId",
+    "uiEvents": ["change"],
+    "event": "validate",
+    "rule": "convertedNeedsAccount",
+    "order": 20
+  },
+  {
+    "id": "stock-movement-quantity",
+    "name": "Check quantity",
+    "targetEntity": "stock_movement",
+    "targetField": "quantity",
+    "uiEvents": ["blur"],
+    "event": "validate",
+    "rule": "quantityIsNotZero",
+    "order": 10
+  },
+  {
+    "id": "stock-movement-source-warehouse-id",
+    "name": "Check warehouses",
+    "targetEntity": "stock_movement",
+    "targetField": "sourceWarehouseId",
+    "uiEvents": ["change"],
+    "event": "validate",
+    "rule": "warehousesDiffer",
+    "order": 10
+  },
+  {
+    "id": "stock-movement-target-warehouse-id",
+    "name": "Check warehouses",
+    "targetEntity": "stock_movement",
+    "targetField": "targetWarehouseId",
+    "uiEvents": ["change"],
+    "event": "validate",
+    "rule": "warehousesDiffer",
+    "order": 20
   }
 ]

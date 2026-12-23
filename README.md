@@ -146,6 +146,19 @@ To add a rule:
 
 Rules with the event `validate` or `save` run before an entity is written. A broken rule stops the save.
 
+These rules exist:
+
+| Records                                             | Rule                                                                    |
+| --------------------------------------------------- | ----------------------------------------------------------------------- |
+| Account                                             | Only an active account can have credit                                  |
+| Quote, contract, project, price list                | The end is not before the start                                         |
+| Sales order, purchase order, invoice                | The delivery or due date is not before the order or invoice date        |
+| Lines of opportunities, quotes, orders, invoices and contracts | The quantity is above 0                                      |
+| Lead                                                | A converted lead needs its account                                      |
+| Stock movement                                      | The quantity is not 0, and both warehouses differ                       |
+
+Limits of a single field, such as a discount from 0 to 100, belong in `openapi.yaml` and need no rule.
+
 To add a screen, add only table rows:
 
 1. `business_model_object.json`: which entity the screen shows, unless a row exists.
