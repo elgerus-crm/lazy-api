@@ -2,31 +2,34 @@
   display: contents;
 }
 
+/* Ionic sets a width of 100%, to which the margins would be added. */
+.primary-toolbar,
+.action-toolbar {
+  width: auto;
+}
+
 .primary-toolbar {
   --background: var(--ion-color-primary);
   --color: var(--ion-color-primary-contrast);
-  margin: 0.75rem;
-  border-radius: 1.125rem;
-  box-shadow: 0 0.75rem 2rem var(--app-purple-glow);
+  margin: 0.5rem;
+  border-radius: 0.625rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 40%);
 }
 
 .primary-toolbar ion-title {
-  font-weight: 700;
-  letter-spacing: 0.01em;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
 .action-toolbar {
-  --background: var(--app-panel);
+  --background: var(--ion-toolbar-background);
   --border-color: var(--app-border);
-  margin: 0.5rem 0.75rem 0.75rem;
-  border: 1px solid var(--app-border);
-  border-radius: 1.125rem;
-  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 32%);
+  border-top: 1px solid var(--app-border);
 }
 
 .action-toolbar ion-button {
-  --border-radius: 0.875rem;
-  font-weight: 650;
+  --border-radius: 0.5rem;
+  font-weight: 600;
 }
 
 ion-content {
@@ -37,7 +40,7 @@ ion-content {
 .row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 0;
+  gap: 0.5rem 0;
 }
 
 .slot {
@@ -45,7 +48,25 @@ ion-content {
   flex: 0 0 var(--width);
   min-width: 0;
   margin-inline-start: var(--offset);
-  padding: 0.5rem;
+  padding: 0.375rem;
+}
+
+.panel {
+  --background: var(--app-panel);
+  --color: var(--ion-text-color);
+  margin: 0;
+  border: 1px solid var(--app-border);
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 22%);
+}
+
+.panel ion-card-content {
+  padding: 1rem;
+}
+
+.empty {
+  margin: 0;
+  color: var(--ion-color-step-700);
 }
 
 .messages p {

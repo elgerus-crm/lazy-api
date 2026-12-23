@@ -16,7 +16,17 @@ import { SessionFacade } from './session.facade';
       </ion-button>
     }
   `,
-  styles: ':host { display: flex; align-items: center; }',
+  styles: `
+    :host {
+      display: flex;
+      align-items: center;
+    }
+
+    /* The bar has the primary color, which a button uses for its text. */
+    ion-button {
+      --color: currentColor;
+    }
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UserMenuComponent {

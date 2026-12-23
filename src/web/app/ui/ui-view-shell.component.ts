@@ -3,6 +3,8 @@ import { ChangeDetectionStrategy, Component, computed, effect, input, output } f
 import {
   IonButton,
   IonButtons,
+  IonCard,
+  IonCardContent,
   IonContent,
   IonFooter,
   IonHeader,
@@ -28,6 +30,8 @@ import type {
   imports: [
     IonButton,
     IonButtons,
+    IonCard,
+    IonCardContent,
     IonContent,
     IonFooter,
     IonHeader,

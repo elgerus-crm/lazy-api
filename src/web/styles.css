@@ -3,6 +3,7 @@
 @import '@ionic/angular/css/structure.css';
 @import '@ionic/angular/css/typography.css';
 @import '@ionic/angular/css/padding.css';
+@import '@ionic/angular/css/palettes/dark.always.css';
 
 :root {
   color-scheme: dark;
@@ -14,44 +15,33 @@
   --ion-color-primary-shade: #6d28d9;
   --ion-color-primary-tint: #8b5cf6;
 
-  --ion-background-color: #050506;
-  --ion-background-color-rgb: 5, 5, 6;
-  --ion-text-color: #f5f3ff;
-  --ion-text-color-rgb: 245, 243, 255;
-  --ion-item-background: #141217;
-  --ion-toolbar-background: #7c3aed;
+  --ion-background-color: #070708;
+  --ion-background-color-rgb: 7, 7, 8;
+  --ion-text-color: #f5f5f5;
+  --ion-text-color-rgb: 245, 245, 245;
+  --ion-item-background: #18181b;
+  --ion-toolbar-background: #18181b;
   --ion-toolbar-color: #ffffff;
-  --ion-card-background: #141217;
-  --ion-border-color: #33283d;
-  --ion-color-step-50: #0d0c0f;
-  --ion-color-step-100: #141217;
-  --ion-color-step-150: #1b1720;
-  --ion-color-step-200: #242029;
-  --ion-color-step-300: #332b3b;
-  --ion-color-step-400: #4b4055;
-  --ion-color-step-500: #685f70;
-  --ion-color-step-600: #8b8392;
-  --ion-color-step-700: #aca4b2;
-  --ion-color-step-800: #cdc8d1;
-  --ion-color-step-900: #ebe8ee;
+  --ion-card-background: #18181b;
+  --ion-border-color: #2d2d31;
 
-  --app-panel: #141217;
-  --app-panel-raised: #1b1720;
-  --app-border: #33283d;
-  --app-purple-glow: rgb(124 58 237 / 28%);
+  --app-panel: #18181b;
+  --app-panel-raised: #202024;
+  --app-border: #2d2d31;
+  --app-link: #a78bfa;
+  --app-primary-soft: rgb(124 58 237 / 18%);
 }
 
 html,
 body,
 ion-app,
 ion-router-outlet {
-  background: #050506;
+  background: #070708;
 }
 
 body {
   margin: 0;
-  background:
-    radial-gradient(circle at top right, rgb(124 58 237 / 16%), transparent 34rem), #050506;
+  background: #070708;
 }
 
 ion-content {

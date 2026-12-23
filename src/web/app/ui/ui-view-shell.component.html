@@ -15,37 +15,43 @@
             [style.--width]="placed.width + '%'"
             [style.--offset]="placed.offset + '%'"
           >
-            @if (placed.item.linked; as linked) {
-              <app-ui-list
-                [item]="placed.item"
-                [list]="linked.list"
-                [isLinked]="true"
-                [canOpen]="linked.openView !== undefined"
-                (opened)="openLinked(linked, $event)"
-              />
-            } @else if (placed.item.itemType === 'list') {
-              <app-ui-list
-                [item]="placed.item"
-                [list]="page().list"
-                [selectedId]="page().record?.id"
-                (opened)="opened.emit($event)"
-                (pageTurned)="pageTurned.emit($event)"
-              />
-            } @else if (page().record; as record) {
-              <app-ui-form
-                [controls]="placed.item.controls"
-                [heading]="heading()"
-                [recordId]="record.id"
-                (valueChange)="valueChange.emit($event)"
-                (used)="used.emit($event)"
-              />
-            } @else if (page().viewType === 'list' && page().status === 'ready') {
-              <p>
-                {{
-                  page().canCreate ? 'Choose a record, or create a new one.' : 'Choose a record.'
-                }}
-              </p>
-            }
+            <ion-card class="panel">
+              <ion-card-content>
+                @if (placed.item.linked; as linked) {
+                  <app-ui-list
+                    [item]="placed.item"
+                    [list]="linked.list"
+                    [isLinked]="true"
+                    [canOpen]="linked.openView !== undefined"
+                    (opened)="openLinked(linked, $event)"
+                  />
+                } @else if (placed.item.itemType === 'list') {
+                  <app-ui-list
+                    [item]="placed.item"
+                    [list]="page().list"
+                    [selectedId]="page().record?.id"
+                    (opened)="opened.emit($event)"
+                    (pageTurned)="pageTurned.emit($event)"
+                  />
+                } @else if (page().record; as record) {
+                  <app-ui-form
+                    [controls]="placed.item.controls"
+                    [heading]="heading()"
+                    [recordId]="record.id"
+                    (valueChange)="valueChange.emit($event)"
+                    (used)="used.emit($event)"
+                  />
+                } @else if (page().viewType === 'list' && page().status === 'ready') {
+                  <p class="empty">
+                    {{
+                      page().canCreate
+                        ? 'Choose a record, or create a new one.'
+                        : 'Choose a record.'
+                    }}
+                  </p>
+                }
+              </ion-card-content>
+            </ion-card>
           </div>
         }
       </div>

@@ -21,7 +21,7 @@ import type { IControlState, IControlUse, IValueChange } from './ui.types';
     @if (heading()) {
       <h2 #title tabindex="-1">{{ heading() }}</h2>
     }
-    <ion-list>
+    <ion-list lines="full" inset="true">
       @for (control of controls(); track control.id) {
         <ion-item>
           <app-ui-control
