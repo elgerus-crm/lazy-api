@@ -1,5 +1,5 @@
 <ion-header>
-  <ion-toolbar>
+  <ion-toolbar color="primary" class="primary-toolbar">
     <ion-title>{{ page().title }}</ion-title>
     <ng-content />
   </ion-toolbar>
@@ -72,7 +72,7 @@
       </ion-text>
     }
   </div>
-  <ion-toolbar>
+  <ion-toolbar class="action-toolbar">
     <ion-buttons slot="start">
       @if (page().record) {
         <ion-button

@@ -2,9 +2,42 @@
   display: contents;
 }
 
+.primary-toolbar {
+  --background: var(--ion-color-primary);
+  --color: var(--ion-color-primary-contrast);
+  margin: 0.75rem;
+  border-radius: 1.125rem;
+  box-shadow: 0 0.75rem 2rem var(--app-purple-glow);
+}
+
+.primary-toolbar ion-title {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.action-toolbar {
+  --background: var(--app-panel);
+  --border-color: var(--app-border);
+  margin: 0.5rem 0.75rem 0.75rem;
+  border: 1px solid var(--app-border);
+  border-radius: 1.125rem;
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 32%);
+}
+
+.action-toolbar ion-button {
+  --border-radius: 0.875rem;
+  font-weight: 650;
+}
+
+ion-content {
+  --padding-top: 1rem;
+  --padding-bottom: 1.25rem;
+}
+
 .row {
   display: flex;
   flex-wrap: wrap;
+  gap: 0.75rem 0;
 }
 
 .slot {
@@ -12,6 +45,7 @@
   flex: 0 0 var(--width);
   min-width: 0;
   margin-inline-start: var(--offset);
+  padding: 0.5rem;
 }
 
 .messages p {
@@ -19,8 +53,14 @@
 }
 
 @media (max-width: 768px) {
+  .primary-toolbar,
+  .action-toolbar {
+    margin-inline: 0.5rem;
+  }
+
   .slot {
     flex-basis: 100%;
     margin-inline-start: 0;
+    padding-inline: 0.25rem;
   }
 }

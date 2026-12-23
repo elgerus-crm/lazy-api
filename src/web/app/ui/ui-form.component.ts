@@ -33,6 +33,7 @@ import type { IControlState, IControlUse, IValueChange } from './ui.types';
       }
     </ion-list>
   `,
+  styleUrl: './ui-form.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UiFormComponent {
