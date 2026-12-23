@@ -2,7 +2,7 @@ import { ROLE } from '@api/model/entity/role.entity.ts';
 import { USER } from '@api/model/entity/user.entity.ts';
 import type { IUser } from '@api/model/entity/user.entity.ts';
 import type { EntityData } from '@api/model/metadata/general/entity.data.ts';
-import type { GenericDataSourceService } from '@api/services/data/generic-data-source.service.ts';
+import type { GenericDataSourceService } from '@api/service/data/generic-data-source.service.ts';
 import type { IGithubClient } from './github-client.ts';
 
 export type User = EntityData<IUser>;

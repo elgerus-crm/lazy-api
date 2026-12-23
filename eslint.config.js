@@ -7,6 +7,9 @@ export default defineConfig(
   globalIgnores([
     'dist/',
     'dist-web/',
+    'dist-e2e/',
+    'playwright-report/',
+    'test-results/',
     '.angular/',
     'coverage/',
     'docs/',
@@ -14,7 +17,7 @@ export default defineConfig(
     'temp-templates/',
   ]),
   {
-    files: ['src/**/*.ts', 'scripts/**/*.ts'],
+    files: ['src/**/*.ts', 'scripts/**/*.ts', 'e2e/**/*.ts', '*.ts'],
     extends: [eslint.configs.recommended, tseslint.configs.recommendedTypeChecked],
     languageOptions: {
       parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname },

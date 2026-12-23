@@ -3,8 +3,8 @@ import { inject, injectable } from 'tsyringe';
 
 import { Body, Get, Path, Post, Put, QueryParam, Request, Route, Tags } from '@tsoa/runtime';
 
-import { ModelRegistry } from '@api/services/model-registry.ts';
-import type { UiViewService } from '@api/services/ui-view.service.ts';
+import { ModelRegistry } from '@api/service/model-registry.ts';
+import type { UiViewService } from '@api/service/ui-view.service.ts';
 import { ViewController } from './view-controller.ts';
 
 /** Views of an additional data model, such as Siebel. */

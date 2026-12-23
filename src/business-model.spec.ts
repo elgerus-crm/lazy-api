@@ -4,7 +4,7 @@ import { afterAll, beforeAll, describe, expect, it } from '@jest/globals';
 
 import type { IUiView } from '@api/model/entity/ui-view.entity.ts';
 import type { EntityData } from '@api/model/metadata/general/entity.data.ts';
-import { EntitySchemas } from '@api/services/data/entity-schemas.ts';
+import { EntitySchemas } from '@api/service/data/entity-schemas.ts';
 import { startTestServer, USER_ID } from './testing/test-server.ts';
 import type { ITestResponse, ITestServer } from './testing/test-server.ts';
 

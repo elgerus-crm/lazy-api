@@ -3,7 +3,7 @@ import { inject, injectable } from 'tsyringe';
 
 import { Body, Get, Path, Post, Put, QueryParam, Request, Route, Tags } from '@tsoa/runtime';
 
-import { UiViewService } from '@api/services/ui-view.service.ts';
+import { UiViewService } from '@api/service/ui-view.service.ts';
 import { ViewController } from './view-controller.ts';
 
 /** Views of business data; they never show a system table. */

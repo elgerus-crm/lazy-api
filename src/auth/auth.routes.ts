@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import type { CookieOptions, Request, RequestHandler } from 'express';
 
-import { ADMINISTRATOR_ROLE } from '@api/services/system-defaults.ts';
+import { ADMINISTRATOR_ROLE } from '@api/service/system-defaults.ts';
 import { SESSION_TIME_MS, SIGN_IN_TIME_MS } from './auth.service.ts';
 import type { AuthService } from './auth.service.ts';
 import type { User } from './users.ts';

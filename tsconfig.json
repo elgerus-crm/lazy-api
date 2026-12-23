@@ -6,6 +6,7 @@
     "types": ["node"],
     "noEmit": true,
     "strict": true,
+    "esModuleInterop": true,
     "noImplicitOverride": true,
     "noFallthroughCasesInSwitch": true,
     "noUncheckedIndexedAccess": true,
@@ -22,8 +23,6 @@
       "@api/model/metadata/*": ["./src/model/metadata/*"],
       "@api/service/*.ts": ["./src/services/*.ts"],
       "@api/service/*": ["./src/services/*"],
-      "@api/services/*.ts": ["./src/services/*.ts"],
-      "@api/services/*": ["./src/services/*"],
       "@api/model/entity/*.ts": ["./src/generated/*.ts"],
       "@api/model/entity/*": ["./src/generated/*"],
       "@api/auth/*.ts": ["./src/auth/*.ts"],
@@ -37,6 +36,8 @@
   "include": [
     "src/**/*.ts",
     "scripts/**/*.ts",
+    "e2e/**/*.ts",
+    "playwright.config.ts",
     "src/model/metadata/business.model.item.metadata.ts"
   ],
   "exclude": ["node_modules", "src/web"]

@@ -74,8 +74,7 @@ ends with something that can be checked.
 Phase 2 solved the failing checks, the missing examples, the Node.js version and the view endpoint.
 Still open:
 
-1. **Two aliases for one folder.** `@api/service` and `@api/services` both mean `src/services`.
-2. **Standards describe other folders.** `.github/copilot-instructions.md` mentions `apps/api` and `model`,
+1. **Standards describe other folders.** `.github/copilot-instructions.md` mentions `apps/api` and `model`,
    which do not exist; the API is in `src`.
 
 ## Open decisions

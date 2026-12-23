@@ -4,12 +4,14 @@ import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
+import type { Express } from 'express';
 import { container } from 'tsyringe';
 
+import type { IGithubClient } from '@api/auth/github-client.ts';
 import { createTestAuth, USER_ROW } from '@api/auth/testing/test-auth.ts';
-import { DATA_FOLDERS } from '@api/services/data-folders.ts';
-import { GenericDataSourceService } from '@api/services/data/generic-data-source.service.ts';
-import { ensureSystemDefaults } from '@api/services/system-defaults.ts';
+import { DATA_FOLDERS } from '@api/service/data-folders.ts';
+import { GenericDataSourceService } from '@api/service/data/generic-data-source.service.ts';
+import { ensureSystemDefaults } from '@api/service/system-defaults.ts';
 import { createApp } from '../app.ts';
 
 export const USER_ID = USER_ROW.id;
@@ -34,8 +36,21 @@ export interface ITestServer {
   stop(): Promise<void>;
 }
 
+export interface ITestServerOptions {
+  /** A free port if left out. */
+  port?: number;
+  appOrigin?: string;
+  github?: IGithubClient;
+  addRoutes?: (app: Express) => void;
+}
+
 /** The real application with a copy of the example tables, a user and an administrator. */
-export async function startTestServer(): Promise<ITestServer> {
+export async function startTestServer({
+  port: chosenPort = 0,
+  appOrigin,
+  github,
+  addRoutes,
+}: ITestServerOptions = {}): Promise<ITestServer> {
   const folder = await mkdtemp(path.join(tmpdir(), 'lazy-api-server-'));
   const examples = path.join(folder, 'examples');
   await cp(path.join(process.cwd(), 'examples'), examples, { recursive: true });
@@ -51,9 +66,9 @@ export async function startTestServer(): Promise<ITestServer> {
     login: 'admin',
     role: 'administrator',
   });
-  const auth = createTestAuth(dataSource);
+  const auth = createTestAuth(dataSource, github, undefined, appOrigin);
   const server = await new Promise<Server>((resolve) => {
-    const started = createApp(auth).listen(0, () => resolve(started));
+    const started = createApp(auth, addRoutes).listen(chosenPort, () => resolve(started));
   });
   const { port } = server.address() as AddressInfo;
 
@@ -75,7 +90,10 @@ export async function startTestServer(): Promise<ITestServer> {
       await writeFile(file, JSON.stringify(rows));
     },
     async stop() {
-      await new Promise<void>((resolve) => server.close(() => resolve()));
+      await new Promise<void>((resolve) => {
+        server.close(() => resolve());
+        server.closeAllConnections();
+      });
       await rm(folder, { recursive: true, force: true });
     },
   };

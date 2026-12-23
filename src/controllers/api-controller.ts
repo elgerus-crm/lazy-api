@@ -2,7 +2,7 @@ import { Controller } from '@tsoa/runtime';
 
 import type { IProblem } from '@api/model/metadata/general/problem.ts';
 import type { Result } from '@api/model/metadata/general/result.ts';
-import type { DataSourceError } from '@api/services/data/data-source.adapter.ts';
+import type { DataSourceError } from '@api/service/data/data-source.adapter.ts';
 
 /** Error response, as described by the `Error` schema in `openapi.yaml`. */
 export interface IErrorResponse {

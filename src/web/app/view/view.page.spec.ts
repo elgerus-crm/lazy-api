@@ -7,7 +7,7 @@ import { provideIonicAngular } from '@ionic/angular';
 import { afterEach, beforeEach, describe, expect, it } from '@jest/globals';
 import { Store } from '@ngrx/store';
 
-import examples from '../../../../examples/ui-view.json';
+import examples from '../../../../examples/ui-view.json' with { type: 'json' };
 
 import { provideAppState } from '../app.state';
 import { ViewPage } from './view.page';

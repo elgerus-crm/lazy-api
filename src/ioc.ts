@@ -2,20 +2,20 @@ import path from 'node:path';
 
 import { container } from 'tsyringe';
 
-import { DATA_FOLDERS } from '@api/services/data-folders.ts';
-import { DATA_SOURCE_ADAPTER } from '@api/services/data/data-source.adapter.ts';
-import { EntitySchemas } from '@api/services/data/entity-schemas.ts';
-import { GenericDataSourceService } from '@api/services/data/generic-data-source.service.ts';
-import { LocalJsonAdapter } from '@api/services/data/local-json.adapter.ts';
-import { EntityLinkService } from '@api/services/entity/entity-link.service.ts';
-import { UiEventTranslationService } from '@api/services/entity/ui-event-translation.service.ts';
-import { ModelRegistry, MODEL_SOURCES } from '@api/services/model-registry.ts';
-import type { IModelSource } from '@api/services/model-registry.ts';
-import { MetadataService } from '@api/services/metadata.service.ts';
-import { UiViewService } from '@api/services/ui-view.service.ts';
+import { DATA_FOLDERS } from '@api/service/data-folders.ts';
+import { DATA_SOURCE_ADAPTER } from '@api/service/data/data-source.adapter.ts';
+import { EntitySchemas } from '@api/service/data/entity-schemas.ts';
+import { GenericDataSourceService } from '@api/service/data/generic-data-source.service.ts';
+import { LocalJsonAdapter } from '@api/service/data/local-json.adapter.ts';
+import { EntityLinkService } from '@api/service/entity/entity-link.service.ts';
+import { UiEventTranslationService } from '@api/service/entity/ui-event-translation.service.ts';
+import { ModelRegistry, MODEL_SOURCES } from '@api/service/model-registry.ts';
+import type { IModelSource } from '@api/service/model-registry.ts';
+import { MetadataService } from '@api/service/metadata.service.ts';
+import { UiViewService } from '@api/service/ui-view.service.ts';
 import type { IocContainer, ServiceIdentifier } from '@tsoa/runtime';
 import type { InjectionToken } from 'tsyringe';
-import type { IDataFolders } from '@api/services/data-folders.ts';
+import type { IDataFolders } from '@api/service/data-folders.ts';
 
 const root = path.resolve(import.meta.dirname, '..');
 const entitySchemas = EntitySchemas.fromFile(path.join(root, 'openapi.yaml'));

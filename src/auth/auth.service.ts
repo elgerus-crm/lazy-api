@@ -3,7 +3,7 @@ import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { z } from 'zod';
 
 import type { Result } from '@api/model/metadata/general/result.ts';
-import type { GenericDataSourceService } from '@api/services/data/generic-data-source.service.ts';
+import type { GenericDataSourceService } from '@api/service/data/generic-data-source.service.ts';
 import type { IAuthConfig } from './auth-config.ts';
 import type { IGithubClient, IGithubProfile } from './github-client.ts';
 import { readSignedValue, signValue } from './signed-value.ts';

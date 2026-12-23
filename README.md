@@ -377,6 +377,7 @@ of the selected record (`selections`); selectors calculate `isSelected` for each
 | `npm run check`                                         | Format check, lint, type check and tests                                                        |
 | `npm test`                                              | Jest tests of the server and scripts (`test:watch`, `test:coverage`)                            |
 | `npm run test:web`                                      | Jest tests of the web application                                                               |
+| `npm run test:e2e`                                      | Builds the web application and tests it in a real browser; needs `npx playwright install chromium` once |
 | `npm run lint`                                          | Report lint problems without changing files                                                     |
 | `npm run lint:fix` / `npm run format`                   | Fix lint and formatting problems                                                                |
 | `npm run build`                                         | Compile the server to `dist`                                                                    |
@@ -404,7 +405,7 @@ import { UiLabelsService } from '@api/service/ui.label.service.ts';
 | Alias                             | Folder                |
 | --------------------------------- | --------------------- |
 | `@api/model/metadata/`            | `src/model/metadata/` |
-| `@api/service/`, `@api/services/` | `src/services/`       |
+| `@api/service/`                   | `src/services/`       |
 | `@api/model/entity/`              | `src/generated/`      |
 | `@api/routes/`                    | `src/routes/`         |
 | `@api/rules/`                     | `src/rules/`          |

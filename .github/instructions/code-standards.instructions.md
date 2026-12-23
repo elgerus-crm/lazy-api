@@ -66,7 +66,7 @@ files, invariants, and commands, see [AGENTS.md](../../AGENTS.md).
   `scripts/` cannot use `@api/*` aliases.
 - **Configured aliases** (`tsconfig.json` and `jest.config.js`):
   - `@api/model/metadata/*` -> `src/model/metadata/*`
-  - `@api/service/*` (and legacy `@api/services/*`) -> `src/services/*`
+  - `@api/service/*` -> `src/services/*`
   - `@api/model/entity/*` -> `src/generated/*`
   - `@api/auth/*` -> `src/auth/*`
   - `@api/rules/*` -> `src/rules/*`

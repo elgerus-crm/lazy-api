@@ -81,7 +81,7 @@ Do not edit these directly; edit their sources and re-run the matching command:
   imports inside `src/`. Use `./` within the same folder.
 - **Import aliases** (defined in `tsconfig.json` and `jest.config.js`):
   - `@api/model/metadata/*` -> `src/model/metadata/*`
-  - `@api/service/*` (and legacy `@api/services/*`) -> `src/services/*`
+  - `@api/service/*` -> `src/services/*`
   - `@api/model/entity/*` -> `src/generated/*`
   - `@api/auth/*` -> `src/auth/*`
   - `@api/rules/*` -> `src/rules/*`
@@ -98,6 +98,8 @@ Do not edit these directly; edit their sources and re-run the matching command:
 - Keep CLI entry points in `scripts/` thin and put testable logic in importable modules.
 - Server and scripts tests use `jest.config.js` (`npm test`); Angular tests use `jest.web.config.js`
   (`npm run test:web`).
+- Browser tests in `e2e/` run against `src/testing/e2e-server.ts`, which signs in test accounts
+  without GitHub. It is never part of the build.
 
 ## Key commands
 
@@ -108,6 +110,7 @@ Do not edit these directly; edit their sources and re-run the matching command:
 - `npm run generate` — validate OpenAPI specs, regenerate entities and `docs/entities/`, type-check.
 - `npm run check` — `format:check`, `lint`, `typecheck`, `typecheck:web`, `test`, `test:web`. Run
   before finishing changes.
+- `npm run test:e2e` — build the web app and test it in a real browser (`e2e/*.e2e.ts`, Playwright).
 - `npm run lint` / `npm run lint:fix` / `npm run format` — ESLint and Prettier.
 - `npm run docs:toc` — update the generated table of contents in `README.md`; commits do this too.
 - `npm run docs:repository` — mirror tracked non-ignored `*.md` files into `docs/repository/`.

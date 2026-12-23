@@ -4,8 +4,8 @@ import { inject, injectable } from 'tsyringe';
 import { Get, Request, Route, Tags } from '@tsoa/runtime';
 
 import type { User } from '@api/auth/users.ts';
-import { MenuService } from '@api/services/menu.service.ts';
-import { ADMINISTRATOR_ROLE } from '@api/services/system-defaults.ts';
+import { MenuService } from '@api/service/menu.service.ts';
+import { ADMINISTRATOR_ROLE } from '@api/service/system-defaults.ts';
 import { ApiController } from './api-controller.ts';
 
 /** The views that the signed-in user may open. */

@@ -9,12 +9,12 @@ import * as swaggerUi from 'swagger-ui-express';
 import { container } from 'tsyringe';
 import type { Express } from 'express';
 
-import { EntitySchemas } from '@api/services/data/entity-schemas.ts';
-import { assertMetadata } from '@api/services/metadata-references.ts';
-import { ensureSystemDefaults } from '@api/services/system-defaults.ts';
-import { MetadataService } from '@api/services/metadata.service.ts';
-import { ModelRegistry } from '@api/services/model-registry.ts';
-import { GenericDataSourceService } from '@api/services/data/generic-data-source.service.ts';
+import { EntitySchemas } from '@api/service/data/entity-schemas.ts';
+import { assertMetadata } from '@api/service/metadata-references.ts';
+import { ensureSystemDefaults } from '@api/service/system-defaults.ts';
+import { MetadataService } from '@api/service/metadata.service.ts';
+import { ModelRegistry } from '@api/service/model-registry.ts';
+import { GenericDataSourceService } from '@api/service/data/generic-data-source.service.ts';
 import { createApp, redirectRootToDocs } from './app.ts';
 import { readAuthConfig } from './auth/auth-config.ts';
 import { AuthService } from './auth/auth.service.ts';

@@ -1,12 +1,12 @@
 import type { Request } from 'express';
 
 import type { User } from '@api/auth/users.ts';
-import type { IQuery } from '@api/services/data/generic-data-source.service.ts';
-import { fail } from '@api/services/data/data-source.adapter.ts';
-import type { DataSourceError } from '@api/services/data/data-source.adapter.ts';
+import type { IQuery } from '@api/service/data/generic-data-source.service.ts';
+import { fail } from '@api/service/data/data-source.adapter.ts';
+import type { DataSourceError } from '@api/service/data/data-source.adapter.ts';
 import type { Result } from '@api/model/metadata/general/result.ts';
-import type { IViewRequest, UiViewService } from '@api/services/ui-view.service.ts';
-import type { ViewArea } from '@api/services/view-area.ts';
+import type { IViewRequest, UiViewService } from '@api/service/ui-view.service.ts';
+import type { ViewArea } from '@api/service/view-area.ts';
 import { ApiController } from './api-controller.ts';
 
 /**

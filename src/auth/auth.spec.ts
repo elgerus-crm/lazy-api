@@ -8,10 +8,10 @@ import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { load } from 'js-yaml';
 
-import { EntitySchemas } from '@api/services/data/entity-schemas.ts';
-import { GenericDataSourceService } from '@api/services/data/generic-data-source.service.ts';
-import { LocalJsonAdapter } from '@api/services/data/local-json.adapter.ts';
-import { ensureSystemDefaults } from '@api/services/system-defaults.ts';
+import { EntitySchemas } from '@api/service/data/entity-schemas.ts';
+import { GenericDataSourceService } from '@api/service/data/generic-data-source.service.ts';
+import { LocalJsonAdapter } from '@api/service/data/local-json.adapter.ts';
+import { ensureSystemDefaults } from '@api/service/system-defaults.ts';
 import { createApp } from '../app.ts';
 import { SESSION_TIME_MS, SIGN_IN_TIME_MS } from './auth.service.ts';
 import type { AuthService } from './auth.service.ts';

@@ -8,8 +8,8 @@ import { afterEach, beforeEach, describe, expect, it } from '@jest/globals';
 import { container } from 'tsyringe';
 
 import { createTestAuth, USER_ROW } from '@api/auth/testing/test-auth.ts';
-import { DATA_FOLDERS } from '@api/services/data-folders.ts';
-import { GenericDataSourceService } from '@api/services/data/generic-data-source.service.ts';
+import { DATA_FOLDERS } from '@api/service/data-folders.ts';
+import { GenericDataSourceService } from '@api/service/data/generic-data-source.service.ts';
 import { createApp } from '../app.ts';
 import { hostWebApp, NOT_BUILT_MESSAGE } from './host-web-app.ts';
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 
-import examples from '../../../../examples/ui-view.json';
+import examples from '../../../../examples/ui-view.json' with { type: 'json' };
 
 import { SessionActions } from '../auth/session.actions';
 import { NEW_RECORD, ViewActions } from './view.actions';

@@ -35,10 +35,12 @@
     "typecheck:web": "ngc -p src/web/tsconfig.json --noEmit",
     "lint": "eslint . --max-warnings 0",
     "lint:fix": "eslint . --fix",
-    "format": "prettier --write \"{src,scripts}/**/*.{ts,html,css,json}\" \"*.{js,json}\" \".claude/*.json\"",
-    "format:check": "prettier --check \"{src,scripts}/**/*.{ts,html,css,json}\" \"*.{js,json}\" \".claude/*.json\"",
+    "format": "prettier --write \"{src,scripts,e2e}/**/*.{ts,html,css,json}\" \"*.{js,ts,json}\" \".claude/*.json\"",
+    "format:check": "prettier --check \"{src,scripts,e2e}/**/*.{ts,html,css,json}\" \"*.{js,ts,json}\" \".claude/*.json\"",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "test:web": "node --experimental-vm-modules node_modules/jest/bin/jest.js --config jest.web.config.js",
+    "build:e2e": "ng build --output-path dist-e2e",
+    "test:e2e": "playwright test",
     "test:watch": "npm test -- --watch",
     "test:coverage": "npm test -- --coverage",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run typecheck:web && npm test && npm run test:web",
@@ -50,6 +52,7 @@
     "@angular/compiler-cli": "^22.3.4",
     "@eslint/js": "^10.0.1",
     "@jest/globals": "^30.5.2",
+    "@playwright/test": "^1.66.1",
     "@redocly/cli": "^2.98.0",
     "@types/express": "^5.0.6",
     "@types/node": "^22.20.8",
@@ -79,12 +82,12 @@
     "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
   },
   "lint-staged": {
-    "{src,scripts}/**/*.ts": [
+    "{src,scripts,e2e}/**/*.ts": [
       "eslint --fix --max-warnings 0",
       "prettier --write"
     ],
     "src/web/**/*.{html,css}": "prettier --write",
-    "*.{js,json}": "prettier --write",
+    "*.{js,ts,json}": "prettier --write",
     "README.md": "npm run docs:toc --"
   },
   "dependencies": {

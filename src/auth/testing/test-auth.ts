@@ -1,4 +1,4 @@
-import type { GenericDataSourceService } from '@api/services/data/generic-data-source.service.ts';
+import type { GenericDataSourceService } from '@api/service/data/generic-data-source.service.ts';
 import { AuthService } from '../auth.service.ts';
 import type { ICodeExchange, IGithubClient, IGithubProfile } from '../github-client.ts';
 import { toUserId } from '../users.ts';
@@ -32,12 +32,13 @@ export function createTestAuth(
   dataSource: GenericDataSourceService,
   github: IGithubClient = new FakeGithub(),
   now?: () => number,
+  appOrigin = 'http://localhost:4200',
 ): AuthService {
   const config = {
     clientId: 'client-id',
     clientSecret: 'client-secret',
     sessionSecret: 'a secret that is only used in tests',
-    appOrigin: 'http://localhost:4200',
+    appOrigin,
   };
   return new AuthService(config, github, dataSource, now);
 }

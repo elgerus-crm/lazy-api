@@ -2,7 +2,7 @@ import { inject, injectable } from 'tsyringe';
 
 import { Get, Route, Tags } from '@tsoa/runtime';
 
-import { MetadataService } from '@api/services/metadata.service.ts';
+import { MetadataService } from '@api/service/metadata.service.ts';
 import { ApiController } from './api-controller.ts';
 
 /** All metadata tables. They describe the screens and contain no business data. */
