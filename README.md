@@ -199,7 +199,7 @@ plain data: during development, NgRx reports class instances and direct changes 
 | `npm run dev` | Start the server and open the API documentation at `/docs` |
 | `npm run dev:web` | Start the web application on port 4200; it needs the API on port 3000 |
 | `npm run user:add -- <github-username> [administrator]` | Let someone sign in, or change their role |
-| `npm run prepare:web-app` | Add the Account/Contact entity set and example data, then regenerate the model |
+| `npm run prepare:web-app` | Add Account/Contact data, two default views and examples, then regenerate the model |
 | `npm start` | Run the compiled server; run `npm run build` first |
 | `npm run generate` | Validate `openapi.yaml`, generate the model and its documentation, and type-check it |
 | `npm run lint:api` | Validate `openapi.yaml`; the rules are in `redocly.yaml` |

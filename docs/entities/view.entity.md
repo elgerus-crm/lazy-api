@@ -40,6 +40,13 @@ properties:
       name:
         type: string
         example: Account
+  viewType:
+    type: string
+    description: Default layout for this entity view
+    enum:
+      - list
+      - main
+    example: main
   viewUiTemplate:
     type: object
     description: Page template of the view
@@ -78,6 +85,7 @@ Table row that defines a view
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
 | `description` | `string` | No | Any | `"A view for editing the main data of an account"` | Purpose of the view |
 | `object` | `object` | No | Any | - | Business object that the view shows |
+| `viewType` | `string` | No | `list`, `main` | `"main"` | Default layout for this entity view |
 | `viewUiTemplate` | `object` | Yes | Any | - | Page template of the view |
 
 ### Model entity fields

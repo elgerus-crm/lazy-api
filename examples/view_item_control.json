@@ -228,5 +228,176 @@
     "attributeName": "description",
     "controlType": "text",
     "label": "Description"
+  },
+  {
+    "id": "contact-list-grid-name",
+    "name": "contact-list-grid-name",
+    "viewItem": {
+      "id": "contact-list-grid",
+      "name": "ContactGrid"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "contact-list-grid-email",
+    "name": "contact-list-grid-email",
+    "viewItem": {
+      "id": "contact-list-grid",
+      "name": "ContactGrid"
+    },
+    "attributeName": "email",
+    "controlType": "text",
+    "label": "Email",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "contact-list-grid-phone",
+    "name": "contact-list-grid-phone",
+    "viewItem": {
+      "id": "contact-list-grid",
+      "name": "ContactGrid"
+    },
+    "attributeName": "phone",
+    "controlType": "text",
+    "label": "Phone"
+  },
+  {
+    "id": "contact-list-grid-role",
+    "name": "contact-list-grid-role",
+    "viewItem": {
+      "id": "contact-list-grid",
+      "name": "ContactGrid"
+    },
+    "attributeName": "role",
+    "controlType": "text",
+    "label": "Role"
+  },
+  {
+    "id": "contact-list-grid-isPrimary",
+    "name": "contact-list-grid-isPrimary",
+    "viewItem": {
+      "id": "contact-list-grid",
+      "name": "ContactGrid"
+    },
+    "attributeName": "isPrimary",
+    "controlType": "toggle",
+    "label": "Primary contact"
+  },
+  {
+    "id": "contact-list-form-name",
+    "name": "contact-list-form-name",
+    "viewItem": {
+      "id": "contact-list-form",
+      "name": "ContactForm"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "contact-list-form-email",
+    "name": "contact-list-form-email",
+    "viewItem": {
+      "id": "contact-list-form",
+      "name": "ContactForm"
+    },
+    "attributeName": "email",
+    "controlType": "text",
+    "label": "Email",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "contact-list-form-phone",
+    "name": "contact-list-form-phone",
+    "viewItem": {
+      "id": "contact-list-form",
+      "name": "ContactForm"
+    },
+    "attributeName": "phone",
+    "controlType": "text",
+    "label": "Phone"
+  },
+  {
+    "id": "contact-list-form-role",
+    "name": "contact-list-form-role",
+    "viewItem": {
+      "id": "contact-list-form",
+      "name": "ContactForm"
+    },
+    "attributeName": "role",
+    "controlType": "text",
+    "label": "Role"
+  },
+  {
+    "id": "contact-list-form-isPrimary",
+    "name": "contact-list-form-isPrimary",
+    "viewItem": {
+      "id": "contact-list-form",
+      "name": "ContactForm"
+    },
+    "attributeName": "isPrimary",
+    "controlType": "toggle",
+    "label": "Primary contact"
+  },
+  {
+    "id": "contact-main-form-name",
+    "name": "contact-main-form-name",
+    "viewItem": {
+      "id": "contact-main-form",
+      "name": "ContactMainForm"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "contact-main-form-email",
+    "name": "contact-main-form-email",
+    "viewItem": {
+      "id": "contact-main-form",
+      "name": "ContactMainForm"
+    },
+    "attributeName": "email",
+    "controlType": "text",
+    "label": "Email",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "contact-main-form-phone",
+    "name": "contact-main-form-phone",
+    "viewItem": {
+      "id": "contact-main-form",
+      "name": "ContactMainForm"
+    },
+    "attributeName": "phone",
+    "controlType": "text",
+    "label": "Phone"
+  },
+  {
+    "id": "contact-main-form-role",
+    "name": "contact-main-form-role",
+    "viewItem": {
+      "id": "contact-main-form",
+      "name": "ContactMainForm"
+    },
+    "attributeName": "role",
+    "controlType": "text",
+    "label": "Role"
+  },
+  {
+    "id": "contact-main-form-isPrimary",
+    "name": "contact-main-form-isPrimary",
+    "viewItem": {
+      "id": "contact-main-form",
+      "name": "ContactMainForm"
+    },
+    "attributeName": "isPrimary",
+    "controlType": "toggle",
+    "label": "Primary contact"
   }
 ]

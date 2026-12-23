@@ -107,5 +107,33 @@
       "id": "system-view-template",
       "name": "View"
     }
+  },
+  {
+    "id": "contact-list-view",
+    "name": "Contact List",
+    "description": "Grid of contacts with a form for the selected record",
+    "viewType": "list",
+    "object": {
+      "id": "contact-object",
+      "name": "Contact"
+    },
+    "viewUiTemplate": {
+      "id": "contact-list-template",
+      "name": "Contact List"
+    }
+  },
+  {
+    "id": "contact-main-view",
+    "name": "Contact",
+    "description": "Single contact with previous and next navigation",
+    "viewType": "main",
+    "object": {
+      "id": "contact-object",
+      "name": "Contact"
+    },
+    "viewUiTemplate": {
+      "id": "contact-main-template",
+      "name": "Contact Main"
+    }
   }
 ]

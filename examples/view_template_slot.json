@@ -106,5 +106,41 @@
     "row": 1,
     "column": 1,
     "columnSpan": 12
+  },
+  {
+    "id": "contact-list-template-1",
+    "name": "Contact grid",
+    "template": {
+      "id": "contact-list-template",
+      "name": "Contact List"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "contact-list-template-2",
+    "name": "Selected contact",
+    "template": {
+      "id": "contact-list-template",
+      "name": "Contact List"
+    },
+    "slotNumber": 2,
+    "row": 2,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "contact-main-template-1",
+    "name": "Contact",
+    "template": {
+      "id": "contact-main-template",
+      "name": "Contact Main"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
   }
 ]

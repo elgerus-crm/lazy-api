@@ -7,6 +7,7 @@ export * from './address.entity.js';
 export * from './business-model-object-item.entity.js';
 export * from './business-model-object-link.entity.js';
 export * from './business-model-object.entity.js';
+export * from './contact.entity.js';
 export * from './control-type.type.js';
 export * from './entity-event-type.type.js';
 export * from './entity-event.entity.js';

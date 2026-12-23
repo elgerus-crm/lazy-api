@@ -660,6 +660,50 @@ components:
       default: pending
       example: active
 
+    Contact:
+      type: object
+      description: Person linked to an account
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - accountId
+        - email
+      properties:
+        id:
+          type: string
+          example: 'con_67890'
+        name:
+          type: string
+          example: 'Alex Morgan'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'contact'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        accountId:
+          type: string
+          description: Id of the account that owns the contact
+          example: 'acc_67890'
+        email:
+          type: string
+          format: email
+          example: 'alex@example.com'
+        phone:
+          type: string
+          nullable: true
+          example: '+34 600 111 222'
+        role:
+          type: string
+          example: 'Primary contact'
+        isPrimary:
+          type: boolean
+          example: true
+
     Address:
       type: object
       description: Postal address
@@ -1436,6 +1480,13 @@ components:
             name:
               type: string
               example: 'Account'
+        viewType:
+          type: string
+          description: Default layout for this entity view
+          enum:
+            - list
+            - main
+          example: main
         viewUiTemplate:
           type: object
           description: Page template of the view

@@ -19,6 +19,19 @@
           "intermediateSourceField": "accountId",
           "intermediateTargetField": "addressId"
         }
+      },
+      {
+        "id": "account-contacts",
+        "name": "Contacts",
+        "item": "contact",
+        "link": {
+          "id": "account-contact-link",
+          "name": "Account contacts",
+          "source": "account",
+          "sourceField": "id",
+          "target": "contact",
+          "targetField": "accountId"
+        }
       }
     ]
   },
@@ -56,6 +69,12 @@
     "id": "view-object",
     "name": "View",
     "main": "view",
+    "items": []
+  },
+  {
+    "id": "contact-object",
+    "name": "Contact",
+    "main": "contact",
     "items": []
   }
 ]

@@ -6,6 +6,7 @@
   "scripts": {
     "generate:entities": "node scripts/generate-entities.ts",
     "generate:markdown": "node scripts/generate-markdown.ts",
+    "prepare:web-app": "node scripts/prepare-angular-web-app.ts && npm run generate",
     "report:data-model": "node scripts/generate-data-model-report.ts",
     "docs:html": "redocly build-docs ./openapi.yaml -o ./docs/api.html",
     "docs:preview": "redocly preview-docs ./openapi.yaml",

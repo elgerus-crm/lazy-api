@@ -6,7 +6,8 @@ import { BusinessModelItemEntityMetadata } from '@api/model/metadata/model/busin
 /** Value of `entityType` in every View. */
 export const VIEW = 'view';
 
-export type ViewAttributeName = EntityAttributeName | 'description' | 'object' | 'viewUiTemplate';
+export type ViewAttributeName =
+  EntityAttributeName | 'description' | 'object' | 'viewType' | 'viewUiTemplate';
 
 /**
  * Table row that defines a view
@@ -25,6 +26,10 @@ export interface IView extends BusinessModelItemEntityMetadata<ViewAttributeName
     /** @example "Account" */
     name: string;
   };
+  /**
+   * Default layout for this entity view
+   */
+  viewType?: 'list' | 'main';
   /**
    * Page template of the view
    */

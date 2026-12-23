@@ -115,5 +115,44 @@
       "name": "ViewDetailsPanel"
     },
     "slotNumber": 1
+  },
+  {
+    "id": "contact-list-grid",
+    "name": "ContactGrid",
+    "view": {
+      "id": "contact-list-view",
+      "name": "Contact List"
+    },
+    "uiElement": {
+      "id": "contact-grid",
+      "name": "ContactGrid"
+    },
+    "slotNumber": 1
+  },
+  {
+    "id": "contact-list-form",
+    "name": "ContactForm",
+    "view": {
+      "id": "contact-list-view",
+      "name": "Contact List"
+    },
+    "uiElement": {
+      "id": "contact-form",
+      "name": "ContactForm"
+    },
+    "slotNumber": 2
+  },
+  {
+    "id": "contact-main-form",
+    "name": "ContactMainForm",
+    "view": {
+      "id": "contact-main-view",
+      "name": "Contact"
+    },
+    "uiElement": {
+      "id": "contact-main-form",
+      "name": "ContactMainForm"
+    },
+    "slotNumber": 1
   }
 ]
