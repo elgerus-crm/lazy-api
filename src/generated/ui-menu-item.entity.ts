@@ -6,7 +6,8 @@ import { UiEntity } from '@api/model/metadata/model/ui.entity.ts';
 /** Value of `entityType` in every UiMenuItem. */
 export const UI_MENU_ITEM = 'ui_menu_item';
 
-export type UiMenuItemAttributeName = EntityAttributeName | 'area' | 'group' | 'model';
+export type UiMenuItemAttributeName =
+  EntityAttributeName | 'area' | 'group' | 'recordViewId' | 'model';
 
 /**
  * Entry of the menu, which opens a view
@@ -20,6 +21,10 @@ export interface IUiMenuItem extends UiEntity<UiMenuItemAttributeName> {
    * Title in the menu under which the view is listed
    */
   group?: string;
+  /**
+   * Id of the view that opens a record of this list, if there is one
+   */
+  recordViewId?: string;
   /**
    * The other data model that has the view; left out for the model of the application
    */

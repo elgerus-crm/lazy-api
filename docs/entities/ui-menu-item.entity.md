@@ -34,6 +34,10 @@ properties:
     type: string
     description: Title in the menu under which the view is listed
     example: Sales
+  recordViewId:
+    type: string
+    description: Id of the view that opens a record of this list, if there is one
+    example: account-view
   model:
     type: object
     description: The other data model that has the view; left out for the model of the application
@@ -72,6 +76,7 @@ Entry of the menu, which opens a view
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
 | `area` | `string` | Yes | `business`, `system` | `"business"` | Whether the view shows business data or a system table |
 | `group` | `string` | No | Any | `"Sales"` | Title in the menu under which the view is listed |
+| `recordViewId` | `string` | No | Any | `"account-view"` | Id of the view that opens a record of this list, if there is one |
 | `model` | `object` | No | Any | - | The other data model that has the view; left out for the model of the application |
 
 ### Model entity fields

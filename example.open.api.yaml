@@ -24100,6 +24100,10 @@ components:
           type: string
           description: Title in the menu under which the view is listed
           example: Sales
+        recordViewId:
+          type: string
+          description: Id of the view that opens a record of this list, if there is one
+          example: account-view
         model:
           type: object
           description: The other data model that has the view; left out for the model of the application

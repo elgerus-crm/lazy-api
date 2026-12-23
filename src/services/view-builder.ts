@@ -61,7 +61,7 @@ export type ViewChoices = ReadonlyMap<string, ReadonlyMap<string, string>>;
 export type GetFieldKind = (entityType: string, path: readonly string[]) => FieldKind | undefined;
 
 /** Id of the view that opens the rows of the main list, if the list does not have a form of its own. */
-function getRecordView(items: readonly EntityData<IViewItem>[]): string | undefined {
+export function getRecordView(items: readonly EntityData<IViewItem>[]): string | undefined {
   return items.find(
     ({ objectItem, openView }) => objectItem === undefined && openView !== undefined,
   )?.openView?.id;

@@ -31,7 +31,7 @@ ion-item:hover {
 
 .current {
   --background: var(--app-primary-soft);
-  --color: var(--app-link);
+  --color: var(--app-on-soft);
   font-weight: 600;
   box-shadow: inset 0.125rem 0 0 var(--ion-color-primary);
 }

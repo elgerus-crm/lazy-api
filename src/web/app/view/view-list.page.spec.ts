@@ -7,9 +7,13 @@ import { RouterTestingHarness } from '@angular/router/testing';
 
 import { provideIonicAngular } from '@ionic/angular';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
+import { Store } from '@ngrx/store';
 
 import { routes } from '../app.config';
 import { provideAppState } from '../app.state';
+import { MenuActions } from '../menu/menu.actions';
+import type { MenuItem } from '../menu/menu.service';
+import { ListActions } from './list.actions';
 import type { View, ViewEntity } from './view-api.service';
 
 const LIST = '/api/v1/view/contacts';
@@ -77,15 +81,20 @@ function getRows(): string[][] {
 
 async function click(text: string): Promise<void> {
   const buttons = [...getElement().querySelectorAll<HTMLElement>('button, ion-button')];
-  const button = buttons.find((candidate) => candidate.textContent.trim() === text);
+  const button = buttons.find((candidate) => getLabel(candidate) === text);
   if (button === undefined) throw new Error(`There is no button ${text}`);
   button.click();
   await harness.fixture.whenStable();
 }
 
+/** Text of a button, or its tooltip if it shows only a picture. */
+function getLabel(button: Element): string | undefined {
+  return button.getAttribute('title') ?? button.textContent.trim();
+}
+
 function isDisabled(text: string): boolean | undefined {
   const buttons = [...getElement().querySelectorAll('ion-button')];
-  return buttons.find((candidate) => candidate.textContent.trim() === text)?.disabled;
+  return buttons.find((candidate) => getLabel(candidate) === text)?.disabled;
 }
 
 async function answer(url: string, view: View): Promise<void> {
@@ -98,6 +107,32 @@ async function open(url: string): Promise<void> {
   await harness.navigateByUrl(url);
   await harness.fixture.whenStable();
   http.expectOne('/api/v1/auth/me').flush({ id: 'github_1', name: 'The Octocat' });
+}
+
+/** The list opens its first record, which has the form on the same page. */
+async function answerFirst(url = `${LIST}/c1`): Promise<void> {
+  await answer(url, createView(['c1'], 'list'));
+}
+
+/** Names of the selected rows; there should never be more than one in a list. */
+function getSelected(): (string | undefined)[] {
+  return [...getElement().querySelectorAll('tr[aria-current=true]')].map((row) =>
+    row.children[0]?.textContent.trim(),
+  );
+}
+
+async function clickRow(name: string): Promise<void> {
+  const rows = [...getElement().querySelectorAll('tbody tr')];
+  const row = rows.find(({ children }) => children[0]?.textContent.trim() === name);
+  // Not the name, but another cell.
+  row?.querySelector('td')?.click();
+  await harness.fixture.whenStable();
+}
+
+async function press(key: string): Promise<void> {
+  const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
+  document.activeElement?.dispatchEvent(event);
+  await harness.fixture.whenStable();
 }
 
 async function typeName(value: string): Promise<void> {
@@ -143,19 +178,24 @@ describe('a list view', () => {
       ['Alex', 'Acme', 'Yes'],
       ['Jamie', 'Acme', 'No'],
     ]);
-    expect(getElement().textContent).toContain('Choose a record');
-    expect(getElement().querySelector('ion-input')).toBeNull();
+    expect(getSelected()).toEqual(['Alex']);
+    expect(getUrl()).toBe('/view/contacts?record=c1');
+    await answerFirst();
+    expect(getElement().querySelector('h2')?.textContent).toBe('Alex');
+    // Otherwise the page would jump down to the form.
+    expect(document.activeElement?.tagName).not.toBe('H2');
   });
 
   it('keeps the list while a record opens, and shows new names after saving', async () => {
     await open('/view/contacts');
     await answer(FIRST_PAGE, createView(['c1', 'c2'], 'list', 2));
+    await answerFirst();
     await click('Jamie');
     expect(getUrl()).toBe('/view/contacts?record=c2');
     expect(getRows()).toHaveLength(2);
     await answer(`${LIST}/c2`, createView(['c2'], 'list'));
     expect(getElement().querySelector('h2')?.textContent).toBe('Jamie');
-    expect(getElement().querySelector('[aria-current=true]')?.textContent.trim()).toBe('Jamie');
+    expect(getSelected()).toEqual(['Jamie']);
 
     await typeName('Jim');
     await submit();
@@ -167,17 +207,23 @@ describe('a list view', () => {
   it('turns pages', async () => {
     await open('/view/contacts');
     await answer(FIRST_PAGE, createView(['c1'], 'list', 120));
+    await answerFirst();
     await click('Next page');
     await answer(`${LIST}/records?offset=50&limit=50`, createView(['c2'], 'list', 120));
     expect(getRows().map(([name]) => name)).toEqual(['Jamie']);
     expect(isDisabled('Previous page')).toBe(false);
+    // The open record stays the selected one.
+    expect(getSelected()).toEqual([]);
+    expect(getUrl()).toBe('/view/contacts?record=c1');
   });
 
   it('creates a record and opens it', async () => {
     await open('/view/contacts');
     await answer(FIRST_PAGE, createView(['c1'], 'list', 1));
+    await answerFirst();
     await click('New');
     expect(getUrl()).toBe('/view/contacts?record=new');
+    expect(getSelected()).toEqual([]);
     await answer(LIST, createView([''], 'list'));
     expect(getElement().querySelector('h2')?.textContent).toBe('New record');
 
@@ -193,6 +239,7 @@ describe('a list view', () => {
     await answer(FIRST_PAGE, createView(['c1', 'c2'], 'list', 2));
     expect(getUrl()).toBe('/view/contacts?record=c2');
     expect(getElement().querySelector('p[role=status]')?.textContent.trim()).toBe('Saved');
+    expect(getSelected()).toEqual(['Jamie']);
   });
 
   it('asks before changes are lost', async () => {
@@ -251,6 +298,131 @@ describe('a list view', () => {
   });
 });
 
+describe('selecting rows', () => {
+  const FIRST_PAGE = `${LIST}/records?offset=0&limit=50`;
+
+  /** A list whose records open in another view. */
+  function createOtherList(ids: string[], total = ids.length): View {
+    const view = createView(ids, 'list', total);
+    const { grid } = view.viewItems;
+    return { ...view, viewItems: { grid: { ...grid, openView: 'person' } } } as View;
+  }
+
+  async function openOtherList(): Promise<void> {
+    await open('/view/contacts');
+    await answer(FIRST_PAGE, createOtherList(['c1', 'c2', 'c3'], 120));
+  }
+
+  it('selects the first row without opening it, and another one with a click', async () => {
+    await openOtherList();
+    expect(getSelected()).toEqual(['Alex']);
+    await clickRow('Taylor');
+    expect(getSelected()).toEqual(['Taylor']);
+    expect(getUrl()).toBe('/view/contacts');
+  });
+
+  it('keeps the selection when the user turns pages and comes back', async () => {
+    await openOtherList();
+    await clickRow('Jamie');
+    await click('Next page');
+    await answer(`${LIST}/records?offset=50&limit=50`, createOtherList(['c4'], 120));
+    expect(getSelected()).toEqual([]);
+    await click('Previous page');
+    await answer(FIRST_PAGE, createOtherList(['c1', 'c2'], 120));
+    expect(getSelected()).toEqual(['Jamie']);
+
+    await click('Jamie');
+    expect(getUrl()).toBe('/view/person/c2');
+    const person = { ...createView(['c2'], 'main'), id: 'person' };
+    http.match(() => true).forEach((request) => request.flush(person));
+    await harness.fixture.whenStable();
+    http.match(() => true);
+
+    await open('/view/contacts');
+    await answer(FIRST_PAGE, createOtherList(['c1', 'c2'], 120));
+    expect(getSelected()).toEqual(['Jamie']);
+  });
+
+  it('selects the first row again if the last selected one is gone', async () => {
+    await openOtherList();
+    await clickRow('Taylor');
+    // The page stays, and only its address changes.
+    await harness.navigateByUrl('/view/other');
+    http.match(() => true);
+    await harness.navigateByUrl('/view/contacts');
+    await harness.fixture.whenStable();
+    await answer(FIRST_PAGE, createOtherList(['c1', 'c2']));
+    expect(getSelected()).toEqual(['Alex']);
+  });
+
+  it('selects the row whose name opens a record, with one event', async () => {
+    await openOtherList();
+    const dispatch = jest.spyOn(TestBed.inject<Store<object>>(Store), 'dispatch');
+    await click('Jamie');
+    const events = dispatch.mock.calls.map(([action]) => action as unknown);
+    expect(events).toContainEqual(
+      ListActions.recordSelected({
+        list: { area: 'business', viewId: 'contacts' },
+        recordId: 'c2',
+      }),
+    );
+    const isSelection = (event: unknown): boolean =>
+      (event as { type: string }).type === ListActions.recordSelected.type;
+    expect(events.filter(isSelection)).toHaveLength(1);
+    http.match(() => true);
+  });
+
+  it('works with the keyboard', async () => {
+    document.body.append(harness.fixture.nativeElement as HTMLElement);
+    await openOtherList();
+    const stops = getElement().querySelectorAll<HTMLElement>('tr[tabindex="0"]');
+    expect(stops).toHaveLength(1);
+    stops[0]?.focus();
+    await press('ArrowDown');
+    await press('ArrowDown');
+    await press('ArrowDown');
+    expect(getSelected()).toEqual(['Alex']);
+    await press('Enter');
+    expect(getSelected()).toEqual(['Taylor']);
+    await press('ArrowUp');
+    await press(' ');
+    expect(getSelected()).toEqual(['Jamie']);
+  });
+
+  it('shows the form of the clicked row, unless changes would be lost', async () => {
+    document.body.append(harness.fixture.nativeElement as HTMLElement);
+    const confirm = jest.spyOn(window, 'confirm').mockReturnValue(false);
+    await open('/view/contacts');
+    await answer(FIRST_PAGE, createView(['c1', 'c2'], 'list', 2));
+    await answerFirst();
+    await typeName('Other');
+    await clickRow('Jamie');
+    expect(confirm).toHaveBeenCalledTimes(1);
+    expect(getSelected()).toEqual(['Alex']);
+
+    confirm.mockReturnValue(true);
+    await clickRow('Jamie');
+    expect(getSelected()).toEqual(['Jamie']);
+    await answer(`${LIST}/c2`, createView(['c2'], 'list'));
+    expect(document.activeElement?.textContent).toBe('Jamie');
+
+    // The click does not count for another list, which uses the same page.
+    await harness.navigateByUrl('/view/others');
+    const others = { ...createView(['c3'], 'list', 1), id: 'others' };
+    await answer('/api/v1/view/others/records?offset=0&limit=50', others);
+    await answer('/api/v1/view/others/c3', { ...createView(['c3'], 'list'), id: 'others' });
+    expect(getElement().querySelector('h2')?.textContent).toBe('Taylor');
+    expect(document.activeElement?.tagName).not.toBe('H2');
+  });
+
+  it('has nothing to select in an empty list', async () => {
+    await open('/view/contacts');
+    await answer(FIRST_PAGE, createView([], 'list', 0));
+    expect(getUrl()).toBe('/view/contacts');
+    expect(getElement().textContent).toContain('Choose a record, or create a new one.');
+  });
+});
+
 describe('a view of system tables', () => {
   const SYSTEM = '/api/v1/system/view/contacts';
   const RECORDS = `${SYSTEM}/records?offset=0&limit=50`;
@@ -258,6 +430,7 @@ describe('a view of system tables', () => {
   it('uses its own addresses to list, open, save and create', async () => {
     await open('/system/view/contacts');
     await answer(RECORDS, createView(['c1', 'c2'], 'list', 2));
+    await answerFirst(`${SYSTEM}/c1`);
     await click('Jamie');
     expect(getUrl()).toBe('/system/view/contacts?record=c2');
     await answer(`${SYSTEM}/c2`, createView(['c2'], 'list'));
@@ -278,7 +451,7 @@ describe('a view of system tables', () => {
 
   it('has no button for new records if they could not be saved', async () => {
     await open('/system/view/contacts');
-    await answer(RECORDS, { ...createView(['c1'], 'list', 1), canCreate: false });
+    await answer(RECORDS, { ...createView([], 'list', 0), canCreate: false });
     expect(isDisabled('New')).toBeUndefined();
     expect(getElement().textContent).toContain('Choose a record.');
   });
@@ -334,6 +507,14 @@ describe('linked records', () => {
     // Only the record of the page can be edited.
     expect(getElement().querySelectorAll('ion-input')).toHaveLength(1);
     expect(getElement().textContent).not.toContain('are shown');
+  });
+
+  it('selects a row in each list, by itself and with a click', async () => {
+    await openAccount(createLinkedView());
+    expect(getSelected()).toEqual(['Jamie', 'Jamie']);
+    await clickRow('Taylor');
+    expect(getSelected()).toEqual(['Taylor', 'Jamie']);
+    expect(getUrl()).toBe('/view/contacts/c1');
   });
 
   it('says how many records are left out', async () => {
@@ -398,5 +579,68 @@ describe('a view of one record', () => {
     await open('/view/contacts');
     await answer(`${LIST}/records?offset=0&limit=50`, createView([], 'main', 0));
     expect(getElement().textContent).toContain('There are no records yet.');
+  });
+});
+
+describe('the header', () => {
+  const RECORDS = `${LIST}/records?offset=0&limit=200`;
+  const getHeader = (): [path: string[], title: string | undefined] => [
+    [...getElement().querySelectorAll('.path > *')].map((part) => part.textContent.trim()),
+    getElement().querySelector('h1')?.textContent,
+  ];
+
+  function setMenu(item: Partial<MenuItem>): void {
+    const items = [{ name: 'All contacts', area: 'business', ...item } as MenuItem];
+    TestBed.inject<Store<object>>(Store).dispatch(MenuActions.loaded({ items }));
+  }
+
+  it('shows the group and the name of a list', async () => {
+    setMenu({ id: 'contacts', group: 'Customers' });
+    await open('/view/contacts');
+    await answer(`${LIST}/records?offset=0&limit=50`, createView(['c1'], 'list', 1));
+    await answerFirst();
+    expect(getHeader()).toEqual([['Customers'], 'Contacts']);
+  });
+
+  it('shows the name of a record, and leads back to its list', async () => {
+    setMenu({ id: 'people', recordViewId: 'contacts', group: 'Customers' });
+    await open('/view/contacts/c1');
+    await answer(`${LIST}/c1`, createView(['c1'], 'main'));
+    await answer(RECORDS, createView(['c1'], 'main', 1));
+    expect(getHeader()).toEqual([['Customers', 'All contacts'], 'Alex']);
+
+    await click('All contacts');
+    expect(getUrl()).toBe('/view/people');
+    http.match(() => true);
+  });
+
+  it('starts with the name of another data model, and stays in it', async () => {
+    const model = { id: 'siebel', name: 'Siebel' };
+    setMenu({ id: 'people', recordViewId: 'contacts', group: 'Parties', model });
+    const url = '/api/v1/model/siebel/view/contacts';
+    await open('/model/siebel/view/contacts/new');
+    await answer(url, createView([''], 'main'));
+    await answer(`${url}/records?offset=0&limit=200`, createView(['c1'], 'main', 1));
+    expect(getHeader()).toEqual([['Siebel', 'Parties', 'All contacts'], 'New record']);
+    await click('All contacts');
+    expect(getUrl()).toBe('/model/siebel/view/people');
+    http.match(() => true);
+  });
+
+  it('shows the name of the view for a page that is not in the menu', async () => {
+    // The same id in another area is another view.
+    setMenu({ id: 'contacts', area: 'system' });
+    await open('/view/contacts/c1');
+    await answer(`${LIST}/c1`, createView(['c1'], 'main'));
+    await answer(RECORDS, createView(['c1'], 'main', 1));
+    expect(getHeader()).toEqual([['Contacts'], 'Alex']);
+  });
+
+  it('shows the bottom bar only for messages', async () => {
+    await open('/view/contacts/c1');
+    expect(getElement().querySelector('ion-footer')?.textContent.trim()).toBe('Loading...');
+    await answer(`${LIST}/c1`, createView(['c1'], 'main'));
+    await answer(RECORDS, createView(['c1'], 'main', 1));
+    expect(getElement().querySelector('ion-footer')).toBeNull();
   });
 });

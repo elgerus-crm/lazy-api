@@ -2,10 +2,10 @@ import { computed, inject, Injectable } from '@angular/core';
 
 import { Store } from '@ngrx/store';
 
-import type { IControlUse, IPageState, IValueChange } from '../ui/ui.types';
+import type { IControlUse, IPageState, IRowSelection, IValueChange } from '../ui/ui.types';
 import { ListActions } from './list.actions';
 import { selectListState, selectRows, selectTotal } from './list.selectors';
-import { selectLayout, selectPage } from './page.selectors';
+import { selectLayout, selectPage, toLinkedKey } from './page.selectors';
 import { isSameView } from './view-key';
 import { NEW_RECORD, ViewActions } from './view.actions';
 import { isSameAddress } from './view.reducer';
@@ -43,6 +43,14 @@ export class UiViewFacade {
 
   getFirstId(viewId: string): string | undefined {
     return this.list().view?.id === viewId ? this.rows()[0]?.id : undefined;
+  }
+
+  /** The selected record of a list that shows the form on the same page, once the list is loaded. */
+  getSelectedId(view: IViewKey): string | undefined {
+    const { request, status } = this.list();
+    if (status !== 'ready' || !isSameView(request, view)) return undefined;
+    if (this.page().items.some(({ linked, openView }) => !linked && openView)) return undefined;
+    return this.rows().find(({ isSelected }) => isSelected)?.id;
   }
 
   /** The id that the server gave to the new record on this page. */
@@ -87,6 +95,17 @@ export class UiViewFacade {
 
   turnPage(view: IViewKey, offset: number): void {
     this.loadList(view, Math.max(offset, 0), PAGE_LIMIT);
+  }
+
+  /** Selects a record of the view, or one that is linked to the open record. */
+  select({ area, viewId }: IViewKey, { recordId, linkedItemId }: IRowSelection): void {
+    const address = this.address();
+    if (linkedItemId === undefined) {
+      this.store.dispatch(ListActions.recordSelected({ list: { area, viewId }, recordId }));
+    } else if (address !== null) {
+      const list = toLinkedKey(address, linkedItemId);
+      this.store.dispatch(ListActions.recordSelected({ list, recordId }));
+    }
   }
 
   change({ control, value }: IValueChange): void {

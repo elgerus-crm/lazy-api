@@ -13,22 +13,25 @@ import { Router } from '@angular/router';
 
 import { NavController } from '@ionic/angular';
 
-import { UserMenuComponent } from '../auth/user-menu.component';
+import { SessionFacade } from '../auth/session.facade';
+import { MenuFacade } from '../menu/menu.facade';
+import { findMenuItem, getMenuGroup, toViewKey } from '../menu/menu.service';
 import { UiViewShellComponent } from '../ui/ui-view-shell.component';
 import { UiViewFacade } from './ui-view.facade';
-import { toViewPath } from './view-path';
+import { getViewCommands, toViewPath } from './view-path';
 import { NEW_RECORD } from './view.actions';
-import type { IOtherRecord } from '../ui/ui.types';
+import type { IOtherRecord, IPagePath } from '../ui/ui.types';
 import type { IViewKey, ViewArea } from './view-key';
 import type { IViewPath } from './view-path';
 
 /** Connects a view with the address of the page and with the store. It draws nothing itself. */
 @Component({
   selector: 'app-view-page',
-  imports: [UiViewShellComponent, UserMenuComponent],
+  imports: [UiViewShellComponent],
   template: `
     <app-ui-view-shell
       [page]="facade.page()"
+      [path]="path()"
       [signInAddress]="signInAddress()"
       (valueChange)="facade.change($event)"
       (used)="facade.use($event)"
@@ -36,10 +39,10 @@ import type { IViewPath } from './view-path';
       (created)="open(newRecord)"
       (opened)="open($event)"
       (otherOpened)="openOther($event)"
+      (rowSelected)="facade.select(view(), $event)"
       (pageTurned)="facade.turnPage(view(), $event)"
-    >
-      <app-user-menu slot="end" />
-    </app-ui-view-shell>
+      (listOpened)="openList()"
+    />
   `,
   host: { '(window:beforeunload)': 'keepChanges($event)' },
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -54,6 +57,7 @@ export class ViewPage {
   readonly record = input<string>();
 
   protected readonly facade = inject(UiViewFacade);
+  private readonly menu = inject(MenuFacade);
   protected readonly newRecord = NEW_RECORD;
   protected readonly view = computed((): IViewKey => ({
     area: this.area(),
@@ -65,6 +69,18 @@ export class ViewPage {
     return `/api/v1/auth/login?returnTo=${encodeURIComponent(page)}`;
   });
 
+  private readonly menuItem = computed(() => findMenuItem(this.menu.items(), this.view()));
+  /** Where the page is. A page that the menu does not know has only the name of its view. */
+  protected readonly path = computed((): IPagePath => {
+    const item = this.menuItem();
+    const { record, title } = this.facade.page();
+    if (item === undefined) return { parents: record === undefined ? [] : [title] };
+    const parents = [item.model?.name ?? '', getMenuGroup(item)].filter((name) => name !== '');
+    if (item.id === this.viewId()) return { parents };
+    const [address = ''] = getViewCommands(toViewKey(item));
+    return { parents, list: { name: item.name, address: `${address}/${item.id}` } };
+  });
+
   private readonly router = inject(Router);
   private readonly navigation = inject(NavController);
   private readonly recordId = computed(() => this.entityId() ?? this.record());
@@ -72,6 +88,7 @@ export class ViewPage {
   private readonly isShown = signal(true);
 
   constructor() {
+    inject(SessionFacade).load();
     effect(() => {
       const view = this.view();
       const recordId = this.recordId();
@@ -110,6 +127,12 @@ export class ViewPage {
     this.navigate(toViewPath({ area: this.area(), viewId }, 'main', recordId), false);
   }
 
+  protected openList(): void {
+    const item = this.menuItem();
+    if (item === undefined) return;
+    this.navigate({ commands: getViewCommands(toViewKey(item)), queryParams: {} }, false);
+  }
+
   protected keepChanges(event: Event): void {
     if (this.isShown() && this.facade.hasChanges()) event.preventDefault();
   }
@@ -133,7 +156,12 @@ export class ViewPage {
     if (created !== undefined) return this.getPath(created);
     if (viewType === 'list') {
       const entityId = this.entityId();
-      return entityId === undefined ? undefined : this.getPath(entityId);
+      if (entityId !== undefined) return this.getPath(entityId);
+      // The form of the selected record is on this page.
+      const selected = this.record() ?? this.facade.getSelectedId(this.view());
+      return selected === undefined || selected === this.record()
+        ? undefined
+        : this.getPath(selected);
     }
     if (this.entityId() !== undefined) return undefined;
     const first = this.record() ?? this.facade.getFirstId(viewId);

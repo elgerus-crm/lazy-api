@@ -2,16 +2,19 @@ import { inject, Injectable } from '@angular/core';
 
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
-import { catchError, EMPTY, map, of, switchMap, withLatestFrom } from 'rxjs';
+import { catchError, EMPTY, filter, map, mergeMap, of, switchMap, withLatestFrom } from 'rxjs';
 
 import { SessionActions } from '../auth/session.actions';
 import { ListActions } from './list.actions';
-import { selectListState } from './list.selectors';
+import { selectListState, selectRows } from './list.selectors';
+import { selectMissingSelections } from './page.selectors';
 import { ViewApiService } from './view-api.service';
 import { toFailure } from './view-failure';
+import { isSameView } from './view-key';
 import { ViewActions } from './view.actions';
+import { selectAddress } from './view.selectors';
 
-/** Loads the records of a view. */
+/** Loads the records of a view, and selects the first one when a list opens. */
 @Injectable()
 export class ListEffects {
   private readonly actions = inject(Actions);
@@ -33,6 +36,43 @@ export class ListEffects {
               ),
             ),
       ),
+    ),
+  );
+
+  readonly selectFirst = createEffect(() =>
+    this.actions.pipe(
+      ofType(ListActions.loaded),
+      withLatestFrom(
+        this.store.select(selectListState),
+        this.store.select(selectRows),
+        this.store.select(selectAddress),
+      ),
+      // A record that is open in the same view, or a new one, decides which row is selected.
+      filter(
+        ([{ request, view }, { isFresh }, rows, address]) =>
+          view.viewType === 'list' &&
+          isFresh &&
+          !isSameView(address, request) &&
+          !rows.some(({ isSelected }) => isSelected),
+      ),
+      mergeMap(([{ request }, state, [first]]) =>
+        first === undefined || !isSameView(state.request, request)
+          ? EMPTY
+          : of(
+              ListActions.recordSelected({
+                list: { area: request.area, viewId: request.viewId },
+                recordId: first.id,
+              }),
+            ),
+      ),
+    ),
+  );
+
+  readonly selectFirstLinked = createEffect(() =>
+    this.actions.pipe(
+      ofType(ViewActions.loaded, ViewActions.saved),
+      withLatestFrom(this.store.select(selectMissingSelections)),
+      mergeMap(([, missing]) => missing.map((selection) => ListActions.recordSelected(selection))),
     ),
   );
 }

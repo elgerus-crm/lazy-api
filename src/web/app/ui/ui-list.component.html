@@ -14,14 +14,16 @@
     </thead>
     <tbody>
       @for (row of rows(); track row.id) {
-        <tr [class.selected]="row.id === selectedId()">
+        <tr
+          [class.selected]="row.isSelected"
+          [attr.aria-current]="row.isSelected ? 'true' : null"
+          [tabindex]="row.id === tabStopId() ? 0 : -1"
+          (click)="rowSelected.emit(row.id)"
+          (keydown)="useKey($event, row.id)"
+        >
           <th scope="row">
             @if (canOpen()) {
-              <button
-                type="button"
-                [attr.aria-current]="row.id === selectedId() ? 'true' : null"
-                (click)="opened.emit(row.id)"
-              >
+              <button type="button" (click)="open($event, row.id)">
                 {{ row.first }}
               </button>
             } @else {

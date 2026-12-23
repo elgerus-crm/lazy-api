@@ -9,7 +9,7 @@ import { EntitySchemas } from './data/entity-schemas.ts';
 import { MetadataService } from './metadata.service.ts';
 import { ModelRegistry } from './model-registry.ts';
 import { isInArea } from './view-area.ts';
-import { findDefinition } from './view-builder.ts';
+import { findDefinition, getRecordView } from './view-builder.ts';
 import type { DataSourceError } from './data/data-source.adapter.ts';
 import type { ViewArea } from './view-area.ts';
 
@@ -57,7 +57,11 @@ export class MenuService {
         if (definition?.object === undefined || definition.items.length === 0) return [];
         if (!isInArea(definition, area, schemas)) return [];
         const group = menuGroup === undefined ? {} : { group: menuGroup };
-        return [{ id, name, entityType: UI_MENU_ITEM, attributes: {}, area, ...group }];
+        const recordViewId = getRecordView(definition.items);
+        const recordView = recordViewId === undefined ? {} : { recordViewId };
+        return [
+          { id, name, entityType: UI_MENU_ITEM, attributes: {}, area, ...group, ...recordView },
+        ];
       });
   }
 }

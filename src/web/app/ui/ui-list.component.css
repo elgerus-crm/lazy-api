@@ -23,6 +23,7 @@ thead th {
 }
 
 tbody tr {
+  cursor: pointer;
   transition:
     background 120ms ease,
     box-shadow 120ms ease;
@@ -30,6 +31,11 @@ tbody tr {
 
 tbody tr:hover {
   background: rgb(255 255 255 / 2%);
+}
+
+tbody tr:focus-visible {
+  outline: 2px solid var(--ion-color-primary);
+  outline-offset: -2px;
 }
 
 .selected {

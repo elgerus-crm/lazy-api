@@ -18,7 +18,14 @@ import type { User } from '../auth/session.service';
 import type { View } from '../view/view-api.service';
 
 const MENU = '/api/v1/menu';
-const ITEMS: { id: string; name: string; area: string; group?: string; model?: object }[] = [
+const ITEMS: {
+  id: string;
+  name: string;
+  area: string;
+  group?: string;
+  model?: object;
+  recordViewId?: string;
+}[] = [
   { id: 'accounts', name: 'Accounts', area: 'business' },
   { id: 'contacts', name: 'Contacts', area: 'business' },
   { id: 'roles', name: 'Roles', area: 'system' },
@@ -146,6 +153,15 @@ describe('MenuComponent', () => {
     await router.navigateByUrl('/model/siebel/view/party-main/1');
     await fixture.whenStable();
     expect(getLinks().map((link) => link.getAttribute('aria-current'))).toEqual([null]);
+  });
+
+  it('marks the list while a record is open in a view of its own', async () => {
+    await router.navigateByUrl('/view/account/1');
+    await signIn([
+      { id: 'accounts', name: 'Accounts', area: 'business', recordViewId: 'account' },
+      { id: 'account', name: 'Roles', area: 'system' },
+    ]);
+    expect(getLinks().map((link) => link.getAttribute('aria-current'))).toEqual(['page', null]);
   });
 
   it('opens a view and marks it, also with an open record', async () => {

@@ -23,9 +23,9 @@ import {
 } from '@ionic/angular';
 
 import { SessionFacade } from '../auth/session.facade';
-import { getViewCommands } from '../view/view-path';
+import { getViewCommands, parseViewPath } from '../view/view-path';
 import { MenuFacade } from './menu.facade';
-import { toViewKey } from './menu.service';
+import { findMenuItem, getMenuGroup, toViewKey } from './menu.service';
 import type { MenuItem } from './menu.service';
 
 interface IMenuEntry {
@@ -78,6 +78,12 @@ export class MenuComponent {
     { initialValue: '' },
   );
 
+  /** The entry of the page, also while one record of its list is open. */
+  private readonly current = computed(() => {
+    const view = parseViewPath(this.path());
+    return view === undefined ? undefined : findMenuItem(this.menu.items(), view);
+  });
+
   /** What the user opened or closed. Otherwise, only the tree of the current page is open. */
   private readonly toggled = signal<ReadonlyMap<string, boolean>>(new Map());
 
@@ -92,7 +98,7 @@ export class MenuComponent {
     );
     return [...models].map(([id, name]) => {
       const groups = this.toGroups(this.menu.items().filter(({ model }) => model?.id === id));
-      // WHY: records are pages of the model too, but the menu has no entry for them.
+      // WHY: some pages of the model have no entry in the menu.
       const isCurrent = this.path().startsWith(`/model/${id}/`);
       return { id, name, groups, isOpen: this.toggled().get(id) ?? isCurrent };
     });
@@ -116,7 +122,7 @@ export class MenuComponent {
   private toGroups(items: readonly MenuItem[]): IMenuGroup[] {
     const groups = new Map<string, IMenuEntry[]>();
     for (const item of items) {
-      const title = item.group ?? (item.area === 'system' ? 'Administration' : '');
+      const title = getMenuGroup(item);
       groups.set(title, [...(groups.get(title) ?? []), this.toEntry(item)]);
     }
     return [...groups].map(([title, entries]) => ({ title, entries }));
@@ -125,9 +131,6 @@ export class MenuComponent {
   private toEntry(item: MenuItem): IMenuEntry {
     const { id, name } = item;
     const commands = getViewCommands(toViewKey(item));
-    const address = this.router.serializeUrl(this.router.createUrlTree(commands));
-    const path = this.path();
-    const isCurrent = path === address || path.startsWith(`${address}/`);
-    return { id, name, commands, isCurrent };
+    return { id, name, commands, isCurrent: item === this.current() };
   }
 }

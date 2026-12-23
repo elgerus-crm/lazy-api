@@ -14,6 +14,23 @@ export function toViewKey({ id, area, model }: MenuItem): IViewKey {
   return { area: model === undefined ? area : `model/${model.id}`, viewId: id };
 }
 
+/** The menu entry of a page: the entry that opens it, or the list to which its records belong. */
+export function findMenuItem(
+  items: readonly MenuItem[],
+  { area, viewId }: IViewKey,
+): MenuItem | undefined {
+  const candidates = items.filter((item) => toViewKey(item).area === area);
+  return (
+    candidates.find(({ id }) => id === viewId) ??
+    candidates.find(({ recordViewId }) => recordViewId === viewId)
+  );
+}
+
+/** Title under which the menu lists an entry; empty if there is none. */
+export function getMenuGroup({ area, group }: MenuItem): string {
+  return group ?? (area === 'system' ? 'Administration' : '');
+}
+
 /** HTTP access to the menu. */
 @Injectable({ providedIn: 'root' })
 export class MenuService {

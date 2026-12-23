@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Header mockups</title>
+<!--
+  Mockups only; the application does not use this file.
+  ?v=a|b|c|d   layout          &theme=blue|teal|indigo|green|green-dark
+  &font=inter|plex|figtree|source   &long=1 long names   &open=1 user menu   &scrolled=1 (layout c)
+  ?sheet=fonts|colours|phones|overview     without parameters: overview
+-->
+<style>
+/* Colour themes, with the variable names of src/web/styles.css. --app-header and --app-on-soft are new. */
+[data-theme='blue'] {
+  color-scheme: dark;
+  --ion-background-color: #0a0d12; --app-header: #1b212c; --app-panel: #141820; --app-panel-raised: #222936;
+  --app-border: #2c3543; --ion-text-color: #edf1f7; --app-muted: #9ba6b6; --app-link: #8fb3ff;
+  --ion-color-primary: #3d66e0; --ion-color-primary-contrast: #ffffff; --app-primary-soft: #1d2a4d; --app-on-soft: #b9ceff;
+}
+[data-theme='teal'] {
+  color-scheme: dark;
+  --ion-background-color: #121415; --app-header: #0b0d0e; --app-panel: #1b1e20; --app-panel-raised: #272b2e;
+  --app-border: #33393c; --ion-text-color: #eceff0; --app-muted: #a0a9ad; --app-link: #5eead4;
+  --ion-color-primary: #2dd4bf; --ion-color-primary-contrast: #05201c; --app-primary-soft: #123b36; --app-on-soft: #8af3e2;
+}
+[data-theme='indigo'] {
+  color-scheme: light;
+  --ion-background-color: #f4f5fa; --app-header: #ffffff; --app-panel: #ffffff; --app-panel-raised: #eceef6;
+  --app-border: #dcdfea; --ion-text-color: #1b1e2b; --app-muted: #5b6275; --app-link: #4338ca;
+  --ion-color-primary: #4f46e5; --ion-color-primary-contrast: #ffffff; --app-primary-soft: #e6e7fd; --app-on-soft: #3730a3;
+}
+[data-theme='green'] {
+  color-scheme: light;
+  --ion-background-color: #f3f4f3; --app-header: #ffffff; --app-panel: #ffffff; --app-panel-raised: #e9ebe9;
+  --app-border: #d9dcd9; --ion-text-color: #1c1f1d; --app-muted: #5b625d; --app-link: #166534;
+  --ion-color-primary: #15803d; --ion-color-primary-contrast: #ffffff; --app-primary-soft: #dcf3e3; --app-on-soft: #14532d;
+}
+[data-theme='green-dark'] {
+  color-scheme: dark;
+  --ion-background-color: #111212; --app-header: #1e2020; --app-panel: #181a1a; --app-panel-raised: #282b2a;
+  --app-border: #333736; --ion-text-color: #ededec; --app-muted: #a2a8a4; --app-link: #86efac;
+  --ion-color-primary: #4ade80; --ion-color-primary-contrast: #06210f; --app-primary-soft: #163a24; --app-on-soft: #a5f3c0;
+}
+[data-font='inter'] { --font: 'Inter Variable', Inter, sans-serif; }
+[data-font='plex'] { --font: 'IBM Plex Sans Variable', 'IBM Plex Sans', sans-serif; }
+[data-font='figtree'] { --font: 'Figtree Variable', Figtree, sans-serif; }
+[data-font='source'] { --font: 'Source Sans 3 Variable', 'Source Sans 3', sans-serif; --size: 17px; }
+
+* { box-sizing: border-box; }
+html { font-size: 16px; }
+body { margin: 0; background: var(--ion-background-color); color: var(--ion-text-color); font: 400 var(--size, 16px)/1.4 var(--font, sans-serif); }
+button { font: inherit; color: inherit; cursor: pointer; }
+h1, p { margin: 0; }
+.app { display: grid; grid-template: 'top top' auto 'menu main' 1fr / 256px 1fr; height: 100vh; overflow: hidden; }
+.top { grid-area: top; }
+.menu { grid-area: menu; background: var(--app-panel); border-right: 1px solid var(--app-border); padding: 10px 8px; overflow: hidden; }
+.main { grid-area: main; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.group { margin: 16px 10px 6px; color: var(--app-muted); font-size: 12px; font-weight: 600; }
+.group:first-child { margin-top: 6px; }
+.item { display: block; padding: 9px 12px; border-radius: 7px; font-size: .94em; }
+.item.current { background: var(--app-primary-soft); color: var(--app-on-soft); font-weight: 600; }
+.tree { margin-top: 14px; padding: 10px 12px; border-radius: 7px; background: var(--app-panel-raised); font-weight: 600; font-size: .94em; }
+
+.head { background: var(--app-header); border-bottom: 1px solid var(--app-border); position: relative; z-index: 2; }
+.bar { display: flex; align-items: center; gap: 12px; }
+.titles { flex: 1; min-width: 0; }
+.path { color: var(--app-muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.path b { font-weight: 500; color: var(--app-link); }
+.title { font-weight: 650; line-height: 1.25; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 8px; background: transparent; }
+.icon:hover { background: var(--app-panel-raised); }
+.icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icon.off { color: var(--app-muted); opacity: .55; }
+.user { flex: none; display: flex; align-items: center; gap: 10px; border: 0; background: none; padding: 4px; border-radius: 99px; max-width: 280px; }
+.user span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: .92em; }
+.user i { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--app-primary-soft); color: var(--app-on-soft); font: 600 13px var(--font); }
+.pop { position: absolute; right: 16px; top: calc(100% - 4px); width: 220px; padding: 8px; background: var(--app-panel-raised); border: 1px solid var(--app-border); border-radius: 10px; box-shadow: 0 12px 32px rgb(0 0 0 / 28%); }
+.pop div { padding: 8px 10px; overflow-wrap: anywhere; }
+.pop div small { display: block; color: var(--app-muted); }
+.pop button { width: 100%; padding: 9px 10px; border: 0; border-top: 1px solid var(--app-border); background: none; text-align: left; }
+.btn { flex: none; padding: 9px 16px; border: 1px solid var(--app-border); border-radius: 8px; background: transparent; font-weight: 600; font-size: .92em; }
+.btn.go { border-color: transparent; background: var(--ion-color-primary); color: var(--ion-color-primary-contrast); }
+.btn.off { color: var(--app-muted); opacity: .55; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 650; }
+.brand i { width: 22px; height: 22px; border-radius: 6px; background: var(--ion-color-primary); box-shadow: inset 7px 0 0 rgb(255 255 255 / 45%); }
+
+.content { flex: 1; min-height: 0; overflow: hidden; padding: 20px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-content: start; }
+.card { background: var(--app-panel); border: 1px solid var(--app-border); border-radius: 10px; padding: 18px 20px; }
+.card.wide { grid-column: 1 / -1; }
+.card h2 { margin: 0 0 10px; font-size: 1.05em; font-weight: 650; }
+label { display: block; margin-bottom: 13px; color: var(--app-muted); font-size: 13px; }
+label:last-child { margin-bottom: 0; }
+label span { display: block; margin-top: 4px; padding: 10px 12px; border: 1px solid var(--app-border); border-radius: 7px; color: var(--ion-text-color); font-size: var(--size, 16px); }
+table { width: 100%; border-collapse: collapse; font-size: .92em; }
+th { text-align: left; color: var(--app-muted); font-size: 13px; font-weight: 600; }
+td, th { padding: 9px 8px; border-bottom: 1px solid var(--app-border); }
+td:first-child { color: var(--app-link); font-weight: 600; }
+.foot { display: flex; gap: 10px; padding: 10px 24px; background: var(--app-header); border-top: 1px solid var(--app-border); }
+.foot .gap { flex: 1; }
+.phone-only { display: none; }
+
+/* A: refined */
+.a .head .bar { min-height: 68px; padding: 8px 20px 8px 12px; }
+.a .title { font-size: 1.2em; }
+/* B: workspace */
+.b .top .bar { min-height: 52px; padding: 0 16px 0 20px; }
+.b .top .brand { flex: 1; }
+.b .main .head { background: var(--app-panel); }
+.b .main .bar { min-height: 76px; padding: 12px 24px 12px 14px; gap: 10px; }
+.b .title { font-size: 1.35em; }
+/* C: large title */
+.c .head .bar { min-height: 116px; padding: 18px 28px; align-items: flex-end; }
+.c .title { font-size: 2em; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+.c .path { margin-bottom: 4px; font-size: 14px; }
+.c .icon { margin-left: -10px; }
+.c.scrolled .head .bar { min-height: 60px; padding-block: 8px; align-items: center; }
+.c.scrolled .title { font-size: 1.15em; }
+.c.scrolled .path { display: none; }
+.c.scrolled .content > .card:nth-child(-n+2) { margin-top: -150px; }
+/* D: compact */
+.d .foot { display: none; }
+.d .head .bar { min-height: 46px; padding: 3px 12px 3px 6px; gap: 4px; }
+.d .titles { display: flex; align-items: baseline; gap: 8px; }
+.d .path { flex: none; font-size: .92em; }
+.d .path::after { content: '/'; margin-left: 8px; }
+.d .title { font-size: 1em; -webkit-line-clamp: 1; }
+.d .icon { width: 38px; height: 38px; }
+.d .icon.go { background: var(--ion-color-primary); color: var(--ion-color-primary-contrast); }
+.d .user { margin-left: 8px; }
+.d .user i { width: 30px; height: 30px; font-size: 12px; }
+.d .item { padding: 5px 12px; }
+.d .group { margin-top: 10px; margin-bottom: 3px; }
+.d .content { padding: 12px 14px; gap: 10px; }
+.d .card { padding: 12px 14px; }
+.d label { margin-bottom: 9px; }
+.d label span { margin-top: 2px; padding: 6px 10px; }
+.d td, .d th { padding-block: 6px; }
+
+@media (max-width: 768px) {
+  .app { grid-template-columns: 0 1fr; }
+  .menu, .wide-only { display: none; }
+  .phone-only { display: grid; }
+  .user span { display: none; }
+  .content { grid-template-columns: 1fr; padding: 12px; }
+  .foot { padding: 10px 12px; }
+  .foot .btn { padding-inline: 13px; }
+  .a .head .bar { padding: 8px 10px 8px 4px; gap: 2px; }
+  .a .titles { padding-inline: 4px; }
+  .b .top .bar { padding: 0 10px 0 6px; gap: 4px; }
+  .b .main .bar { flex-wrap: wrap; padding: 10px 12px; gap: 8px; }
+  .b .main .titles { flex: 1 0 calc(100% - 50px); width: 0; }
+  .b .main .bar .btn.go { order: 1; }
+  .b .main .gap { order: 3; flex: 1; }
+  .b .main .bar .btn.new { order: 2; }
+  .b .main .bar .step { order: 4; }
+  .c .head .bar { flex-wrap: wrap; min-height: 0; padding: 6px 14px 14px; gap: 4px; align-items: center; }
+  .c .titles { order: 3; flex: 1 0 100%; }
+  .c .head .user { margin-left: auto; }
+  .c .title { font-size: 1.65em; }
+  .d .head .bar { padding-inline: 2px 8px; gap: 0; }
+  .d .path, .d .head .step, .d .head .act { display: none; }
+  .d .foot { display: flex; justify-content: space-around; padding: 4px 12px; }
+  .d .user { margin-left: 4px; }
+}
+
+/* Comparison sheets */
+.sheet { padding: 28px; width: 1400px; font-family: 'Inter Variable', sans-serif; background: #e7e9ee; color: #1b1e2b; }
+.sheet h1 { margin-bottom: 20px; font-size: 26px; }
+.sheet h2 { margin: 0 0 8px; font-size: 17px; font-weight: 600; }
+.sheet section { margin-bottom: 24px; }
+.sheet .frame { position: relative; overflow: hidden; border-radius: 10px; box-shadow: 0 2px 10px rgb(0 0 0 / 22%); }
+.sheet iframe { display: block; border: 0; transform-origin: 0 0; }
+.sheet .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.sheet a { color: inherit; }
+.sheet .phones { display: flex; justify-content: flex-end; gap: 22px; font-size: 15px; }
+.sheet .phones .frame { margin-top: 6px; }
+.sheet img { display: block; }
+</style>
+</head>
+<body>
+<script>
+const query = new URLSearchParams(location.search);
+const DEFAULTS = { a: ['blue', 'inter'], b: ['teal', 'plex'], c: ['indigo', 'figtree'], d: ['green', 'source'] };
+const NAMES = { a: 'A. Refined', b: 'B. Workspace', c: 'C. Light', d: 'D. Compact' };
+const MENU = [
+  ['Customers', 'Accounts', 'Contacts', 'Addresses'],
+  ['Marketing', 'Campaigns'],
+  ['Sales', 'Leads', 'Opportunities', 'Quotes', 'Sales orders', 'Contracts'],
+  ['Service', 'Support cases', 'Activities', 'Assets', 'Entitlements'],
+];
+const ICONS = {
+  back: 'M19 12H5M11 18l-6-6 6-6', menu: 'M4 7h16M4 12h16M4 17h16', previous: 'M15 18l-6-6 6-6', next: 'M9 6l6 6-6 6',
+  save: 'M5 13l5 5L20 7', add: 'M12 5v14M5 12h14',
+};
+const isLong = query.has('long');
+const user = isLong ? 'Alexandria Montgomery-Fernandez' : 'Admin';
+const initials = isLong ? 'AM' : 'AD';
+const title = isLong ? 'Party relationships (S_PARTY_REL)' : 'Acme Corporation';
+const path = isLong ? 'Siebel / <b>Parties</b>' : 'Customers / <b>Accounts</b>';
+
+const icon = (name, label, css = '') =>
+  `<button class="icon ${css}" aria-label="${label}" title="${label}"><svg viewBox="0 0 24 24"><path d="${ICONS[name]}"/></svg></button>`;
+const back = icon('back', 'Go back');
+const burger = icon('menu', 'Open the menu', 'phone-only');
+const titles = `<div class="titles"><p class="path">${path}</p><h1 class="title">${title}</h1></div>`;
+const person = `<button class="user" aria-label="User menu"><span>${user}</span><i>${initials}</i></button>`;
+const pop = query.has('open') ? `<div class="pop"><div>${user}<small>Administrator</small></div><button>Sign out</button></div>` : '';
+const save = '<button class="btn go">Save</button>';
+const add = '<button class="btn new">New</button>';
+const steps = `${icon('previous', 'Previous record', 'step off')}${icon('next', 'Next record', 'step')}`;
+const foot = `<div class="foot">${save}${add}<span class="gap"></span><button class="btn off">Previous</button><button class="btn">Next</button></div>`;
+const iconFoot = `<div class="foot">${steps}${icon('add', 'New record')}${icon('save', 'Save', 'go')}</div>`;
+const HEADS = {
+  a: `<header class="head"><div class="bar">${burger}${back}${titles}${person}</div>${pop}</header>`,
+  b: `<header class="head"><div class="bar">${back}${titles}<span class="gap phone-only"></span>${steps}${add}${save}</div></header>`,
+  c: `<header class="head"><div class="bar">${burger}${back}${titles}${person}</div>${pop}</header>`,
+  d: `<header class="head"><div class="bar">${burger}${back}${titles}${steps}${icon('add', 'New record', 'act')}${icon('save', 'Save', 'go act')}${person}</div>${pop}</header>`,
+};
+
+function renderApp(v) {
+  const [theme, font] = DEFAULTS[v];
+  document.documentElement.dataset.theme = query.get('theme') ?? theme;
+  document.documentElement.dataset.font = query.get('font') ?? font;
+  const menu = MENU.map(([group, ...names]) => `<p class="group">${group}</p>` +
+    names.map((name) => `<span class="item ${name === 'Accounts' ? 'current' : ''}">${name}</span>`).join('')).join('');
+  const field = (name, value) => `<label>${name}<span>${value}</span></label>`;
+  const top = v === 'b' ? `<header class="head top"><div class="bar">${burger}<div class="brand"><i></i>lazy-api</div>${person}</div>${pop}</header>` : '';
+  document.body.innerHTML = `<div class="app ${v} ${query.has('scrolled') ? 'scrolled' : ''}">${top}
+    <nav class="menu">${menu}<p class="tree">› Siebel</p></nav>
+    <div class="main">${HEADS[v]}<main class="content">
+      <section class="card">${field('Name', 'Acme Corporation')}${field('Email', 'contact@example.com')}${field('Credit limit', '15000.5')}</section>
+      <section class="card">${field('Type', 'customer')}${field('Industry', 'manufacturing')}${field('Owner', 'Ariel Costa')}</section>
+      <section class="card wide"><h2>Contacts</h2><table><tr><th>Name</th><th>Email</th><th class="wide-only">Role</th></tr>
+        <tr><td>Alex Morgan</td><td>alex@example.com</td><td class="wide-only">Primary contact</td></tr>
+        <tr><td>Jamie Chen</td><td>jamie@example.com</td><td class="wide-only">Billing contact</td></tr></table></section>
+      <section class="card wide"><h2>Addresses</h2></section>
+    </main>${{ a: foot, c: foot, d: iconFoot }[v] ?? ''}</div></div>`;
+}
+
+function renderSheet(sheet) {
+  const frame = (params, width, height, scale) =>
+    `<div class="frame" style="width:${width * scale}px;height:${height * scale}px"><iframe src="?${params}" width="${width}" height="${height}" style="transform:scale(${scale})"></iframe></div>`;
+  const FONTS = { inter: 'Inter: neutral, very clear at small sizes (48 KB)', plex: 'IBM Plex Sans: technical, distinct letters and digits (45 KB)', figtree: 'Figtree: friendly and round, good for large titles (20 KB)', source: 'Source Sans 3: narrow, fits more text in a row (29 KB)' };
+  const THEMES = { blue: 'Blue, dark', teal: 'Graphite and teal, dark', indigo: 'White and indigo, light', green: 'Grey and green, light', 'green-dark': 'Grey and green, dark' };
+  const strips = (options, param, height) => Object.entries(options).map(([key, name]) =>
+    `<section><h2>${name}</h2>${frame(`v=b&${param}=${key}`, 1340, height, 1)}</section>`).join('');
+  const sheets = {
+    fonts: () => `<h1>Fonts, in the same layout and colours</h1>${strips(FONTS, 'theme=indigo&font', 250)}`,
+    colours: () => `<h1>Colour themes, in the same layout and font</h1>${strips(THEMES, 'font=inter&theme', 290)}`,
+    phones: () => `<h1>On a phone</h1>${[['', 'With a short name'], ['&long=1', 'With long names']].map(([params, heading]) =>
+      `<section><h2>${heading}</h2><div class="phones">${params ? '' : `<div>Today<div class="frame"><img src="today-phone.png" width="250" alt="Header today"></div></div>`}${Object.entries(NAMES).map(([v, name]) =>
+        `<div>${name}${frame(`v=${v}${params}`, 390, 780, 0.641)}</div>`).join('')}</div></section>`).join('')}`,
+    overview: () => `<h1>Header alternatives</h1><div class="grid">${Object.entries(NAMES).map(([v, name]) =>
+      `<section><h2><a href="?v=${v}">${name}</a></h2>${frame(`v=${v}`, 1300, 850, 0.505)}</section>`).join('')}</div>`,
+  };
+  document.body.innerHTML = `<div class="sheet">${(sheets[sheet] ?? sheets.overview)()}</div>`;
+}
+
+const v = query.get('v');
+if (v in DEFAULTS) renderApp(v);
+else renderSheet(query.get('sheet'));
+</script>
+</body>
+</html>

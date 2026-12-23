@@ -231,9 +231,75 @@ the linked entities. A view contains them if one of its items names the link in 
 as a list below the record, at most the first 50, and they cannot be edited there. With `openView`, a click on a row
 opens the linked record in that view, as for the contacts of an account.
 
+Generated documentation for all entities is listed in the
+[business model report](docs/business-model-report.md) and in the [entities folder](docs/entities/):
+
+- **Business entities:**
+  [Account](docs/entities/account.entity.md),
+  [AccountAddress](docs/entities/account-address.entity.md),
+  [Activity](docs/entities/activity.entity.md),
+  [Address](docs/entities/address.entity.md),
+  [Asset](docs/entities/asset.entity.md),
+  [Campaign](docs/entities/campaign.entity.md),
+  [Contact](docs/entities/contact.entity.md),
+  [Contract](docs/entities/contract.entity.md),
+  [ContractLine](docs/entities/contract-line.entity.md),
+  [Employee](docs/entities/employee.entity.md),
+  [Entitlement](docs/entities/entitlement.entity.md),
+  [Invoice](docs/entities/invoice.entity.md),
+  [InvoiceLine](docs/entities/invoice-line.entity.md),
+  [Lead](docs/entities/lead.entity.md),
+  [Opportunity](docs/entities/opportunity.entity.md),
+  [OpportunityLine](docs/entities/opportunity-line.entity.md),
+  [Payment](docs/entities/payment.entity.md),
+  [PriceList](docs/entities/price-list.entity.md),
+  [PriceListItem](docs/entities/price-list-item.entity.md),
+  [Product](docs/entities/product.entity.md),
+  [ProductCategory](docs/entities/product-category.entity.md),
+  [Project](docs/entities/project.entity.md),
+  [ProjectTask](docs/entities/project-task.entity.md),
+  [PurchaseOrder](docs/entities/purchase-order.entity.md),
+  [PurchaseOrderLine](docs/entities/purchase-order-line.entity.md),
+  [Quote](docs/entities/quote.entity.md),
+  [QuoteLine](docs/entities/quote-line.entity.md),
+  [SalesOrder](docs/entities/sales-order.entity.md),
+  [SalesOrderLine](docs/entities/sales-order-line.entity.md),
+  [Shipment](docs/entities/shipment.entity.md),
+  [StockLevel](docs/entities/stock-level.entity.md),
+  [StockMovement](docs/entities/stock-movement.entity.md),
+  [SupportCase](docs/entities/support-case.entity.md),
+  [Warehouse](docs/entities/warehouse.entity.md)
+- **Metadata and configuration:**
+  [BusinessModelObject](docs/entities/business-model-object.entity.md),
+  [BusinessModelObjectItem](docs/entities/business-model-object-item.entity.md),
+  [BusinessModelObjectLink](docs/entities/business-model-object-link.entity.md),
+  [EntityEvent](docs/entities/entity-event.entity.md),
+  [View](docs/entities/view.entity.md),
+  [ViewItem](docs/entities/view-item.entity.md),
+  [ViewItemControl](docs/entities/view-item-control.entity.md),
+  [ViewTemplateSlot](docs/entities/view-template-slot.entity.md)
+- **System tables:**
+  [Organization](docs/entities/organization.entity.md),
+  [Position](docs/entities/position.entity.md),
+  [Responsibility](docs/entities/responsibility.entity.md),
+  [Role](docs/entities/role.entity.md),
+  [User](docs/entities/user.entity.md)
+- **UI entities:**
+  [UiMenuItem](docs/entities/ui-menu-item.entity.md),
+  [UiView](docs/entities/ui-view.entity.md),
+  [UiViewEntity](docs/entities/ui-view-entity.entity.md),
+  [UiViewEntityAttributeChoices](docs/entities/ui-view-entity-attribute-choices.entity.md),
+  [UiViewEntityAttributes](docs/entities/ui-view-entity-attributes.entity.md),
+  [UiViewEntityBusinessLogic](docs/entities/ui-view-entity-business-logic.entity.md),
+  [UiViewEntityItem](docs/entities/ui-view-entity-item.entity.md),
+  [UiViewItem](docs/entities/ui-view-item.entity.md),
+  [UiViewItemControl](docs/entities/ui-view-item-control.entity.md),
+  [UiViewSlot](docs/entities/ui-view-slot.entity.md)
+
 ### Page layout
 
-A view has a header, a central area and a footer. The central area has numbered slots, and each view
+A view has a header, a central area and, for messages, a footer. The header shows the path from the menu, the name of
+the record, and the buttons. The central area has numbered slots, and each view
 item is placed in the slot with its number. A row has 12 columns; on small screens, the slots are below each other. An
 item without a matching slot is shown at the end, with a warning in the console of the browser.
 
@@ -247,6 +313,10 @@ item without a matching slot is shown at the end, with a warning in the console 
 `new` instead of an id creates a record. The "New" button appears only if the forms of the view have every field
 that a new record needs; the server reports this in `canCreate`. The page asks before unsaved changes are lost. The
 buttons for the previous and next record reach only the first 200 records.
+
+A list always has one selected row: at first the first one, then the one that the user clicks. The name in the first
+column opens the record. If the list has no `openView`, the form is on the same page and shows the selected record. The
+arrow keys move between the rows, and Enter selects one.
 
 The components in `src/web/app/ui` draw all this. They only receive data and report events; a lint rule prevents them
 from using the store or HTTP. `ViewPage` connects them to the store.
@@ -269,7 +339,8 @@ already left. If the server cannot be reached, it shows nothing, because saving 
 
 The open view and the signed-in user are in one NgRx store, which `src/web/app/app.state.ts` sets up. Components
 use only `UiViewFacade` and `SessionFacade`, never the store itself. Effects send the requests. The store holds
-plain data: during development, NgRx reports class instances and direct changes as errors.
+plain data: during development, NgRx reports class instances and direct changes as errors. For each list, it holds the id
+of the selected record (`selections`); selectors calculate `isSelected` for each row from it.
 
 ### API
 

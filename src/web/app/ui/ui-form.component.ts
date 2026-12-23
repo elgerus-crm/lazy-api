@@ -4,6 +4,7 @@ import {
   effect,
   input,
   output,
+  untracked,
   viewChild,
 } from '@angular/core';
 import type { ElementRef } from '@angular/core';
@@ -40,7 +41,9 @@ export class UiFormComponent {
   readonly controls = input.required<readonly IControlState[]>();
   /** Name of the record, if the page also shows others. */
   readonly heading = input('');
-  /** Id of the record. When it changes, the heading gets the focus and scrolls into view. */
+  /** Whether the heading gets the focus and scrolls into view when the record changes. */
+  readonly takesFocus = input(false);
+  /** Id of the record. */
   readonly recordId = input('');
   readonly valueChange = output<IValueChange>();
   readonly used = output<IControlUse>();
@@ -50,7 +53,8 @@ export class UiFormComponent {
   constructor() {
     effect(() => {
       this.recordId();
-      this.title()?.nativeElement.focus();
+      const title = this.title();
+      if (untracked(this.takesFocus)) title?.nativeElement.focus();
     });
   }
 }

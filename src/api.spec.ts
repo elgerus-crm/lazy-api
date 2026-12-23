@@ -300,6 +300,18 @@ describe('GET /api/v1/menu', () => {
     });
   });
 
+  it('tells which view opens the records of a list', async () => {
+    const { body } = await asAdministrator('GET', MENU);
+    const views = (body as { id: string; model?: object; recordViewId?: string }[]).map(
+      ({ id, model, recordViewId }) => [`${model ? 'model ' : ''}${id}`, recordViewId],
+    );
+    expect(Object.fromEntries(views)).toMatchObject({
+      'account-list-view': 'account-view',
+      'model party-list-view': 'party-main-view',
+      'system-role-view': undefined,
+    });
+  });
+
   it('shows a new view, unless it is hidden', async () => {
     const setHidden = (isHidden: boolean): Promise<void> =>
       server.editTable('view', (rows) => {

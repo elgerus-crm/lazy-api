@@ -63,9 +63,18 @@ export interface IOtherRecord {
   recordId: string;
 }
 
+/** A row that the user selected, without opening its record. */
+export interface IRowSelection {
+  recordId: string;
+  /** Id of the view item, for a list of linked records. */
+  linkedItemId?: string;
+}
+
 export interface IListRow {
   id: string;
   name: string;
+  /** At most one row of a list is selected. */
+  isSelected: boolean;
   /** Texts in the order of the columns. */
   cells: Readonly<Record<string, readonly string[]>>;
 }
@@ -78,7 +87,17 @@ export interface IListState {
   isLoading: boolean;
 }
 
+/** Where a page is. */
+export interface IPagePath {
+  /** Names of the groups that contain the page, from the outside to the inside. */
+  parents: readonly string[];
+  /** The list to which the open record belongs, if that is another page. */
+  list?: { name: string; address: string };
+}
+
 export interface IPageState {
+  /** Empty until the view is loaded. */
+  viewId: string;
   title: string;
   viewType: 'list' | 'main';
   /** Whether a new record can be saved with these forms. */
