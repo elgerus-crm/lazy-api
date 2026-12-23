@@ -36,6 +36,7 @@
     "docker:seed": "docker compose run --rm api node dist/db-seed.js",
     "docker:user": "docker compose run --rm api node dist/add-user.js",
     "docker:check": "node scripts/check-hosting.ts",
+    "db:start": "tsx scripts/start-mongo.ts",
     "db:seed": "tsx src/db-seed.ts",
     "user:add": "tsx src/add-user.ts",
     "inject-examples": "tsx scripts/inject-examples.ts",

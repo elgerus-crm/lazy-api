@@ -283,7 +283,9 @@ against `openapi.yaml`, which the server therefore needs when it runs.
   adapter. For another database, write an `IDataSourceAdapter`, and run the tests in
   `src/services/data/testing/data-source.contract.ts` against it.
 
-To use MongoDB, set `DATA_SOURCE=mongodb` and `MONGODB_URL` in `.env`, and fill the database once:
+To use MongoDB, set `DATA_SOURCE=mongodb` and `MONGODB_URL` in `.env`. Without a MongoDB of your own, run
+`npm run db:start` in a second terminal: it starts the copy that the tests use, and keeps the records in
+`data/mongodb`. Then fill the database once:
 
 | Command                         | What it does                                                                        |
 | ------------------------------- | ----------------------------------------------------------------------------------- |
@@ -483,6 +485,7 @@ of the selected record (`selections`); selectors calculate `isSelected` for each
 | `npm run dev`                                           | Build the application, start the server and open port 3000; the API documentation is at `/docs` |
 | `npm run dev:stop`                                      | Stop this repository's local Angular and server development processes                           |
 | `npm run dev:web`                                       | Also show the application on port 4200, where it reloads after each change; needs `npm run dev` |
+| `npm run db:start`                                      | Start a MongoDB for development; see [Storage](#storage)                                        |
 | `npm run db:seed`                                       | Fill the empty tables of MongoDB; see [Storage](#storage)                                       |
 | `npm run user:add -- <github-username> [administrator]` | Let someone sign in, or change their role                                                       |
 | `npm run prepare:web-app`                               | Add Account/Contact data, two default views and examples, then regenerate the model             |

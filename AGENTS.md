@@ -121,6 +121,7 @@ Do not edit these directly; edit their sources and re-run the matching command:
   before finishing changes.
 - `npm run test:e2e` — build the web app and test it in a real browser (`e2e/*.e2e.ts`, Playwright).
 - `npm run lint` / `npm run lint:fix` / `npm run format` — ESLint and Prettier.
+- `npm run db:start` — start a MongoDB for development, with its records in `data/mongodb`.
 - `npm run db:seed` — fill the empty tables of MongoDB; `-- --metadata` replaces the metadata tables.
 - `npm run docker:build` / `docker:up` / `docker:down` / `docker:logs` — Nginx, API and MongoDB as in
   production (`Dockerfile`, `docker-compose.yml`, `deploy/nginx.conf`).
