@@ -1651,6 +1651,7 @@
     "loading": false,
     "viewType": "main",
     "canCreate": true,
+    "canDelete": true,
     "slots": [
       {
         "id": "account-view-template-1",

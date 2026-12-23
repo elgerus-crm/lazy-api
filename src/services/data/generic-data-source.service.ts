@@ -6,7 +6,12 @@ import type { Result } from '@api/model/metadata/general/result.ts';
 import type { BaseEntity } from '@api/model/metadata/model/entity.entity.metadata.ts';
 import { getOwner, limitToOwners, OWNER_FIELD } from './data-access.ts';
 import type { DataAccess } from './data-access.ts';
-import { DATA_SOURCE_ADAPTER, fail, failWithProblems } from './data-source.adapter.ts';
+import {
+  DATA_SOURCE_ADAPTER,
+  DELETED_FIELD,
+  fail,
+  failWithProblems,
+} from './data-source.adapter.ts';
 import { EntitySchemas } from './entity-schemas.ts';
 import { parseFilter, quoteValue } from './rsql-filter.ts';
 import type { Filter } from './rsql-filter.ts';
@@ -28,6 +33,12 @@ export interface IQuery {
   fields?: ReadonlySet<string>;
   offset?: number;
   limit?: number;
+}
+
+export interface IRowName {
+  id: string;
+  name: string;
+  isDeleted: boolean;
 }
 
 const FIXED_FIELDS = ['id', 'entityType', OWNER_FIELD];
@@ -77,6 +88,26 @@ export class GenericDataSourceService {
       entities.push(entity.data);
     }
     return { isOk: true, data: entities };
+  }
+
+  /** The names of the given rows. A name can also belong to a deleted row, to which others still refer. */
+  async findNames(
+    entityType: string,
+    ids: readonly string[],
+  ): Promise<Result<IRowName[], DataSourceError>> {
+    if (ids.length === 0) return { isOk: true, data: [] };
+    const query = await this.parseQuery(entityType, {
+      filter: `id=in=(${ids.map(quoteValue).join(',')})`,
+    });
+    if (!query.isOk) return query;
+    const rows = await this.adapter.find(entityType, { ...query.data, includesDeleted: true });
+    if (!rows.isOk) return rows;
+    const names = rows.data.map(({ id, name, [DELETED_FIELD]: deletedAt }) => ({
+      id,
+      name,
+      isDeleted: deletedAt !== undefined,
+    }));
+    return { isOk: true, data: names };
   }
 
   /** Counts all matches of the filter. */
@@ -145,6 +176,15 @@ export class GenericDataSourceService {
       return check?.(entity.data) ?? { isOk: true, data: undefined };
     });
     return updated.isOk ? this.checkStored(entityType, updated.data) : updated;
+  }
+
+  /** Hides the entity from now on. Its row stays in the storage. */
+  async delete(entityType: string, id: string): Promise<Result<void, DataSourceError>> {
+    if (!this.schemas.has(entityType)) return this.unknownType(entityType);
+    const access = this.getAccess(entityType);
+    return this.adapter.delete(entityType, id, (row) =>
+      this.isVisible(access, row) ? { isOk: true, data: undefined } : this.notFound(entityType, id),
+    );
   }
 
   /** Creates the entity, or replaces it completely if the id exists. Not for the requests of users. */

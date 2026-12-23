@@ -57,6 +57,10 @@ export class ViewApiService {
     return this.http.put<View>(this.getUrl(view, entity.id), entity);
   }
 
+  delete(view: IViewKey, entityId: string): Observable<void> {
+    return this.http.delete<void>(this.getUrl(view, entityId));
+  }
+
   /** Runs the rules of the event on the server, which saves nothing. */
   runEvent(
     view: IViewKey,

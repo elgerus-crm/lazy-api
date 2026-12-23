@@ -47,6 +47,22 @@ describe('listReducer', () => {
     expect(listReducer(next, ListActions.loaded({ request: first, view }))).toBe(next);
   });
 
+  it('loads the previous page if the last record of a page was deleted', () => {
+    const withRows = (count: number): View =>
+      ({ entityObject: { contact: { uiEntityItems: Array(count).fill({}) } } }) as unknown as View;
+    const address = { area: 'business', viewId: 'contacts', entityId: '1' } as const;
+    const remove = (count: number): IListState => {
+      const opened = listReducer(initialListState, ListActions.opened({ request: second }));
+      const request = { request: second, view: withRows(count) };
+      return listReducer(
+        listReducer(opened, ListActions.loaded(request)),
+        ViewActions.deleted({ address }),
+      );
+    };
+    expect(remove(1)).toMatchObject({ status: 'loading', request: { offset: 0 } });
+    expect(remove(2)).toMatchObject({ status: 'loading', request: { offset: 50 } });
+  });
+
   it('forgets everything when the user signs out', () => {
     expect(listReducer(loaded, SessionActions.signedOut())).toEqual(initialListState);
   });

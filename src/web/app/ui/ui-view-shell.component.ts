@@ -66,6 +66,7 @@ export class UiViewShellComponent {
   readonly valueChange = output<IValueChange>();
   readonly used = output<IControlUse>();
   readonly saved = output();
+  readonly deleted = output();
   readonly created = output();
   /** Id of the record that the user wants to open. */
   readonly opened = output<string>();
@@ -84,7 +85,7 @@ export class UiViewShellComponent {
     computation: () => false,
   });
   protected readonly layout = computed(() => toLayout(this.page().slots, this.page().items));
-  protected readonly isSaving = computed(() => this.page().status === 'saving');
+  protected readonly isBusy = computed(() => ['saving', 'deleting'].includes(this.page().status));
   protected readonly hasNoRecords = computed(
     () =>
       this.page().viewType === 'main' &&
@@ -101,7 +102,7 @@ export class UiViewShellComponent {
     this.page().viewType === 'main' ? '' : this.recordName(),
   );
   protected readonly hasMessage = computed(
-    () => this.page().message !== '' || !['ready', 'error'].includes(this.page().status),
+    () => this.page().message !== '' || !['ready', 'deleted', 'error'].includes(this.page().status),
   );
   private readonly recordName = computed(() => {
     const { record } = this.page();

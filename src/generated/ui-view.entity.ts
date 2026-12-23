@@ -14,6 +14,7 @@ export type UiViewAttributeName =
   | 'entityObject'
   | 'viewType'
   | 'canCreate'
+  | 'canDelete'
   | 'slots'
   | 'viewItems'
   | 'loading';
@@ -31,6 +32,10 @@ export interface IUiView extends UiEntity<UiViewAttributeName> {
    * Whether the forms of the view have every field that a new record needs
    */
   canCreate: boolean;
+  /**
+   * Whether the shown record can be deleted; false if the view shows no record or a list
+   */
+  canDelete: boolean;
   /**
    * Layout of the page, ordered by row and column
    */

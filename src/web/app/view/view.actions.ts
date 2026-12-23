@@ -41,6 +41,9 @@ export const ViewActions = createActionGroup({
     'Save Requested': emptyProps(),
     Saved: props<{ address: IViewAddress; view: View }>(),
     'Save Failed': props<{ address: IViewAddress; failure: IFailure }>(),
+    'Delete Requested': emptyProps(),
+    Deleted: props<{ address: IViewAddress }>(),
+    'Delete Failed': props<{ address: IViewAddress; failure: IFailure }>(),
     Closed: props<{ address: IViewAddress }>(),
   },
 });

@@ -12,6 +12,8 @@ import { UiEventTranslationService } from '@api/service/entity/ui-event-translat
 import { ModelRegistry, MODEL_SOURCES } from '@api/service/model-registry.ts';
 import type { IModelSource } from '@api/service/model-registry.ts';
 import { MetadataService } from '@api/service/metadata.service.ts';
+import { FIND_USE, findUse } from '@api/service/row-usage.ts';
+import type { FindUse } from '@api/service/row-usage.ts';
 import { UiViewService } from '@api/service/ui-view.service.ts';
 import { ViewCatalog } from '@api/service/view-catalog.ts';
 import { VIEW_CATALOG } from '@api/service/view-choices.service.ts';
@@ -43,6 +45,17 @@ container.register<IModelSource[]>(MODEL_SOURCES, { useFactory: () => modelSourc
 container.registerSingleton(ModelRegistry);
 container.register<LoadViews>(VIEW_CATALOG, {
   useFactory: (services) => () => services.resolve(ViewCatalog).load(),
+});
+container.register<FindUse>(FIND_USE, {
+  useFactory: (services) => (entityType, id) =>
+    findUse(
+      [
+        { dataSource: services.resolve(GenericDataSourceService), schemas: entitySchemas },
+        ...services.resolve(ModelRegistry).list(),
+      ],
+      entityType,
+      id,
+    ),
 });
 // Replace this adapter to keep the entities in a database.
 container.registerSingleton(DATA_SOURCE_ADAPTER, LocalJsonAdapter);

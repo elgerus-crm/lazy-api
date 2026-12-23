@@ -283,6 +283,56 @@ export function RegisterRoutes(app: Router) {
     },
   );
   // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+  const argsUiViewController_deleteViewEntity: Record<string, TsoaRoute.ParameterSchema> = {
+    request: { in: 'request', name: 'request', required: true, dataType: 'object' },
+    viewId: { in: 'path', name: 'viewId', required: true, dataType: 'string' },
+    entityId: { in: 'path', name: 'entityId', required: true, dataType: 'string' },
+  };
+  app.delete(
+    '/api/v1/view/:viewId/:entityId',
+    ...fetchMiddlewares<RequestHandler>(UiViewController),
+    ...fetchMiddlewares<RequestHandler>(UiViewController.prototype.deleteViewEntity),
+
+    async function UiViewController_deleteViewEntity(
+      request: ExRequest,
+      response: ExResponse,
+      next: any,
+    ) {
+      // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+
+      let validatedArgs: any[] = [];
+      try {
+        validatedArgs = templateService.getValidatedArgs({
+          args: argsUiViewController_deleteViewEntity,
+          request,
+          response,
+          next,
+        });
+
+        const container: IocContainer =
+          typeof iocContainer === 'function'
+            ? (iocContainer as IocContainerFactory)(request)
+            : iocContainer;
+
+        const controller: any = await container.get<UiViewController>(UiViewController);
+        if (typeof controller['setStatus'] === 'function') {
+          controller.setStatus(undefined);
+        }
+
+        await templateService.apiHandler({
+          methodName: 'deleteViewEntity',
+          controller,
+          response,
+          next,
+          validatedArgs,
+          successStatus: undefined,
+        });
+      } catch (err) {
+        return next(err);
+      }
+    },
+  );
+  // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
   const argsUiViewController_runViewEvent: Record<string, TsoaRoute.ParameterSchema> = {
     request: { in: 'request', name: 'request', required: true, dataType: 'object' },
     viewId: { in: 'path', name: 'viewId', required: true, dataType: 'string' },
@@ -578,6 +628,57 @@ export function RegisterRoutes(app: Router) {
 
         await templateService.apiHandler({
           methodName: 'saveSystemViewEntity',
+          controller,
+          response,
+          next,
+          validatedArgs,
+          successStatus: undefined,
+        });
+      } catch (err) {
+        return next(err);
+      }
+    },
+  );
+  // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+  const argsSystemViewController_deleteSystemViewEntity: Record<string, TsoaRoute.ParameterSchema> =
+    {
+      request: { in: 'request', name: 'request', required: true, dataType: 'object' },
+      viewId: { in: 'path', name: 'viewId', required: true, dataType: 'string' },
+      entityId: { in: 'path', name: 'entityId', required: true, dataType: 'string' },
+    };
+  app.delete(
+    '/api/v1/system/view/:viewId/:entityId',
+    ...fetchMiddlewares<RequestHandler>(SystemViewController),
+    ...fetchMiddlewares<RequestHandler>(SystemViewController.prototype.deleteSystemViewEntity),
+
+    async function SystemViewController_deleteSystemViewEntity(
+      request: ExRequest,
+      response: ExResponse,
+      next: any,
+    ) {
+      // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+
+      let validatedArgs: any[] = [];
+      try {
+        validatedArgs = templateService.getValidatedArgs({
+          args: argsSystemViewController_deleteSystemViewEntity,
+          request,
+          response,
+          next,
+        });
+
+        const container: IocContainer =
+          typeof iocContainer === 'function'
+            ? (iocContainer as IocContainerFactory)(request)
+            : iocContainer;
+
+        const controller: any = await container.get<SystemViewController>(SystemViewController);
+        if (typeof controller['setStatus'] === 'function') {
+          controller.setStatus(undefined);
+        }
+
+        await templateService.apiHandler({
+          methodName: 'deleteSystemViewEntity',
           controller,
           response,
           next,
@@ -887,6 +988,57 @@ export function RegisterRoutes(app: Router) {
 
         await templateService.apiHandler({
           methodName: 'saveModelViewEntity',
+          controller,
+          response,
+          next,
+          validatedArgs,
+          successStatus: undefined,
+        });
+      } catch (err) {
+        return next(err);
+      }
+    },
+  );
+  // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+  const argsModelViewController_deleteModelViewEntity: Record<string, TsoaRoute.ParameterSchema> = {
+    request: { in: 'request', name: 'request', required: true, dataType: 'object' },
+    modelId: { in: 'path', name: 'modelId', required: true, dataType: 'string' },
+    viewId: { in: 'path', name: 'viewId', required: true, dataType: 'string' },
+    entityId: { in: 'path', name: 'entityId', required: true, dataType: 'string' },
+  };
+  app.delete(
+    '/api/v1/model/:modelId/view/:viewId/:entityId',
+    ...fetchMiddlewares<RequestHandler>(ModelViewController),
+    ...fetchMiddlewares<RequestHandler>(ModelViewController.prototype.deleteModelViewEntity),
+
+    async function ModelViewController_deleteModelViewEntity(
+      request: ExRequest,
+      response: ExResponse,
+      next: any,
+    ) {
+      // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+
+      let validatedArgs: any[] = [];
+      try {
+        validatedArgs = templateService.getValidatedArgs({
+          args: argsModelViewController_deleteModelViewEntity,
+          request,
+          response,
+          next,
+        });
+
+        const container: IocContainer =
+          typeof iocContainer === 'function'
+            ? (iocContainer as IocContainerFactory)(request)
+            : iocContainer;
+
+        const controller: any = await container.get<ModelViewController>(ModelViewController);
+        if (typeof controller['setStatus'] === 'function') {
+          controller.setStatus(undefined);
+        }
+
+        await templateService.apiHandler({
+          methodName: 'deleteModelViewEntity',
           controller,
           response,
           next,

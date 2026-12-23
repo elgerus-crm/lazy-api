@@ -87,6 +87,24 @@ export class ViewEffects {
     ),
   );
 
+  /** WHY mergeMap: leaving the page must not hide that the record is gone. */
+  readonly delete = createEffect(() =>
+    this.actions.pipe(
+      ofType(ViewActions.deleteRequested),
+      withLatestFrom(this.store.select(selectAddress)),
+      mergeMap(([, address]) =>
+        address === null
+          ? EMPTY
+          : this.api.delete(address, address.entityId).pipe(
+              map(() => ViewActions.deleted({ address })),
+              catchError((error: unknown) =>
+                of(ViewActions.deleteFailed({ address, failure: toFailure(error) })),
+              ),
+            ),
+      ),
+    ),
+  );
+
   private request(address: IViewAddress): Observable<View> {
     const { entityId } = address;
     return entityId === NEW_RECORD ? this.api.loadEmpty(address) : this.api.load(address, entityId);

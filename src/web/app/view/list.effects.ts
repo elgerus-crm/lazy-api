@@ -37,7 +37,7 @@ export class ListEffects {
   /** WHY switchMap: only the last requested page is shown. */
   readonly load = createEffect(() =>
     this.actions.pipe(
-      ofType(ListActions.opened, ViewActions.saved, SessionActions.signedOut),
+      ofType(ListActions.opened, ViewActions.saved, ViewActions.deleted, SessionActions.signedOut),
       withLatestFrom(this.store.select(selectListState)),
       switchMap(([, { request, status }]) =>
         request === null || status !== 'loading'

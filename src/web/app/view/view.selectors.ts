@@ -22,6 +22,11 @@ export const selectLoadingAddress = createSelector(selectViewState, ({ address, 
 );
 export const selectFailure = createSelector(selectViewState, ({ failure }) => failure);
 
+/** Whether the server is changing the record, so that nobody else may. */
+export function isBusy(status: IViewState['status']): boolean {
+  return status === 'saving' || status === 'deleting';
+}
+
 /** Messages without repeating those that several checks report. */
 function join(problems: readonly IProblem[]): string {
   return [...new Set(problems.map(({ message }) => message))].join('; ');
@@ -64,7 +69,7 @@ export const selectControls = createSelector(
       value: values[control.attributeName] ?? '',
       isNumber: attributes.get(control.attributeName)?.type === 'number',
       isRequired: control.requiredLevel === 'REQUIRED',
-      isDisabled: control.isDisabled === true || status === 'saving',
+      isDisabled: control.isDisabled === true || isBusy(status),
       choices: attributes.get(control.attributeName)?.choices ?? [],
       message: join(problems.filter(({ field }) => field === control.attributeName)),
     })),
@@ -89,7 +94,7 @@ export function getActionsToCheck(
   action: IControlAction,
 ): IControlAction[] {
   // Saving checks everything, and the server can check only saved records.
-  if (view === null || status === 'saving' || address?.entityId === NEW_RECORD) return [];
+  if (view === null || isBusy(status) || address?.entityId === NEW_RECORD) return [];
   // WHY: a rule can compare two fields, so a message may be outdated after a change in another one.
   const outdated =
     action.event === 'blur'

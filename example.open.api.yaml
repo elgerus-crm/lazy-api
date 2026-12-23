@@ -1476,6 +1476,7 @@ paths:
                 loading: false
                 viewType: main
                 canCreate: true
+                canDelete: true
                 slots:
                   - id: account-view-template-1
                     name: Main data
@@ -2911,6 +2912,7 @@ paths:
                 loading: false
                 viewType: main
                 canCreate: true
+                canDelete: true
                 slots:
                   - id: account-view-template-1
                     name: Main data
@@ -4363,6 +4365,7 @@ paths:
                 loading: false
                 viewType: main
                 canCreate: true
+                canDelete: true
                 slots:
                   - id: account-view-template-1
                     name: Main data
@@ -5795,6 +5798,7 @@ paths:
                 loading: false
                 viewType: main
                 canCreate: true
+                canDelete: true
                 slots:
                   - id: account-view-template-1
                     name: Main data
@@ -7237,6 +7241,7 @@ paths:
                 loading: false
                 viewType: main
                 canCreate: true
+                canDelete: true
                 slots:
                   - id: account-view-template-1
                     name: Main data
@@ -7324,6 +7329,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+    delete:
+      summary: Delete an entity through a view
+      description: |
+        The record is marked as deleted and no longer shown. Records that refer to it stay, and show its name
+        with "(deleted)". `canDelete` in the view says whether this is possible.
+      operationId: deleteViewEntity
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+      responses:
+        '204':
+          description: The entity is deleted
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
   /api/v1/view/{viewId}/{entityId}/events:
     post:
       summary: Run the rules of a UI event
@@ -8695,6 +8718,7 @@ paths:
                 loading: false
                 viewType: main
                 canCreate: true
+                canDelete: true
                 slots:
                   - id: account-view-template-1
                     name: Main data
@@ -10128,6 +10152,7 @@ paths:
                 loading: false
                 viewType: main
                 canCreate: true
+                canDelete: true
                 slots:
                   - id: account-view-template-1
                     name: Main data
@@ -11584,6 +11609,7 @@ paths:
                 loading: false
                 viewType: main
                 canCreate: true
+                canDelete: true
                 slots:
                   - id: account-view-template-1
                     name: Main data
@@ -13018,6 +13044,7 @@ paths:
                 loading: false
                 viewType: main
                 canCreate: true
+                canDelete: true
                 slots:
                   - id: account-view-template-1
                     name: Main data
@@ -14456,6 +14483,7 @@ paths:
                 loading: false
                 viewType: main
                 canCreate: true
+                canDelete: true
                 slots:
                   - id: account-view-template-1
                     name: Main data
@@ -14537,6 +14565,26 @@ paths:
           $ref: '#/components/responses/NotAllowed'
         '404':
           $ref: '#/components/responses/NotFound'
+    delete:
+      summary: Delete an entity through a view
+      description: |
+        The record is marked as deleted and no longer shown. Records that refer to it stay, and show its name
+        with "(deleted)". `canDelete` in the view says whether this is possible.
+      operationId: deleteSystemViewEntity
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+      responses:
+        '204':
+          description: The entity is deleted
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '403':
+          $ref: '#/components/responses/NotAllowed'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
   /api/v1/system/view/{viewId}/{entityId}/events:
     post:
       summary: Run the rules of a UI event in a system view
@@ -15912,6 +15960,7 @@ paths:
                 loading: false
                 viewType: main
                 canCreate: true
+                canDelete: true
                 slots:
                   - id: account-view-template-1
                     name: Main data
@@ -17348,6 +17397,7 @@ paths:
                 loading: false
                 viewType: main
                 canCreate: true
+                canDelete: true
                 slots:
                   - id: account-view-template-1
                     name: Main data
@@ -18784,6 +18834,7 @@ paths:
                 loading: false
                 viewType: main
                 canCreate: true
+                canDelete: true
                 slots:
                   - id: account-view-template-1
                     name: Main data
@@ -20217,6 +20268,7 @@ paths:
                 loading: false
                 viewType: main
                 canCreate: true
+                canDelete: true
                 slots:
                   - id: account-view-template-1
                     name: Main data
@@ -21657,6 +21709,7 @@ paths:
                 loading: false
                 viewType: main
                 canCreate: true
+                canDelete: true
                 slots:
                   - id: account-view-template-1
                     name: Main data
@@ -21744,6 +21797,25 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+    delete:
+      summary: Delete an entity through a view, in another data model
+      description: |
+        The record is marked as deleted and no longer shown. Records that refer to it stay, and show its name
+        with "(deleted)". `canDelete` in the view says whether this is possible.
+      operationId: deleteModelViewEntity
+      parameters:
+        - $ref: '#/components/parameters/ModelIdParam'
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+      responses:
+        '204':
+          description: The entity is deleted
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
   /api/v1/model/{modelId}/view/{viewId}/{entityId}/events:
     post:
       summary: Run the rules of a UI event, in another data model
@@ -25670,6 +25742,7 @@ components:
         - entityObject
         - viewType
         - canCreate
+        - canDelete
         - slots
       properties:
         id:
@@ -25700,6 +25773,10 @@ components:
         canCreate:
           type: boolean
           description: Whether the forms of the view have every field that a new record needs
+          example: true
+        canDelete:
+          type: boolean
+          description: Whether the shown record can be deleted; false if the view shows no record or a list
           example: true
         slots:
           type: array

@@ -97,6 +97,11 @@ export class EntitySchemas {
     }
   }
 
+  /** All types that are stored. */
+  list(): string[] {
+    return [...this.names.keys()];
+  }
+
   has(entityType: string): boolean {
     return this.names.has(entityType);
   }

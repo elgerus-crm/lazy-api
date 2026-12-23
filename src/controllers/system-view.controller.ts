@@ -1,7 +1,18 @@
 import type { Request as ExpressRequest } from 'express';
 import { inject, injectable } from 'tsyringe';
 
-import { Body, Get, Path, Post, Put, QueryParam, Request, Route, Tags } from '@tsoa/runtime';
+import {
+  Body,
+  Delete,
+  Get,
+  Path,
+  Post,
+  Put,
+  QueryParam,
+  Request,
+  Route,
+  Tags,
+} from '@tsoa/runtime';
 
 import { UiViewService } from '@api/service/ui-view.service.ts';
 import { ViewController } from './view-controller.ts';
@@ -66,6 +77,15 @@ export class SystemViewController extends ViewController {
     @Body() entity: unknown,
   ): Promise<object> {
     return this.save(request, viewId, entityId, entity, this.uiViewService);
+  }
+
+  @Delete('{viewId}/{entityId}')
+  public deleteSystemViewEntity(
+    @Request() request: ExpressRequest,
+    @Path() viewId: string,
+    @Path() entityId: string,
+  ): Promise<object> {
+    return this.delete(request, viewId, entityId, this.uiViewService);
   }
 
   @Post('{viewId}/{entityId}/events')

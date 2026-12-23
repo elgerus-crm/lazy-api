@@ -31,6 +31,7 @@ export interface IModel {
   id: string;
   name: string;
   schemas: EntitySchemas;
+  dataSource: GenericDataSourceService;
   metadata: MetadataService;
   views: UiViewService;
 }
@@ -61,7 +62,7 @@ export class ModelRegistry {
         schemas,
         id,
       );
-      return { id, name, schemas, metadata, views };
+      return { id, name, schemas, dataSource, metadata, views };
     });
   }
 

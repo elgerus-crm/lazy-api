@@ -142,8 +142,9 @@ describe('records of organizations', () => {
         await as(user, 'GET', path),
         await as(user, 'PUT', path, toBody({ name: 'Taken' }, 'acc-parent')),
         await as(user, 'POST', `${path}/events`, event),
+        await as(user, 'DELETE', path),
       ];
-      expect(answers.map(({ status }) => status)).toEqual([404, 404, 404]);
+      expect(answers.map(({ status }) => status)).toEqual([404, 404, 404, 404]);
       const search = await as(user, 'GET', `${VIEW}/records?query=id==acc-parent`);
       expect(getRows(search)).toEqual([]);
     }
@@ -222,11 +223,12 @@ describe('views of a responsibility', () => {
       await as('limited', 'GET', `${VIEW}/${id}`),
       await as('limited', 'PUT', `${VIEW}/${id}`, body),
       await as('limited', 'POST', `${VIEW}/${id}/events`, {}),
+      await as('limited', 'DELETE', `${VIEW}/${id}`),
       // The same id as an allowed view, but in the other data model.
       await as('limited', 'GET', '/api/v1/view/contact-list-view/records'),
       await as('limited', 'GET', '/api/v1/model/siebel/view/account-list-view/records'),
     ];
-    expect(answers.map(({ status }) => status)).toEqual(Array(8).fill(404));
+    expect(answers.map(({ status }) => status)).toEqual(Array(9).fill(404));
     const allowed = await as('limited', 'GET', '/api/v1/view/account-list-view/records');
     expect(getRows(allowed).map(({ name }) => name)).toContain('parent');
   });

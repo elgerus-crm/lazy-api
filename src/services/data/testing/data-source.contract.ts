@@ -179,6 +179,44 @@ export function describeDataSource(
       expect(await find(isIn([]))).toEqual([]);
     });
 
+    it('hides a deleted row everywhere, but still finds it if asked', async () => {
+      const row = createRow('1', { owner: 'a' });
+      await adapter.create(TYPE, row);
+      await adapter.create(TYPE, createRow('2'));
+      expect(await adapter.delete(TYPE, '1')).toEqual({ isOk: true, data: undefined });
+
+      const missing = { isOk: false, error: { code: 'not_found' } };
+      expect(await adapter.get(TYPE, '1')).toMatchObject(missing);
+      expect(await adapter.update(TYPE, '1', { owner: 'b' })).toMatchObject(missing);
+      expect(await adapter.delete(TYPE, '1')).toMatchObject(missing);
+      expect(await adapter.find(TYPE, {})).toEqual({ isOk: true, data: [createRow('2')] });
+      expect(await adapter.count(TYPE, {})).toEqual({ isOk: true, data: 1 });
+      const all = await adapter.find(TYPE, { includesDeleted: true });
+      expect(all.isOk && all.data.find(({ id }) => id === '1')).toEqual({
+        ...row,
+        deletedAt: expect.stringMatching(/^\d{4}-\d\d-\d\dT/),
+      });
+    });
+
+    it('can use the id of a deleted row again, without the old values', async () => {
+      for (const write of ['create', 'upsert'] as const) {
+        await adapter.upsert(TYPE, createRow('1', { owner: 'a' }));
+        await adapter.delete(TYPE, '1');
+        expect(await adapter[write](TYPE, createRow('1'))).toMatchObject({ isOk: true });
+        expect(await adapter.find(TYPE, {})).toEqual({ isOk: true, data: [createRow('1')] });
+      }
+    });
+
+    it('deletes nothing if the check fails or the row is missing', async () => {
+      await adapter.create(TYPE, createRow('1'));
+      const check: EntityCheck = ({ id }) => fail('conflict', `keep ${id}`);
+      expect(await adapter.delete(TYPE, '1', check)).toMatchObject({
+        error: { code: 'conflict', message: 'keep 1' },
+      });
+      expect((await adapter.get(TYPE, '1')).isOk).toBe(true);
+      expect(await adapter.delete(TYPE, '2')).toMatchObject({ error: { code: 'not_found' } });
+    });
+
     it('counts all matches', async () => {
       for (const id of ['1', '2', '3']) await adapter.create(TYPE, createRow(id));
       const filter = {

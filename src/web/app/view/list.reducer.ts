@@ -82,6 +82,20 @@ export const listReducer = createReducer(
     const next: IListState = { ...state, status: 'loading' };
     return id === undefined ? next : select(next, address, id);
   }),
+  on(ViewActions.deleted, (state, { address }): IListState => {
+    const { request, view } = state;
+    if (request === null || !isSameView(request, address)) return state;
+    // WHY: the last page is gone if this was its only record.
+    const isLast = view !== null && getEntity(view)?.uiEntityItems.length === 1;
+    const offset = isLast ? Math.max(request.offset - request.limit, 0) : request.offset;
+    const next: IListState = {
+      ...state,
+      request: { ...request, offset },
+      status: 'loading',
+      isFresh: true,
+    };
+    return select(next, address, NEW_RECORD);
+  }),
   on(ListActions.criteriaChanged, (state, { list, stored }): IListState => ({
     ...state,
     criteria: { ...state.criteria, [toSelectionKey(list)]: stored },

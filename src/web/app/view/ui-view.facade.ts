@@ -17,7 +17,13 @@ import { selectLayout, selectPage, toLinkedKey } from './page.selectors';
 import { isSameView } from './view-key';
 import { NEW_RECORD, ViewActions } from './view.actions';
 import { isSameAddress } from './view.reducer';
-import { selectAddress, selectChangedEntity, selectChanges, selectStatus } from './view.selectors';
+import {
+  isBusy,
+  selectAddress,
+  selectChangedEntity,
+  selectChanges,
+  selectStatus,
+} from './view.selectors';
 import type { IViewKey } from './view-key';
 import type { IViewAddress } from './view.actions';
 
@@ -50,7 +56,9 @@ export class UiViewFacade {
   }
 
   getFirstId(viewId: string): string | undefined {
-    return this.list().view?.id === viewId ? this.rows()[0]?.id : undefined;
+    const { view, status } = this.list();
+    // WHY: until the list is loaded again, its first record can be the deleted one.
+    return view?.id === viewId && status === 'ready' ? this.rows()[0]?.id : undefined;
   }
 
   /** The selected record of a list that shows the form on the same page, once the list is loaded. */
@@ -70,6 +78,10 @@ export class UiViewFacade {
       address.entityId !== NEW_RECORD
       ? address.entityId
       : undefined;
+  }
+
+  isDeleted(address: IViewAddress): boolean {
+    return this.status() === 'deleted' && isSameAddress(this.address(), address);
   }
 
   /**
@@ -137,8 +149,14 @@ export class UiViewFacade {
   }
 
   save(): void {
-    if (this.changedEntity() === undefined || this.status() === 'saving') return;
+    if (this.changedEntity() === undefined || isBusy(this.status())) return;
     this.store.dispatch(ViewActions.saveRequested());
+  }
+
+  delete(): void {
+    if (this.page().canDelete && !isBusy(this.status())) {
+      this.store.dispatch(ViewActions.deleteRequested());
+    }
   }
 
   /** Forgets the record of a page that ends, unless another page shows one already. */

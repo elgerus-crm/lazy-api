@@ -21,6 +21,9 @@ import { EntityLinkService } from './entity/entity-link.service.ts';
 import { UiEventTranslationService } from './entity/ui-event-translation.service.ts';
 import { getBranch } from './organization-tree.ts';
 import type { Organization } from './organization-tree.ts';
+import { FIND_USE } from './row-usage.ts';
+import type { FindUse } from './row-usage.ts';
+import { isDefaultRow } from './system-defaults.ts';
 import { canOpenView } from './user-access.ts';
 import type { IUserAccess } from './user-access.ts';
 import { findWrongReferences, replaceRow } from './metadata-references.ts';
@@ -96,6 +99,8 @@ export class UiViewService {
   private readonly choicesService: ViewChoicesService;
   private readonly schemas: EntitySchemas;
   private readonly modelId?: string;
+  /** Only the application itself has system tables, whose rows others need. */
+  private readonly findUse?: FindUse;
 
   constructor(
     @inject(GenericDataSourceService) dataSource: GenericDataSourceService,
@@ -105,6 +110,7 @@ export class UiViewService {
     @inject(ViewChoicesService) choicesService: ViewChoicesService,
     @inject(EntitySchemas) schemas: EntitySchemas,
     @inject(MODEL_ID, { isOptional: true }) modelId?: string,
+    @inject(FIND_USE, { isOptional: true }) findUse?: FindUse,
   ) {
     this.dataSource = dataSource;
     this.metadataService = metadataService;
@@ -113,6 +119,7 @@ export class UiViewService {
     this.choicesService = choicesService;
     this.schemas = schemas;
     this.modelId = modelId;
+    this.findUse = findUse;
   }
 
   /** The view with an empty entity, which a page needs to create one. */
@@ -232,6 +239,24 @@ export class UiViewService {
     return saved.isOk ? this.readView(view.data, entityId) : saved;
   }
 
+  public async delete(
+    request: IViewRequest,
+    entityId: string,
+  ): Promise<Result<object, DataSourceError>> {
+    const view = await this.openView(request);
+    if (!view.isOk) return view;
+    const { main } = view.data.object;
+    const current = await view.data.dataSource.get(main, entityId);
+    if (!current.isOk) return current;
+    const problem = await this.findDeleteProblem(view.data, entityId);
+    if (!problem.isOk) return problem;
+    if (problem.data !== undefined) {
+      return fail('conflict', `${current.data.name} cannot be deleted: ${problem.data}`);
+    }
+    const deleted = await view.data.dataSource.delete(main, entityId);
+    return deleted.isOk ? { isOk: true, data: {} } : deleted;
+  }
+
   /** Runs the rules of a UI event on the entity with the values that the user entered. Saves nothing. */
   public async runEvent(
     request: IViewRequest,
@@ -257,6 +282,29 @@ export class UiViewService {
       event,
       row.data,
     );
+  }
+
+  /**
+   * Why an entity has to stay, if there is a reason. Only system tables are protected: other records may
+   * refer to a deleted one. The last administrator is safe, because nobody can delete themselves.
+   */
+  private async findDeleteProblem(
+    { request, definition, object: { main } }: IOpenView,
+    id: string,
+  ): Promise<Result<string | undefined, DataSourceError>> {
+    const found = (problem: string): Result<string, never> => ({ isOk: true, data: problem });
+    const hasForm = definition.items.some(
+      // The type is `form` if the table does not name one.
+      ({ itemType, objectItem }) => itemType !== 'list' && objectItem === undefined,
+    );
+    if (!hasForm) return found('this view only shows records');
+    if (!this.schemas.isSystem(main)) return { isOk: true, data: undefined };
+    if (main === USER && id === request.userId) return found('this is your own account');
+    if (isDefaultRow(main, id)) return found('the application needs it');
+    const table = await this.findUse?.(main, id);
+    if (table === undefined) return { isOk: true, data: undefined };
+    if (!table.isOk || table.data === undefined) return table;
+    return found(`it is still used in ${table.data}`);
   }
 
   /** Rules, and for metadata tables also their references. With `fields`, only rules of these fields. */
@@ -365,10 +413,8 @@ export class UiViewService {
     return this.schemas.getMissingFields(object.main).every((field) => formAttributes.has(field));
   }
 
-  private async readView(
-    { request, definition, object }: IOpenView,
-    entityId: string,
-  ): Promise<ViewResult> {
+  private async readView(view: IOpenView, entityId: string): Promise<ViewResult> {
+    const { request, definition, object } = view;
     const loaded = await this.linkService.load(
       object,
       entityId,
@@ -377,7 +423,10 @@ export class UiViewService {
     );
     if (!loaded.isOk) return loaded;
     const { main, items, totals } = loaded.data;
-    return this.build(request, definition, { main: [main], items, itemTotals: totals });
+    const problem = await this.findDeleteProblem(view, entityId);
+    if (!problem.isOk) return problem;
+    const canDelete = problem.data === undefined;
+    return this.build(request, definition, { main: [main], items, itemTotals: totals, canDelete });
   }
 
   private async openView(request: IViewRequest): Promise<Result<IOpenView, DataSourceError>> {

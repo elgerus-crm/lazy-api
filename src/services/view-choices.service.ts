@@ -6,7 +6,6 @@ import type { DataAccess } from './data/data-access.ts';
 import type { DataSourceError } from './data/data-source.adapter.ts';
 import { EntitySchemas } from './data/entity-schemas.ts';
 import { GenericDataSourceService } from './data/generic-data-source.service.ts';
-import { quoteValue } from './data/rsql-filter.ts';
 import { getSelectAttributes } from './view-builder.ts';
 import type { IViewDefinition, ViewChoices } from './view-builder.ts';
 
@@ -87,10 +86,11 @@ export class ViewChoicesService {
     }
     const missing = [...used].filter((id) => !labels.has(id));
     if (missing.length > 0) {
-      const filter = `id=in=(${missing.map(quoteValue).join(',')})`;
-      const rows = await dataSource.find(target, { filter });
-      if (!rows.isOk) return rows;
-      for (const { id, name } of rows.data) labels.set(id, name);
+      const names = await dataSource.findNames(target, missing);
+      if (!names.isOk) return names;
+      for (const { id, name, isDeleted } of names.data) {
+        labels.set(id, isDeleted ? `${name} (deleted)` : name);
+      }
       for (const id of missing) if (!labels.has(id)) labels.set(id, UNAVAILABLE);
     }
     return { isOk: true, data: labels };

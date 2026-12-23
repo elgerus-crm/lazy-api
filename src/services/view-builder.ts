@@ -55,6 +55,8 @@ export interface IViewData {
   choices?: ViewChoices;
   /** Number of all matches, if `main` is one page of a list. */
   total?: number;
+  /** Whether the main entity can be deleted. */
+  canDelete?: boolean;
 }
 
 /** Labels by value. */
@@ -335,6 +337,7 @@ export function toView(
     ...toEntity(UI_VIEW, definition),
     viewType: definition.viewType,
     canCreate,
+    canDelete: data?.canDelete === true,
     slots: toSlots(definition),
     viewItems: toViewItems(definition, schemas),
     entityObject,

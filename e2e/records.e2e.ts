@@ -63,3 +63,19 @@ test('searches, filters and sorts a list, and keeps this when the user comes bac
   await expect(rows).toHaveCount(1);
   await expect(page.getByRole('button', { name: 'Filters (1)' })).toBeVisible();
 });
+
+test('deletes a record after a question, and returns to its list', async ({ page }) => {
+  await signIn(page, 'user', '/view/account-list-view');
+  const rows = page.locator('tbody tr');
+  await expect(rows.nth(1)).toBeVisible();
+  const total = await rows.count();
+  const name = ((await page.locator('tbody th').last().textContent()) ?? '').trim();
+  await page.getByRole('button', { name }).click();
+  await page.getByRole('heading', { level: 1, name }).waitFor();
+
+  page.once('dialog', (dialog) => void dialog.accept());
+  await page.getByRole('button', { name: 'Delete' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Accounts' })).toBeVisible();
+  await expect(rows).toHaveCount(total - 1);
+  await expect(page.getByRole('button', { name })).toHaveCount(0);
+});

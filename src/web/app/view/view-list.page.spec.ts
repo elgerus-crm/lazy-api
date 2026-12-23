@@ -743,3 +743,66 @@ describe('search, filters and order', () => {
     expect(request.request.params.get('query')).toBe('(name=contains="alex")');
   });
 });
+
+describe('deleting', () => {
+  const RECORDS = `${LIST}/records?offset=0&limit=50`;
+  const withDelete = (view: View): View => ({ ...view, canDelete: true });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  it('asks first, and then selects another record of the same list', async () => {
+    const confirm = jest.spyOn(window, 'confirm').mockReturnValue(false);
+    await open('/view/contacts');
+    await answer(RECORDS, createView(['c1', 'c2'], 'list'));
+    await answer(`${LIST}/c1`, withDelete(createView(['c1'], 'list')));
+    await click('Delete');
+    expect(confirm).toHaveBeenCalledWith('Delete Alex? You cannot undo this.');
+    http.expectNone(`${LIST}/c1`);
+
+    confirm.mockReturnValue(true);
+    await click('Delete');
+    const request = http.expectOne(`${LIST}/c1`);
+    expect(request.request.method).toBe('DELETE');
+    request.flush(null, { status: 204, statusText: 'No Content' });
+    await harness.fixture.whenStable();
+    expect(getUrl()).toBe('/view/contacts');
+    await answer(RECORDS, createView(['c2'], 'list'));
+    expect(getUrl()).toBe('/view/contacts?record=c2');
+    await answer(`${LIST}/c2`, createView(['c2'], 'list'));
+    expect(getSelected()).toEqual(['Jamie']);
+    // The server did not allow it for this one.
+    await expect(click('Delete')).rejects.toThrow('There is no button Delete');
+  });
+
+  it('shows why the server refused it', async () => {
+    jest.spyOn(window, 'confirm').mockReturnValue(true);
+    await open('/view/contacts');
+    await answer(RECORDS, createView(['c1'], 'list'));
+    await answer(`${LIST}/c1`, withDelete(createView(['c1'], 'list')));
+    await click('Delete');
+    http
+      .expectOne(`${LIST}/c1`)
+      .flush({ message: 'Alex is in use' }, { status: 409, statusText: 'Conflict' });
+    await harness.fixture.whenStable();
+    expect(getElement().querySelector('[role=alert]')?.textContent).toContain('Alex is in use');
+    expect(getUrl()).toBe('/view/contacts?record=c1');
+  });
+
+  it('shows the next record if no list is known', async () => {
+    jest.spyOn(window, 'confirm').mockReturnValue(true);
+    const neighbours = `${LIST}/records?offset=0&limit=200`;
+    await open('/view/contacts/c1');
+    await answer(`${LIST}/c1`, withDelete(createView(['c1'], 'main')));
+    await answer(neighbours, createView(['c1', 'c2'], 'main'));
+    await click('Delete');
+    http.expectOne(`${LIST}/c1`).flush(null, { status: 204, statusText: 'No Content' });
+    await harness.fixture.whenStable();
+    await answer(neighbours, createView(['c2'], 'main'));
+    expect(getUrl()).toBe('/view/contacts/c2');
+    await answer(`${LIST}/c2`, createView(['c2'], 'main'));
+    // Each address without and with a record has a page of its own, which asks for the user.
+    http.match('/api/v1/auth/me');
+  });
+});

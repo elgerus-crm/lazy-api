@@ -22,7 +22,7 @@
           class="step"
           aria-label="Previous"
           title="Previous"
-          [disabled]="isSaving() || page().previousId === undefined"
+          [disabled]="isBusy() || page().previousId === undefined"
           (click)="opened.emit(page().previousId ?? '')"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
@@ -33,7 +33,7 @@
           class="step"
           aria-label="Next"
           title="Next"
-          [disabled]="isSaving() || page().nextId === undefined"
+          [disabled]="isBusy() || page().nextId === undefined"
           (click)="opened.emit(page().nextId ?? '')"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
@@ -45,13 +45,23 @@
           type="button"
           fill="outline"
           class="new"
-          [disabled]="isSaving()"
+          [disabled]="isBusy()"
           (click)="create()"
           >New</ion-button
         >
       }
+      @if (page().record && page().canDelete) {
+        <ion-button
+          type="button"
+          fill="clear"
+          color="danger"
+          [disabled]="isBusy()"
+          (click)="deleted.emit()"
+          >Delete</ion-button
+        >
+      }
       @if (page().record) {
-        <ion-button type="submit" color="primary" [form]="form" [disabled]="isSaving()">
+        <ion-button type="submit" color="primary" [form]="form" [disabled]="isBusy()">
           Save
         </ion-button>
       }
@@ -128,6 +138,9 @@
         }
         @case ('saving') {
           <p role="status">Saving...</p>
+        }
+        @case ('deleting') {
+          <p role="status">Deleting...</p>
         }
         @case ('saved') {
           <p role="status">Saved</p>

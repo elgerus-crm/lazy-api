@@ -9,7 +9,7 @@ import type { EntityRow } from '@api/model/metadata/general/entity-row.ts';
 import type { Result } from '@api/model/metadata/general/result.ts';
 import { DATA_FOLDERS } from '../data-folders.ts';
 import type { IDataFolders } from '../data-folders.ts';
-import { fail } from './data-source.adapter.ts';
+import { DELETED_FIELD, fail } from './data-source.adapter.ts';
 import { matchesFilter } from './rsql-filter.ts';
 import { sortRows } from './sort-rows.ts';
 import type {
@@ -29,6 +29,10 @@ function isMissingFile(error: unknown): boolean {
   return typeof error === 'object' && error !== null && 'code' in error && error.code === 'ENOENT';
 }
 
+function isDeleted(row: EntityRow): boolean {
+  return row[DELETED_FIELD] !== undefined;
+}
+
 /**
  * Keeps each entity type in a JSON file named after it. Rows come from the examples until the first
  * write; the examples themselves never change.
@@ -46,9 +50,12 @@ export class LocalJsonAdapter implements IDataSourceAdapter {
     const rows = await this.readRows(entityType);
     if (!rows.isOk) return rows;
 
-    const { filter, sort, offset = 0, limit } = query;
-    const matches =
-      filter === undefined ? rows.data : rows.data.filter((row) => matchesFilter(row, filter));
+    const { filter, sort, includesDeleted, offset = 0, limit } = query;
+    const matches = rows.data.filter(
+      (row) =>
+        (includesDeleted === true || !isDeleted(row)) &&
+        (filter === undefined || matchesFilter(row, filter)),
+    );
     const sorted = sort === undefined ? matches : sortRows(matches, sort);
     const end = limit === undefined ? undefined : offset + limit;
     return { isOk: true, data: sorted.slice(offset, end) };
@@ -65,7 +72,7 @@ export class LocalJsonAdapter implements IDataSourceAdapter {
   async get(entityType: string, id: string): Promise<RowResult> {
     const rows = await this.readRows(entityType);
     if (!rows.isOk) return rows;
-    const row = rows.data.find((candidate) => candidate.id === id);
+    const row = rows.data.find((candidate) => candidate.id === id && !isDeleted(candidate));
     return row === undefined ? this.notFound(entityType, id) : { isOk: true, data: row };
   }
 
@@ -95,6 +102,21 @@ export class LocalJsonAdapter implements IDataSourceAdapter {
     return this.write(entityType, row.id, () => ({ isOk: true, data: row }));
   }
 
+  async delete(
+    entityType: string,
+    id: string,
+    check?: EntityCheck,
+  ): Promise<Result<void, DataSourceError>> {
+    const deleted = await this.write(entityType, id, (current) => {
+      if (current === undefined) return this.notFound(entityType, id);
+      const checked = check?.(current);
+      return checked?.isOk === false
+        ? checked
+        : { isOk: true, data: { ...current, [DELETED_FIELD]: new Date().toISOString() } };
+    });
+    return deleted.isOk ? { isOk: true, data: undefined } : deleted;
+  }
+
   private notFound(entityType: string, id: string): { isOk: false; error: DataSourceError } {
     return fail('not_found', `${entityType} ${id} not found`);
   }
@@ -122,7 +144,8 @@ export class LocalJsonAdapter implements IDataSourceAdapter {
     if (!rows.isOk) return rows;
 
     const index = rows.data.findIndex((row) => row.id === id);
-    const changed = change(rows.data[index]);
+    const current = rows.data[index];
+    const changed = change(current === undefined || isDeleted(current) ? undefined : current);
     if (!changed.isOk) return changed;
     const saved = await this.saveRows(
       entityType,

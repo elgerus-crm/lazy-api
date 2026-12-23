@@ -27,6 +27,10 @@ export const DEFAULT_ROWS = [
   ],
 ] as const;
 
+export function isDefaultRow(entityType: string, id: string): boolean {
+  return DEFAULT_ROWS.some(([type, row]) => type === entityType && row.id === id);
+}
+
 /** Creates the rows that every user needs. Rows that exist stay as they are. */
 export async function ensureSystemDefaults(dataSource: GenericDataSourceService): Promise<void> {
   for (const [entityType, row] of DEFAULT_ROWS) {

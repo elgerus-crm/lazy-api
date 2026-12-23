@@ -121,12 +121,14 @@ export interface IPageState {
   viewType: 'list' | 'main';
   /** Whether a new record can be saved with these forms. */
   canCreate: boolean;
+  /** Whether the open record can be deleted. */
+  canDelete: boolean;
   slots: readonly ISlot[];
   items: readonly IItemState[];
   list: IListState;
   /** The open record; undefined if there is none, or if it is not loaded yet. */
   record: { id: string; name: string; isNew: boolean } | undefined;
-  status: 'loading' | 'ready' | 'saving' | 'saved' | 'error';
+  status: 'loading' | 'ready' | 'saving' | 'saved' | 'deleting' | 'deleted' | 'error';
   message: string;
   isSignedOut: boolean;
   previousId: string | undefined;

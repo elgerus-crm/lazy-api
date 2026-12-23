@@ -221,6 +221,7 @@ against `openapi.yaml`, which the server therefore needs when it runs.
   After that, changes to the example file have no effect until you delete the file in `data/`.
 - `update` takes only the changed fields, so simultaneous changes of different fields are all kept. If
   two users change the same field, the last save wins. This works within one server process.
+- `delete` keeps the row and hides it. `create` can use its id again.
 - `find` accepts the filters and the order described for `/records` in `openapi.yaml`. `=contains=` on a field that
   refers to another table searches the names of its records.
 - To use a database, write an `IDataSourceAdapter`, register it in `src/ioc.ts` and run the tests in
@@ -338,6 +339,11 @@ looks in every column with text, and in number columns if the text is a number. 
 number columns also accept `>`, `>=`, `<` and `<=`. A click on a column title sorts. Columns that refer to another
 record cannot be sorted. The application remembers all this for each list until the page is loaded again.
 
+The "Delete" button asks first, and then returns to the list. The server only marks the row with `deletedAt`: no page
+shows it any more, but fields that refer to it show its name with "(deleted)". The button is missing where `canDelete` is
+false: for your own account, for the default rows, and for roles, organizations, positions and responsibilities that a
+record still needs. There is no page to restore a record; to do so, remove `deletedAt` from the row.
+
 A list always has one selected row: at first the first one, then the one that the user clicks. The name in the first
 column opens the record. If the list has no `openView`, the form is on the same page and shows the selected record. The
 arrow keys move between the rows, and Enter selects one.
@@ -379,7 +385,7 @@ of the selected record (`selections`); selectors calculate `isSelected` for each
 | `/api/v1/metadata`                        | Exists | Metadata tables; administrators only                            |
 | `/api/v1/view/{viewId}`                   | Exists | Empty record with defaults and choices; `POST` creates a record |
 | `/api/v1/view/{viewId}/records`           | Exists | List of records, with filter, order and paging                  |
-| `/api/v1/view/{viewId}/{entityId}`        | Exists | Read and change one record                                      |
+| `/api/v1/view/{viewId}/{entityId}`        | Exists | Read, change and delete one record                              |
 | `/api/v1/view/{viewId}/{entityId}/events` | Exists | Run the rules of a UI event without saving                      |
 | `/api/v1/model/{modelId}/view/...`        | Exists | The same for another data model, such as `siebel`               |
 | `/api/v1/system/view/...`                 | Exists | The same for system tables; administrators only                 |

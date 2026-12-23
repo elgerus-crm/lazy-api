@@ -36,6 +36,7 @@ import type { IViewPath } from './view-path';
       (valueChange)="facade.change($event)"
       (used)="facade.use($event)"
       (saved)="facade.save()"
+      (deleted)="delete()"
       (created)="open(newRecord)"
       (opened)="open($event)"
       (otherOpened)="openOther($event)"
@@ -129,9 +130,14 @@ export class ViewPage {
   }
 
   protected openList(): void {
-    const item = this.menuItem();
-    if (item === undefined) return;
-    this.navigate({ commands: getViewCommands(toViewKey(item)), queryParams: {} }, false);
+    this.navigate(this.getListPath(), false);
+  }
+
+  protected delete(): void {
+    const name = this.facade.page().record?.name ?? '';
+    if (window.confirm(`Delete ${name || 'this record'}? You cannot undo this.`)) {
+      this.facade.delete();
+    }
   }
 
   protected keepChanges(event: Event): void {
@@ -147,6 +153,13 @@ export class ViewPage {
     return toViewPath(this.view(), this.facade.getViewType(this.viewId()) ?? 'main', recordId);
   }
 
+  /** The list to which the records of this page belong, or this view without a record. */
+  private getListPath(): IViewPath {
+    const item = this.menuItem();
+    const view = item === undefined ? this.view() : toViewKey(item);
+    return { commands: getViewCommands(view), queryParams: {} };
+  }
+
   /** The address to use instead, if this one does not show the right record in the right place. */
   private findBetterPath(): IViewPath | undefined {
     const viewId = this.viewId();
@@ -155,6 +168,10 @@ export class ViewPage {
     const created =
       this.recordId() === NEW_RECORD ? this.facade.getCreatedId(this.view()) : undefined;
     if (created !== undefined) return this.getPath(created);
+    const recordId = this.recordId();
+    if (recordId !== undefined && this.facade.isDeleted({ ...this.view(), entityId: recordId })) {
+      return this.getListPath();
+    }
     if (viewType === 'list') {
       const entityId = this.entityId();
       if (entityId !== undefined) return this.getPath(entityId);

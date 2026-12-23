@@ -11,6 +11,7 @@ required:
   - entityObject
   - viewType
   - canCreate
+  - canDelete
   - slots
 properties:
   id:
@@ -41,6 +42,10 @@ properties:
   canCreate:
     type: boolean
     description: Whether the forms of the view have every field that a new record needs
+    example: true
+  canDelete:
+    type: boolean
+    description: Whether the shown record can be deleted; false if the view shows no record or a list
     example: true
   slots:
     type: array
@@ -80,6 +85,7 @@ UI view with its loading state and keyed view items
 | `entityObject` | `object` | Yes | Any | - | - |
 | `viewType` | `string` | Yes | `list`, `main` | `"main"` | Whether the view starts with a list of records or shows one record |
 | `canCreate` | `boolean` | Yes | `true`, `false` | `true` | Whether the forms of the view have every field that a new record needs |
+| `canDelete` | `boolean` | Yes | `true`, `false` | `true` | Whether the shown record can be deleted; false if the view shows no record or a list |
 | `slots` | array of [UiViewSlot](ui-view-slot.entity.md) | Yes | Any | - | Layout of the page, ordered by row and column |
 | `viewItems` | `object` | Yes | Any | - | - |
 | `loading` | `boolean` | Yes | `true`, `false` | `false` | - |

@@ -11,7 +11,8 @@ import type { IFailure } from './view-failure';
 import type { ViewValues } from './view-values';
 import type { IControlAction, IViewAddress } from './view.actions';
 
-export type ViewStatus = 'loading' | 'ready' | 'saving' | 'saved' | 'error';
+export type ViewStatus =
+  'loading' | 'ready' | 'saving' | 'saved' | 'deleting' | 'deleted' | 'error';
 
 /** What the server found when it ran the rules of one control event. */
 export interface ICheck {
@@ -136,6 +137,22 @@ export const viewReducer = createReducer(
   ),
   on(ViewActions.saveFailed, (state, { address, failure }): IViewState =>
     state.status === 'saving' && isSameAddress(state.address, address)
+      ? { ...state, status: 'error', failure }
+      : state,
+  ),
+  on(ViewActions.deleteRequested, (state): IViewState => ({
+    ...state,
+    status: 'deleting',
+    failure: null,
+  })),
+  // The page still needs the address, to leave the record.
+  on(ViewActions.deleted, (state, { address }): IViewState =>
+    isSameAddress(state.address, address)
+      ? { ...initialViewState, address, status: 'deleted' }
+      : state,
+  ),
+  on(ViewActions.deleteFailed, (state, { address, failure }): IViewState =>
+    state.status === 'deleting' && isSameAddress(state.address, address)
       ? { ...state, status: 'error', failure }
       : state,
   ),

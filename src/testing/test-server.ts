@@ -82,7 +82,8 @@ export async function startTestServer({
         headers: { cookie, 'content-type': 'application/json' },
         body: body === undefined ? undefined : JSON.stringify(body),
       });
-      return { status: response.status, body: await response.json() };
+      const text = await response.text();
+      return { status: response.status, body: text === '' ? undefined : JSON.parse(text) };
     },
     async editTable(name, edit) {
       const file = path.join(examples, `${name}.json`);

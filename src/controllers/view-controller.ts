@@ -72,6 +72,23 @@ export abstract class ViewController extends ApiController {
     );
   }
 
+  protected delete(
+    request: Request,
+    viewId: string,
+    entityId: string,
+    views: UiViewService | undefined,
+  ): Promise<object> {
+    // The answer has no content.
+    const status = 204;
+    return this.run(
+      request,
+      viewId,
+      views,
+      (service, viewRequest) => service.delete(viewRequest, entityId),
+      status,
+    );
+  }
+
   protected runEvent(
     request: Request,
     viewId: string,
