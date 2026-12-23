@@ -43,6 +43,14 @@ function getText(role: string): string | undefined {
   return getElement().querySelector(`p[role=${role}]`)?.textContent.trim();
 }
 
+async function waitFor(predicate: () => boolean): Promise<void> {
+  const deadline = performance.now() + 1_000;
+  while (!predicate()) {
+    if (performance.now() >= deadline) throw new Error('Timed out waiting for the Ionic control');
+    await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+  }
+}
+
 function type(index: number, value: string): void {
   getInputs()[index]?.dispatchEvent(new CustomEvent('ionInput', { detail: { value } }));
 }
@@ -210,8 +218,8 @@ describe('ViewPage', () => {
     request.flush({ errors: [CREDIT_PROBLEM] });
     await fixture.whenStable();
     expect(getMessages()).toEqual(['', '', CREDIT_PROBLEM.message]);
-    // Ionic changes the classes in the next frame after a blur.
-    await new Promise((resolve) => requestAnimationFrame(resolve));
+    // Ionic changes the classes on a later frame, so wait for the actual DOM state.
+    await waitFor(() => getInputs()[CREDIT_LIMIT]?.className.includes('ion-invalid') === true);
     expect(getInputs()[CREDIT_LIMIT]?.className).toContain('ion-invalid');
     expect(getText('alert')).toBeUndefined();
 
