@@ -131,20 +131,6 @@
     }
   },
   {
-    "id": "system-view-view",
-    "name": "Views",
-    "description": "Manages the view table; for administrators",
-    "viewType": "list",
-    "object": {
-      "id": "view-object",
-      "name": "View"
-    },
-    "viewUiTemplate": {
-      "id": "system-view-template",
-      "name": "View"
-    }
-  },
-  {
     "id": "contact-list-view",
     "name": "Contacts",
     "description": "Grid of contacts with a form for the selected record",
@@ -1050,5 +1036,185 @@
       "name": "Record"
     },
     "isInMenu": false
+  },
+  {
+    "id": "system-business-model-object-view",
+    "name": "Business objects",
+    "description": "Edits the business_model_object table; for administrators",
+    "viewType": "list",
+    "menuGroup": "Metadata",
+    "object": {
+      "id": "business-model-object-object",
+      "name": "Business objects"
+    },
+    "viewUiTemplate": {
+      "id": "system-business-model-object-template",
+      "name": "Business objects"
+    }
+  },
+  {
+    "id": "system-view-view",
+    "name": "Views",
+    "description": "Edits the view table; for administrators",
+    "viewType": "list",
+    "menuGroup": "Metadata",
+    "object": {
+      "id": "view-object",
+      "name": "View"
+    },
+    "viewUiTemplate": {
+      "id": "system-view-template",
+      "name": "Views"
+    }
+  },
+  {
+    "id": "system-view-template-slot-view",
+    "name": "Template slots",
+    "description": "Edits the view_template_slot table; for administrators",
+    "viewType": "list",
+    "menuGroup": "Metadata",
+    "object": {
+      "id": "view-template-slot-object",
+      "name": "Template slots"
+    },
+    "viewUiTemplate": {
+      "id": "system-view-template-slot-template",
+      "name": "Template slots"
+    }
+  },
+  {
+    "id": "system-view-item-view",
+    "name": "View items",
+    "description": "Edits the view_item table; for administrators",
+    "viewType": "list",
+    "menuGroup": "Metadata",
+    "object": {
+      "id": "view-item-object",
+      "name": "View items"
+    },
+    "viewUiTemplate": {
+      "id": "system-view-item-template",
+      "name": "View items"
+    }
+  },
+  {
+    "id": "system-view-item-control-view",
+    "name": "Controls",
+    "description": "Edits the view_item_control table; for administrators",
+    "viewType": "list",
+    "menuGroup": "Metadata",
+    "object": {
+      "id": "view-item-control-object",
+      "name": "Controls"
+    },
+    "viewUiTemplate": {
+      "id": "system-view-item-control-template",
+      "name": "Controls"
+    }
+  },
+  {
+    "id": "system-entity-event-view",
+    "name": "Rules of fields",
+    "description": "Edits the entity_event table; for administrators",
+    "viewType": "list",
+    "menuGroup": "Metadata",
+    "object": {
+      "id": "entity-event-object",
+      "name": "Rules of fields"
+    },
+    "viewUiTemplate": {
+      "id": "system-entity-event-template",
+      "name": "Rules of fields"
+    }
+  },
+  {
+    "id": "system-business-model-object-main-view",
+    "name": "Business object",
+    "description": "Edits the business_model_object table; for administrators",
+    "viewType": "main",
+    "isInMenu": false,
+    "object": {
+      "id": "business-model-object-object",
+      "name": "Business objects"
+    },
+    "viewUiTemplate": {
+      "id": "system-business-model-object-main-template",
+      "name": "Business object"
+    }
+  },
+  {
+    "id": "system-view-main-view",
+    "name": "View",
+    "description": "Edits the view table; for administrators",
+    "viewType": "main",
+    "isInMenu": false,
+    "object": {
+      "id": "view-object",
+      "name": "View"
+    },
+    "viewUiTemplate": {
+      "id": "system-view-main-template",
+      "name": "View"
+    }
+  },
+  {
+    "id": "system-view-template-slot-main-view",
+    "name": "Template slot",
+    "description": "Edits the view_template_slot table; for administrators",
+    "viewType": "main",
+    "isInMenu": false,
+    "object": {
+      "id": "view-template-slot-object",
+      "name": "Template slots"
+    },
+    "viewUiTemplate": {
+      "id": "system-view-template-slot-main-template",
+      "name": "Template slot"
+    }
+  },
+  {
+    "id": "system-view-item-main-view",
+    "name": "View item",
+    "description": "Edits the view_item table; for administrators",
+    "viewType": "main",
+    "isInMenu": false,
+    "object": {
+      "id": "view-item-object",
+      "name": "View items"
+    },
+    "viewUiTemplate": {
+      "id": "system-view-item-main-template",
+      "name": "View item"
+    }
+  },
+  {
+    "id": "system-view-item-control-main-view",
+    "name": "Control",
+    "description": "Edits the view_item_control table; for administrators",
+    "viewType": "main",
+    "isInMenu": false,
+    "object": {
+      "id": "view-item-control-object",
+      "name": "Controls"
+    },
+    "viewUiTemplate": {
+      "id": "system-view-item-control-main-template",
+      "name": "Control"
+    }
+  },
+  {
+    "id": "system-entity-event-main-view",
+    "name": "Rule of a field",
+    "description": "Edits the entity_event table; for administrators",
+    "viewType": "main",
+    "isInMenu": false,
+    "object": {
+      "id": "entity-event-object",
+      "name": "Rules of fields"
+    },
+    "viewUiTemplate": {
+      "id": "system-entity-event-main-template",
+      "name": "Rule of a field"
+    }
   }
 ]

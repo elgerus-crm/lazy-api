@@ -2117,6 +2117,107 @@ export function RegisterRoutes(app: Router) {
     },
   );
   // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+  const argsMetadataController_createMetadataRow: Record<string, TsoaRoute.ParameterSchema> = {
+    request: { in: 'request', name: 'request', required: true, dataType: 'object' },
+    viewId: { in: 'path', name: 'viewId', required: true, dataType: 'string' },
+    entity: { in: 'body', name: 'entity', required: true, dataType: 'any' },
+  };
+  app.post(
+    '/api/v1/metadata/:viewId',
+    ...fetchMiddlewares<RequestHandler>(MetadataController),
+    ...fetchMiddlewares<RequestHandler>(MetadataController.prototype.createMetadataRow),
+
+    async function MetadataController_createMetadataRow(
+      request: ExRequest,
+      response: ExResponse,
+      next: any,
+    ) {
+      // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+
+      let validatedArgs: any[] = [];
+      try {
+        validatedArgs = templateService.getValidatedArgs({
+          args: argsMetadataController_createMetadataRow,
+          request,
+          response,
+          next,
+        });
+
+        const container: IocContainer =
+          typeof iocContainer === 'function'
+            ? (iocContainer as IocContainerFactory)(request)
+            : iocContainer;
+
+        const controller: any = await container.get<MetadataController>(MetadataController);
+        if (typeof controller['setStatus'] === 'function') {
+          controller.setStatus(undefined);
+        }
+
+        await templateService.apiHandler({
+          methodName: 'createMetadataRow',
+          controller,
+          response,
+          next,
+          validatedArgs,
+          successStatus: undefined,
+        });
+      } catch (err) {
+        return next(err);
+      }
+    },
+  );
+  // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+  const argsMetadataController_saveMetadataRow: Record<string, TsoaRoute.ParameterSchema> = {
+    request: { in: 'request', name: 'request', required: true, dataType: 'object' },
+    viewId: { in: 'path', name: 'viewId', required: true, dataType: 'string' },
+    entityId: { in: 'path', name: 'entityId', required: true, dataType: 'string' },
+    entity: { in: 'body', name: 'entity', required: true, dataType: 'any' },
+  };
+  app.put(
+    '/api/v1/metadata/:viewId/:entityId',
+    ...fetchMiddlewares<RequestHandler>(MetadataController),
+    ...fetchMiddlewares<RequestHandler>(MetadataController.prototype.saveMetadataRow),
+
+    async function MetadataController_saveMetadataRow(
+      request: ExRequest,
+      response: ExResponse,
+      next: any,
+    ) {
+      // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+
+      let validatedArgs: any[] = [];
+      try {
+        validatedArgs = templateService.getValidatedArgs({
+          args: argsMetadataController_saveMetadataRow,
+          request,
+          response,
+          next,
+        });
+
+        const container: IocContainer =
+          typeof iocContainer === 'function'
+            ? (iocContainer as IocContainerFactory)(request)
+            : iocContainer;
+
+        const controller: any = await container.get<MetadataController>(MetadataController);
+        if (typeof controller['setStatus'] === 'function') {
+          controller.setStatus(undefined);
+        }
+
+        await templateService.apiHandler({
+          methodName: 'saveMetadataRow',
+          controller,
+          response,
+          next,
+          validatedArgs,
+          successStatus: undefined,
+        });
+      } catch (err) {
+        return next(err);
+      }
+    },
+  );
+  // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
   const argsMenuController_getMenu: Record<string, TsoaRoute.ParameterSchema> = {
     request: { in: 'request', name: 'request', required: true, dataType: 'object' },
   };

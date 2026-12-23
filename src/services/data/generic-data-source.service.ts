@@ -290,12 +290,19 @@ export class GenericDataSourceService {
     if (filter === undefined) return { isOk: true, data: undefined };
     const parsed = parseFilter(filter, (path) =>
       fields === undefined || fields.has(path[0] ?? '')
-        ? this.schemas.getFieldKind(entityType, path)
+        ? (this.schemas.getFieldKind(entityType, path) ??
+          this.schemas.getFieldKind(entityType, this.toNamePath(entityType, path)))
         : undefined,
     );
     return parsed.isOk
       ? this.searchNames(entityType, parsed.data)
       : fail('invalid_query', parsed.error);
+  }
+
+  /** A nested value such as `{ id, name }` is searched by its name. */
+  private toNamePath(entityType: string, path: string[]): string[] {
+    const [field = '', ...others] = path;
+    return (others.length === 0 && this.schemas.getNamePath(entityType, field)) || path;
   }
 
   /** Users search a reference by the name that they see, and not by the id that is stored. */
@@ -312,6 +319,8 @@ export class GenericDataSourceService {
         ? { isOk: true, data: { ...filter, left: left.data, right: right.data } }
         : right;
     }
+    const path = this.toNamePath(entityType, filter.path);
+    if (path !== filter.path) return { isOk: true, data: { ...filter, path } };
     if (filter.operator !== '=contains=' || filter.path.length > 1) {
       return { isOk: true, data: filter };
     }

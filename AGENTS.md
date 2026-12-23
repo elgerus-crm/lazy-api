@@ -66,6 +66,8 @@ Do not edit these directly; edit their sources and re-run the matching command:
   `UiViewService`, which checks the responsibility. Pass `'all'` only in scripts and tests.
 - **Metadata integrity:** `assertMetadata` runs at server startup and stops if any table row refers
   to an unknown entity, field, view, or rule.
+- **Saving metadata:** Rows of the metadata tables are saved only through `MetadataSaveService` (the
+  button "Save metadata"). `UiViewService` refuses them otherwise.
 - **Expected failures:** Return `Result<T, E>` from `@api/model/metadata/general/result.ts` (for
   example `DataSourceError` in `IDataSourceAdapter`) for expected failures; do not swallow errors.
 - **Browser-safe rules:** Files in `src/rules/` must not import server-only code.

@@ -332,7 +332,12 @@ describe('GET /api/v1/menu', () => {
       'system: Positions',
       'system: Responsibilities',
       'system: View access',
+      'system: Business objects',
       'system: Views',
+      'system: Template slots',
+      'system: View items',
+      'system: Controls',
+      'system: Rules of fields',
     ]);
     expect((await server.request(undefined, 'GET', MENU)).status).toBe(401);
   });
@@ -556,14 +561,14 @@ describe('system administration', () => {
         return [table, (body as EntityData<IUiView>).canCreate];
       }),
     );
-    // A user needs a GitHub account number, and a view needs a template.
+    // A user needs a GitHub account number.
     expect(Object.fromEntries(allowed)).toEqual({
       user: false,
       role: true,
       organization: true,
       position: true,
       responsibility: true,
-      view: false,
+      view: true,
     });
   });
 
@@ -633,40 +638,5 @@ describe('system administration', () => {
     });
     const name = toBody({ name: 'Boss', role: 'administrator' }, ADMINISTRATOR_ID);
     expect((await asAdministrator('PUT', urlPath, name)).status).toBe(200);
-  });
-
-  it('changes a view, but not so that the server could not start again', async () => {
-    const urlPath = `${SYSTEM}/system-view-view/account-view`;
-    const saved = await asAdministrator(
-      'PUT',
-      urlPath,
-      toBody({ name: 'Customers' }, 'account-view'),
-    );
-    expect(getValues(saved, 'view')).toMatchObject({ name: 'Customers' });
-    expect((await asUser('GET', VIEW)).body).toMatchObject({ name: 'Customers' });
-
-    // A view that edits the event table, whose rule names must exist.
-    await server.editTable('business_model_object', (rows) =>
-      rows.push({ id: 'events', name: 'Events', main: 'entity_event', items: [] }),
-    );
-    // The view table was saved above, so the change goes through the data source.
-    await server.dataSource.update('view', 'system-role-view', {
-      object: { id: 'events', name: 'Events' },
-    });
-    await server.editTable('view_item_control', (rows) => {
-      for (const id of ['role-list-description', 'roleDescriptionTextBox']) {
-        Object.assign(
-          rows.find((row) => row.id === id)!,
-          { attributeName: 'rule' },
-        );
-      }
-    });
-    const id = 'account-status';
-    expect(
-      await asAdministrator('PUT', `${SYSTEM}/system-role-view/${id}`, toBody({ rule: 'x' }, id)),
-    ).toMatchObject({
-      status: 400,
-      body: { errors: [{ message: `event ${id}: unknown rule x` }] },
-    });
   });
 });

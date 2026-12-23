@@ -14,7 +14,7 @@ import type { Result } from '@api/model/metadata/general/result.ts';
 import type { EntityMetadata } from '@api/model/metadata/model/entity.metadata.ts';
 import { EntityBusinessLogicService } from '@api/rules/entity-business-logic.service.ts';
 import { fail, failWithProblems } from './data/data-source.adapter.ts';
-import { EntitySchemas } from './data/entity-schemas.ts';
+import { EntitySchemas, METADATA_TABLES } from './data/entity-schemas.ts';
 import { GenericDataSourceService } from './data/generic-data-source.service.ts';
 import { toProblems } from './data/to-problems.ts';
 import { EntityLinkService } from './entity/entity-link.service.ts';
@@ -29,8 +29,9 @@ import type { FindUse } from './row-usage.ts';
 import { isDefaultRow } from './system-defaults.ts';
 import { canOpenView } from './user-access.ts';
 import type { IUserAccess } from './user-access.ts';
-import { findWrongReferences, replaceRow } from './metadata-references.ts';
+import { findWrongReferences, removeRow, replaceRow } from './metadata-references.ts';
 import { MetadataService } from './metadata.service.ts';
+import { fromJsonText } from './nested-values.ts';
 import {
   findDefinition,
   fromText,
@@ -55,6 +56,8 @@ export interface IViewRequest {
   /** Id of the signed-in user. */
   userId: string;
   access: IUserAccess;
+  /** Only `MetadataSaveService` sets it. */
+  savesMetadata?: true;
 }
 
 type ViewResult = Result<EntityData<IUiView>, DataSourceError>;
@@ -103,12 +106,11 @@ function failWithLimit(): { isOk: false; error: DataSourceError } {
 const AttributesSchema = z.array(z.object({ id: z.string(), value: z.string() }));
 const ItemsSchema = z.array(z.object({ uiAttributes: AttributesSchema }));
 const SavedEntitySchema = z.object({ id: z.string(), uiEntityItems: ItemsSchema });
+const ID_MESSAGE = 'may contain only letters, digits, - and _';
+// WHY: `records` and `choices` are paths of the API and `new` one of the page, so no entity can have these ids.
+const IdSchema = z.string().regex(/^(?!(records|choices|new)$)[\w-]+$/, ID_MESSAGE);
 const NewEntitySchema = z.object({
-  // WHY: `records` and `choices` are paths of the API and `new` one of the page, so no entity can have these ids.
-  id: z
-    .string()
-    .regex(/^(?!(records|choices|new)$)[\w-]+$/, 'may contain only letters, digits, - and _')
-    .optional(),
+  id: IdSchema.optional(),
   uiEntityItems: ItemsSchema,
 });
 const LinkSchema = z.object({ id: z.string() });
@@ -241,15 +243,23 @@ export class UiViewService {
     const view = await this.openView(request);
     if (!view.isOk) return view;
     const { main } = view.data.object;
+    if (this.isLocked(request, main)) return this.failWithLock();
     const parsed = NewEntitySchema.safeParse(body);
     if (!parsed.success) return failWithProblems(toProblems(parsed.error));
-    const { id = `${main}_${randomUUID()}`, uiEntityItems } = parsed.data;
+    const { uiEntityItems } = parsed.data;
     if (parsed.data.id !== undefined && request.area !== 'system') {
       return failWithProblems([{ field: 'id', message: 'is set by the server' }]);
     }
     const attributes = uiEntityItems.flatMap((item) => item.uiAttributes);
     const values = this.toValues(view.data, attributes);
     if (!values.isOk) return values;
+    const chosenId = parsed.data.id ?? values.data.id;
+    const id = typeof chosenId === 'string' ? chosenId : `${main}_${randomUUID()}`;
+    // The field of the form counts as well, for tables whose rows refer to each other by id.
+    const checkedId = IdSchema.safeParse(id);
+    if (!checkedId.success) {
+      return failWithProblems([{ field: 'id', message: ID_MESSAGE }]);
+    }
     const filled = { ...this.schemas.getDefaults(main), ...values.data };
     const required = [...getRequiredAttributes(view.data.definition)];
     const empty = this.findEmpty(required, filled);
@@ -275,6 +285,7 @@ export class UiViewService {
     const view = await this.openView(request);
     if (!view.isOk) return view;
     const { main } = view.data.object;
+    if (this.isLocked(request, main)) return this.failWithLock();
     const current = await view.data.dataSource.get(main, entityId);
     if (!current.isOk) return current;
 
@@ -425,12 +436,20 @@ export class UiViewService {
     );
   }
 
+  private isLocked({ savesMetadata }: IViewRequest, entityType: string): boolean {
+    return METADATA_TABLES.has(entityType) && savesMetadata !== true;
+  }
+
+  private failWithLock(): { isOk: false; error: DataSourceError } {
+    return fail('conflict', 'This table can only be saved with "Save metadata"');
+  }
+
   /**
    * Why an entity has to stay, if there is a reason. Only system tables are protected: other records may
    * refer to a deleted one. The last administrator is safe, because nobody can delete themselves.
    */
   private async findDeleteProblem(
-    { request, definition, object: { main } }: IOpenView,
+    { request, definition, metadata, object: { main } }: IOpenView,
     id: string,
   ): Promise<Result<string | undefined, DataSourceError>> {
     const found = (problem: string): Result<string, never> => ({ isOk: true, data: problem });
@@ -438,6 +457,10 @@ export class UiViewService {
     if (!this.schemas.isSystem(main)) return { isOk: true, data: undefined };
     if (main === USER && id === request.userId) return found('this is your own account');
     if (isDefaultRow(main, id)) return found('the application needs it');
+    // WHY: a row that refers to a missing one would stop the next start of the server.
+    const remaining = removeRow(metadata, main, id);
+    const [broken] = remaining === undefined ? [] : findWrongReferences(remaining, this.schemas);
+    if (broken !== undefined) return found(`another row needs it (${broken})`);
     const table = await this.findUse?.(main, id);
     if (table === undefined) return { isOk: true, data: undefined };
     if (!table.isOk || table.data === undefined) return table;
@@ -459,7 +482,7 @@ export class UiViewService {
 
   private findEmpty(names: string[], values: Readonly<Record<string, unknown>>): IProblem[] {
     return names
-      .filter((name) => toText(values[name]).trim() === '')
+      .filter((name) => typeof values[name] !== 'object' && toText(values[name]).trim() === '')
       .map((field) => ({ field, message: 'is required' }));
   }
 
@@ -517,12 +540,22 @@ export class UiViewService {
         `Attribute ${unknown.id} cannot be changed in view ${definition.id}`,
       );
     }
+    const problems: IProblem[] = [];
     const values = attributes.map(({ id, value }) => {
+      if (this.schemas.isNested(object.main, id)) {
+        const parsed = fromJsonText(value);
+        if (!parsed.isOk) problems.push({ field: id, message: parsed.error });
+        return [id, parsed.isOk ? parsed.data : undefined];
+      }
+      // An empty name in a metadata table would refer to nothing.
+      if (value === '' && METADATA_TABLES.has(object.main)) return [id, undefined];
       // The empty option of a select field removes the value.
       if (value === '' && this.schemas.hasChoices(object.main, id)) return [id, undefined];
       return [id, fromText(value, this.schemas.getFieldKind(object.main, [id]))];
     });
-    return { isOk: true, data: Object.fromEntries(values) as Record<string, unknown> };
+    return problems.length === 0
+      ? { isOk: true, data: Object.fromEntries(values) as Record<string, unknown> }
+      : failWithProblems(problems);
   }
 
   private async build(

@@ -142,6 +142,2911 @@ paths:
           $ref: '#/components/responses/NotSignedIn'
         '403':
           $ref: '#/components/responses/NotAllowed'
+  /api/v1/metadata/{viewId}:
+    post:
+      summary: Create a row of a metadata table
+      description: |
+        For administrators. The only way to save a row of the tables that describe the screens. The server refuses
+        a row that refers to an unknown entity, field, view or rule.
+      operationId: createMetadataRow
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UiViewEntity'
+      responses:
+        '201':
+          description: The view with the new row
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UiView'
+              example:
+                id: account-view
+                name: Account
+                entityType: ui_view
+                attributes: {}
+                viewItems:
+                  view-item-003:
+                    id: view-item-003
+                    name: AccountDetails
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      accountNameTextBox:
+                        id: accountNameTextBox
+                        name: accountNameTextBox
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                        requiredLevel: REQUIRED
+                        valueType: string
+                        isSortable: true
+                      accountEmailTextBox:
+                        id: accountEmailTextBox
+                        name: accountEmailTextBox
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Email
+                        attributeName: email
+                        controlType: text
+                        requiredLevel: REQUIRED
+                        valueType: string
+                        isSortable: true
+                      accountCreditLimitTextBox:
+                        id: accountCreditLimitTextBox
+                        name: accountCreditLimitTextBox
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Credit limit
+                        attributeName: creditLimit
+                        controlType: text
+                        valueType: number
+                        isSortable: true
+                    viewItemMode: ENABLED
+                    itemType: form
+                    slotNumber: 1
+                  account-contact-list:
+                    id: account-contact-list
+                    name: Contacts
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-contact-list-name:
+                        id: account-contact-list-name
+                        name: account-contact-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                        valueType: string
+                        isSortable: true
+                      account-contact-list-email:
+                        id: account-contact-list-email
+                        name: account-contact-list-email
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Email
+                        attributeName: email
+                        controlType: text
+                        valueType: string
+                        isSortable: true
+                      account-contact-list-phone:
+                        id: account-contact-list-phone
+                        name: account-contact-list-phone
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Phone
+                        attributeName: phone
+                        controlType: text
+                        valueType: string
+                        isSortable: true
+                      account-contact-list-role:
+                        id: account-contact-list-role
+                        name: account-contact-list-role
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Role
+                        attributeName: role
+                        controlType: text
+                        valueType: string
+                        isSortable: true
+                      account-contact-list-isPrimary:
+                        id: account-contact-list-isPrimary
+                        name: account-contact-list-isPrimary
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Primary contact
+                        attributeName: isPrimary
+                        controlType: toggle
+                        valueType: boolean
+                        isSortable: true
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 2
+                    objectItem: account-contacts
+                    openView: contact-main-view
+                    parentField: accountId
+                  account-address-list:
+                    id: account-address-list
+                    name: Addresses
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-address-list-name:
+                        id: account-address-list-name
+                        name: account-address-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                        valueType: string
+                        isSortable: true
+                      account-address-list-street:
+                        id: account-address-list-street
+                        name: account-address-list-street
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Street
+                        attributeName: street
+                        controlType: text
+                        valueType: string
+                        isSortable: true
+                      account-address-list-city:
+                        id: account-address-list-city
+                        name: account-address-list-city
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: City
+                        attributeName: city
+                        controlType: text
+                        valueType: string
+                        isSortable: true
+                      account-address-list-postalCode:
+                        id: account-address-list-postalCode
+                        name: account-address-list-postalCode
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Postal code
+                        attributeName: postalCode
+                        controlType: text
+                        valueType: string
+                        isSortable: true
+                      account-address-list-country:
+                        id: account-address-list-country
+                        name: account-address-list-country
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Country
+                        attributeName: country
+                        controlType: text
+                        valueType: string
+                        isSortable: true
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 3
+                    objectItem: account-addresses
+                    canLink: true
+                  account-classification:
+                    id: account-classification
+                    name: Classification
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-classification-accountType:
+                        id: account-classification-accountType
+                        name: account-classification-accountType
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Type
+                        attributeName: accountType
+                        controlType: select
+                        valueType: string
+                        isSortable: true
+                      account-classification-industry:
+                        id: account-classification-industry
+                        name: account-classification-industry
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Industry
+                        attributeName: industry
+                        controlType: select
+                        valueType: string
+                        isSortable: true
+                      account-classification-parentAccountId:
+                        id: account-classification-parentAccountId
+                        name: account-classification-parentAccountId
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Parent account
+                        attributeName: parentAccountId
+                        controlType: select
+                        valueType: string
+                        isSortable: false
+                      account-classification-ownerId:
+                        id: account-classification-ownerId
+                        name: account-classification-ownerId
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Owner
+                        attributeName: ownerId
+                        controlType: select
+                        valueType: string
+                        isSortable: false
+                    viewItemMode: ENABLED
+                    itemType: form
+                    slotNumber: 4
+                  account-opportunities-list:
+                    id: account-opportunities-list
+                    name: Opportunities
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-opportunities-list-name:
+                        id: account-opportunities-list-name
+                        name: account-opportunities-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                        valueType: string
+                        isSortable: true
+                      account-opportunities-list-stage:
+                        id: account-opportunities-list-stage
+                        name: account-opportunities-list-stage
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Stage
+                        attributeName: stage
+                        controlType: select
+                        valueType: string
+                        isSortable: true
+                      account-opportunities-list-status:
+                        id: account-opportunities-list-status
+                        name: account-opportunities-list-status
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Status
+                        attributeName: status
+                        controlType: select
+                        valueType: string
+                        isSortable: true
+                      account-opportunities-list-amount:
+                        id: account-opportunities-list-amount
+                        name: account-opportunities-list-amount
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Amount
+                        attributeName: amount
+                        controlType: text
+                        valueType: number
+                        isSortable: true
+                      account-opportunities-list-expectedCloseDate:
+                        id: account-opportunities-list-expectedCloseDate
+                        name: account-opportunities-list-expectedCloseDate
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Expected close date
+                        attributeName: expectedCloseDate
+                        controlType: date
+                        valueType: date
+                        isSortable: true
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 5
+                    objectItem: account-opportunities
+                    openView: opportunity-main-view
+                    parentField: accountId
+                  account-sales-orders-list:
+                    id: account-sales-orders-list
+                    name: Sales orders
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-sales-orders-list-name:
+                        id: account-sales-orders-list-name
+                        name: account-sales-orders-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                        valueType: string
+                        isSortable: true
+                      account-sales-orders-list-status:
+                        id: account-sales-orders-list-status
+                        name: account-sales-orders-list-status
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Status
+                        attributeName: status
+                        controlType: select
+                        valueType: string
+                        isSortable: true
+                      account-sales-orders-list-deliveryStatus:
+                        id: account-sales-orders-list-deliveryStatus
+                        name: account-sales-orders-list-deliveryStatus
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Delivery
+                        attributeName: deliveryStatus
+                        controlType: select
+                        valueType: string
+                        isSortable: true
+                      account-sales-orders-list-orderDate:
+                        id: account-sales-orders-list-orderDate
+                        name: account-sales-orders-list-orderDate
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Order date
+                        attributeName: orderDate
+                        controlType: date
+                        valueType: date
+                        isSortable: true
+                      account-sales-orders-list-totalAmount:
+                        id: account-sales-orders-list-totalAmount
+                        name: account-sales-orders-list-totalAmount
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Total
+                        attributeName: totalAmount
+                        controlType: text
+                        valueType: number
+                        isSortable: true
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 6
+                    objectItem: account-sales-orders
+                    openView: sales-order-main-view
+                    parentField: accountId
+                  account-invoices-list:
+                    id: account-invoices-list
+                    name: Invoices
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-invoices-list-name:
+                        id: account-invoices-list-name
+                        name: account-invoices-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                        valueType: string
+                        isSortable: true
+                      account-invoices-list-invoiceType:
+                        id: account-invoices-list-invoiceType
+                        name: account-invoices-list-invoiceType
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Type
+                        attributeName: invoiceType
+                        controlType: select
+                        valueType: string
+                        isSortable: true
+                      account-invoices-list-status:
+                        id: account-invoices-list-status
+                        name: account-invoices-list-status
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Status
+                        attributeName: status
+                        controlType: select
+                        valueType: string
+                        isSortable: true
+                      account-invoices-list-dueDate:
+                        id: account-invoices-list-dueDate
+                        name: account-invoices-list-dueDate
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Due date
+                        attributeName: dueDate
+                        controlType: date
+                        valueType: date
+                        isSortable: true
+                      account-invoices-list-openAmount:
+                        id: account-invoices-list-openAmount
+                        name: account-invoices-list-openAmount
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Open
+                        attributeName: openAmount
+                        controlType: text
+                        valueType: number
+                        isSortable: true
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 7
+                    objectItem: account-invoices
+                    openView: invoice-main-view
+                    parentField: accountId
+                  account-support-cases-list:
+                    id: account-support-cases-list
+                    name: Support cases
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-support-cases-list-name:
+                        id: account-support-cases-list-name
+                        name: account-support-cases-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                        valueType: string
+                        isSortable: true
+                      account-support-cases-list-caseType:
+                        id: account-support-cases-list-caseType
+                        name: account-support-cases-list-caseType
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Type
+                        attributeName: caseType
+                        controlType: select
+                        valueType: string
+                        isSortable: true
+                      account-support-cases-list-priority:
+                        id: account-support-cases-list-priority
+                        name: account-support-cases-list-priority
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Priority
+                        attributeName: priority
+                        controlType: select
+                        valueType: string
+                        isSortable: true
+                      account-support-cases-list-status:
+                        id: account-support-cases-list-status
+                        name: account-support-cases-list-status
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Status
+                        attributeName: status
+                        controlType: select
+                        valueType: string
+                        isSortable: true
+                      account-support-cases-list-dueDate:
+                        id: account-support-cases-list-dueDate
+                        name: account-support-cases-list-dueDate
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Due date
+                        attributeName: dueDate
+                        controlType: date
+                        valueType: date
+                        isSortable: true
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 8
+                    objectItem: account-support-cases
+                    openView: support-case-main-view
+                    parentField: accountId
+                  account-assets-list:
+                    id: account-assets-list
+                    name: Assets
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-assets-list-name:
+                        id: account-assets-list-name
+                        name: account-assets-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                        valueType: string
+                        isSortable: true
+                      account-assets-list-serialNumber:
+                        id: account-assets-list-serialNumber
+                        name: account-assets-list-serialNumber
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Serial number
+                        attributeName: serialNumber
+                        controlType: text
+                        valueType: string
+                        isSortable: true
+                      account-assets-list-status:
+                        id: account-assets-list-status
+                        name: account-assets-list-status
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Status
+                        attributeName: status
+                        controlType: select
+                        valueType: string
+                        isSortable: true
+                      account-assets-list-warrantyEndDate:
+                        id: account-assets-list-warrantyEndDate
+                        name: account-assets-list-warrantyEndDate
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Warranty until
+                        attributeName: warrantyEndDate
+                        controlType: date
+                        valueType: date
+                        isSortable: true
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 9
+                    objectItem: account-assets
+                    openView: asset-main-view
+                    parentField: accountId
+                entityObject:
+                  account:
+                    id: acc_67890
+                    name: Acme Corporation
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: acc_67890
+                        name: Acme Corporation
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Acme Corporation
+                            type: string
+                            businessLogic: []
+                          - id: email
+                            name: email
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: contact@example.com
+                            type: string
+                            businessLogic: []
+                          - id: creditLimit
+                            name: creditLimit
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '15000.5'
+                            type: number
+                            businessLogic:
+                              - id: account-credit-limit
+                                name: Check credit limit
+                                entityType: ui_view_entity_business_logic
+                                attributes: {}
+                                events:
+                                  - validate
+                                uiEvents:
+                                  - blur
+                          - id: accountType
+                            name: accountType
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: customer
+                            type: string
+                            businessLogic: []
+                            choices:
+                              - id: customer
+                                name: customer
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: customer
+                                isInactive: false
+                                isVisible: true
+                              - id: prospect
+                                name: prospect
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: prospect
+                                isInactive: false
+                                isVisible: true
+                              - id: supplier
+                                name: supplier
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: supplier
+                                isInactive: false
+                                isVisible: true
+                              - id: partner
+                                name: partner
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: partner
+                                isInactive: false
+                                isVisible: true
+                          - id: industry
+                            name: industry
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: manufacturing
+                            type: string
+                            businessLogic: []
+                            choices:
+                              - id: manufacturing
+                                name: manufacturing
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: manufacturing
+                                isInactive: false
+                                isVisible: true
+                              - id: retail
+                                name: retail
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: retail
+                                isInactive: false
+                                isVisible: true
+                              - id: logistics
+                                name: logistics
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: logistics
+                                isInactive: false
+                                isVisible: true
+                              - id: services
+                                name: services
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: services
+                                isInactive: false
+                                isVisible: true
+                              - id: agriculture
+                                name: agriculture
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: agriculture
+                                isInactive: false
+                                isVisible: true
+                              - id: public sector
+                                name: public sector
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: public sector
+                                isInactive: false
+                                isVisible: true
+                              - id: other
+                                name: other
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: other
+                                isInactive: false
+                                isVisible: true
+                          - id: parentAccountId
+                            name: parentAccountId
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: ''
+                            type: string
+                            businessLogic: []
+                            choices:
+                              - id: acc_67890
+                                name: Acme Corporation
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: Acme Corporation
+                                isInactive: false
+                                isVisible: true
+                              - id: acc_67893
+                                name: Acme Logistics
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: Acme Logistics
+                                isInactive: false
+                                isVisible: true
+                              - id: acc_67891
+                                name: Example Studio
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: Example Studio
+                                isInactive: false
+                                isVisible: true
+                              - id: acc_67892
+                                name: Nordic Components
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: Nordic Components
+                                isInactive: false
+                                isVisible: true
+                          - id: ownerId
+                            name: ownerId
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: emp_2
+                            type: string
+                            businessLogic: []
+                            choices:
+                              - id: emp_2
+                                name: Ariel Costa
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: Ariel Costa
+                                isInactive: false
+                                isVisible: true
+                              - id: emp_4
+                                name: Kai Romero
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: Kai Romero
+                                isInactive: false
+                                isVisible: true
+                              - id: emp_1
+                                name: Morgan Vidal
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: Morgan Vidal
+                                isInactive: false
+                                isVisible: true
+                              - id: emp_3
+                                name: Noa Lindgren
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: Noa Lindgren
+                                isInactive: false
+                                isVisible: true
+                        isEditable: true
+                        isInactive: false
+                  account-addresses:
+                    id: account-addresses
+                    name: Addresses
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: adr_12345
+                        name: Head office
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Head office
+                            type: string
+                            businessLogic: []
+                          - id: street
+                            name: street
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gran Via 1
+                            type: string
+                            businessLogic: []
+                          - id: city
+                            name: city
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Bilbao
+                            type: string
+                            businessLogic: []
+                          - id: postalCode
+                            name: postalCode
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '48001'
+                            type: string
+                            businessLogic: []
+                          - id: country
+                            name: country
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: ES
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: adr_12346
+                        name: Warehouse
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Warehouse
+                            type: string
+                            businessLogic: []
+                          - id: street
+                            name: street
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Rue de la Paix 5
+                            type: string
+                            businessLogic: []
+                          - id: city
+                            name: city
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Paris
+                            type: string
+                            businessLogic: []
+                          - id: postalCode
+                            name: postalCode
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '75002'
+                            type: string
+                            businessLogic: []
+                          - id: country
+                            name: country
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: FR
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 2
+                  account-contacts:
+                    id: account-contacts
+                    name: Contacts
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: con_67890
+                        name: Alex Morgan
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Alex Morgan
+                            type: string
+                            businessLogic: []
+                          - id: email
+                            name: email
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: alex@example.com
+                            type: string
+                            businessLogic: []
+                          - id: phone
+                            name: phone
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: +34 600 111 222
+                            type: string
+                            businessLogic: []
+                          - id: role
+                            name: role
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Primary contact
+                            type: string
+                            businessLogic: []
+                          - id: isPrimary
+                            name: isPrimary
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: 'true'
+                            type: boolean
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: con_67891
+                        name: Jamie Chen
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Jamie Chen
+                            type: string
+                            businessLogic: []
+                          - id: email
+                            name: email
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: jamie@example.com
+                            type: string
+                            businessLogic: []
+                          - id: phone
+                            name: phone
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: ''
+                            type: string
+                            businessLogic: []
+                          - id: role
+                            name: role
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Billing contact
+                            type: string
+                            businessLogic: []
+                          - id: isPrimary
+                            name: isPrimary
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: 'false'
+                            type: boolean
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 2
+                  account-opportunities:
+                    id: account-opportunities
+                    name: Opportunities
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: opp_1
+                        name: Acme warehouse monitoring
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Acme warehouse monitoring
+                            type: string
+                            businessLogic: []
+                          - id: stage
+                            name: stage
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: closed
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: won
+                            type: string
+                            businessLogic: []
+                          - id: amount
+                            name: amount
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '7772'
+                            type: number
+                            businessLogic: []
+                          - id: expectedCloseDate
+                            name: expectedCloseDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2026-04-30'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 1
+                  account-sales-orders:
+                    id: account-sales-orders
+                    name: Sales orders
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: sor_1
+                        name: SO-2026-0001
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: SO-2026-0001
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: confirmed
+                            type: string
+                            businessLogic: []
+                          - id: deliveryStatus
+                            name: deliveryStatus
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: partial
+                            type: string
+                            businessLogic: []
+                          - id: orderDate
+                            name: orderDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2026-04-21'
+                            type: string
+                            businessLogic: []
+                          - id: totalAmount
+                            name: totalAmount
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '9404.12'
+                            type: number
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: sor_2
+                        name: SO-2026-0002
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: SO-2026-0002
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: completed
+                            type: string
+                            businessLogic: []
+                          - id: deliveryStatus
+                            name: deliveryStatus
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: delivered
+                            type: string
+                            businessLogic: []
+                          - id: orderDate
+                            name: orderDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2026-06-22'
+                            type: string
+                            businessLogic: []
+                          - id: totalAmount
+                            name: totalAmount
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '359.37'
+                            type: number
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 2
+                  account-invoices:
+                    id: account-invoices
+                    name: Invoices
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: inv_1
+                        name: INV-2026-0001
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: INV-2026-0001
+                            type: string
+                            businessLogic: []
+                          - id: invoiceType
+                            name: invoiceType
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: sales
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: partially paid
+                            type: string
+                            businessLogic: []
+                          - id: dueDate
+                            name: dueDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2026-07-01'
+                            type: string
+                            businessLogic: []
+                          - id: openAmount
+                            name: openAmount
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '3629.72'
+                            type: number
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: inv_2
+                        name: INV-2026-0002
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: INV-2026-0002
+                            type: string
+                            businessLogic: []
+                          - id: invoiceType
+                            name: invoiceType
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: sales
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: paid
+                            type: string
+                            businessLogic: []
+                          - id: dueDate
+                            name: dueDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2026-07-01'
+                            type: string
+                            businessLogic: []
+                          - id: openAmount
+                            name: openAmount
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '0'
+                            type: number
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 2
+                  account-support-cases:
+                    id: account-support-cases
+                    name: Support cases
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: cas_1
+                        name: Sensor sends no values
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Sensor sends no values
+                            type: string
+                            businessLogic: []
+                          - id: caseType
+                            name: caseType
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: problem
+                            type: string
+                            businessLogic: []
+                          - id: priority
+                            name: priority
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: high
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: in progress
+                            type: string
+                            businessLogic: []
+                          - id: dueDate
+                            name: dueDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2026-12-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: cas_2
+                        name: How to add a user
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: How to add a user
+                            type: string
+                            businessLogic: []
+                          - id: caseType
+                            name: caseType
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: question
+                            type: string
+                            businessLogic: []
+                          - id: priority
+                            name: priority
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: low
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: resolved
+                            type: string
+                            businessLogic: []
+                          - id: dueDate
+                            name: dueDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2026-09-11'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 2
+                  account-assets:
+                    id: account-assets
+                    name: Assets
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: ast_1
+                        name: Gateway hall 1
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gateway hall 1
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: GTW-200-0001
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: installed
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: ast_2
+                        name: Gateway hall 2
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gateway hall 2
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: GTW-200-0002
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: installed
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: ast_3
+                        name: Sensor cold room 4
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Sensor cold room 4
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: SEN-100-0047
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: defective
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 3
+                loading: false
+                viewType: main
+                canCreate: true
+                canDelete: true
+                slots:
+                  - id: account-view-template-1
+                    name: Main data
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 1
+                    row: 1
+                    column: 1
+                    columnSpan: 6
+                  - id: account-view-template-4
+                    name: Classification
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 4
+                    row: 1
+                    column: 7
+                    columnSpan: 6
+                  - id: account-view-template-2
+                    name: Contacts
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 2
+                    row: 2
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-3
+                    name: Addresses
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 3
+                    row: 3
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-5
+                    name: Opportunities
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 5
+                    row: 4
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-6
+                    name: Sales orders
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 6
+                    row: 5
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-7
+                    name: Invoices
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 7
+                    row: 6
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-8
+                    name: Support cases
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 8
+                    row: 7
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-9
+                    name: Assets
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 9
+                    row: 8
+                    column: 1
+                    columnSpan: 12
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '403':
+          $ref: '#/components/responses/NotAllowed'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /api/v1/metadata/{viewId}/{entityId}:
+    put:
+      summary: Save a row of a metadata table
+      description: |
+        For administrators. The only way to save a row of the tables that describe the screens. The server refuses
+        a row that refers to an unknown entity, field, view or rule.
+      operationId: saveMetadataRow
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UiViewEntity'
+      responses:
+        '200':
+          description: The view with the saved row
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UiView'
+              example:
+                id: account-view
+                name: Account
+                entityType: ui_view
+                attributes: {}
+                viewItems:
+                  view-item-003:
+                    id: view-item-003
+                    name: AccountDetails
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      accountNameTextBox:
+                        id: accountNameTextBox
+                        name: accountNameTextBox
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                        requiredLevel: REQUIRED
+                        valueType: string
+                        isSortable: true
+                      accountEmailTextBox:
+                        id: accountEmailTextBox
+                        name: accountEmailTextBox
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Email
+                        attributeName: email
+                        controlType: text
+                        requiredLevel: REQUIRED
+                        valueType: string
+                        isSortable: true
+                      accountCreditLimitTextBox:
+                        id: accountCreditLimitTextBox
+                        name: accountCreditLimitTextBox
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Credit limit
+                        attributeName: creditLimit
+                        controlType: text
+                        valueType: number
+                        isSortable: true
+                    viewItemMode: ENABLED
+                    itemType: form
+                    slotNumber: 1
+                  account-contact-list:
+                    id: account-contact-list
+                    name: Contacts
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-contact-list-name:
+                        id: account-contact-list-name
+                        name: account-contact-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                        valueType: string
+                        isSortable: true
+                      account-contact-list-email:
+                        id: account-contact-list-email
+                        name: account-contact-list-email
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Email
+                        attributeName: email
+                        controlType: text
+                        valueType: string
+                        isSortable: true
+                      account-contact-list-phone:
+                        id: account-contact-list-phone
+                        name: account-contact-list-phone
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Phone
+                        attributeName: phone
+                        controlType: text
+                        valueType: string
+                        isSortable: true
+                      account-contact-list-role:
+                        id: account-contact-list-role
+                        name: account-contact-list-role
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Role
+                        attributeName: role
+                        controlType: text
+                        valueType: string
+                        isSortable: true
+                      account-contact-list-isPrimary:
+                        id: account-contact-list-isPrimary
+                        name: account-contact-list-isPrimary
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Primary contact
+                        attributeName: isPrimary
+                        controlType: toggle
+                        valueType: boolean
+                        isSortable: true
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 2
+                    objectItem: account-contacts
+                    openView: contact-main-view
+                    parentField: accountId
+                  account-address-list:
+                    id: account-address-list
+                    name: Addresses
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-address-list-name:
+                        id: account-address-list-name
+                        name: account-address-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                        valueType: string
+                        isSortable: true
+                      account-address-list-street:
+                        id: account-address-list-street
+                        name: account-address-list-street
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Street
+                        attributeName: street
+                        controlType: text
+                        valueType: string
+                        isSortable: true
+                      account-address-list-city:
+                        id: account-address-list-city
+                        name: account-address-list-city
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: City
+                        attributeName: city
+                        controlType: text
+                        valueType: string
+                        isSortable: true
+                      account-address-list-postalCode:
+                        id: account-address-list-postalCode
+                        name: account-address-list-postalCode
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Postal code
+                        attributeName: postalCode
+                        controlType: text
+                        valueType: string
+                        isSortable: true
+                      account-address-list-country:
+                        id: account-address-list-country
+                        name: account-address-list-country
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Country
+                        attributeName: country
+                        controlType: text
+                        valueType: string
+                        isSortable: true
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 3
+                    objectItem: account-addresses
+                    canLink: true
+                  account-classification:
+                    id: account-classification
+                    name: Classification
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-classification-accountType:
+                        id: account-classification-accountType
+                        name: account-classification-accountType
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Type
+                        attributeName: accountType
+                        controlType: select
+                        valueType: string
+                        isSortable: true
+                      account-classification-industry:
+                        id: account-classification-industry
+                        name: account-classification-industry
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Industry
+                        attributeName: industry
+                        controlType: select
+                        valueType: string
+                        isSortable: true
+                      account-classification-parentAccountId:
+                        id: account-classification-parentAccountId
+                        name: account-classification-parentAccountId
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Parent account
+                        attributeName: parentAccountId
+                        controlType: select
+                        valueType: string
+                        isSortable: false
+                      account-classification-ownerId:
+                        id: account-classification-ownerId
+                        name: account-classification-ownerId
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Owner
+                        attributeName: ownerId
+                        controlType: select
+                        valueType: string
+                        isSortable: false
+                    viewItemMode: ENABLED
+                    itemType: form
+                    slotNumber: 4
+                  account-opportunities-list:
+                    id: account-opportunities-list
+                    name: Opportunities
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-opportunities-list-name:
+                        id: account-opportunities-list-name
+                        name: account-opportunities-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                        valueType: string
+                        isSortable: true
+                      account-opportunities-list-stage:
+                        id: account-opportunities-list-stage
+                        name: account-opportunities-list-stage
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Stage
+                        attributeName: stage
+                        controlType: select
+                        valueType: string
+                        isSortable: true
+                      account-opportunities-list-status:
+                        id: account-opportunities-list-status
+                        name: account-opportunities-list-status
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Status
+                        attributeName: status
+                        controlType: select
+                        valueType: string
+                        isSortable: true
+                      account-opportunities-list-amount:
+                        id: account-opportunities-list-amount
+                        name: account-opportunities-list-amount
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Amount
+                        attributeName: amount
+                        controlType: text
+                        valueType: number
+                        isSortable: true
+                      account-opportunities-list-expectedCloseDate:
+                        id: account-opportunities-list-expectedCloseDate
+                        name: account-opportunities-list-expectedCloseDate
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Expected close date
+                        attributeName: expectedCloseDate
+                        controlType: date
+                        valueType: date
+                        isSortable: true
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 5
+                    objectItem: account-opportunities
+                    openView: opportunity-main-view
+                    parentField: accountId
+                  account-sales-orders-list:
+                    id: account-sales-orders-list
+                    name: Sales orders
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-sales-orders-list-name:
+                        id: account-sales-orders-list-name
+                        name: account-sales-orders-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                        valueType: string
+                        isSortable: true
+                      account-sales-orders-list-status:
+                        id: account-sales-orders-list-status
+                        name: account-sales-orders-list-status
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Status
+                        attributeName: status
+                        controlType: select
+                        valueType: string
+                        isSortable: true
+                      account-sales-orders-list-deliveryStatus:
+                        id: account-sales-orders-list-deliveryStatus
+                        name: account-sales-orders-list-deliveryStatus
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Delivery
+                        attributeName: deliveryStatus
+                        controlType: select
+                        valueType: string
+                        isSortable: true
+                      account-sales-orders-list-orderDate:
+                        id: account-sales-orders-list-orderDate
+                        name: account-sales-orders-list-orderDate
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Order date
+                        attributeName: orderDate
+                        controlType: date
+                        valueType: date
+                        isSortable: true
+                      account-sales-orders-list-totalAmount:
+                        id: account-sales-orders-list-totalAmount
+                        name: account-sales-orders-list-totalAmount
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Total
+                        attributeName: totalAmount
+                        controlType: text
+                        valueType: number
+                        isSortable: true
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 6
+                    objectItem: account-sales-orders
+                    openView: sales-order-main-view
+                    parentField: accountId
+                  account-invoices-list:
+                    id: account-invoices-list
+                    name: Invoices
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-invoices-list-name:
+                        id: account-invoices-list-name
+                        name: account-invoices-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                        valueType: string
+                        isSortable: true
+                      account-invoices-list-invoiceType:
+                        id: account-invoices-list-invoiceType
+                        name: account-invoices-list-invoiceType
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Type
+                        attributeName: invoiceType
+                        controlType: select
+                        valueType: string
+                        isSortable: true
+                      account-invoices-list-status:
+                        id: account-invoices-list-status
+                        name: account-invoices-list-status
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Status
+                        attributeName: status
+                        controlType: select
+                        valueType: string
+                        isSortable: true
+                      account-invoices-list-dueDate:
+                        id: account-invoices-list-dueDate
+                        name: account-invoices-list-dueDate
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Due date
+                        attributeName: dueDate
+                        controlType: date
+                        valueType: date
+                        isSortable: true
+                      account-invoices-list-openAmount:
+                        id: account-invoices-list-openAmount
+                        name: account-invoices-list-openAmount
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Open
+                        attributeName: openAmount
+                        controlType: text
+                        valueType: number
+                        isSortable: true
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 7
+                    objectItem: account-invoices
+                    openView: invoice-main-view
+                    parentField: accountId
+                  account-support-cases-list:
+                    id: account-support-cases-list
+                    name: Support cases
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-support-cases-list-name:
+                        id: account-support-cases-list-name
+                        name: account-support-cases-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                        valueType: string
+                        isSortable: true
+                      account-support-cases-list-caseType:
+                        id: account-support-cases-list-caseType
+                        name: account-support-cases-list-caseType
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Type
+                        attributeName: caseType
+                        controlType: select
+                        valueType: string
+                        isSortable: true
+                      account-support-cases-list-priority:
+                        id: account-support-cases-list-priority
+                        name: account-support-cases-list-priority
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Priority
+                        attributeName: priority
+                        controlType: select
+                        valueType: string
+                        isSortable: true
+                      account-support-cases-list-status:
+                        id: account-support-cases-list-status
+                        name: account-support-cases-list-status
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Status
+                        attributeName: status
+                        controlType: select
+                        valueType: string
+                        isSortable: true
+                      account-support-cases-list-dueDate:
+                        id: account-support-cases-list-dueDate
+                        name: account-support-cases-list-dueDate
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Due date
+                        attributeName: dueDate
+                        controlType: date
+                        valueType: date
+                        isSortable: true
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 8
+                    objectItem: account-support-cases
+                    openView: support-case-main-view
+                    parentField: accountId
+                  account-assets-list:
+                    id: account-assets-list
+                    name: Assets
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-assets-list-name:
+                        id: account-assets-list-name
+                        name: account-assets-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                        valueType: string
+                        isSortable: true
+                      account-assets-list-serialNumber:
+                        id: account-assets-list-serialNumber
+                        name: account-assets-list-serialNumber
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Serial number
+                        attributeName: serialNumber
+                        controlType: text
+                        valueType: string
+                        isSortable: true
+                      account-assets-list-status:
+                        id: account-assets-list-status
+                        name: account-assets-list-status
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Status
+                        attributeName: status
+                        controlType: select
+                        valueType: string
+                        isSortable: true
+                      account-assets-list-warrantyEndDate:
+                        id: account-assets-list-warrantyEndDate
+                        name: account-assets-list-warrantyEndDate
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Warranty until
+                        attributeName: warrantyEndDate
+                        controlType: date
+                        valueType: date
+                        isSortable: true
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 9
+                    objectItem: account-assets
+                    openView: asset-main-view
+                    parentField: accountId
+                entityObject:
+                  account:
+                    id: acc_67890
+                    name: Acme Corporation
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: acc_67890
+                        name: Acme Corporation
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Acme Corporation
+                            type: string
+                            businessLogic: []
+                          - id: email
+                            name: email
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: contact@example.com
+                            type: string
+                            businessLogic: []
+                          - id: creditLimit
+                            name: creditLimit
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '15000.5'
+                            type: number
+                            businessLogic:
+                              - id: account-credit-limit
+                                name: Check credit limit
+                                entityType: ui_view_entity_business_logic
+                                attributes: {}
+                                events:
+                                  - validate
+                                uiEvents:
+                                  - blur
+                          - id: accountType
+                            name: accountType
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: customer
+                            type: string
+                            businessLogic: []
+                            choices:
+                              - id: customer
+                                name: customer
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: customer
+                                isInactive: false
+                                isVisible: true
+                              - id: prospect
+                                name: prospect
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: prospect
+                                isInactive: false
+                                isVisible: true
+                              - id: supplier
+                                name: supplier
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: supplier
+                                isInactive: false
+                                isVisible: true
+                              - id: partner
+                                name: partner
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: partner
+                                isInactive: false
+                                isVisible: true
+                          - id: industry
+                            name: industry
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: manufacturing
+                            type: string
+                            businessLogic: []
+                            choices:
+                              - id: manufacturing
+                                name: manufacturing
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: manufacturing
+                                isInactive: false
+                                isVisible: true
+                              - id: retail
+                                name: retail
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: retail
+                                isInactive: false
+                                isVisible: true
+                              - id: logistics
+                                name: logistics
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: logistics
+                                isInactive: false
+                                isVisible: true
+                              - id: services
+                                name: services
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: services
+                                isInactive: false
+                                isVisible: true
+                              - id: agriculture
+                                name: agriculture
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: agriculture
+                                isInactive: false
+                                isVisible: true
+                              - id: public sector
+                                name: public sector
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: public sector
+                                isInactive: false
+                                isVisible: true
+                              - id: other
+                                name: other
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: other
+                                isInactive: false
+                                isVisible: true
+                          - id: parentAccountId
+                            name: parentAccountId
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: ''
+                            type: string
+                            businessLogic: []
+                            choices:
+                              - id: acc_67890
+                                name: Acme Corporation
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: Acme Corporation
+                                isInactive: false
+                                isVisible: true
+                              - id: acc_67893
+                                name: Acme Logistics
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: Acme Logistics
+                                isInactive: false
+                                isVisible: true
+                              - id: acc_67891
+                                name: Example Studio
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: Example Studio
+                                isInactive: false
+                                isVisible: true
+                              - id: acc_67892
+                                name: Nordic Components
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: Nordic Components
+                                isInactive: false
+                                isVisible: true
+                          - id: ownerId
+                            name: ownerId
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: emp_2
+                            type: string
+                            businessLogic: []
+                            choices:
+                              - id: emp_2
+                                name: Ariel Costa
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: Ariel Costa
+                                isInactive: false
+                                isVisible: true
+                              - id: emp_4
+                                name: Kai Romero
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: Kai Romero
+                                isInactive: false
+                                isVisible: true
+                              - id: emp_1
+                                name: Morgan Vidal
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: Morgan Vidal
+                                isInactive: false
+                                isVisible: true
+                              - id: emp_3
+                                name: Noa Lindgren
+                                entityType: ui_view_entity_attribute_choices
+                                attributes: {}
+                                label: Noa Lindgren
+                                isInactive: false
+                                isVisible: true
+                        isEditable: true
+                        isInactive: false
+                  account-addresses:
+                    id: account-addresses
+                    name: Addresses
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: adr_12345
+                        name: Head office
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Head office
+                            type: string
+                            businessLogic: []
+                          - id: street
+                            name: street
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gran Via 1
+                            type: string
+                            businessLogic: []
+                          - id: city
+                            name: city
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Bilbao
+                            type: string
+                            businessLogic: []
+                          - id: postalCode
+                            name: postalCode
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '48001'
+                            type: string
+                            businessLogic: []
+                          - id: country
+                            name: country
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: ES
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: adr_12346
+                        name: Warehouse
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Warehouse
+                            type: string
+                            businessLogic: []
+                          - id: street
+                            name: street
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Rue de la Paix 5
+                            type: string
+                            businessLogic: []
+                          - id: city
+                            name: city
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Paris
+                            type: string
+                            businessLogic: []
+                          - id: postalCode
+                            name: postalCode
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '75002'
+                            type: string
+                            businessLogic: []
+                          - id: country
+                            name: country
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: FR
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 2
+                  account-contacts:
+                    id: account-contacts
+                    name: Contacts
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: con_67890
+                        name: Alex Morgan
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Alex Morgan
+                            type: string
+                            businessLogic: []
+                          - id: email
+                            name: email
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: alex@example.com
+                            type: string
+                            businessLogic: []
+                          - id: phone
+                            name: phone
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: +34 600 111 222
+                            type: string
+                            businessLogic: []
+                          - id: role
+                            name: role
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Primary contact
+                            type: string
+                            businessLogic: []
+                          - id: isPrimary
+                            name: isPrimary
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: 'true'
+                            type: boolean
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: con_67891
+                        name: Jamie Chen
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Jamie Chen
+                            type: string
+                            businessLogic: []
+                          - id: email
+                            name: email
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: jamie@example.com
+                            type: string
+                            businessLogic: []
+                          - id: phone
+                            name: phone
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: ''
+                            type: string
+                            businessLogic: []
+                          - id: role
+                            name: role
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Billing contact
+                            type: string
+                            businessLogic: []
+                          - id: isPrimary
+                            name: isPrimary
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: 'false'
+                            type: boolean
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 2
+                  account-opportunities:
+                    id: account-opportunities
+                    name: Opportunities
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: opp_1
+                        name: Acme warehouse monitoring
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Acme warehouse monitoring
+                            type: string
+                            businessLogic: []
+                          - id: stage
+                            name: stage
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: closed
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: won
+                            type: string
+                            businessLogic: []
+                          - id: amount
+                            name: amount
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '7772'
+                            type: number
+                            businessLogic: []
+                          - id: expectedCloseDate
+                            name: expectedCloseDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2026-04-30'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 1
+                  account-sales-orders:
+                    id: account-sales-orders
+                    name: Sales orders
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: sor_1
+                        name: SO-2026-0001
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: SO-2026-0001
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: confirmed
+                            type: string
+                            businessLogic: []
+                          - id: deliveryStatus
+                            name: deliveryStatus
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: partial
+                            type: string
+                            businessLogic: []
+                          - id: orderDate
+                            name: orderDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2026-04-21'
+                            type: string
+                            businessLogic: []
+                          - id: totalAmount
+                            name: totalAmount
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '9404.12'
+                            type: number
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: sor_2
+                        name: SO-2026-0002
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: SO-2026-0002
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: completed
+                            type: string
+                            businessLogic: []
+                          - id: deliveryStatus
+                            name: deliveryStatus
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: delivered
+                            type: string
+                            businessLogic: []
+                          - id: orderDate
+                            name: orderDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2026-06-22'
+                            type: string
+                            businessLogic: []
+                          - id: totalAmount
+                            name: totalAmount
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '359.37'
+                            type: number
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 2
+                  account-invoices:
+                    id: account-invoices
+                    name: Invoices
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: inv_1
+                        name: INV-2026-0001
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: INV-2026-0001
+                            type: string
+                            businessLogic: []
+                          - id: invoiceType
+                            name: invoiceType
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: sales
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: partially paid
+                            type: string
+                            businessLogic: []
+                          - id: dueDate
+                            name: dueDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2026-07-01'
+                            type: string
+                            businessLogic: []
+                          - id: openAmount
+                            name: openAmount
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '3629.72'
+                            type: number
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: inv_2
+                        name: INV-2026-0002
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: INV-2026-0002
+                            type: string
+                            businessLogic: []
+                          - id: invoiceType
+                            name: invoiceType
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: sales
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: paid
+                            type: string
+                            businessLogic: []
+                          - id: dueDate
+                            name: dueDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2026-07-01'
+                            type: string
+                            businessLogic: []
+                          - id: openAmount
+                            name: openAmount
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '0'
+                            type: number
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 2
+                  account-support-cases:
+                    id: account-support-cases
+                    name: Support cases
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: cas_1
+                        name: Sensor sends no values
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Sensor sends no values
+                            type: string
+                            businessLogic: []
+                          - id: caseType
+                            name: caseType
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: problem
+                            type: string
+                            businessLogic: []
+                          - id: priority
+                            name: priority
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: high
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: in progress
+                            type: string
+                            businessLogic: []
+                          - id: dueDate
+                            name: dueDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2026-12-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: cas_2
+                        name: How to add a user
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: How to add a user
+                            type: string
+                            businessLogic: []
+                          - id: caseType
+                            name: caseType
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: question
+                            type: string
+                            businessLogic: []
+                          - id: priority
+                            name: priority
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: low
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: resolved
+                            type: string
+                            businessLogic: []
+                          - id: dueDate
+                            name: dueDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2026-09-11'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 2
+                  account-assets:
+                    id: account-assets
+                    name: Assets
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: ast_1
+                        name: Gateway hall 1
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gateway hall 1
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: GTW-200-0001
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: installed
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: ast_2
+                        name: Gateway hall 2
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gateway hall 2
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: GTW-200-0002
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: installed
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: ast_3
+                        name: Sensor cold room 4
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Sensor cold room 4
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: SEN-100-0047
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: defective
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 3
+                loading: false
+                viewType: main
+                canCreate: true
+                canDelete: true
+                slots:
+                  - id: account-view-template-1
+                    name: Main data
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 1
+                    row: 1
+                    column: 1
+                    columnSpan: 6
+                  - id: account-view-template-4
+                    name: Classification
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 4
+                    row: 1
+                    column: 7
+                    columnSpan: 6
+                  - id: account-view-template-2
+                    name: Contacts
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 2
+                    row: 2
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-3
+                    name: Addresses
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 3
+                    row: 3
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-5
+                    name: Opportunities
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 5
+                    row: 4
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-6
+                    name: Sales orders
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 6
+                    row: 5
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-7
+                    name: Invoices
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 7
+                    row: 6
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-8
+                    name: Support cases
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 8
+                    row: 7
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-9
+                    name: Assets
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 9
+                    row: 8
+                    column: 1
+                    columnSpan: 12
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '403':
+          $ref: '#/components/responses/NotAllowed'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
   /api/v1/view/{viewId}:
     get:
       summary: Get a view with an empty record
@@ -26410,6 +29315,10 @@ components:
           type: boolean
           description: Whether the shown record can be deleted; false if the view shows no record or a list
           example: true
+        isMetadata:
+          type: boolean
+          description: Whether the view edits a table that describes the screens, which is saved in a way of its own; false if left out
+          example: false
         slots:
           type: array
           description: Layout of the page, ordered by row and column
@@ -26991,7 +29900,8 @@ components:
           example: main
         isInMenu:
           type: boolean
-          description: Whether the menu shows the view; true if left out
+          description: Whether the menu shows the view
+          default: true
           example: false
         menuGroup:
           type: string

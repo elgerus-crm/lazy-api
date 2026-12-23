@@ -15,6 +15,7 @@ export type UiViewAttributeName =
   | 'viewType'
   | 'canCreate'
   | 'canDelete'
+  | 'isMetadata'
   | 'slots'
   | 'viewItems'
   | 'loading';
@@ -36,6 +37,10 @@ export interface IUiView extends UiEntity<UiViewAttributeName> {
    * Whether the shown record can be deleted; false if the view shows no record or a list
    */
   canDelete: boolean;
+  /**
+   * Whether the view edits a table that describes the screens, which is saved in a way of its own; false if left out
+   */
+  isMetadata?: boolean;
   /**
    * Layout of the page, ordered by row and column
    */

@@ -37,7 +37,7 @@ export interface IView extends BusinessModelItemEntityMetadata<ViewAttributeName
    */
   viewType?: 'list' | 'main';
   /**
-   * Whether the menu shows the view; true if left out
+   * Whether the menu shows the view
    */
   isInMenu?: boolean;
   /**

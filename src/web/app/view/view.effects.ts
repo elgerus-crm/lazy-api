@@ -31,7 +31,7 @@ import {
   selectLoadingAddress,
   selectViewState,
 } from './view.selectors';
-import type { View } from './view-api.service';
+import type { View, ViewEntity } from './view-api.service';
 import type { IViewAddress } from './view.actions';
 
 /** Requests of the open view. */
@@ -85,14 +85,15 @@ export class ViewEffects {
   readonly save = createEffect(() =>
     this.actions.pipe(
       ofType(ViewActions.saveRequested),
-      withLatestFrom(this.store.select(selectAddress), this.store.select(selectSavedEntity)),
-      mergeMap(([, address, entity]) =>
+      withLatestFrom(
+        this.store.select(selectAddress),
+        this.store.select(selectSavedEntity),
+        this.store.select(selectViewState),
+      ),
+      mergeMap(([, address, entity, { view }]) =>
         address === null || entity === undefined
           ? EMPTY
-          : (address.entityId === NEW_RECORD
-              ? this.api.create(address, entity)
-              : this.api.save(address, entity)
-            ).pipe(
+          : this.saveEntity(address, entity, view?.isMetadata === true).pipe(
               map((view) => ViewActions.saved({ address, view })),
               catchError((error: unknown) =>
                 of(ViewActions.saveFailed({ address, failure: toFailure(error) })),
@@ -215,6 +216,16 @@ export class ViewEffects {
       ),
     ),
   );
+
+  private saveEntity(
+    address: IViewAddress,
+    entity: ViewEntity,
+    isMetadata: boolean,
+  ): Observable<View> {
+    const isNew = address.entityId === NEW_RECORD;
+    if (isMetadata) return this.api.saveMetadata(address, entity, isNew);
+    return isNew ? this.api.create(address, entity) : this.api.save(address, entity);
+  }
 
   private request(address: IViewAddress): Observable<View> {
     const { entityId, parent } = address;

@@ -205,10 +205,10 @@ Every path below `/api` needs a signed-in user, apart from the sign-in itself. `
 front of all endpoints, so a new endpoint is protected without further work. The user is in
 `response.locals.user`.
 
-- Only people in `data/user.json` can sign in. `npm run user:add -- <github-username>` adds someone or changes
+- Only people in the user table can sign in; with JSON files, this is `data/user.json`. `npm run user:add -- <github-username>` adds someone or changes
   only their role; the role is `user` unless you add `administrator`. Do not run it while an administrator
   is changing users in the application, because one of the changes could be lost.
-- To block someone, remove their row from `data/user.json`. This works immediately.
+- To block someone, delete them on the page "Users". This works immediately.
 - A session ends after 8 hours. Changing `SESSION_SECRET` ends all sessions.
 - Users are recognised by their GitHub number, so a changed username does not matter.
 
@@ -224,15 +224,29 @@ Administrators manage them on pages with a list and a form, at `/system/view/<vi
 | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
 | `system-user-view`                                                                                   | Name, role, organization, position and responsibility |
 | `system-role-view`, `system-organization-view`, `system-position-view`, `system-responsibility-view` | Name and description                                  |
-| `system-view-view`                                                                                   | Name and description of a view                        |
 
 - When the server starts, it creates the roles `user` and `administrator`, and a default organization, position
   and responsibility, unless they exist. Every new user belongs to them. You can rename them.
 - Only the role with the id `administrator` opens the system tables. Positions are stored, but have no effect yet.
 - A field marked with `x-references` must contain the id of a row in the named table.
 - Nobody can change their own role.
-- New users are added only with `npm run user:add`, because their id is the number of their GitHub account. New
-  views need more than the page offers. These two pages therefore have no "New" button.
+- New users are added only with `npm run user:add`, because their id is the number of their GitHub account. This
+  page therefore has no "New" button.
+
+#### Metadata pages
+
+Under "Metadata" in the menu, administrators edit the tables that describe the screens of the application: business
+objects, views, template slots, view items, controls and the rules of fields.
+
+- Only the button "Save metadata" saves a row; the enter key does not. A change works with the next request.
+- The button calls `MetadataSaveService`, and no other endpoint accepts these rows. For now, it refuses rows that refer to
+  something unknown, and saves the others. A later plan adds a full validation and the generation of the code there.
+- Values that contain other values, such as the links of a business object, are JSON text. Lists show their name.
+- The id is chosen when the row is created, because other rows refer to it. It cannot be changed.
+- A row that others need cannot be deleted. To build a new screen, start with the business object and end with the controls.
+- The changes are in the storage and not in Git. To go back to the files in `examples/`, delete the files of these
+  tables in `data/`, or run `npm run db:seed -- --metadata` with MongoDB.
+- The metadata of additional data models, such as Siebel, has no pages.
 
 ### Access to views and records
 
@@ -451,6 +465,7 @@ of the selected record (`selections`); selectors calculate `isSelected` for each
 | `/api/v1/auth`                            | Exists | Sign in with GitHub, sign out, and the current user             |
 | `/api/v1/menu`                            | Exists | Views that the signed-in user may open                          |
 | `/api/v1/metadata`                        | Exists | Metadata tables; administrators only                            |
+| `/api/v1/metadata/{viewId}/...`           | Exists | What "Save metadata" does: create or save one row               |
 | `/api/v1/view/{viewId}`                   | Exists | Empty record with defaults and choices; `POST` creates a record |
 | `/api/v1/view/{viewId}/records`           | Exists | List of records, with filter, order and paging                  |
 | `/api/v1/view/{viewId}/{entityId}`        | Exists | Read, change and delete one record                              |

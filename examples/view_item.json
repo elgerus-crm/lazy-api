@@ -226,33 +226,6 @@
     "slotNumber": 2
   },
   {
-    "id": "view-list",
-    "name": "Views",
-    "view": {
-      "id": "system-view-view",
-      "name": "Views"
-    },
-    "uiElement": {
-      "id": "view-list",
-      "name": "ViewList"
-    },
-    "itemType": "list",
-    "slotNumber": 1
-  },
-  {
-    "id": "view-details",
-    "name": "ViewDetails",
-    "view": {
-      "id": "system-view-view",
-      "name": "Views"
-    },
-    "uiElement": {
-      "id": "view-panel",
-      "name": "ViewDetailsPanel"
-    },
-    "slotNumber": 2
-  },
-  {
     "id": "contact-list-grid",
     "name": "ContactGrid",
     "view": {
@@ -2580,5 +2553,191 @@
       "name": "ResponsibilityViewDetailsPanel"
     },
     "slotNumber": 2
+  },
+  {
+    "id": "metadata-business-model-object-list",
+    "name": "Business objects",
+    "view": {
+      "id": "system-business-model-object-view",
+      "name": "Business objects"
+    },
+    "uiElement": {
+      "id": "metadata-business-model-object-list",
+      "name": "MetadataList"
+    },
+    "itemType": "list",
+    "slotNumber": 1,
+    "openView": {
+      "id": "system-business-model-object-main-view",
+      "name": "Business object"
+    }
+  },
+  {
+    "id": "metadata-business-model-object-form",
+    "name": "Business objects form",
+    "view": {
+      "id": "system-business-model-object-main-view",
+      "name": "Business object"
+    },
+    "uiElement": {
+      "id": "metadata-business-model-object-form",
+      "name": "MetadataForm"
+    },
+    "slotNumber": 1
+  },
+  {
+    "id": "metadata-view-list",
+    "name": "Views",
+    "view": {
+      "id": "system-view-view",
+      "name": "Views"
+    },
+    "uiElement": {
+      "id": "metadata-view-list",
+      "name": "MetadataList"
+    },
+    "itemType": "list",
+    "slotNumber": 1,
+    "openView": {
+      "id": "system-view-main-view",
+      "name": "View"
+    }
+  },
+  {
+    "id": "metadata-view-form",
+    "name": "Views form",
+    "view": {
+      "id": "system-view-main-view",
+      "name": "View"
+    },
+    "uiElement": {
+      "id": "metadata-view-form",
+      "name": "MetadataForm"
+    },
+    "slotNumber": 1
+  },
+  {
+    "id": "metadata-view-template-slot-list",
+    "name": "Template slots",
+    "view": {
+      "id": "system-view-template-slot-view",
+      "name": "Template slots"
+    },
+    "uiElement": {
+      "id": "metadata-view-template-slot-list",
+      "name": "MetadataList"
+    },
+    "itemType": "list",
+    "slotNumber": 1,
+    "openView": {
+      "id": "system-view-template-slot-main-view",
+      "name": "Template slot"
+    }
+  },
+  {
+    "id": "metadata-view-template-slot-form",
+    "name": "Template slots form",
+    "view": {
+      "id": "system-view-template-slot-main-view",
+      "name": "Template slot"
+    },
+    "uiElement": {
+      "id": "metadata-view-template-slot-form",
+      "name": "MetadataForm"
+    },
+    "slotNumber": 1
+  },
+  {
+    "id": "metadata-view-item-list",
+    "name": "View items",
+    "view": {
+      "id": "system-view-item-view",
+      "name": "View items"
+    },
+    "uiElement": {
+      "id": "metadata-view-item-list",
+      "name": "MetadataList"
+    },
+    "itemType": "list",
+    "slotNumber": 1,
+    "openView": {
+      "id": "system-view-item-main-view",
+      "name": "View item"
+    }
+  },
+  {
+    "id": "metadata-view-item-form",
+    "name": "View items form",
+    "view": {
+      "id": "system-view-item-main-view",
+      "name": "View item"
+    },
+    "uiElement": {
+      "id": "metadata-view-item-form",
+      "name": "MetadataForm"
+    },
+    "slotNumber": 1
+  },
+  {
+    "id": "metadata-view-item-control-list",
+    "name": "Controls",
+    "view": {
+      "id": "system-view-item-control-view",
+      "name": "Controls"
+    },
+    "uiElement": {
+      "id": "metadata-view-item-control-list",
+      "name": "MetadataList"
+    },
+    "itemType": "list",
+    "slotNumber": 1,
+    "openView": {
+      "id": "system-view-item-control-main-view",
+      "name": "Control"
+    }
+  },
+  {
+    "id": "metadata-view-item-control-form",
+    "name": "Controls form",
+    "view": {
+      "id": "system-view-item-control-main-view",
+      "name": "Control"
+    },
+    "uiElement": {
+      "id": "metadata-view-item-control-form",
+      "name": "MetadataForm"
+    },
+    "slotNumber": 1
+  },
+  {
+    "id": "metadata-entity-event-list",
+    "name": "Rules of fields",
+    "view": {
+      "id": "system-entity-event-view",
+      "name": "Rules of fields"
+    },
+    "uiElement": {
+      "id": "metadata-entity-event-list",
+      "name": "MetadataList"
+    },
+    "itemType": "list",
+    "slotNumber": 1,
+    "openView": {
+      "id": "system-entity-event-main-view",
+      "name": "Rule of a field"
+    }
+  },
+  {
+    "id": "metadata-entity-event-form",
+    "name": "Rules of fields form",
+    "view": {
+      "id": "system-entity-event-main-view",
+      "name": "Rule of a field"
+    },
+    "uiElement": {
+      "id": "metadata-entity-event-form",
+      "name": "MetadataForm"
+    },
+    "slotNumber": 1
   }
 ]

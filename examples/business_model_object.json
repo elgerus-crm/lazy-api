@@ -751,5 +751,35 @@
     "name": "View access",
     "main": "responsibility_view",
     "items": []
+  },
+  {
+    "id": "business-model-object-object",
+    "name": "Business objects",
+    "main": "business_model_object",
+    "items": []
+  },
+  {
+    "id": "view-template-slot-object",
+    "name": "Template slots",
+    "main": "view_template_slot",
+    "items": []
+  },
+  {
+    "id": "view-item-object",
+    "name": "View items",
+    "main": "view_item",
+    "items": []
+  },
+  {
+    "id": "view-item-control-object",
+    "name": "Controls",
+    "main": "view_item_control",
+    "items": []
+  },
+  {
+    "id": "entity-event-object",
+    "name": "Rules of fields",
+    "main": "entity_event",
+    "items": []
   }
 ]

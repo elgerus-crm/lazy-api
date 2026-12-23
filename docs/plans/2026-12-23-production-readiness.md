@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-23
 - **Branch:** `feature/initial-model`
-- **Status:** in progress
+- **Status:** done
 
 ## Goal
 

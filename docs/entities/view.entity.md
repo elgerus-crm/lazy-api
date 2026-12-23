@@ -49,7 +49,8 @@ properties:
     example: main
   isInMenu:
     type: boolean
-    description: Whether the menu shows the view; true if left out
+    description: Whether the menu shows the view
+    default: true
     example: false
   menuGroup:
     type: string
@@ -94,7 +95,7 @@ Table row that defines a view
 | `description` | `string` | No | Any | `"A view for editing the main data of an account"` | Purpose of the view |
 | `object` | `object` | No | Any | - | Business object that the view shows |
 | `viewType` | `string` | No | `list`, `main` | `"main"` | Default layout for this entity view |
-| `isInMenu` | `boolean` | No | `true`, `false` | `false` | Whether the menu shows the view; true if left out |
+| `isInMenu` | `boolean` | No | `true`, `false`; default `true` | `false` | Whether the menu shows the view |
 | `menuGroup` | `string` | No | Any | `"Sales"` | Title in the menu under which the view is listed; without a title if left out |
 | `viewUiTemplate` | `object` | Yes | Any | - | Page template of the view |
 

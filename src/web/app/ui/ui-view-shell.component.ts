@@ -134,6 +134,11 @@ export class UiViewShellComponent {
     else this.rowSelected.emit(toSelection(item, recordId));
   }
 
+  protected submit(event: Event): void {
+    event.preventDefault();
+    if (!this.page().isMetadata) this.saved.emit();
+  }
+
   protected create(): void {
     const list = this.page().items.find(({ linked, openView }) => !linked && openView);
     this.show(list, NEW_RECORD);

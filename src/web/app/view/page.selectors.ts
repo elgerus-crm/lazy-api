@@ -149,6 +149,7 @@ export const selectPage = createSelector(
     canCreate: layout?.canCreate === true,
     // WHY not the layout: a list does not know which record is open.
     canDelete: view.view?.canDelete === true,
+    isMetadata: layout?.isMetadata === true,
     slots: layout?.slots ?? [],
     items,
     list,

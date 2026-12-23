@@ -35,7 +35,7 @@ export interface IFilterMissing {
 export type Filter = IFilterCondition | IFilterGroup | IFilterMissing;
 
 type Expression = ReturnType<typeof parse>;
-type GetFieldKind = (path: readonly string[]) => FieldKind | undefined;
+type GetFieldKind = (path: string[]) => FieldKind | undefined;
 
 const OPERATORS = new Map<string, FilterOperator>([
   ['==', '=='],

@@ -221,8 +221,26 @@ export class EntitySchemas {
     }
   }
 
+  /** Whether a field holds a list or an object. Pages edit these values as JSON. */
+  isNested(entityType: string, field: string): boolean {
+    const property = getProperty(this.getDefinition(entityType) ?? {}, field);
+    return property?.type === 'array' || this.resolve(property)?.type === 'object';
+  }
+
+  /** The path to the name of a nested value such as `{ id, name }`, by which users search it. */
+  getNamePath(entityType: string, field: string): string[] | undefined {
+    const path = [field, 'name'];
+    const isObject = this.isNested(entityType, field) && !this.isList(entityType, field);
+    return isObject && this.getFieldKind(entityType, path) === 'string' ? path : undefined;
+  }
+
   /** Follows references. A list counts as its items, because a filter looks at each of them. */
   private resolve(schema: JsonSchema | undefined): JsonSchema | undefined {
+    // A field with a description of its own refers to its type in this way.
+    if (Array.isArray(schema?.allOf) && schema.allOf.length === 1) {
+      const [only] = schema.allOf as unknown[];
+      return isRecord(only) ? this.resolve(only) : schema;
+    }
     if (typeof schema?.$ref === 'string') {
       return this.resolve(this.definitions[schema.$ref.slice(ZOD_REFERENCE.length)]);
     }

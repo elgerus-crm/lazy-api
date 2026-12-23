@@ -61,16 +61,23 @@
         >
       }
       @if (page().record) {
-        <ion-button type="submit" color="primary" [form]="form" [disabled]="isBusy()">
-          Save
-        </ion-button>
+        @if (page().isMetadata) {
+          <!-- WHY no submit button: the enter key in a field must not save these tables. -->
+          <ion-button type="button" color="primary" [disabled]="isBusy()" (click)="saved.emit()">
+            Save metadata
+          </ion-button>
+        } @else {
+          <ion-button type="submit" color="primary" [form]="form" [disabled]="isBusy()">
+            Save
+          </ion-button>
+        }
       }
     </div>
   </div>
 </ion-header>
 
 <ion-content>
-  <form #form novalidate (submit)="$event.preventDefault(); saved.emit()">
+  <form #form novalidate (submit)="submit($event)">
     @for (row of layout().rows; track $index) {
       <div class="row">
         @for (placed of row; track placed.item.id) {

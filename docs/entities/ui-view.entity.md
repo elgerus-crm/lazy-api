@@ -47,6 +47,10 @@ properties:
     type: boolean
     description: Whether the shown record can be deleted; false if the view shows no record or a list
     example: true
+  isMetadata:
+    type: boolean
+    description: Whether the view edits a table that describes the screens, which is saved in a way of its own; false if left out
+    example: false
   slots:
     type: array
     description: Layout of the page, ordered by row and column
@@ -86,6 +90,7 @@ UI view with its loading state and keyed view items
 | `viewType` | `string` | Yes | `list`, `main` | `"main"` | Whether the view starts with a list of records or shows one record |
 | `canCreate` | `boolean` | Yes | `true`, `false` | `true` | Whether the forms of the view have every field that a new record needs |
 | `canDelete` | `boolean` | Yes | `true`, `false` | `true` | Whether the shown record can be deleted; false if the view shows no record or a list |
+| `isMetadata` | `boolean` | No | `true`, `false` | `false` | Whether the view edits a table that describes the screens, which is saved in a way of its own; false if left out |
 | `slots` | array of [UiViewSlot](ui-view-slot.entity.md) | Yes | Any | - | Layout of the page, ordered by row and column |
 | `viewItems` | `object` | Yes | Any | - | - |
 | `loading` | `boolean` | Yes | `true`, `false` | `false` | - |

@@ -195,7 +195,7 @@ export abstract class ViewController extends ApiController {
     });
   }
 
-  private async run(
+  protected async run(
     request: Request,
     viewId: string,
     views: UiViewService | undefined,

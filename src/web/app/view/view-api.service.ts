@@ -109,6 +109,18 @@ export class ViewApiService {
     return this.http.post<View>(this.getViewUrl(view), { uiEntityItems });
   }
 
+  /** What the button "Save metadata" does; the server accepts these rows only here. */
+  saveMetadata(
+    { viewId }: IViewKey,
+    { id, uiEntityItems }: ViewEntity,
+    isNew: boolean,
+  ): Observable<View> {
+    const url = `/api/v1/metadata/${encodeURIComponent(viewId)}`;
+    return isNew
+      ? this.http.post<View>(url, { uiEntityItems })
+      : this.http.put<View>(`${url}/${encodeURIComponent(id)}`, { id, uiEntityItems });
+  }
+
   load(view: IViewKey, entityId: string): Observable<View> {
     return this.http.get<View>(this.getUrl(view, entityId));
   }

@@ -15,6 +15,7 @@ classDiagram
         viewType: 'list' | 'main'
         canCreate: boolean
         canDelete: boolean
+        isMetadata?: boolean
         slots: IUiViewSlot[]
         viewItems: Record<string, IUiViewItem>
         loading: boolean

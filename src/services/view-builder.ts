@@ -27,7 +27,9 @@ import type { EntityRow } from '@api/model/metadata/general/entity-row.ts';
 import type { EntityData } from '@api/model/metadata/general/entity.data.ts';
 import type { EntityMetadata } from '@api/model/metadata/model/entity.metadata.ts';
 import type { BaseEntity } from '@api/model/metadata/model/entity.entity.metadata.ts';
+import { METADATA_TABLES } from './data/entity-schemas.ts';
 import type { EntitySchemas } from './data/entity-schemas.ts';
+import { toJsonText, toNameText } from './nested-values.ts';
 import type { FieldKind } from './data/rsql-filter.ts';
 
 /** The rows of the metadata tables that belong to one view. */
@@ -207,7 +209,8 @@ function toViewItems(
       const toComparison = (
         field: string,
       ): Pick<IUiViewItemControl, 'valueType' | 'isSortable'> => {
-        const valueType = entityType && schemas.getFieldKind(entityType, [field]);
+        const path = (entityType && schemas.getNamePath(entityType, field)) || [field];
+        const valueType = entityType && schemas.getFieldKind(entityType, path);
         return entityType === undefined || !valueType
           ? {}
           : { valueType, isSortable: schemas.isSortable(entityType, field) };
@@ -280,16 +283,28 @@ export function toText(value: unknown): string {
     : '';
 }
 
-function toAttribute(
+/** The text that a page shows for a value. A list needs less of a nested value than a form. */
+function toValueText(
   name: string,
   row: EntityRow,
+  entityType: string,
+  schemas: EntitySchemas,
+  isList: boolean,
+): string {
+  if (!schemas.isNested(entityType, name)) return toText(row[name]);
+  return isList ? toNameText(row[name]) : toJsonText(row[name]);
+}
+
+function toAttribute(
+  name: string,
+  value: string,
   kind: FieldKind | undefined,
   businessLogic: EntityData<IUiViewEntityBusinessLogic>[],
   choices: IFieldChoices | undefined,
 ): EntityData<IUiViewEntityAttributes> {
   return {
     ...toEntity(UI_VIEW_ENTITY_ATTRIBUTES, { id: name, name }),
-    value: toText(row[name]),
+    value,
     type: kind === 'number' || kind === 'boolean' ? kind : 'string',
     businessLogic,
     ...(choices === undefined ? {} : { choices: toChoices(choices.labels) }),
@@ -310,7 +325,13 @@ export function toLinkedEntity(
     uiEntityItems: rows.map((row) => ({
       ...toEntity(UI_VIEW_ENTITY_ITEM, row),
       uiAttributes: names.map((name) =>
-        toAttribute(name, row, schemas.getFieldKind(item.item, [name]), [], undefined),
+        toAttribute(
+          name,
+          toValueText(name, row, item.item, schemas, true),
+          schemas.getFieldKind(item.item, [name]),
+          [],
+          undefined,
+        ),
       ),
       isEditable: false,
       isInactive: false,
@@ -339,8 +360,8 @@ export function toView(
     uiAttributes: [...getAttributeNames(definition)].map((name) =>
       toAttribute(
         name,
-        row,
-        schemas.getFieldKind(entityType, [name]),
+        toValueText(name, row, entityType, schemas, data?.total !== undefined),
+        schemas.isNested(entityType, name) ? undefined : schemas.getFieldKind(entityType, [name]),
         toBusinessLogic(definition, name),
         getChoices(name, row),
       ),
@@ -370,6 +391,7 @@ export function toView(
     viewType: definition.viewType,
     canCreate,
     canDelete: data?.canDelete === true,
+    ...(object !== undefined && METADATA_TABLES.has(object.main) ? { isMetadata: true } : {}),
     slots: toSlots(definition),
     viewItems: toViewItems(definition, schemas),
     entityObject,

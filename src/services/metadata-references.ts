@@ -116,6 +116,18 @@ export function replaceRow(metadata: EntityMetadata, row: EntityRow): EntityMeta
   return new EntityMetadata({ ...metadata, [table]: rows });
 }
 
+/** The tables without one row, or undefined if the row is not in a metadata table. */
+export function removeRow(
+  metadata: EntityMetadata,
+  entityType: string,
+  id: string,
+): EntityMetadata | undefined {
+  if (!Object.hasOwn(TABLES, entityType)) return undefined;
+  const table = TABLES[entityType as keyof typeof TABLES];
+  const rows = metadata[table].filter((row) => row.id !== id);
+  return new EntityMetadata({ ...metadata, [table]: rows });
+}
+
 /** Throws if the tables cannot be read or refer to something unknown. Call it before the server starts. */
 export async function assertMetadata(
   metadataService: MetadataService,

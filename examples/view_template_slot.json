@@ -264,30 +264,6 @@
     "columnSpan": 12
   },
   {
-    "id": "system-view-template-1",
-    "name": "List",
-    "template": {
-      "id": "system-view-template",
-      "name": "View"
-    },
-    "slotNumber": 1,
-    "row": 1,
-    "column": 1,
-    "columnSpan": 12
-  },
-  {
-    "id": "system-view-template-2",
-    "name": "Selected record",
-    "template": {
-      "id": "system-view-template",
-      "name": "View"
-    },
-    "slotNumber": 2,
-    "row": 2,
-    "column": 1,
-    "columnSpan": 12
-  },
-  {
     "id": "contact-list-template-1",
     "name": "Contact grid",
     "template": {
@@ -548,6 +524,150 @@
     },
     "slotNumber": 2,
     "row": 2,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-business-model-object-template-1",
+    "name": "List",
+    "template": {
+      "id": "system-business-model-object-template",
+      "name": "Business objects"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-business-model-object-main-template-1",
+    "name": "Main data",
+    "template": {
+      "id": "system-business-model-object-main-template",
+      "name": "Business object"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-view-template-1",
+    "name": "List",
+    "template": {
+      "id": "system-view-template",
+      "name": "Views"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-view-main-template-1",
+    "name": "Main data",
+    "template": {
+      "id": "system-view-main-template",
+      "name": "View"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-view-template-slot-template-1",
+    "name": "List",
+    "template": {
+      "id": "system-view-template-slot-template",
+      "name": "Template slots"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-view-template-slot-main-template-1",
+    "name": "Main data",
+    "template": {
+      "id": "system-view-template-slot-main-template",
+      "name": "Template slot"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-view-item-template-1",
+    "name": "List",
+    "template": {
+      "id": "system-view-item-template",
+      "name": "View items"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-view-item-main-template-1",
+    "name": "Main data",
+    "template": {
+      "id": "system-view-item-main-template",
+      "name": "View item"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-view-item-control-template-1",
+    "name": "List",
+    "template": {
+      "id": "system-view-item-control-template",
+      "name": "Controls"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-view-item-control-main-template-1",
+    "name": "Main data",
+    "template": {
+      "id": "system-view-item-control-main-template",
+      "name": "Control"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-entity-event-template-1",
+    "name": "List",
+    "template": {
+      "id": "system-entity-event-template",
+      "name": "Rules of fields"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-entity-event-main-template-1",
+    "name": "Main data",
+    "template": {
+      "id": "system-entity-event-main-template",
+      "name": "Rule of a field"
+    },
+    "slotNumber": 1,
+    "row": 1,
     "column": 1,
     "columnSpan": 12
   }

@@ -145,6 +145,71 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/EntityMetadata'
+  /api/v1/metadata/{viewId}:
+    post:
+      summary: Create a row of a metadata table
+      description: |
+        For administrators. The only way to save a row of the tables that describe the screens. The server refuses
+        a row that refers to an unknown entity, field, view or rule.
+      operationId: createMetadataRow
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UiViewEntity'
+      responses:
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '403':
+          $ref: '#/components/responses/NotAllowed'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '201':
+          description: The view with the new row
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UiView'
+  /api/v1/metadata/{viewId}/{entityId}:
+    put:
+      summary: Save a row of a metadata table
+      description: |
+        For administrators. The only way to save a row of the tables that describe the screens. The server refuses
+        a row that refers to an unknown entity, field, view or rule.
+      operationId: saveMetadataRow
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UiViewEntity'
+      responses:
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '403':
+          $ref: '#/components/responses/NotAllowed'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '200':
+          description: The view with the saved row
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UiView'
   /api/v1/view/{viewId}:
     get:
       summary: Get a view with an empty record
@@ -5158,6 +5223,10 @@ components:
           type: boolean
           description: Whether the shown record can be deleted; false if the view shows no record or a list
           example: true
+        isMetadata:
+          type: boolean
+          description: Whether the view edits a table that describes the screens, which is saved in a way of its own; false if left out
+          example: false
         slots:
           type: array
           description: Layout of the page, ordered by row and column
@@ -5756,7 +5825,8 @@ components:
           example: main
         isInMenu:
           type: boolean
-          description: Whether the menu shows the view; true if left out
+          description: Whether the menu shows the view
+          default: true
           example: false
         menuGroup:
           type: string

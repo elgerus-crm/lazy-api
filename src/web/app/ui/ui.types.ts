@@ -159,6 +159,8 @@ export interface IPageState {
   canCreate: boolean;
   /** Whether the open record can be deleted. */
   canDelete: boolean;
+  /** Whether the page edits the description of the screens, which only its button saves. */
+  isMetadata: boolean;
   slots: readonly ISlot[];
   items: readonly IItemState[];
   list: IListState;

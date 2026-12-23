@@ -125,8 +125,8 @@ async function open(url: string): Promise<void> {
 }
 
 /** The list opens its first record, which has the form on the same page. */
-async function answerFirst(url = `${LIST}/c1`): Promise<void> {
-  await answer(url, createView(['c1'], 'list'));
+async function answerFirst(url = `${LIST}/c1`, view = createView(['c1'], 'list')): Promise<void> {
+  await answer(url, view);
 }
 
 /** The records before and after one of the three contacts. */
@@ -472,6 +472,34 @@ describe('a view of system tables', () => {
     http.expectOne({ method: 'POST', url: SYSTEM }).flush(createView(['c3'], 'list'));
     await answer(RECORDS, createView(['c1', 'c2', 'c3'], 'list', 3));
     expect(getUrl()).toBe('/system/view/contacts?record=c3');
+  });
+
+  it('saves the description of the screens only with a click on its own button', async () => {
+    const metadata = (ids: string[], total?: number): View => ({
+      ...createView(ids, 'list', total),
+      isMetadata: true,
+    });
+    await open('/system/view/contacts');
+    await answer(RECORDS, metadata(['c1'], 1));
+    await answerFirst(`${SYSTEM}/c1`, metadata(['c1']));
+    expect(isDisabled('Save')).toBeUndefined();
+    await typeName('Jim');
+    // The enter key in a field submits the form.
+    await submit();
+    http.expectNone({ method: 'PUT' });
+
+    await click('Save metadata');
+    const saved = http.expectOne({ method: 'PUT', url: '/api/v1/metadata/contacts/c1' });
+    expect(saved.request.body).toMatchObject({ id: 'c1' });
+    saved.flush(metadata(['c1']));
+    await answer(RECORDS, metadata(['c1'], 1));
+
+    await click('New');
+    await answer(SYSTEM, metadata(['']));
+    await typeName('Taylor');
+    await click('Save metadata');
+    http.expectOne({ method: 'POST', url: '/api/v1/metadata/contacts' }).flush(metadata(['c3']));
+    await answer(RECORDS, metadata(['c1', 'c3'], 2));
   });
 
   it('has no button for new records if they could not be saved', async () => {
