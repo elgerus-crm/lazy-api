@@ -96,7 +96,7 @@ export class ListEffects {
 
   readonly selectFirstLinked = createEffect(() =>
     this.actions.pipe(
-      ofType(ViewActions.loaded, ViewActions.saved),
+      ofType(ViewActions.loaded, ViewActions.saved, ViewActions.linkedPageLoaded),
       withLatestFrom(this.store.select(selectMissingSelections)),
       mergeMap(([, missing]) => missing.map((selection) => ListActions.recordSelected(selection))),
     ),

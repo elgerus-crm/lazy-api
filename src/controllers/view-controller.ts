@@ -5,10 +5,20 @@ import type { IQuery } from '@api/service/data/generic-data-source.service.ts';
 import { fail } from '@api/service/data/data-source.adapter.ts';
 import type { DataSourceError } from '@api/service/data/data-source.adapter.ts';
 import type { Result } from '@api/model/metadata/general/result.ts';
-import type { IViewRequest, UiViewService } from '@api/service/ui-view.service.ts';
+import type { IPage } from '@api/service/entity/entity-link.service.ts';
+import type { IParent, IViewRequest, UiViewService } from '@api/service/ui-view.service.ts';
 import type { IUserAccess } from '@api/service/user-access.ts';
 import type { ViewArea } from '@api/service/view-area.ts';
 import { ApiController } from './api-controller.ts';
+
+const NO_CONTENT = 204;
+
+/** Where a list with linked records is. */
+interface ILinkedAddress {
+  viewId: string;
+  entityId: string;
+  viewItemId: string;
+}
 
 /**
  * Reads and changes entities through a view. The derived classes declare the same endpoints for their
@@ -23,13 +33,74 @@ export abstract class ViewController extends ApiController {
   protected read(
     request: Request,
     viewId: string,
-    entityId: string | undefined,
+    entityId: string,
     views: UiViewService | undefined,
   ): Promise<object> {
     return this.run(request, viewId, views, (service, viewRequest) =>
-      entityId === undefined
-        ? service.getEmptyView(viewRequest)
-        : service.getView(viewRequest, entityId),
+      service.getView(viewRequest, entityId),
+    );
+  }
+
+  protected readEmpty(
+    request: Request,
+    viewId: string,
+    parent: IParent,
+    views: UiViewService | undefined,
+  ): Promise<object> {
+    return this.run(request, viewId, views, (service, viewRequest) =>
+      service.getEmptyView(viewRequest, parent),
+    );
+  }
+
+  protected listLinked(
+    request: Request,
+    { viewId, entityId, viewItemId }: ILinkedAddress,
+    page: IPage,
+    views: UiViewService | undefined,
+  ): Promise<object> {
+    return this.run(request, viewId, views, (service, viewRequest) =>
+      service.listLinked(viewRequest, entityId, viewItemId, page),
+    );
+  }
+
+  protected searchLinkCandidates(
+    request: Request,
+    { viewId, entityId, viewItemId }: ILinkedAddress,
+    query: { text?: string; limit?: number },
+    views: UiViewService | undefined,
+  ): Promise<object> {
+    return this.run(request, viewId, views, (service, viewRequest) =>
+      service.searchLinkCandidates(viewRequest, entityId, viewItemId, query),
+    );
+  }
+
+  protected link(
+    request: Request,
+    { viewId, entityId, viewItemId }: ILinkedAddress,
+    body: unknown,
+    views: UiViewService | undefined,
+  ): Promise<object> {
+    return this.run(
+      request,
+      viewId,
+      views,
+      (service, viewRequest) => service.link(viewRequest, entityId, viewItemId, body),
+      NO_CONTENT,
+    );
+  }
+
+  protected unlink(
+    request: Request,
+    { viewId, entityId, viewItemId }: ILinkedAddress,
+    linkedId: string,
+    views: UiViewService | undefined,
+  ): Promise<object> {
+    return this.run(
+      request,
+      viewId,
+      views,
+      (service, viewRequest) => service.unlink(viewRequest, entityId, viewItemId, linkedId),
+      NO_CONTENT,
     );
   }
 
@@ -102,14 +173,12 @@ export abstract class ViewController extends ApiController {
     entityId: string,
     views: UiViewService | undefined,
   ): Promise<object> {
-    // The answer has no content.
-    const status = 204;
     return this.run(
       request,
       viewId,
       views,
       (service, viewRequest) => service.delete(viewRequest, entityId),
-      status,
+      NO_CONTENT,
     );
   }
 

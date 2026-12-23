@@ -3,8 +3,15 @@ import { createFeatureSelector, createSelector } from '@ngrx/store';
 import type { IProblem } from '@api/model/metadata/general/problem.ts';
 
 import type { IChoice, IControlState } from '../ui/ui.types';
-import { getEntity, getFormItems, getVisibleControls, hasRule, withChanges } from './view-values';
-import { isSameAction } from './view.reducer';
+import {
+  getEntity,
+  getFormItems,
+  getVisibleControls,
+  hasRule,
+  withAllValues,
+  withChanges,
+} from './view-values';
+import { isSameAction, toSearchKey } from './view.reducer';
 import { NEW_RECORD } from './view.actions';
 import type { IControlAction } from './view.actions';
 import type { IViewState } from './view.reducer';
@@ -81,7 +88,7 @@ export const selectControls = createSelector(
         chosen[control.attributeName],
       ),
       hasMoreChoices: attributes.get(control.attributeName)?.hasMoreChoices === true,
-      search: searches[control.attributeName],
+      search: searches[toSearchKey('field', control.attributeName)],
       message: join(problems.filter(({ field }) => field === control.attributeName)),
     })),
 );
@@ -122,6 +129,18 @@ export const selectChangedEntity = createSelector(selectView, selectValues, (vie
   const entity = view === null ? undefined : getEntity(view);
   return entity === undefined ? undefined : withChanges(entity, values);
 });
+
+/** What saving sends to the server. */
+export const selectSavedEntity = createSelector(
+  selectViewState,
+  selectChangedEntity,
+  ({ view, values, address }, changed) => {
+    const entity = view === null ? undefined : getEntity(view);
+    return entity !== undefined && address?.entityId === NEW_RECORD
+      ? withAllValues(entity, values)
+      : changed;
+  },
+);
 
 /** The changed values, as the events endpoint expects them. */
 export const selectChanges = createSelector(selectChangedEntity, (entity) =>

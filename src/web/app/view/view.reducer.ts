@@ -7,11 +7,11 @@ import { getEntity, getValues } from './view-values';
 import { isSameView } from './view-key';
 import { NEW_RECORD, ViewActions } from './view.actions';
 import type { IChoice, IChoiceSearch } from '../ui/ui.types';
-import type { INeighbours, View } from './view-api.service';
+import type { INeighbours, View, ViewEntity } from './view-api.service';
 import type { IViewKey } from './view-key';
 import type { IFailure } from './view-failure';
 import type { ViewValues } from './view-values';
-import type { IControlAction, IViewAddress } from './view.actions';
+import type { IChoiceRequest, IControlAction, IViewAddress } from './view.actions';
 
 export type ViewStatus =
   'loading' | 'ready' | 'saving' | 'saved' | 'deleting' | 'deleted' | 'error';
@@ -37,7 +37,9 @@ export interface IViewState {
   /** The list to which the record belongs, if the page leads to its other records. */
   list: IViewKey | null;
   neighbours: INeighbours;
-  /** The last search in each field with many choices. */
+  /** Other pages of the linked lists, by the id of the view item. The view has the first ones. */
+  linked: Readonly<Record<string, ILinkedPage>>;
+  /** The last searches for choices, by the key from `toSearchKey`. */
   searches: Readonly<Record<string, IChoiceSearch>>;
   /** What the user chose in such a field. The view does not know its label. */
   chosen: Readonly<Record<string, IChoice>>;
@@ -45,6 +47,17 @@ export interface IViewState {
   layout: View | null;
   /** Set while the status is `error`. */
   failure: IFailure | null;
+}
+
+export interface ILinkedPage {
+  /** Undefined until the first answer. */
+  entity: ViewEntity | undefined;
+  offset: number;
+  isLoading: boolean;
+}
+
+export function toSearchKey(source: IChoiceRequest['source'], id: string): string {
+  return `${source}/${id}`;
 }
 
 export const initialViewState: IViewState = {
@@ -56,6 +69,7 @@ export const initialViewState: IViewState = {
   checks: [],
   list: null,
   neighbours: {},
+  linked: {},
   searches: {},
   chosen: {},
   layout: null,
@@ -63,7 +77,11 @@ export const initialViewState: IViewState = {
 };
 
 export function isSameAddress(left: IViewAddress | null, right: IViewAddress | null): boolean {
-  return isSameView(left, right) && left?.entityId === right?.entityId;
+  return (
+    isSameView(left, right) &&
+    left?.entityId === right?.entityId &&
+    left?.parent?.id === right?.parent?.id
+  );
 }
 
 function show(state: IViewState, view: View, status: ViewStatus): IViewState {
@@ -74,6 +92,7 @@ function show(state: IViewState, view: View, status: ViewStatus): IViewState {
     status,
     leftAttributes: [],
     checks: [],
+    linked: {},
     searches: {},
     chosen: {},
     failure: null,
@@ -83,7 +102,7 @@ function show(state: IViewState, view: View, status: ViewStatus): IViewState {
 function getSavedAddress(address: IViewAddress, view: View): IViewAddress {
   const id = getEntity(view)?.id;
   return address.entityId === NEW_RECORD && id !== undefined
-    ? { ...address, entityId: id }
+    ? { area: address.area, viewId: address.viewId, entityId: id }
     : address;
 }
 
@@ -111,20 +130,21 @@ function choose(
   attribute: string,
   value: string,
 ): IViewState['chosen'] {
-  const choice = searches[attribute]?.choices.find(({ id }) => id === value);
+  const choice = searches[toSearchKey('field', attribute)]?.choices.find(({ id }) => id === value);
   return choice === undefined ? chosen : { ...chosen, [attribute]: choice };
 }
 
 /** Only the last search of a field counts. */
 function finishSearch(
   state: IViewState,
-  { address, attribute, query }: { address: IViewAddress; attribute: string; query: string },
+  { address, request }: { address: IViewAddress; request: IChoiceRequest },
   result: Partial<IChoiceSearch>,
 ): IViewState {
-  const search = state.searches[attribute];
-  if (search?.query !== query || !isSameAddress(state.address, address)) return state;
+  const key = toSearchKey(request.source, request.id);
+  const search = state.searches[key];
+  if (search?.query !== request.query || !isSameAddress(state.address, address)) return state;
   const finished = { ...search, ...result };
-  return { ...state, searches: { ...state.searches, [attribute]: finished } };
+  return { ...state, searches: { ...state.searches, [key]: finished } };
 }
 
 export const viewReducer = createReducer(
@@ -188,17 +208,45 @@ export const viewReducer = createReducer(
   on(ViewActions.neighboursFound, (state, { address, neighbours }) =>
     isSameAddress(state.address, address) ? { ...state, neighbours } : state,
   ),
-  on(ViewActions.choicesSearched, (state, { attribute, query }): IViewState => {
+  on(ViewActions.choicesSearched, (state, { source, id, query }): IViewState => {
+    const key = toSearchKey(source, id);
     // The last choices stay visible until the new ones are there.
-    const { choices = [], hasMore = false } = state.searches[attribute] ?? {};
+    const { choices = [], hasMore = false } = state.searches[key] ?? {};
     const search: IChoiceSearch = { query, choices, hasMore, status: 'loading' };
-    return { ...state, searches: { ...state.searches, [attribute]: search } };
+    return { ...state, searches: { ...state.searches, [key]: search } };
   }),
   on(ViewActions.choicesFound, (state, { found, ...search }) =>
     finishSearch(state, search, { ...found, status: 'ready' }),
   ),
   on(ViewActions.choicesFailed, (state, search) =>
     finishSearch(state, search, { choices: [], hasMore: false, status: 'error' }),
+  ),
+  on(ViewActions.linkedPageRequested, (state, { viewItemId, offset }): IViewState => {
+    const page = { entity: state.linked[viewItemId]?.entity, offset, isLoading: true };
+    return { ...state, linked: { ...state.linked, [viewItemId]: page } };
+  }),
+  on(ViewActions.linkedPageLoaded, (state, { address, viewItemId, offset, entity }) => {
+    const isCurrent =
+      isSameAddress(state.address, address) && state.linked[viewItemId]?.offset === offset;
+    const page = { entity, offset, isLoading: false };
+    return isCurrent ? { ...state, linked: { ...state.linked, [viewItemId]: page } } : state;
+  }),
+  on(ViewActions.linkRequested, (state): IViewState =>
+    state.status === 'error' || state.status === 'saved'
+      ? { ...state, status: 'ready', failure: null }
+      : state,
+  ),
+  on(ViewActions.linkFailed, (state, { address, failure }): IViewState =>
+    isSameAddress(state.address, address)
+      ? {
+          ...state,
+          status: 'error',
+          failure,
+          linked: Object.fromEntries(
+            Object.entries(state.linked).map(([id, page]) => [id, { ...page, isLoading: false }]),
+          ),
+        }
+      : state,
   ),
   on(ViewActions.deleteRequested, (state): IViewState => ({
     ...state,

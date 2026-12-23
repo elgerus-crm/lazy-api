@@ -34,6 +34,7 @@ import type {
   IPageState,
   IRowSelection,
   IValueChange,
+  LinkChange,
 } from './ui.types';
 
 function toSelection({ id, linked }: IItemState, recordId: string): IRowSelection {
@@ -75,6 +76,7 @@ export class UiViewShellComponent {
   readonly rowSelected = output<IRowSelection>();
   readonly pageTurned = output<number>();
   readonly criteriaChange = output<IListCriteria>();
+  readonly linkChange = output<LinkChange>();
   readonly otherOpened = output<IOtherRecord>();
   /** The user wants to go to the list to which the record belongs. */
   readonly listOpened = output();
@@ -135,6 +137,14 @@ export class UiViewShellComponent {
   protected create(): void {
     const list = this.page().items.find(({ linked, openView }) => !linked && openView);
     this.show(list, NEW_RECORD);
+  }
+
+  /** Opens an empty record that belongs to the open one. */
+  protected add({ openView, parentField }: IItemState): void {
+    const { record } = this.page();
+    if (openView === undefined || parentField === undefined || record === undefined) return;
+    const parent = { field: parentField, id: record.id };
+    this.otherOpened.emit({ viewId: openView, recordId: NEW_RECORD, parent });
   }
 
   private show(item: IItemState | undefined, recordId: string): void {

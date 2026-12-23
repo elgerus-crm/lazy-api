@@ -63,6 +63,10 @@ td {
   border-bottom: 1px solid var(--app-border);
 }
 
+thead td {
+  background: var(--app-panel-raised);
+}
+
 thead th {
   color: var(--app-muted);
   background: var(--app-panel-raised);
@@ -141,11 +145,31 @@ button {
   }
 }
 
-caption {
+.title {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
   padding: var(--app-caption-padding);
+}
+
+h2 {
+  flex: 1;
+  margin: 0;
   font-size: 1.125rem;
   font-weight: 600;
-  text-align: start;
+}
+
+.title ion-button {
+  margin: 0;
+  text-transform: none;
+}
+
+app-choice-panel {
+  margin: 0 0.5rem 0.5rem;
+}
+
+.unlink {
+  text-align: end;
 }
 
 .hidden {

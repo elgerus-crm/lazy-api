@@ -110,3 +110,27 @@ test('finds one of many choices, and saves it', async ({ page }) => {
   await page.reload();
   await expect(page.getByLabel('Product').first()).toHaveValue('Spare part 157');
 });
+
+test('adds, links and unlinks records on the page of another one', async ({ page }) => {
+  await signIn(page, 'user', '/view/account-view/acc_67892');
+  await page.getByRole('button', { name: 'Add to Contacts' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'New record' })).toBeVisible();
+  await page.getByLabel('Name').first().fill('Robin Linked');
+  await page.getByLabel('Email').first().fill('robin@example.com');
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Robin Linked' })).toBeVisible();
+
+  await page.goto('/view/account-view/acc_67892');
+  await expect(page.getByRole('button', { name: 'Robin Linked' })).toBeVisible();
+
+  const addresses = page.locator('app-ui-list').filter({ hasText: 'Addresses' });
+  const unlink = addresses.getByRole('button', { name: /^Unlink / });
+  const total = await unlink.count();
+  await addresses.getByRole('button', { name: 'Link to' }).click();
+  const option = addresses.getByRole('option').first();
+  const name = ((await option.textContent()) ?? '').trim();
+  await option.click();
+  await expect(unlink).toHaveCount(total + 1);
+  await addresses.getByRole('button', { name: `Unlink ${name}` }).click();
+  await expect(unlink).toHaveCount(total);
+});

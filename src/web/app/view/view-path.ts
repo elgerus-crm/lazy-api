@@ -5,7 +5,7 @@ import type { IViewKey, ViewArea } from './view-key';
 /** Where the router finds a record. In a list view, the list stays on the page. */
 export interface IViewPath {
   commands: string[];
-  queryParams: { record?: string };
+  queryParams: { record?: string; parentField?: string; parentId?: string };
 }
 
 export function getViewCommands({ area, viewId }: IViewKey): string[] {

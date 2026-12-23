@@ -21,6 +21,7 @@ import { UiViewFacade } from './ui-view.facade';
 import { getViewCommands, toViewPath } from './view-path';
 import { NEW_RECORD } from './view.actions';
 import type { IOtherRecord, IPagePath } from '../ui/ui.types';
+import type { IViewAddress } from './view.actions';
 import type { IViewKey, ViewArea } from './view-key';
 import type { IViewPath } from './view-path';
 
@@ -44,6 +45,7 @@ import type { IViewPath } from './view-path';
       (rowSelected)="facade.select(view(), $event)"
       (pageTurned)="facade.turnPage(view(), $event)"
       (criteriaChange)="facade.search(view(), $event)"
+      (linkChange)="facade.changeLinks($event)"
       (listOpened)="openList()"
     />
   `,
@@ -58,6 +60,10 @@ export class ViewPage {
   readonly entityId = input<string>();
   /** The record in the query, for views with a list. */
   readonly record = input<string>();
+
+  /** The record to which a new one belongs, from the query. */
+  readonly parentField = input<string>();
+  readonly parentId = input<string>();
 
   protected readonly facade = inject(UiViewFacade);
   private readonly menu = inject(MenuFacade);
@@ -95,6 +101,8 @@ export class ViewPage {
     effect(() => {
       const view = this.view();
       const recordId = this.recordId();
+      // Another parent means another new record.
+      this.parentId();
       untracked(() => this.load(view, recordId));
     });
     effect(() => {
@@ -119,8 +127,11 @@ export class ViewPage {
   }
 
   /** The other view is in the same area; the server checks this. */
-  protected openOther({ viewId, recordId }: IOtherRecord): void {
-    this.navigate(toViewPath({ area: this.area(), viewId }, 'main', recordId), false);
+  protected openOther({ viewId, recordId, parent }: IOtherRecord): void {
+    const { commands } = toViewPath({ area: this.area(), viewId }, 'main', recordId);
+    const queryParams =
+      parent === undefined ? {} : { parentField: parent.field, parentId: parent.id };
+    this.navigate({ commands, queryParams }, false);
   }
 
   protected openList(): void {
@@ -141,7 +152,15 @@ export class ViewPage {
   private load(view: IViewKey, recordId: string | undefined): void {
     if (this.entityId() === undefined) this.facade.openList(view);
     if (recordId === undefined) this.facade.open(this);
-    else this.facade.open(this, { ...view, entityId: recordId }, this.getList());
+    else this.facade.open(this, this.getAddress(view, recordId), this.getList());
+  }
+
+  private getAddress(view: IViewKey, entityId: string): IViewAddress {
+    const field = this.parentField();
+    const id = this.parentId();
+    return entityId !== NEW_RECORD || field === undefined || id === undefined
+      ? { ...view, entityId }
+      : { ...view, entityId, parent: { field, id } };
   }
 
   private getPath(recordId: string): IViewPath {
@@ -161,7 +180,7 @@ export class ViewPage {
   /** The address to use instead, if this one does not show the right record in the right place. */
   private findBetterPath(): IViewPath | undefined {
     const recordId = this.recordId();
-    if (recordId !== undefined && this.facade.isDeleted({ ...this.view(), entityId: recordId })) {
+    if (recordId !== undefined && this.facade.isDeleted(this.getAddress(this.view(), recordId))) {
       return this.getListPath();
     }
     const viewId = this.viewId();

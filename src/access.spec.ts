@@ -15,6 +15,7 @@ interface ISchema {
 }
 
 const VIEW = '/api/v1/view/account-view';
+const CONTACT = '/api/v1/view/contact-main-view';
 const SYSTEM = '/api/v1/system/view';
 
 /** One user for each organization. `limited` is in `parent`, but has few views. */
@@ -144,8 +145,13 @@ describe('records of organizations', () => {
         await as(user, 'POST', `${path}/events`, event),
         await as(user, 'DELETE', path),
         await as(user, 'GET', `${path}/neighbours`),
+        await as(user, 'GET', `${path}/linked/account-contact-list`),
+        await as(user, 'GET', `${path}/linked/account-address-list/candidates`),
+        await as(user, 'POST', `${path}/linked/account-address-list`, { id: 'adr_12345' }),
+        await as(user, 'DELETE', `${path}/linked/account-address-list/adr_12345`),
+        await as(user, 'GET', `${CONTACT}?parentField=accountId&parentId=acc-parent`),
       ];
-      expect(answers.map(({ status }) => status)).toEqual([404, 404, 404, 404, 404]);
+      expect(answers.map(({ status }) => status)).toEqual(Array(10).fill(404));
       const search = await as(user, 'GET', `${VIEW}/records?query=id==acc-parent`);
       expect(getRows(search)).toEqual([]);
     }
@@ -181,6 +187,21 @@ describe('records of organizations', () => {
       choices: [{ id: 'acc-grandchild', label: 'grandchild' }],
       hasMore: false,
     });
+  });
+
+  it('links only visible records', async () => {
+    const address = { name: 'x', street: 'x', city: 'x', country: 'ES', postalCode: '1' };
+    for (const id of ['parent', 'child', 'unrelated']) {
+      await create('address', { ...address, id: `adr-${id}`, name: id, ownerOrganizationId: id });
+    }
+    const list = `${VIEW}/acc-child/linked/account-address-list`;
+    expect((await as('child', 'GET', `${list}/candidates`)).body).toEqual({
+      choices: [{ id: 'adr-child', label: 'child' }],
+      hasMore: false,
+    });
+    expect((await as('child', 'POST', list, { id: 'adr-parent' })).status).toBe(404);
+    expect((await as('child', 'POST', list, { id: 'adr-child' })).status).toBe(204);
+    expect((await as('grandchild', 'DELETE', `${list}/adr-child`)).status).toBe(404);
   });
 
   it('refuses a reference to a foreign record', async () => {
@@ -240,12 +261,16 @@ describe('views of a responsibility', () => {
       await as('limited', 'POST', `${VIEW}/${id}/events`, {}),
       await as('limited', 'DELETE', `${VIEW}/${id}`),
       await as('limited', 'GET', `${VIEW}/${id}/neighbours`),
+      await as('limited', 'GET', `${VIEW}/${id}/linked/account-contact-list`),
+      await as('limited', 'GET', `${VIEW}/${id}/linked/account-address-list/candidates`),
+      await as('limited', 'POST', `${VIEW}/${id}/linked/account-address-list`, {}),
+      await as('limited', 'DELETE', `${VIEW}/${id}/linked/account-address-list/x`),
       await as('limited', 'GET', '/api/v1/view/contact-main-view/choices/accountId'),
       // The same id as an allowed view, but in the other data model.
       await as('limited', 'GET', '/api/v1/view/contact-list-view/records'),
       await as('limited', 'GET', '/api/v1/model/siebel/view/account-list-view/records'),
     ];
-    expect(answers.map(({ status }) => status)).toEqual(Array(11).fill(404));
+    expect(answers.map(({ status }) => status)).toEqual(Array(15).fill(404));
     const allowed = await as('limited', 'GET', '/api/v1/view/account-list-view/records');
     expect(getRows(allowed).map(({ name }) => name)).toContain('parent');
   });

@@ -9,7 +9,7 @@ import type { EntityData } from '@api/model/metadata/general/entity.data.ts';
 import type { IProblem } from '@api/model/metadata/general/problem.ts';
 
 import type { IListRequest } from './list.actions';
-import type { IChoice } from '../ui/ui.types';
+import type { IChoice, IParent } from '../ui/ui.types';
 import { getAreaPath } from './view-key';
 import type { IViewKey } from './view-key';
 
@@ -36,14 +36,25 @@ export interface IFoundChoices {
   hasMore: boolean;
 }
 
+/** How many linked records a view contains, and each other page of them. */
+export const LINKED_LIMIT = 50;
+
+/** A list with the records that are linked to one record. */
+export interface ILinkedList extends IViewKey {
+  entityId: string;
+  viewItemId: string;
+}
+
 /** HTTP access to the view endpoints. */
 @Injectable({ providedIn: 'root' })
 export class ViewApiService {
   private readonly http = inject(HttpClient);
 
-  /** An empty record with the fields, defaults and choices of the view. */
-  loadEmpty(view: IViewKey): Observable<View> {
-    return this.http.get<View>(this.getViewUrl(view));
+  /** An empty record with the fields, defaults and choices of the view. It can belong to a parent. */
+  loadEmpty(view: IViewKey, parent?: IParent): Observable<View> {
+    const params: Record<string, string> =
+      parent === undefined ? {} : { parentField: parent.field, parentId: parent.id };
+    return this.http.get<View>(this.getViewUrl(view), { params });
   }
 
   list(request: IListRequest): Observable<View> {
@@ -68,6 +79,24 @@ export class ViewApiService {
       ...(sort === undefined ? {} : { sort }),
     };
     return this.http.get<INeighbours>(`${this.getUrl(list, entityId)}/neighbours`, { params });
+  }
+
+  listLinked(list: ILinkedList, offset: number, limit: number): Observable<ViewEntity> {
+    return this.http.get<ViewEntity>(this.getLinkedUrl(list), { params: { offset, limit } });
+  }
+
+  searchLinkCandidates(list: ILinkedList, query: string): Observable<IFoundChoices> {
+    const url = `${this.getLinkedUrl(list)}/candidates`;
+    return this.http.get<IFoundChoices>(url, { params: { query } });
+  }
+
+  link(list: ILinkedList, id: string): Observable<void> {
+    return this.http.post<void>(this.getLinkedUrl(list), { id });
+  }
+
+  /** Both records stay. */
+  unlink(list: ILinkedList, id: string): Observable<void> {
+    return this.http.delete<void>(`${this.getLinkedUrl(list)}/${encodeURIComponent(id)}`);
   }
 
   searchChoices(view: IViewKey, attribute: string, query: string): Observable<IFoundChoices> {
@@ -99,6 +128,10 @@ export class ViewApiService {
     event: IControlEvent,
   ): Observable<{ errors: IProblem[] }> {
     return this.http.post<{ errors: IProblem[] }>(`${this.getUrl(view, entityId)}/events`, event);
+  }
+
+  private getLinkedUrl({ entityId, viewItemId, ...view }: ILinkedList): string {
+    return `${this.getUrl(view, entityId)}/linked/${encodeURIComponent(viewItemId)}`;
   }
 
   private getUrl(view: IViewKey, entityId: string): string {

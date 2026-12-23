@@ -7,6 +7,7 @@ import { UI_VIEW_ITEM_CONTROL } from '@api/model/entity/ui-view-item-control.ent
 import { UI_VIEW_ITEM } from '@api/model/entity/ui-view-item.entity.ts';
 import { UI_VIEW_SLOT } from '@api/model/entity/ui-view-slot.entity.ts';
 import { UI_VIEW } from '@api/model/entity/ui-view.entity.ts';
+import type { IBusinessModelObjectItem } from '@api/model/entity/business-model-object-item.entity.ts';
 import type { IBusinessModelObject } from '@api/model/entity/business-model-object.entity.ts';
 import type { IEntityEvent } from '@api/model/entity/entity-event.entity.ts';
 import type { IUiViewEntityAttributeChoices } from '@api/model/entity/ui-view-entity-attribute-choices.entity.ts';
@@ -41,8 +42,17 @@ export interface IViewDefinition {
   controls: EntityData<IViewItemControl>[];
   /** Attributes that the user can enter for a new record, here or in the view that opens the rows. */
   formAttributes: ReadonlySet<string>;
+  /** What users can do with the linked lists, by the id of the view item. */
+  linkOptions?: ReadonlyMap<string, ILinkOptions>;
   /** Rules for the main entity that run on UI events. */
   events: EntityData<IEntityEvent>[];
+}
+
+export interface ILinkOptions {
+  /** Field of a new linked entity that refers to the main one. */
+  parentField?: string;
+  /** Whether links to existing entities can be added and removed. */
+  canLink?: boolean;
 }
 
 export interface IViewData {
@@ -222,6 +232,7 @@ function toViewItems(
           slotNumber: item.slotNumber,
           ...(item.objectItem === undefined ? {} : { objectItem: item.objectItem }),
           ...(item.openView === undefined ? {} : { openView: item.openView.id }),
+          ...definition.linkOptions?.get(item.id),
         },
       ];
     }),
@@ -286,6 +297,28 @@ function toAttribute(
   };
 }
 
+/** A list of linked entities. Nobody can edit them here, so they need no rules and no choices. */
+export function toLinkedEntity(
+  definition: IViewDefinition,
+  item: EntityData<IBusinessModelObjectItem>,
+  { rows, total }: { rows: readonly EntityRow[]; total: number },
+  schemas: EntitySchemas,
+): EntityData<IUiViewEntity> {
+  const names = [...getAttributeNames(definition, item.id)];
+  return {
+    ...toEntity(UI_VIEW_ENTITY, item),
+    uiEntityItems: rows.map((row) => ({
+      ...toEntity(UI_VIEW_ENTITY_ITEM, row),
+      uiAttributes: names.map((name) =>
+        toAttribute(name, row, schemas.getFieldKind(item.item, [name]), [], undefined),
+      ),
+      isEditable: false,
+      isInactive: false,
+    })),
+    total,
+  };
+}
+
 export function toView(
   definition: IViewDefinition,
   data: IViewData | undefined,
@@ -301,24 +334,18 @@ export function toView(
     const label = choices.labels.get(value);
     return { labels: new Map(label === undefined ? [] : [[value, label]]), hasMore: false };
   };
-  const toItem = (
-    row: EntityRow,
-    entityType: string,
-    objectItem?: string,
-  ): EntityData<IUiViewEntityItem> => ({
+  const toItem = (row: EntityRow, entityType: string): EntityData<IUiViewEntityItem> => ({
     ...toEntity(UI_VIEW_ENTITY_ITEM, row),
-    uiAttributes: [...getAttributeNames(definition, objectItem)].map((name) =>
+    uiAttributes: [...getAttributeNames(definition)].map((name) =>
       toAttribute(
         name,
         row,
         schemas.getFieldKind(entityType, [name]),
-        // Linked entities cannot be edited, so they need no rules.
-        objectItem === undefined ? toBusinessLogic(definition, name) : [],
-        objectItem === undefined ? getChoices(name, row) : undefined,
+        toBusinessLogic(definition, name),
+        getChoices(name, row),
       ),
     ),
-    // Only the main entity can be saved.
-    isEditable: objectItem === undefined,
+    isEditable: true,
     isInactive: false,
   });
 
@@ -334,11 +361,8 @@ export function toView(
     for (const item of object.items) {
       const rows = data.items[item.id];
       if (rows === undefined) continue;
-      entityObject[item.id] = {
-        ...toEntity(UI_VIEW_ENTITY, item),
-        uiEntityItems: rows.map((row) => toItem(row, item.item, item.id)),
-        total: data.itemTotals?.[item.id] ?? rows.length,
-      };
+      const total = data.itemTotals?.[item.id] ?? rows.length;
+      entityObject[item.id] = toLinkedEntity(definition, item, { rows, total }, schemas);
     }
   }
   return {

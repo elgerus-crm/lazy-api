@@ -14,6 +14,8 @@ export type UiViewItemAttributeName =
   | 'slotNumber'
   | 'objectItem'
   | 'openView'
+  | 'parentField'
+  | 'canLink'
   | 'controls'
   | 'isLoading'
   | 'isVisible'
@@ -40,6 +42,14 @@ export interface IUiViewItem extends UiEntity<UiViewItemAttributeName> {
    * Id of the view that opens a row of a list; left out if its rows cannot be opened
    */
   openView?: string;
+  /**
+   * Field with the id of the main record, if a new linked record can be created in `openView`
+   */
+  parentField?: string;
+  /**
+   * Whether existing records can be linked to the main record, and links removed
+   */
+  canLink?: boolean;
   controls: Record<string, IUiViewItemControl>;
   isLoading?: boolean;
   isVisible?: boolean;

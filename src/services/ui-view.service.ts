@@ -18,6 +18,9 @@ import { EntitySchemas } from './data/entity-schemas.ts';
 import { GenericDataSourceService } from './data/generic-data-source.service.ts';
 import { toProblems } from './data/to-problems.ts';
 import { EntityLinkService } from './entity/entity-link.service.ts';
+import type { IPage } from './entity/entity-link.service.ts';
+import { addLink, findLinkCandidates, removeLink, toJoin } from './entity/record-links.ts';
+import type { IJoin } from './entity/record-links.ts';
 import { UiEventTranslationService } from './entity/ui-event-translation.service.ts';
 import { getBranch } from './organization-tree.ts';
 import type { Organization } from './organization-tree.ts';
@@ -35,13 +38,14 @@ import {
   getRequiredAttributes,
   getSelectAttributes,
   getShownItems,
+  toLinkedEntity,
   toText,
   toView,
 } from './view-builder.ts';
 import { isInArea } from './view-area.ts';
 import { ViewChoicesService } from './view-choices.service.ts';
 import type { ViewArea } from './view-area.ts';
-import type { IViewData, IViewDefinition } from './view-builder.ts';
+import type { ILinkOptions, IViewData, IViewDefinition } from './view-builder.ts';
 import type { DataSourceError, INeighbours } from './data/data-source.adapter.ts';
 import type { IQuery } from './data/generic-data-source.service.ts';
 
@@ -68,6 +72,18 @@ interface IOpenView {
 /** Id of the data model of a `UiViewService`; the application itself has none. */
 export const MODEL_ID = Symbol('MODEL_ID');
 
+/** The record to which a new one belongs. */
+export interface IParent {
+  field?: string;
+  id?: string;
+}
+
+interface ILinkedList {
+  view: IOpenView;
+  main: EntityRow;
+  item: IOpenView['object']['items'][number];
+}
+
 export interface IChoiceList {
   choices: { id: string; label: string }[];
   hasMore: boolean;
@@ -75,6 +91,10 @@ export interface IChoiceList {
 
 const DEFAULT_LIMIT = 50;
 const MAXIMUM_LIMIT = 200;
+
+function isLimit(limit: number): boolean {
+  return Number.isInteger(limit) && limit >= 1 && limit <= MAXIMUM_LIMIT;
+}
 
 function failWithLimit(): { isOk: false; error: DataSourceError } {
   return fail('invalid_query', `limit must be from 1 to ${MAXIMUM_LIMIT}`);
@@ -91,6 +111,7 @@ const NewEntitySchema = z.object({
     .optional(),
   uiEntityItems: ItemsSchema,
 });
+const LinkSchema = z.object({ id: z.string() });
 const UI_EVENTS = ['click', 'focus', 'blur', 'mouseOver', 'keyChange', 'change'] as const;
 const EventSchema = z.object({
   viewItemId: z.string(),
@@ -98,6 +119,11 @@ const EventSchema = z.object({
   event: z.enum(UI_EVENTS satisfies readonly UiEventType[]),
   attributes: AttributesSchema,
 });
+
+/** Whether the view shows more than lists. The type is `form` if the table does not name one. */
+function hasForm({ items }: IViewDefinition): boolean {
+  return items.some(({ itemType, objectItem }) => itemType !== 'list' && objectItem === undefined);
+}
 
 /** WHY only these: a filter or an order by a field that the view does not show would reveal its value. */
 function getListFields(definition: IViewDefinition): ReadonlySet<string> {
@@ -137,14 +163,16 @@ export class UiViewService {
     this.findUse = findUse;
   }
 
-  /** The view with an empty entity, which a page needs to create one. */
-  public async getEmptyView(request: IViewRequest): Promise<ViewResult> {
+  /** The view with an empty entity, which a page needs to create one. It can already belong to a parent. */
+  public async getEmptyView(request: IViewRequest, parent: IParent = {}): Promise<ViewResult> {
     const found = await this.findView(request);
     if (!found.isOk) return found;
     const { definition } = found.data;
     const { object } = definition;
     if (object === undefined) return this.build(request, definition);
-    const row = { ...this.schemas.getDefaults(object.main), id: '', name: '' };
+    const filled = await this.toParentValue(request, definition, object.main, parent);
+    if (!filled.isOk) return filled;
+    const row = { ...this.schemas.getDefaults(object.main), id: '', name: '', ...filled.data };
     return this.build(request, definition, { main: [row], items: {} });
   }
 
@@ -159,7 +187,7 @@ export class UiViewService {
     if (!view.isOk) return view;
     const { definition, object, dataSource } = view.data;
     const { filter, sort, offset = 0, limit = DEFAULT_LIMIT } = query;
-    if (limit > MAXIMUM_LIMIT) return failWithLimit();
+    if (!isLimit(limit)) return failWithLimit();
 
     const fields = getListFields(definition);
     const [rows, total] = await Promise.all([
@@ -194,8 +222,7 @@ export class UiViewService {
   ): Promise<Result<IChoiceList, DataSourceError>> {
     const view = await this.openView(request);
     if (!view.isOk) return view;
-    const { limit = 1 } = query;
-    if (!Number.isInteger(limit) || limit < 1 || limit > MAXIMUM_LIMIT) return failWithLimit();
+    if (!isLimit(query.limit ?? DEFAULT_LIMIT)) return failWithLimit();
     const { definition, object } = view.data;
     const found = getSelectAttributes(definition).has(field)
       ? await this.choicesService.search(object.main, field, query, request.access.data)
@@ -290,6 +317,69 @@ export class UiViewService {
     return saved.isOk ? this.readView(view.data, entityId) : saved;
   }
 
+  /** One page of a list with linked records. */
+  public async listLinked(
+    request: IViewRequest,
+    entityId: string,
+    viewItemId: string,
+    { offset = 0, limit = DEFAULT_LIMIT }: IPage,
+  ): Promise<Result<object, DataSourceError>> {
+    const list = await this.openLinkedList(request, entityId, viewItemId);
+    if (!list.isOk) return list;
+    if (!isLimit(limit)) return failWithLimit();
+    const { view, main, item } = list.data;
+    const { data } = request.access;
+    const linked = await this.linkService.loadLinked(item.link, main, data, { offset, limit });
+    if (!linked.isOk) return linked;
+    return {
+      isOk: true,
+      data: toLinkedEntity(view.definition, item, linked.data, this.schemas),
+    };
+  }
+
+  public async searchLinkCandidates(
+    request: IViewRequest,
+    entityId: string,
+    viewItemId: string,
+    { text = '', limit = DEFAULT_LIMIT }: { text?: string; limit?: number },
+  ): Promise<Result<IChoiceList, DataSourceError>> {
+    const list = await this.openJoin(request, entityId, viewItemId);
+    if (!list.isOk) return list;
+    if (!isLimit(limit)) return failWithLimit();
+    const { view, join } = list.data;
+    // One more shows whether there are others.
+    const query = { text, limit: limit + 1 };
+    const rows = await findLinkCandidates(view.dataSource, join, entityId, query);
+    if (!rows.isOk) return rows;
+    const choices = rows.data.slice(0, limit).map(({ id, name }) => ({ id, label: name }));
+    return { isOk: true, data: { choices, hasMore: rows.data.length > limit } };
+  }
+
+  public async link(
+    request: IViewRequest,
+    entityId: string,
+    viewItemId: string,
+    body: unknown,
+  ): Promise<Result<object, DataSourceError>> {
+    const list = await this.openJoin(request, entityId, viewItemId);
+    if (!list.isOk) return list;
+    const parsed = LinkSchema.safeParse(body);
+    if (!parsed.success) return failWithProblems(toProblems(parsed.error));
+    const { view, join, main } = list.data;
+    return addLink(view.dataSource, this.schemas, join, main, parsed.data.id);
+  }
+
+  public async unlink(
+    request: IViewRequest,
+    entityId: string,
+    viewItemId: string,
+    linkedId: string,
+  ): Promise<Result<object, DataSourceError>> {
+    const list = await this.openJoin(request, entityId, viewItemId);
+    if (!list.isOk) return list;
+    return removeLink(list.data.view.dataSource, list.data.join, entityId, linkedId);
+  }
+
   public async delete(
     request: IViewRequest,
     entityId: string,
@@ -344,11 +434,7 @@ export class UiViewService {
     id: string,
   ): Promise<Result<string | undefined, DataSourceError>> {
     const found = (problem: string): Result<string, never> => ({ isOk: true, data: problem });
-    const hasForm = definition.items.some(
-      // The type is `form` if the table does not name one.
-      ({ itemType, objectItem }) => itemType !== 'list' && objectItem === undefined,
-    );
-    if (!hasForm) return found('this view only shows records');
+    if (!hasForm(definition)) return found('this view only shows records');
     if (!this.schemas.isSystem(main)) return { isOk: true, data: undefined };
     if (main === USER && id === request.userId) return found('this is your own account');
     if (isDefaultRow(main, id)) return found('the application needs it');
@@ -480,6 +566,84 @@ export class UiViewService {
     return this.build(request, definition, { main: [main], items, itemTotals: totals, canDelete });
   }
 
+  /** The field that refers to the parent of a new entity, if the form shows it. */
+  private async toParentValue(
+    { access }: IViewRequest,
+    { formAttributes }: IViewDefinition,
+    entityType: string,
+    { field, id }: IParent,
+  ): Promise<Result<Record<string, string>, DataSourceError>> {
+    if (field === undefined || id === undefined) return { isOk: true, data: {} };
+    const target = this.schemas.getOfferedReference(entityType, field);
+    if (target === undefined || !formAttributes.has(field)) {
+      return fail('invalid_query', `A new ${entityType} has no parent in ${field}`);
+    }
+    const parent = await this.dataSource.withAccess(access.data).get(target, id);
+    return parent.isOk ? { isOk: true, data: { [field]: id } } : parent;
+  }
+
+  private async openLinkedList(
+    request: IViewRequest,
+    entityId: string,
+    viewItemId: string,
+  ): Promise<Result<ILinkedList, DataSourceError>> {
+    const view = await this.openView(request);
+    if (!view.isOk) return view;
+    const { definition, object, dataSource } = view.data;
+    const viewItem = definition.items.find(({ id }) => id === viewItemId);
+    const item = object.items.find(({ id }) => id === viewItem?.objectItem);
+    if (item === undefined) {
+      return fail('not_found', `View ${request.viewId} has no linked list ${viewItemId}`);
+    }
+    const main = await dataSource.get(object.main, entityId);
+    return main.isOk ? { isOk: true, data: { view: view.data, main: main.data, item } } : main;
+  }
+
+  /** A linked list whose links the user can change. */
+  private async openJoin(
+    request: IViewRequest,
+    entityId: string,
+    viewItemId: string,
+  ): Promise<Result<ILinkedList & { join: IJoin }, DataSourceError>> {
+    const list = await this.openLinkedList(request, entityId, viewItemId);
+    if (!list.isOk) return list;
+    const { definition } = list.data.view;
+    const join = toJoin(list.data.item.link, this.schemas);
+    return join === undefined || definition.linkOptions?.get(viewItemId)?.canLink !== true
+      ? fail('not_found', `The links of ${viewItemId} cannot be changed`)
+      : { isOk: true, data: { ...list.data, join } };
+  }
+
+  /** Which linked entities can be created or linked from this view. */
+  private getLinkOptions(
+    metadata: EntityMetadata,
+    definition: IViewDefinition,
+    canOpen: (viewId: string) => boolean,
+  ): ReadonlyMap<string, ILinkOptions> {
+    const options = new Map<string, ILinkOptions>();
+    if (!hasForm(definition)) return options;
+    for (const { id, objectItem, openView } of definition.items) {
+      const link = definition.object?.items.find((item) => item.id === objectItem)?.link;
+      if (link === undefined) continue;
+      if (toJoin(link, this.schemas) !== undefined) options.set(id, { canLink: true });
+      const form = openView && findDefinition(metadata, openView.id, canOpen);
+      const isParent = this.schemas
+        .getReferences(link.target)
+        .some(([field, target]) => field === link.targetField && target === link.source);
+      if (
+        form?.viewType === 'main' &&
+        link.intermediateEntity === undefined &&
+        link.sourceField === 'id' &&
+        isParent &&
+        form.formAttributes.has(link.targetField) &&
+        this.canCreate(form)
+      ) {
+        options.set(id, { parentField: link.targetField });
+      }
+    }
+    return options;
+  }
+
   private async openView(request: IViewRequest): Promise<Result<IOpenView, DataSourceError>> {
     const found = await this.findView(request);
     if (!found.isOk) return found;
@@ -506,6 +670,15 @@ export class UiViewService {
     // WHY: views that the user cannot open count as unknown, so nobody learns that they exist.
     return definition === undefined || !canOpen(viewId) || !isInArea(definition, area, this.schemas)
       ? fail('not_found', `View ${viewId} not found`)
-      : { isOk: true, data: { definition, metadata: metadata.data } };
+      : {
+          isOk: true,
+          data: {
+            definition: {
+              ...definition,
+              linkOptions: this.getLinkOptions(metadata.data, definition, canOpen),
+            },
+            metadata: metadata.data,
+          },
+        };
   }
 }

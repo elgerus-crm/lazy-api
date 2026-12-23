@@ -88,13 +88,33 @@ export interface IItemState {
   linked?: IListState;
   /** Id of another view that opens a row, if there is one. */
   openView?: string;
+  /** Field of a new linked record for the id of the open one, if such records can be created. */
+  parentField?: string;
+  /** Whether existing records can be linked and unlinked. */
+  canLink?: boolean;
+  /** The last search for records to link. */
+  linkSearch?: IChoiceSearch;
 }
 
 /** A record that the user wants to open in another view. */
 export interface IOtherRecord {
   viewId: string;
   recordId: string;
+  /** The record to which a new one belongs. */
+  parent?: IParent;
 }
+
+export interface IParent {
+  /** Field of the new record that contains the id. */
+  field: string;
+  id: string;
+}
+
+/** What the user wants to do with the links of the open record. */
+export type LinkChange =
+  | { kind: 'page'; viewItemId: string; offset: number }
+  | { kind: 'search'; viewItemId: string; query: string }
+  | { kind: 'link' | 'unlink'; viewItemId: string; recordId: string };
 
 /** A row that the user selected, without opening its record. */
 export interface IRowSelection {

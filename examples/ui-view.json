@@ -117,7 +117,8 @@
         "itemType": "list",
         "slotNumber": 2,
         "objectItem": "account-contacts",
-        "openView": "contact-main-view"
+        "openView": "contact-main-view",
+        "parentField": "accountId"
       },
       "account-address-list": {
         "id": "account-address-list",
@@ -184,7 +185,8 @@
         "viewItemMode": "ENABLED",
         "itemType": "list",
         "slotNumber": 3,
-        "objectItem": "account-addresses"
+        "objectItem": "account-addresses",
+        "canLink": true
       },
       "account-classification": {
         "id": "account-classification",
@@ -307,7 +309,8 @@
         "itemType": "list",
         "slotNumber": 5,
         "objectItem": "account-opportunities",
-        "openView": "opportunity-main-view"
+        "openView": "opportunity-main-view",
+        "parentField": "accountId"
       },
       "account-sales-orders-list": {
         "id": "account-sales-orders-list",
@@ -375,7 +378,8 @@
         "itemType": "list",
         "slotNumber": 6,
         "objectItem": "account-sales-orders",
-        "openView": "sales-order-main-view"
+        "openView": "sales-order-main-view",
+        "parentField": "accountId"
       },
       "account-invoices-list": {
         "id": "account-invoices-list",
@@ -443,7 +447,8 @@
         "itemType": "list",
         "slotNumber": 7,
         "objectItem": "account-invoices",
-        "openView": "invoice-main-view"
+        "openView": "invoice-main-view",
+        "parentField": "accountId"
       },
       "account-support-cases-list": {
         "id": "account-support-cases-list",
@@ -511,7 +516,8 @@
         "itemType": "list",
         "slotNumber": 8,
         "objectItem": "account-support-cases",
-        "openView": "support-case-main-view"
+        "openView": "support-case-main-view",
+        "parentField": "accountId"
       },
       "account-assets-list": {
         "id": "account-assets-list",
@@ -568,7 +574,8 @@
         "itemType": "list",
         "slotNumber": 9,
         "objectItem": "account-assets",
-        "openView": "asset-main-view"
+        "openView": "asset-main-view",
+        "parentField": "accountId"
       }
     },
     "entityObject": {

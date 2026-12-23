@@ -19,13 +19,14 @@ import type { Observable } from 'rxjs';
 import { SEARCH_DELAY } from './list.actions';
 import { toSelectionKey } from './list.reducer';
 import { selectListState } from './list.selectors';
-import { ViewApiService } from './view-api.service';
+import { LINKED_LIMIT, ViewApiService } from './view-api.service';
 import { toFailure } from './view-failure';
 import { NEW_RECORD, ViewActions } from './view.actions';
+import { isSameAddress } from './view.reducer';
 import {
   getActionsToCheck,
   selectAddress,
-  selectChangedEntity,
+  selectSavedEntity,
   selectChanges,
   selectLoadingAddress,
   selectViewState,
@@ -84,7 +85,7 @@ export class ViewEffects {
   readonly save = createEffect(() =>
     this.actions.pipe(
       ofType(ViewActions.saveRequested),
-      withLatestFrom(this.store.select(selectAddress), this.store.select(selectChangedEntity)),
+      withLatestFrom(this.store.select(selectAddress), this.store.select(selectSavedEntity)),
       mergeMap(([, address, entity]) =>
         address === null || entity === undefined
           ? EMPTY
@@ -125,14 +126,75 @@ export class ViewEffects {
       ofType(ViewActions.choicesSearched),
       debounceTime(SEARCH_DELAY),
       withLatestFrom(this.store.select(selectAddress)),
-      switchMap(([{ attribute, query }, address]) =>
+      switchMap(([{ source, id, query }, address]) => {
+        if (address === null) return EMPTY;
+        const request = { source, id, query };
+        const found =
+          source === 'field'
+            ? this.api.searchChoices(address, id, query)
+            : this.api.searchLinkCandidates({ ...address, viewItemId: id }, query);
+        return found.pipe(
+          map((choices) => ViewActions.choicesFound({ address, request, found: choices })),
+          catchError(() => of(ViewActions.choicesFailed({ address, request }))),
+        );
+      }),
+    ),
+  );
+
+  readonly loadLinked = createEffect(() =>
+    this.actions.pipe(
+      ofType(ViewActions.linkedPageRequested),
+      withLatestFrom(this.store.select(selectAddress)),
+      mergeMap(([{ viewItemId, offset }, address]) =>
         address === null
           ? EMPTY
-          : this.api.searchChoices(address, attribute, query).pipe(
-              map((found) => ViewActions.choicesFound({ address, attribute, query, found })),
-              catchError(() => of(ViewActions.choicesFailed({ address, attribute, query }))),
+          : this.api.listLinked({ ...address, viewItemId }, offset, LINKED_LIMIT).pipe(
+              map((entity) =>
+                ViewActions.linkedPageLoaded({ address, viewItemId, offset, entity }),
+              ),
+              catchError((error: unknown) =>
+                of(ViewActions.linkFailed({ address, failure: toFailure(error) })),
+              ),
             ),
       ),
+    ),
+  );
+
+  readonly changeLink = createEffect(() =>
+    this.actions.pipe(
+      ofType(ViewActions.linkRequested),
+      withLatestFrom(this.store.select(selectAddress)),
+      mergeMap(([{ change }, address]) => {
+        if (address === null) return EMPTY;
+        const list = { ...address, viewItemId: change.viewItemId };
+        const answer =
+          change.kind === 'link'
+            ? this.api.link(list, change.recordId)
+            : this.api.unlink(list, change.recordId);
+        return answer.pipe(
+          map(() => ViewActions.linkChanged({ address, change })),
+          catchError((error: unknown) =>
+            of(ViewActions.linkFailed({ address, failure: toFailure(error) })),
+          ),
+        );
+      }),
+    ),
+  );
+
+  /** WHY only the list: loading the whole record again would lose what the user typed in its form. */
+  readonly reloadLinked = createEffect(() =>
+    this.actions.pipe(
+      ofType(ViewActions.linkChanged),
+      withLatestFrom(this.store.select(selectViewState)),
+      mergeMap(([{ address, change }, state]) => {
+        if (!isSameAddress(state.address, address)) return EMPTY;
+        const { viewItemId, kind } = change;
+        const { offset = 0, entity } = state.linked[viewItemId] ?? {};
+        // The last page is gone if this was its only record.
+        const isLast = kind === 'unlink' && entity?.uiEntityItems.length === 1;
+        const next = isLast ? Math.max(offset - LINKED_LIMIT, 0) : offset;
+        return of(ViewActions.linkedPageRequested({ viewItemId, offset: next }));
+      }),
     ),
   );
 
@@ -155,7 +217,9 @@ export class ViewEffects {
   );
 
   private request(address: IViewAddress): Observable<View> {
-    const { entityId } = address;
-    return entityId === NEW_RECORD ? this.api.loadEmpty(address) : this.api.load(address, entityId);
+    const { entityId, parent } = address;
+    return entityId === NEW_RECORD
+      ? this.api.loadEmpty(address, parent)
+      : this.api.load(address, entityId);
   }
 }

@@ -36,8 +36,15 @@ export class ModelViewController extends ViewController {
     @Request() request: ExpressRequest,
     @Path() modelId: string,
     @Path() viewId: string,
+    @QueryParam() parentField?: string,
+    @QueryParam() parentId?: string,
   ): Promise<object> {
-    return this.read(request, viewId, undefined, this.findViews(modelId));
+    return this.readEmpty(
+      request,
+      viewId,
+      { field: parentField, id: parentId },
+      this.findViews(modelId),
+    );
   }
 
   @Post('{viewId}')
@@ -135,6 +142,71 @@ export class ModelViewController extends ViewController {
     @Path() entityId: string,
   ): Promise<object> {
     return this.delete(request, viewId, entityId, this.findViews(modelId));
+  }
+
+  @Get('{viewId}/{entityId}/linked/{viewItemId}')
+  public listModelViewLinked(
+    @Request() request: ExpressRequest,
+    @Path() modelId: string,
+    @Path() viewId: string,
+    @Path() entityId: string,
+    @Path() viewItemId: string,
+    @QueryParam() offset?: number,
+    @QueryParam() limit?: number,
+  ): Promise<object> {
+    return this.listLinked(
+      request,
+      { viewId, entityId, viewItemId },
+      { offset, limit },
+      this.findViews(modelId),
+    );
+  }
+
+  @Get('{viewId}/{entityId}/linked/{viewItemId}/candidates')
+  public listModelViewLinkCandidates(
+    @Request() request: ExpressRequest,
+    @Path() modelId: string,
+    @Path() viewId: string,
+    @Path() entityId: string,
+    @Path() viewItemId: string,
+    @QueryParam() query?: string,
+    @QueryParam() limit?: number,
+  ): Promise<object> {
+    return this.searchLinkCandidates(
+      request,
+      { viewId, entityId, viewItemId },
+      { text: query, limit },
+      this.findViews(modelId),
+    );
+  }
+
+  @Post('{viewId}/{entityId}/linked/{viewItemId}')
+  public linkModelViewEntity(
+    @Request() request: ExpressRequest,
+    @Path() modelId: string,
+    @Path() viewId: string,
+    @Path() entityId: string,
+    @Path() viewItemId: string,
+    @Body() target: unknown,
+  ): Promise<object> {
+    return this.link(request, { viewId, entityId, viewItemId }, target, this.findViews(modelId));
+  }
+
+  @Delete('{viewId}/{entityId}/linked/{viewItemId}/{linkedId}')
+  public unlinkModelViewEntity(
+    @Request() request: ExpressRequest,
+    @Path() modelId: string,
+    @Path() viewId: string,
+    @Path() entityId: string,
+    @Path() viewItemId: string,
+    @Path() linkedId: string,
+  ): Promise<object> {
+    return this.unlink(
+      request,
+      { viewId, entityId, viewItemId },
+      linkedId,
+      this.findViews(modelId),
+    );
   }
 
   @Post('{viewId}/{entityId}/events')

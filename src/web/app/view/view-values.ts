@@ -50,6 +50,23 @@ export function getValues(view: View): ViewValues {
 }
 
 /**
+ * Returns a copy with every value of a new record. WHY not only the changed ones: the record can start
+ * with values, such as its parent, which the server does not add when it creates the record.
+ */
+export function withAllValues(entity: ViewEntity, values: ViewValues): ViewEntity {
+  return {
+    ...entity,
+    uiEntityItems: entity.uiEntityItems.map((item) => ({
+      ...item,
+      uiAttributes: item.uiAttributes.flatMap((attribute) => {
+        const value = values[attribute.id] ?? attribute.value;
+        return value === '' && attribute.value === '' ? [] : [{ ...attribute, value }];
+      }),
+    })),
+  };
+}
+
+/**
  * Returns a copy with only the attributes that the user changed. Sending the others too would undo
  * changes that someone else made in the meantime.
  */

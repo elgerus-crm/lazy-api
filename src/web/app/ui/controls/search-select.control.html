@@ -17,40 +17,14 @@
   <svg slot="end" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
 </ion-input>
 @if (isOpen()) {
-<div class="panel">
-  <input
-    #field
-    type="text"
-    role="combobox"
-    autocomplete="off"
-    placeholder="Search"
-    aria-expanded="true"
-    aria-autocomplete="list"
-    [attr.aria-label]="'Search ' + state().label"
-    [attr.aria-controls]="state().id + '-options'"
-    [attr.aria-activedescendant]="choices().length > 0 ? getOptionId(active()) : null"
-    (input)="search($event)"
-    (keydown)="useKey($event)"
-  />
-  <!-- WHY mousedown: a click must not take the focus from the search field first. -->
-  <ul
-    role="listbox"
-    [id]="state().id + '-options'"
-    [attr.aria-label]="state().label"
-    (mousedown)="$event.preventDefault()"
-  >
-    @for (choice of choices(); track choice.id) {
-    <li
-      role="option"
-      [id]="getOptionId($index)"
-      [class.active]="$index === active()"
-      [attr.aria-selected]="choice.id === state().value"
-      (click)="pick(choice)"
-    >
-      {{ choice.label }}
-    </li>
-    }
-  </ul>
-  <p role="status">{{ message() }}</p>
-</div>
+<app-choice-panel
+  [panelId]="state().id"
+  [label]="state().label"
+  [value]="state().value"
+  [firstChoices]="firstChoices()"
+  [search]="state().search"
+  (searched)="choicesSearched.emit($event)"
+  (picked)="pick($event)"
+  (closed)="close()"
+/>
 }

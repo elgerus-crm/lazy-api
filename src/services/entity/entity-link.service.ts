@@ -22,7 +22,12 @@ export interface ILoadedObject {
 /** WHY: one record with thousands of links must not slow down its page. */
 export const LINKED_LIMIT = 50;
 
-interface ILinkedRows {
+export interface IPage {
+  offset?: number;
+  limit?: number;
+}
+
+export interface ILinkedRows {
   rows: EntityRow[];
   total: number;
 }
@@ -72,12 +77,22 @@ export class EntityLinkService {
     const totals: Record<string, number> = {};
     for (const item of object.items) {
       if (itemIds !== undefined && !itemIds.has(item.id)) continue;
-      const linked = await this.findLinked(dataSource, item.link, main.data);
+      const linked = await this.findLinked(dataSource, item.link, main.data, {});
       if (!linked.isOk) return linked;
       items[item.id] = linked.data.rows;
       totals[item.id] = linked.data.total;
     }
     return { isOk: true, data: { main: main.data, items, totals } };
+  }
+
+  /** One page of the entities that a link leads to. */
+  async loadLinked(
+    link: EntityData<IBusinessModelObjectLink>,
+    source: EntityRow,
+    access: DataAccess,
+    page: IPage,
+  ): Promise<Result<ILinkedRows, DataSourceError>> {
+    return this.findLinked(this.dataSource.withAccess(access), link, source, page);
   }
 
   /** Returns undefined if the control is not in the view, or the view shows no entity. */
@@ -104,6 +119,7 @@ export class EntityLinkService {
     dataSource: GenericDataSourceService,
     link: EntityData<IBusinessModelObjectLink>,
     source: EntityRow,
+    { offset, limit = LINKED_LIMIT }: IPage,
   ): Promise<Result<ILinkedRows, DataSourceError>> {
     const { intermediateEntity, intermediateSourceField, intermediateTargetField } = link;
     let keys = [source[link.sourceField]];
@@ -121,7 +137,7 @@ export class EntityLinkService {
     }
     const filter = toKeyFilter(link.targetField, keys, link.filter);
     if (filter === undefined) return { isOk: true, data: { rows: [], total: 0 } };
-    const rows = await dataSource.find(link.target, { filter, limit: LINKED_LIMIT });
+    const rows = await dataSource.find(link.target, { filter, offset, limit });
     if (!rows.isOk) return rows;
     const total = await dataSource.count(link.target, { filter });
     return total.isOk ? { isOk: true, data: { rows: rows.data, total: total.data } } : total;

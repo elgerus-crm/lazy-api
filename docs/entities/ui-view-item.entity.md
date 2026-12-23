@@ -39,6 +39,14 @@ properties:
     type: string
     description: Id of the view that opens a row of a list; left out if its rows cannot be opened
     example: contact-main-view
+  parentField:
+    type: string
+    description: Field with the id of the main record, if a new linked record can be created in `openView`
+    example: accountId
+  canLink:
+    type: boolean
+    description: Whether existing records can be linked to the main record, and links removed
+    example: false
   controls:
     type: object
     additionalProperties:
@@ -85,6 +93,8 @@ A keyed UI view item and its controls
 | `slotNumber` | `integer` | Yes | Any | `1` | Number of the slot in which the item is placed |
 | `objectItem` | `string` | No | Any | `"account-addresses"` | Id of the linked item that is shown; left out for the main record |
 | `openView` | `string` | No | Any | `"contact-main-view"` | Id of the view that opens a row of a list; left out if its rows cannot be opened |
+| `parentField` | `string` | No | Any | `"accountId"` | Field with the id of the main record, if a new linked record can be created in `openView` |
+| `canLink` | `boolean` | No | `true`, `false` | `false` | Whether existing records can be linked to the main record, and links removed |
 | `controls` | `object` | Yes | Any | - | - |
 | `isLoading` | `boolean` | No | `true`, `false` | `false` | - |
 | `isVisible` | `boolean` | No | `true`, `false` | `true` | - |

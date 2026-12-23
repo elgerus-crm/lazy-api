@@ -2,7 +2,6 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
-  effect,
   ElementRef,
   inject,
   signal,
@@ -11,6 +10,7 @@ import {
 
 import { IonInput } from '@ionic/angular';
 
+import { ChoicePanelComponent } from '../choice-panel.component';
 import type { IChoice } from '../ui.types';
 import { UiControlDirective } from './ui-control.directive';
 
@@ -20,7 +20,7 @@ import { UiControlDirective } from './ui-control.directive';
  */
 @Component({
   selector: 'app-search-select-control',
-  imports: [IonInput],
+  imports: [ChoicePanelComponent, IonInput],
   templateUrl: './search-select.control.html',
   styleUrls: ['./control.css', './search-select.control.css'],
   host: { '(focusout)': 'leave($event)' },
@@ -28,50 +28,19 @@ import { UiControlDirective } from './ui-control.directive';
 })
 export class SearchSelectControl extends UiControlDirective {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-  private readonly field = viewChild<ElementRef<HTMLInputElement>>('field');
   private readonly shown = viewChild.required('shown', { read: ElementRef });
 
   protected readonly isOpen = signal(false);
-  protected readonly text = signal('');
-  /** Position of the choice that the Enter key takes. */
-  protected readonly active = signal(0);
   protected readonly label = computed(
     () => this.state().choices.find(({ id }) => id === this.state().value)?.label ?? '',
   );
-  /** Without a text, the choices that came with the record are enough. */
-  protected readonly choices = computed((): readonly IChoice[] => {
-    const { choices, search, isRequired } = this.state();
-    if (this.text() !== '') return search?.choices ?? [];
+  protected readonly firstChoices = computed((): readonly IChoice[] => {
+    const { choices, isRequired } = this.state();
     return isRequired ? choices : [{ id: '', label: 'None' }, ...choices];
   });
-  protected readonly message = computed(() => {
-    const { search } = this.state();
-    if (this.text() === '') return 'Type to find more.';
-    if (search === undefined || search.status === 'loading') return 'Searching...';
-    if (search.status === 'error') return 'The search failed. Try again.';
-    if (search.choices.length === 0) return 'Nothing found.';
-    return search.hasMore ? 'Type more to see the others.' : '';
-  });
-
-  constructor() {
-    super();
-    effect(() => this.field()?.nativeElement.focus());
-  }
-
-  protected getOptionId(index: number): string {
-    return `${this.state().id}-option-${index}`;
-  }
 
   protected open(): void {
-    if (this.state().isDisabled || this.isOpen()) return;
-    this.text.set('');
-    this.active.set(
-      Math.max(
-        this.choices().findIndex(({ id }) => id === this.state().value),
-        0,
-      ),
-    );
-    this.isOpen.set(true);
+    if (!this.state().isDisabled) this.isOpen.set(true);
   }
 
   protected openWithKey(event: KeyboardEvent): void {
@@ -79,39 +48,6 @@ export class SearchSelectControl extends UiControlDirective {
     // The Enter key would save the form.
     event.preventDefault();
     this.open();
-  }
-
-  protected search(event: Event): void {
-    const text = (event.target as HTMLInputElement).value.trim();
-    if (text === this.text()) return;
-    this.text.set(text);
-    this.active.set(0);
-    if (text !== '') this.choicesSearched.emit(text);
-  }
-
-  protected useKey(event: KeyboardEvent): void {
-    const last = this.choices().length - 1;
-    switch (event.key) {
-      case 'ArrowDown':
-        this.move(Math.min(this.active() + 1, last));
-        break;
-      case 'ArrowUp':
-        this.move(Math.max(this.active() - 1, 0));
-        break;
-      case 'Enter': {
-        const choice = this.choices()[this.active()];
-        // WHY: the list still shows the choices for the text before.
-        const isOld = this.text() !== '' && this.state().search?.status !== 'ready';
-        if (choice !== undefined && !isOld) this.pick(choice);
-        break;
-      }
-      case 'Escape':
-        this.close();
-        break;
-      default:
-        return;
-    }
-    event.preventDefault();
   }
 
   protected pick({ id }: IChoice): void {
@@ -126,13 +62,7 @@ export class SearchSelectControl extends UiControlDirective {
     this.use('blur');
   }
 
-  private move(index: number): void {
-    this.active.set(index);
-    const option = this.host.nativeElement.querySelectorAll('[role=option]')[index];
-    option?.scrollIntoView({ block: 'nearest' });
-  }
-
-  private close(): void {
+  protected close(): void {
     // The focus goes first. Otherwise it would leave the control together with the search field.
     void (this.shown().nativeElement as HTMLIonInputElement).setFocus();
     this.isOpen.set(false);

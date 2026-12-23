@@ -133,7 +133,11 @@ paths:
       operationId: getView
       parameters:
         - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/ParentFieldParam'
+        - $ref: '#/components/parameters/ParentIdParam'
       responses:
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
         '401':
           $ref: '#/components/responses/NotSignedIn'
         '200':
@@ -323,6 +327,98 @@ paths:
           $ref: '#/components/responses/NotFound'
         '200':
           $ref: '#/components/responses/Neighbours'
+  /api/v1/view/{viewId}/{entityId}/linked/{viewItemId}:
+    get:
+      summary: List the records that are linked to an entity
+      description: For lists with more linked records than the view contains.
+      operationId: listViewLinked
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+        - $ref: '#/components/parameters/ViewItemIdParam'
+        - $ref: '#/components/parameters/OffsetParam'
+        - $ref: '#/components/parameters/LimitParam'
+      responses:
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '200':
+          description: One page of the linked records
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UiViewEntity'
+    post:
+      summary: Link an existing record to an entity
+      description: Only for many-to-many links, which `canLink` marks in the view.
+      operationId: linkViewEntity
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+        - $ref: '#/components/parameters/ViewItemIdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - id
+              properties:
+                id:
+                  type: string
+                  description: Id of the record to link
+                  example: adr_12347
+      responses:
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '204':
+          description: The records are linked
+  /api/v1/view/{viewId}/{entityId}/linked/{viewItemId}/candidates:
+    get:
+      summary: Search records that can be linked to an entity
+      operationId: listViewLinkCandidates
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+        - $ref: '#/components/parameters/ViewItemIdParam'
+        - $ref: '#/components/parameters/SearchParam'
+        - $ref: '#/components/parameters/LimitParam'
+      responses:
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '200':
+          $ref: '#/components/responses/Choices'
+  /api/v1/view/{viewId}/{entityId}/linked/{viewItemId}/{linkedId}:
+    delete:
+      summary: Remove a link
+      description: Both records stay. Only for many-to-many links.
+      operationId: unlinkViewEntity
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+        - $ref: '#/components/parameters/ViewItemIdParam'
+        - $ref: '#/components/parameters/LinkedIdParam'
+      responses:
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '204':
+          description: The records are no longer linked
   /api/v1/view/{viewId}/{entityId}/events:
     post:
       summary: Run the rules of a UI event
@@ -348,7 +444,11 @@ paths:
       operationId: getSystemView
       parameters:
         - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/ParentFieldParam'
+        - $ref: '#/components/parameters/ParentIdParam'
       responses:
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
         '401':
           $ref: '#/components/responses/NotSignedIn'
         '403':
@@ -538,6 +638,106 @@ paths:
           $ref: '#/components/responses/NotFound'
         '200':
           $ref: '#/components/responses/Neighbours'
+  /api/v1/system/view/{viewId}/{entityId}/linked/{viewItemId}:
+    get:
+      summary: List the records that are linked to an entity, in a system view
+      description: For lists with more linked records than the view contains.
+      operationId: listSystemViewLinked
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+        - $ref: '#/components/parameters/ViewItemIdParam'
+        - $ref: '#/components/parameters/OffsetParam'
+        - $ref: '#/components/parameters/LimitParam'
+      responses:
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '403':
+          $ref: '#/components/responses/NotAllowed'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '200':
+          description: One page of the linked records
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UiViewEntity'
+    post:
+      summary: Link an existing record to an entity, in a system view
+      description: Only for many-to-many links, which `canLink` marks in the view.
+      operationId: linkSystemViewEntity
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+        - $ref: '#/components/parameters/ViewItemIdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - id
+              properties:
+                id:
+                  type: string
+                  description: Id of the record to link
+                  example: adr_12347
+      responses:
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '403':
+          $ref: '#/components/responses/NotAllowed'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '204':
+          description: The records are linked
+  /api/v1/system/view/{viewId}/{entityId}/linked/{viewItemId}/candidates:
+    get:
+      summary: Search records that can be linked to an entity, in a system view
+      operationId: listSystemViewLinkCandidates
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+        - $ref: '#/components/parameters/ViewItemIdParam'
+        - $ref: '#/components/parameters/SearchParam'
+        - $ref: '#/components/parameters/LimitParam'
+      responses:
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '403':
+          $ref: '#/components/responses/NotAllowed'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '200':
+          $ref: '#/components/responses/Choices'
+  /api/v1/system/view/{viewId}/{entityId}/linked/{viewItemId}/{linkedId}:
+    delete:
+      summary: Remove a link, in a system view
+      description: Both records stay. Only for many-to-many links.
+      operationId: unlinkSystemViewEntity
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+        - $ref: '#/components/parameters/ViewItemIdParam'
+        - $ref: '#/components/parameters/LinkedIdParam'
+      responses:
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '403':
+          $ref: '#/components/responses/NotAllowed'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '204':
+          description: The records are no longer linked
   /api/v1/system/view/{viewId}/{entityId}/events:
     post:
       summary: Run the rules of a UI event in a system view
@@ -567,7 +767,11 @@ paths:
       parameters:
         - $ref: '#/components/parameters/ModelIdParam'
         - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/ParentFieldParam'
+        - $ref: '#/components/parameters/ParentIdParam'
       responses:
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
         '401':
           $ref: '#/components/responses/NotSignedIn'
         '200':
@@ -744,6 +948,102 @@ paths:
           $ref: '#/components/responses/NotFound'
         '200':
           $ref: '#/components/responses/Neighbours'
+  /api/v1/model/{modelId}/view/{viewId}/{entityId}/linked/{viewItemId}:
+    get:
+      summary: List the records that are linked to an entity, in another data model
+      description: For lists with more linked records than the view contains.
+      operationId: listModelViewLinked
+      parameters:
+        - $ref: '#/components/parameters/ModelIdParam'
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+        - $ref: '#/components/parameters/ViewItemIdParam'
+        - $ref: '#/components/parameters/OffsetParam'
+        - $ref: '#/components/parameters/LimitParam'
+      responses:
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '200':
+          description: One page of the linked records
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UiViewEntity'
+    post:
+      summary: Link an existing record to an entity, in another data model
+      description: Only for many-to-many links, which `canLink` marks in the view.
+      operationId: linkModelViewEntity
+      parameters:
+        - $ref: '#/components/parameters/ModelIdParam'
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+        - $ref: '#/components/parameters/ViewItemIdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - id
+              properties:
+                id:
+                  type: string
+                  description: Id of the record to link
+                  example: adr_12347
+      responses:
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '204':
+          description: The records are linked
+  /api/v1/model/{modelId}/view/{viewId}/{entityId}/linked/{viewItemId}/candidates:
+    get:
+      summary: Search records that can be linked to an entity, in another data model
+      operationId: listModelViewLinkCandidates
+      parameters:
+        - $ref: '#/components/parameters/ModelIdParam'
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+        - $ref: '#/components/parameters/ViewItemIdParam'
+        - $ref: '#/components/parameters/SearchParam'
+        - $ref: '#/components/parameters/LimitParam'
+      responses:
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '200':
+          $ref: '#/components/responses/Choices'
+  /api/v1/model/{modelId}/view/{viewId}/{entityId}/linked/{viewItemId}/{linkedId}:
+    delete:
+      summary: Remove a link, in another data model
+      description: Both records stay. Only for many-to-many links.
+      operationId: unlinkModelViewEntity
+      parameters:
+        - $ref: '#/components/parameters/ModelIdParam'
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+        - $ref: '#/components/parameters/ViewItemIdParam'
+        - $ref: '#/components/parameters/LinkedIdParam'
+      responses:
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '204':
+          description: The records are no longer linked
   /api/v1/model/{modelId}/view/{viewId}/{entityId}/events:
     post:
       summary: Run the rules of a UI event, in another data model
@@ -979,6 +1279,38 @@ components:
       description: The unique identifier of the view
       schema:
         type: string
+    ParentFieldParam:
+      name: parentField
+      in: query
+      required: false
+      description: Field of the new record that refers to `parentId`; `parentField` of a linked list names it
+      schema:
+        type: string
+      example: accountId
+    ParentIdParam:
+      name: parentId
+      in: query
+      required: false
+      description: Id of the record to which the new one belongs
+      schema:
+        type: string
+      example: acc_67890
+    ViewItemIdParam:
+      name: viewItemId
+      in: path
+      required: true
+      description: Id of the view item with the linked list
+      schema:
+        type: string
+      example: account-address-list
+    LinkedIdParam:
+      name: linkedId
+      in: path
+      required: true
+      description: Id of the linked record
+      schema:
+        type: string
+      example: adr_12345
     FieldParam:
       name: field
       in: path
@@ -4910,6 +5242,14 @@ components:
           type: string
           description: Id of the view that opens a row of a list; left out if its rows cannot be opened
           example: 'contact-main-view'
+        parentField:
+          type: string
+          description: Field with the id of the main record, if a new linked record can be created in `openView`
+          example: accountId
+        canLink:
+          type: boolean
+          description: Whether existing records can be linked to the main record, and links removed
+          example: false
         controls:
           type: object
           additionalProperties:

@@ -258,6 +258,7 @@ describe('a list view', () => {
     expect(request.request.body).not.toHaveProperty('id');
     expect(uiEntityItems[0]?.uiAttributes.map(({ id, value }) => [id, value])).toEqual([
       ['name', 'Jamie'],
+      ['main', 'false'],
     ]);
     request.flush(createView(['c2'], 'list'));
     await answer(FIRST_PAGE, createView(['c1', 'c2'], 'list', 2));
@@ -529,7 +530,7 @@ describe('linked records', () => {
     expect(getRows().map(([name]) => name)).toEqual(['Jamie', 'Taylor', 'Jamie']);
     // Only the record of the page can be edited.
     expect(getElement().querySelectorAll('ion-input')).toHaveLength(1);
-    expect(getElement().textContent).not.toContain('are shown');
+    expect(getElement().textContent).not.toContain('Next page');
   });
 
   it('selects a row in each list, by itself and with a click', async () => {
@@ -540,9 +541,101 @@ describe('linked records', () => {
     expect(getUrl()).toBe('/view/contacts/c1');
   });
 
-  it('says how many records are left out', async () => {
-    await openAccount(createLinkedView('c1', 120));
-    expect(getElement().textContent).toContain('The first 2 of 120 are shown.');
+  /** What the server sends for one page of a linked list. */
+  function createPage(ids: string[], total: number): ViewEntity {
+    const { contact } = createView(ids, 'main', total).entityObject;
+    if (contact === undefined) throw new Error('There is no contact');
+    return contact;
+  }
+
+  it('turns the pages of one list, without losing what the user typed', async () => {
+    await openAccount(createLinkedView('c1', 51));
+    expect(getElement().textContent).toContain('1–2 of 51');
+    await typeName('Other');
+    await click('Next page');
+    http.expectOne(`${ACCOUNT}/linked/people?offset=50&limit=50`).flush(createPage(['c1'], 51));
+    await harness.fixture.whenStable();
+    expect(getRows().map(([name]) => name)).toEqual(['Alex', 'Jamie']);
+    expect(getSelected()).toEqual(['Alex', 'Jamie']);
+    expect(getElement().textContent).toContain('51–51 of 51');
+    expect(getElement().querySelector('ion-input')?.value).toBe('Other');
+  });
+
+  /** The view as it is where users can add and link records. */
+  function createChangeableView(): View {
+    const view = createLinkedView();
+    const { form, people, places } = view.viewItems;
+    return {
+      ...view,
+      viewItems: {
+        form,
+        people: { ...people, parentField: 'account' },
+        places: { ...places, canLink: true },
+      },
+    } as unknown as View;
+  }
+
+  it('creates a record that belongs to the open one', async () => {
+    await openAccount(createChangeableView());
+    await click('Add');
+    expect(getUrl()).toBe('/view/person/new?parentField=account&parentId=c1');
+    const empty = createView([''], 'main');
+    const attributes = empty.entityObject.contact?.uiEntityItems[0]?.uiAttributes ?? [];
+    Object.assign(attributes[1] ?? {}, { value: 'a2' });
+    const url = '/api/v1/view/person';
+    await answer(`${url}?parentField=account&parentId=c1`, { ...empty, id: 'person' });
+    await typeName('Robin');
+    await click('Save');
+    const request = http.expectOne({ method: 'POST', url });
+    // Also the values that the user did not enter.
+    expect((request.request.body as ViewEntity).uiEntityItems[0]?.uiAttributes).toMatchObject([
+      { id: 'name', value: 'Robin' },
+      { id: 'account', value: 'a2' },
+      { id: 'main', value: 'false' },
+    ]);
+    request.flush({ ...createView(['c3'], 'main'), id: 'person' });
+    await harness.fixture.whenStable();
+    expect(getUrl()).toBe('/view/person/c3');
+    http.match(() => true);
+  });
+
+  it('links and unlinks existing records', async () => {
+    await openAccount(createChangeableView());
+    await click('Link');
+    await new Promise((resolve) => setTimeout(resolve, 350));
+    http
+      .expectOne(`${ACCOUNT}/linked/places/candidates?query=`)
+      .flush({ choices: [{ id: 'c3', label: 'Taylor' }], hasMore: false });
+    await harness.fixture.whenStable();
+    getElement().querySelector<HTMLElement>('app-choice-panel [role=option]')?.click();
+    await harness.fixture.whenStable();
+    expect(getElement().querySelector('app-choice-panel')).toBeNull();
+    const linked = http.expectOne({ method: 'POST', url: `${ACCOUNT}/linked/places` });
+    expect(linked.request.body).toEqual({ id: 'c3' });
+    linked.flush(null, { status: 204, statusText: 'No Content' });
+    const page = `${ACCOUNT}/linked/places?offset=0&limit=50`;
+    http.expectOne(page).flush(createPage(['c2', 'c3'], 2));
+    await harness.fixture.whenStable();
+    expect(getRows().map(([name]) => name)).toEqual(['Jamie', 'Taylor', 'Jamie', 'Taylor']);
+
+    await click('Unlink');
+    http
+      .expectOne({ method: 'DELETE', url: `${ACCOUNT}/linked/places/c2` })
+      .flush(null, { status: 204, statusText: 'No Content' });
+    http.expectOne(page).flush(createPage(['c3'], 1));
+    await harness.fixture.whenStable();
+    expect(getRows().map(([name]) => name)).toEqual(['Jamie', 'Taylor', 'Taylor']);
+  });
+
+  it('shows why a link was refused', async () => {
+    await openAccount(createChangeableView());
+    await click('Unlink');
+    http
+      .expectOne({ method: 'DELETE', url: `${ACCOUNT}/linked/places/c2` })
+      .flush({ message: 'It is not linked' }, { status: 404, statusText: 'Not Found' });
+    await harness.fixture.whenStable();
+    expect(getElement().querySelector('[role=alert]')?.textContent).toContain('It is not linked');
+    expect(getRows()).toHaveLength(3);
   });
 
   it('opens a record in its own view, and asks before changes are lost', async () => {

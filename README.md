@@ -248,8 +248,12 @@ and the interface `IAccount`.
 A link in a `BusinessModelObject` names the fields that join two entities, never record ids.
 Many-to-many links also name an intermediate entity, such as `AccountAddress`. `EntityLinkService` loads
 the linked entities. A view contains them if one of its items names the link in `objectItem`. The page shows them
-as a list below the record, at most the first 50, and they cannot be edited there. With `openView`, a click on a row
-opens the linked record in that view, as for the contacts of an account.
+as a list below the record, with 50 rows on each page, and they cannot be edited there. With `openView`, a click on a
+row opens the linked record in that view, as for the contacts of an account.
+
+"Add" opens an empty record of that view, with the parent filled in. It appears if the form of that view has the field
+for the parent. Many-to-many links have "Link" and "Unlink" instead: these change only the row in the intermediate
+entity, and both records stay.
 
 Generated documentation for all entities is listed in the
 [business model report](docs/business-model-report.md) and in the [entities folder](docs/entities/):
@@ -392,6 +396,7 @@ of the selected record (`selections`); selectors calculate `isSelected` for each
 | `/api/v1/view/{viewId}/choices/{field}`   | Exists | Search the choices of a select field                            |
 | `/api/v1/view/{viewId}/{entityId}/events` | Exists | Run the rules of a UI event without saving                      |
 | `.../{viewId}/{entityId}/neighbours`      | Exists | Ids of the previous and next record in a list                   |
+| `.../{viewId}/{entityId}/linked/{item}`   | Exists | Pages of linked records; link and unlink                        |
 | `/api/v1/model/{modelId}/view/...`        | Exists | The same for another data model, such as `siebel`               |
 | `/api/v1/system/view/...`                 | Exists | The same for system tables; administrators only                 |
 

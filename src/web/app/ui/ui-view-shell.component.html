@@ -89,6 +89,35 @@
                     [canOpen]="placed.item.openView !== undefined"
                     (opened)="open(placed.item, $event)"
                     (rowSelected)="select(placed.item, $event)"
+                    (added)="add(placed.item)"
+                    (pageTurned)="
+                      linkChange.emit({
+                        kind: 'page',
+                        viewItemId: placed.item.id,
+                        offset: $event,
+                      })
+                    "
+                    (linkSearched)="
+                      linkChange.emit({
+                        kind: 'search',
+                        viewItemId: placed.item.id,
+                        query: $event,
+                      })
+                    "
+                    (linked)="
+                      linkChange.emit({
+                        kind: 'link',
+                        viewItemId: placed.item.id,
+                        recordId: $event,
+                      })
+                    "
+                    (unlinked)="
+                      linkChange.emit({
+                        kind: 'unlink',
+                        viewItemId: placed.item.id,
+                        recordId: $event,
+                      })
+                    "
                   />
                 } @else if (placed.item.itemType === 'list') {
                   <app-ui-list

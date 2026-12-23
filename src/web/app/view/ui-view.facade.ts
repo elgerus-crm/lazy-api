@@ -9,6 +9,7 @@ import type {
   IPageState,
   IRowSelection,
   IValueChange,
+  LinkChange,
 } from '../ui/ui.types';
 import { ListActions } from './list.actions';
 import { toQuery, toSort } from './list-query';
@@ -133,7 +134,28 @@ export class UiViewFacade {
 
   searchChoices({ control, query }: IChoiceQuery): void {
     const { attributeName } = control;
-    this.store.dispatch(ViewActions.choicesSearched({ attribute: attributeName, query }));
+    this.store.dispatch(ViewActions.choicesSearched({ source: 'field', id: attributeName, query }));
+  }
+
+  /** Shows other linked records, or changes which ones are linked. */
+  changeLinks(change: LinkChange): void {
+    const { viewItemId } = change;
+    switch (change.kind) {
+      case 'page': {
+        const offset = Math.max(change.offset, 0);
+        return this.store.dispatch(ViewActions.linkedPageRequested({ viewItemId, offset }));
+      }
+      case 'search': {
+        const { query } = change;
+        const request = { source: 'linked', id: viewItemId, query } as const;
+        return this.store.dispatch(ViewActions.choicesSearched(request));
+      }
+      default: {
+        const { kind, recordId } = change;
+        const request = { kind, viewItemId, recordId };
+        return this.store.dispatch(ViewActions.linkRequested({ change: request }));
+      }
+    }
   }
 
   /** Reports what the user did with a control. Its rules run if there are any for this event. */

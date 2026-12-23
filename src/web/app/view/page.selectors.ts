@@ -3,6 +3,8 @@ import { createSelector } from '@ngrx/store';
 import { toSelectionKey } from './list.reducer';
 import { selectListState, selectRows, selectTotal, toRows } from './list.selectors';
 import { isSameView } from './view-key';
+import { LINKED_LIMIT } from './view-api.service';
+import { toSearchKey } from './view.reducer';
 import { getEntity, getVisibleControls } from './view-values';
 import { NEW_RECORD } from './view.actions';
 import {
@@ -34,19 +36,25 @@ export function toLinkedKey(
 
 /** Linked records by the id of their view item. Only a saved record has any. */
 const selectLinked = createSelector(
-  selectView,
-  selectAddress,
+  selectViewState,
   selectListState,
-  (view, address, { selections }): ReadonlyMap<string, IListState> => {
+  ({ view, address, linked }, { selections }): ReadonlyMap<string, IListState> => {
     if (view === null || address === null || address.entityId === NEW_RECORD) return new Map();
     return new Map(
       Object.values(view.viewItems).flatMap((item) => {
         if (item.objectItem === undefined) return [];
-        const entity = view.entityObject[item.objectItem];
+        const page = linked[item.id];
+        const entity = page?.entity ?? view.entityObject[item.objectItem];
         const key = toSelectionKey(toLinkedKey(address, item.id));
         const rows = toRows(entity, [item], selections[key]);
         const total = entity?.total ?? rows.length;
-        const list = { rows, total, offset: 0, limit: rows.length, isLoading: false };
+        const list = {
+          rows,
+          total,
+          offset: page?.offset ?? 0,
+          limit: LINKED_LIMIT,
+          isLoading: page?.isLoading === true,
+        };
         return [[item.id, list] as const];
       }),
     );
@@ -71,7 +79,8 @@ const selectItems = createSelector(
   selectLayout,
   selectControls,
   selectLinked,
-  (layout, controls, linked): IItemState[] =>
+  selectViewState,
+  (layout, controls, linked, { searches }): IItemState[] =>
     Object.values(layout?.viewItems ?? {})
       .filter(({ id, objectItem }) => objectItem === undefined || linked.has(id))
       .map((item) => ({
@@ -90,6 +99,9 @@ const selectItems = createSelector(
         ),
         linked: linked.get(item.id),
         openView: item.openView,
+        parentField: item.parentField,
+        canLink: item.canLink,
+        linkSearch: searches[toSearchKey('linked', item.id)],
       })),
 );
 

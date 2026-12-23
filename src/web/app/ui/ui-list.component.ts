@@ -2,12 +2,13 @@ import { ChangeDetectionStrategy, Component, computed, input, output, signal } f
 
 import { IonButton } from '@ionic/angular';
 
-import type { IColumn, IItemState, IListCriteria, IListState } from './ui.types';
+import { ChoicePanelComponent } from './choice-panel.component';
+import type { IChoice, IColumn, IItemState, IListCriteria, IListState } from './ui.types';
 
 /** Records as rows of a table. A click on a row selects it, and its first cell opens the record. */
 @Component({
   selector: 'app-ui-list',
-  imports: [IonButton],
+  imports: [ChoicePanelComponent, IonButton],
   templateUrl: './ui-list.component.html',
   styleUrl: './ui-list.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -15,7 +16,7 @@ import type { IColumn, IItemState, IListCriteria, IListState } from './ui.types'
 export class UiListComponent {
   readonly item = input.required<IItemState>();
   readonly list = input.required<IListState>();
-  /** A linked list has a visible title, and only its first rows. */
+  /** A linked list has a visible title, and buttons to add records instead of a search. */
   readonly isLinked = input(false);
   readonly canOpen = input(true);
   /** Id of the record that the user selected, but did not open. */
@@ -26,6 +27,13 @@ export class UiListComponent {
   readonly pageTurned = output<number>();
 
   readonly criteriaChange = output<IListCriteria>();
+  /** The user wants to create a linked record. */
+  readonly added = output();
+  readonly linkSearched = output<string>();
+  readonly linked = output<string>();
+  readonly unlinked = output<string>();
+
+  protected readonly isLinking = signal(false);
 
   protected readonly hasFilters = signal(false);
   protected readonly filterCount = computed(
@@ -79,6 +87,17 @@ export class UiListComponent {
   private change(changes: Partial<IListCriteria>): void {
     const { criteria } = this.list();
     if (criteria !== undefined) this.criteriaChange.emit({ ...criteria, ...changes });
+  }
+
+  protected link({ id }: IChoice): void {
+    this.linked.emit(id);
+    this.isLinking.set(false);
+  }
+
+  protected unlink(event: Event, id: string): void {
+    // The row would report the same click again.
+    event.stopPropagation();
+    this.unlinked.emit(id);
   }
 
   protected open(event: Event, id: string): void {

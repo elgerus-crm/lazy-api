@@ -130,6 +130,8 @@ paths:
       operationId: getView
       parameters:
         - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/ParentFieldParam'
+        - $ref: '#/components/parameters/ParentIdParam'
       responses:
         '200':
           description: Successful response
@@ -245,6 +247,7 @@ paths:
                     slotNumber: 2
                     objectItem: account-contacts
                     openView: contact-main-view
+                    parentField: accountId
                   account-address-list:
                     id: account-address-list
                     name: Addresses
@@ -305,6 +308,7 @@ paths:
                     itemType: list
                     slotNumber: 3
                     objectItem: account-addresses
+                    canLink: true
                   account-classification:
                     id: account-classification
                     name: Classification
@@ -415,6 +419,7 @@ paths:
                     slotNumber: 5
                     objectItem: account-opportunities
                     openView: opportunity-main-view
+                    parentField: accountId
                   account-sales-orders-list:
                     id: account-sales-orders-list
                     name: Sales orders
@@ -476,6 +481,7 @@ paths:
                     slotNumber: 6
                     objectItem: account-sales-orders
                     openView: sales-order-main-view
+                    parentField: accountId
                   account-invoices-list:
                     id: account-invoices-list
                     name: Invoices
@@ -537,6 +543,7 @@ paths:
                     slotNumber: 7
                     objectItem: account-invoices
                     openView: invoice-main-view
+                    parentField: accountId
                   account-support-cases-list:
                     id: account-support-cases-list
                     name: Support cases
@@ -598,6 +605,7 @@ paths:
                     slotNumber: 8
                     objectItem: account-support-cases
                     openView: support-case-main-view
+                    parentField: accountId
                   account-assets-list:
                     id: account-assets-list
                     name: Assets
@@ -649,6 +657,7 @@ paths:
                     slotNumber: 9
                     objectItem: account-assets
                     openView: asset-main-view
+                    parentField: accountId
                 entityObject:
                   account:
                     id: acc_67890
@@ -1550,6 +1559,8 @@ paths:
                     row: 8
                     column: 1
                     columnSpan: 12
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
         '401':
           $ref: '#/components/responses/NotSignedIn'
         '404':
@@ -1681,6 +1692,7 @@ paths:
                     slotNumber: 2
                     objectItem: account-contacts
                     openView: contact-main-view
+                    parentField: accountId
                   account-address-list:
                     id: account-address-list
                     name: Addresses
@@ -1741,6 +1753,7 @@ paths:
                     itemType: list
                     slotNumber: 3
                     objectItem: account-addresses
+                    canLink: true
                   account-classification:
                     id: account-classification
                     name: Classification
@@ -1851,6 +1864,7 @@ paths:
                     slotNumber: 5
                     objectItem: account-opportunities
                     openView: opportunity-main-view
+                    parentField: accountId
                   account-sales-orders-list:
                     id: account-sales-orders-list
                     name: Sales orders
@@ -1912,6 +1926,7 @@ paths:
                     slotNumber: 6
                     objectItem: account-sales-orders
                     openView: sales-order-main-view
+                    parentField: accountId
                   account-invoices-list:
                     id: account-invoices-list
                     name: Invoices
@@ -1973,6 +1988,7 @@ paths:
                     slotNumber: 7
                     objectItem: account-invoices
                     openView: invoice-main-view
+                    parentField: accountId
                   account-support-cases-list:
                     id: account-support-cases-list
                     name: Support cases
@@ -2034,6 +2050,7 @@ paths:
                     slotNumber: 8
                     objectItem: account-support-cases
                     openView: support-case-main-view
+                    parentField: accountId
                   account-assets-list:
                     id: account-assets-list
                     name: Assets
@@ -2085,6 +2102,7 @@ paths:
                     slotNumber: 9
                     objectItem: account-assets
                     openView: asset-main-view
+                    parentField: accountId
                 entityObject:
                   account:
                     id: acc_67890
@@ -3134,6 +3152,7 @@ paths:
                     slotNumber: 2
                     objectItem: account-contacts
                     openView: contact-main-view
+                    parentField: accountId
                   account-address-list:
                     id: account-address-list
                     name: Addresses
@@ -3194,6 +3213,7 @@ paths:
                     itemType: list
                     slotNumber: 3
                     objectItem: account-addresses
+                    canLink: true
                   account-classification:
                     id: account-classification
                     name: Classification
@@ -3304,6 +3324,7 @@ paths:
                     slotNumber: 5
                     objectItem: account-opportunities
                     openView: opportunity-main-view
+                    parentField: accountId
                   account-sales-orders-list:
                     id: account-sales-orders-list
                     name: Sales orders
@@ -3365,6 +3386,7 @@ paths:
                     slotNumber: 6
                     objectItem: account-sales-orders
                     openView: sales-order-main-view
+                    parentField: accountId
                   account-invoices-list:
                     id: account-invoices-list
                     name: Invoices
@@ -3426,6 +3448,7 @@ paths:
                     slotNumber: 7
                     objectItem: account-invoices
                     openView: invoice-main-view
+                    parentField: accountId
                   account-support-cases-list:
                     id: account-support-cases-list
                     name: Support cases
@@ -3487,6 +3510,7 @@ paths:
                     slotNumber: 8
                     objectItem: account-support-cases
                     openView: support-case-main-view
+                    parentField: accountId
                   account-assets-list:
                     id: account-assets-list
                     name: Assets
@@ -3538,6 +3562,7 @@ paths:
                     slotNumber: 9
                     objectItem: account-assets
                     openView: asset-main-view
+                    parentField: accountId
                 entityObject:
                   account:
                     id: acc_67890
@@ -4586,6 +4611,7 @@ paths:
                     slotNumber: 2
                     objectItem: account-contacts
                     openView: contact-main-view
+                    parentField: accountId
                   account-address-list:
                     id: account-address-list
                     name: Addresses
@@ -4646,6 +4672,7 @@ paths:
                     itemType: list
                     slotNumber: 3
                     objectItem: account-addresses
+                    canLink: true
                   account-classification:
                     id: account-classification
                     name: Classification
@@ -4756,6 +4783,7 @@ paths:
                     slotNumber: 5
                     objectItem: account-opportunities
                     openView: opportunity-main-view
+                    parentField: accountId
                   account-sales-orders-list:
                     id: account-sales-orders-list
                     name: Sales orders
@@ -4817,6 +4845,7 @@ paths:
                     slotNumber: 6
                     objectItem: account-sales-orders
                     openView: sales-order-main-view
+                    parentField: accountId
                   account-invoices-list:
                     id: account-invoices-list
                     name: Invoices
@@ -4878,6 +4907,7 @@ paths:
                     slotNumber: 7
                     objectItem: account-invoices
                     openView: invoice-main-view
+                    parentField: accountId
                   account-support-cases-list:
                     id: account-support-cases-list
                     name: Support cases
@@ -4939,6 +4969,7 @@ paths:
                     slotNumber: 8
                     objectItem: account-support-cases
                     openView: support-case-main-view
+                    parentField: accountId
                   account-assets-list:
                     id: account-assets-list
                     name: Assets
@@ -4990,6 +5021,7 @@ paths:
                     slotNumber: 9
                     objectItem: account-assets
                     openView: asset-main-view
+                    parentField: accountId
                 entityObject:
                   account:
                     id: acc_67890
@@ -6029,6 +6061,7 @@ paths:
                     slotNumber: 2
                     objectItem: account-contacts
                     openView: contact-main-view
+                    parentField: accountId
                   account-address-list:
                     id: account-address-list
                     name: Addresses
@@ -6089,6 +6122,7 @@ paths:
                     itemType: list
                     slotNumber: 3
                     objectItem: account-addresses
+                    canLink: true
                   account-classification:
                     id: account-classification
                     name: Classification
@@ -6199,6 +6233,7 @@ paths:
                     slotNumber: 5
                     objectItem: account-opportunities
                     openView: opportunity-main-view
+                    parentField: accountId
                   account-sales-orders-list:
                     id: account-sales-orders-list
                     name: Sales orders
@@ -6260,6 +6295,7 @@ paths:
                     slotNumber: 6
                     objectItem: account-sales-orders
                     openView: sales-order-main-view
+                    parentField: accountId
                   account-invoices-list:
                     id: account-invoices-list
                     name: Invoices
@@ -6321,6 +6357,7 @@ paths:
                     slotNumber: 7
                     objectItem: account-invoices
                     openView: invoice-main-view
+                    parentField: accountId
                   account-support-cases-list:
                     id: account-support-cases-list
                     name: Support cases
@@ -6382,6 +6419,7 @@ paths:
                     slotNumber: 8
                     objectItem: account-support-cases
                     openView: support-case-main-view
+                    parentField: accountId
                   account-assets-list:
                     id: account-assets-list
                     name: Assets
@@ -6433,6 +6471,7 @@ paths:
                     slotNumber: 9
                     objectItem: account-assets
                     openView: asset-main-view
+                    parentField: accountId
                 entityObject:
                   account:
                     id: acc_67890
@@ -7385,6 +7424,98 @@ paths:
           $ref: '#/components/responses/NotSignedIn'
         '404':
           $ref: '#/components/responses/NotFound'
+  /api/v1/view/{viewId}/{entityId}/linked/{viewItemId}:
+    get:
+      summary: List the records that are linked to an entity
+      description: For lists with more linked records than the view contains.
+      operationId: listViewLinked
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+        - $ref: '#/components/parameters/ViewItemIdParam'
+        - $ref: '#/components/parameters/OffsetParam'
+        - $ref: '#/components/parameters/LimitParam'
+      responses:
+        '200':
+          description: One page of the linked records
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UiViewEntity'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      summary: Link an existing record to an entity
+      description: Only for many-to-many links, which `canLink` marks in the view.
+      operationId: linkViewEntity
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+        - $ref: '#/components/parameters/ViewItemIdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - id
+              properties:
+                id:
+                  type: string
+                  description: Id of the record to link
+                  example: adr_12347
+      responses:
+        '204':
+          description: The records are linked
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /api/v1/view/{viewId}/{entityId}/linked/{viewItemId}/candidates:
+    get:
+      summary: Search records that can be linked to an entity
+      operationId: listViewLinkCandidates
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+        - $ref: '#/components/parameters/ViewItemIdParam'
+        - $ref: '#/components/parameters/SearchParam'
+        - $ref: '#/components/parameters/LimitParam'
+      responses:
+        '200':
+          $ref: '#/components/responses/Choices'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /api/v1/view/{viewId}/{entityId}/linked/{viewItemId}/{linkedId}:
+    delete:
+      summary: Remove a link
+      description: Both records stay. Only for many-to-many links.
+      operationId: unlinkViewEntity
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+        - $ref: '#/components/parameters/ViewItemIdParam'
+        - $ref: '#/components/parameters/LinkedIdParam'
+      responses:
+        '204':
+          description: The records are no longer linked
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '404':
+          $ref: '#/components/responses/NotFound'
   /api/v1/view/{viewId}/{entityId}/events:
     post:
       summary: Run the rules of a UI event
@@ -7410,6 +7541,8 @@ paths:
       operationId: getSystemView
       parameters:
         - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/ParentFieldParam'
+        - $ref: '#/components/parameters/ParentIdParam'
       responses:
         '200':
           description: The view
@@ -7525,6 +7658,7 @@ paths:
                     slotNumber: 2
                     objectItem: account-contacts
                     openView: contact-main-view
+                    parentField: accountId
                   account-address-list:
                     id: account-address-list
                     name: Addresses
@@ -7585,6 +7719,7 @@ paths:
                     itemType: list
                     slotNumber: 3
                     objectItem: account-addresses
+                    canLink: true
                   account-classification:
                     id: account-classification
                     name: Classification
@@ -7695,6 +7830,7 @@ paths:
                     slotNumber: 5
                     objectItem: account-opportunities
                     openView: opportunity-main-view
+                    parentField: accountId
                   account-sales-orders-list:
                     id: account-sales-orders-list
                     name: Sales orders
@@ -7756,6 +7892,7 @@ paths:
                     slotNumber: 6
                     objectItem: account-sales-orders
                     openView: sales-order-main-view
+                    parentField: accountId
                   account-invoices-list:
                     id: account-invoices-list
                     name: Invoices
@@ -7817,6 +7954,7 @@ paths:
                     slotNumber: 7
                     objectItem: account-invoices
                     openView: invoice-main-view
+                    parentField: accountId
                   account-support-cases-list:
                     id: account-support-cases-list
                     name: Support cases
@@ -7878,6 +8016,7 @@ paths:
                     slotNumber: 8
                     objectItem: account-support-cases
                     openView: support-case-main-view
+                    parentField: accountId
                   account-assets-list:
                     id: account-assets-list
                     name: Assets
@@ -7929,6 +8068,7 @@ paths:
                     slotNumber: 9
                     objectItem: account-assets
                     openView: asset-main-view
+                    parentField: accountId
                 entityObject:
                   account:
                     id: acc_67890
@@ -8830,6 +8970,8 @@ paths:
                     row: 8
                     column: 1
                     columnSpan: 12
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
         '401':
           $ref: '#/components/responses/NotSignedIn'
         '403':
@@ -8959,6 +9101,7 @@ paths:
                     slotNumber: 2
                     objectItem: account-contacts
                     openView: contact-main-view
+                    parentField: accountId
                   account-address-list:
                     id: account-address-list
                     name: Addresses
@@ -9019,6 +9162,7 @@ paths:
                     itemType: list
                     slotNumber: 3
                     objectItem: account-addresses
+                    canLink: true
                   account-classification:
                     id: account-classification
                     name: Classification
@@ -9129,6 +9273,7 @@ paths:
                     slotNumber: 5
                     objectItem: account-opportunities
                     openView: opportunity-main-view
+                    parentField: accountId
                   account-sales-orders-list:
                     id: account-sales-orders-list
                     name: Sales orders
@@ -9190,6 +9335,7 @@ paths:
                     slotNumber: 6
                     objectItem: account-sales-orders
                     openView: sales-order-main-view
+                    parentField: accountId
                   account-invoices-list:
                     id: account-invoices-list
                     name: Invoices
@@ -9251,6 +9397,7 @@ paths:
                     slotNumber: 7
                     objectItem: account-invoices
                     openView: invoice-main-view
+                    parentField: accountId
                   account-support-cases-list:
                     id: account-support-cases-list
                     name: Support cases
@@ -9312,6 +9459,7 @@ paths:
                     slotNumber: 8
                     objectItem: account-support-cases
                     openView: support-case-main-view
+                    parentField: accountId
                   account-assets-list:
                     id: account-assets-list
                     name: Assets
@@ -9363,6 +9511,7 @@ paths:
                     slotNumber: 9
                     objectItem: account-assets
                     openView: asset-main-view
+                    parentField: accountId
                 entityObject:
                   account:
                     id: acc_67890
@@ -10416,6 +10565,7 @@ paths:
                     slotNumber: 2
                     objectItem: account-contacts
                     openView: contact-main-view
+                    parentField: accountId
                   account-address-list:
                     id: account-address-list
                     name: Addresses
@@ -10476,6 +10626,7 @@ paths:
                     itemType: list
                     slotNumber: 3
                     objectItem: account-addresses
+                    canLink: true
                   account-classification:
                     id: account-classification
                     name: Classification
@@ -10586,6 +10737,7 @@ paths:
                     slotNumber: 5
                     objectItem: account-opportunities
                     openView: opportunity-main-view
+                    parentField: accountId
                   account-sales-orders-list:
                     id: account-sales-orders-list
                     name: Sales orders
@@ -10647,6 +10799,7 @@ paths:
                     slotNumber: 6
                     objectItem: account-sales-orders
                     openView: sales-order-main-view
+                    parentField: accountId
                   account-invoices-list:
                     id: account-invoices-list
                     name: Invoices
@@ -10708,6 +10861,7 @@ paths:
                     slotNumber: 7
                     objectItem: account-invoices
                     openView: invoice-main-view
+                    parentField: accountId
                   account-support-cases-list:
                     id: account-support-cases-list
                     name: Support cases
@@ -10769,6 +10923,7 @@ paths:
                     slotNumber: 8
                     objectItem: account-support-cases
                     openView: support-case-main-view
+                    parentField: accountId
                   account-assets-list:
                     id: account-assets-list
                     name: Assets
@@ -10820,6 +10975,7 @@ paths:
                     slotNumber: 9
                     objectItem: account-assets
                     openView: asset-main-view
+                    parentField: accountId
                 entityObject:
                   account:
                     id: acc_67890
@@ -11872,6 +12028,7 @@ paths:
                     slotNumber: 2
                     objectItem: account-contacts
                     openView: contact-main-view
+                    parentField: accountId
                   account-address-list:
                     id: account-address-list
                     name: Addresses
@@ -11932,6 +12089,7 @@ paths:
                     itemType: list
                     slotNumber: 3
                     objectItem: account-addresses
+                    canLink: true
                   account-classification:
                     id: account-classification
                     name: Classification
@@ -12042,6 +12200,7 @@ paths:
                     slotNumber: 5
                     objectItem: account-opportunities
                     openView: opportunity-main-view
+                    parentField: accountId
                   account-sales-orders-list:
                     id: account-sales-orders-list
                     name: Sales orders
@@ -12103,6 +12262,7 @@ paths:
                     slotNumber: 6
                     objectItem: account-sales-orders
                     openView: sales-order-main-view
+                    parentField: accountId
                   account-invoices-list:
                     id: account-invoices-list
                     name: Invoices
@@ -12164,6 +12324,7 @@ paths:
                     slotNumber: 7
                     objectItem: account-invoices
                     openView: invoice-main-view
+                    parentField: accountId
                   account-support-cases-list:
                     id: account-support-cases-list
                     name: Support cases
@@ -12225,6 +12386,7 @@ paths:
                     slotNumber: 8
                     objectItem: account-support-cases
                     openView: support-case-main-view
+                    parentField: accountId
                   account-assets-list:
                     id: account-assets-list
                     name: Assets
@@ -12276,6 +12438,7 @@ paths:
                     slotNumber: 9
                     objectItem: account-assets
                     openView: asset-main-view
+                    parentField: accountId
                 entityObject:
                   account:
                     id: acc_67890
@@ -13311,6 +13474,7 @@ paths:
                     slotNumber: 2
                     objectItem: account-contacts
                     openView: contact-main-view
+                    parentField: accountId
                   account-address-list:
                     id: account-address-list
                     name: Addresses
@@ -13371,6 +13535,7 @@ paths:
                     itemType: list
                     slotNumber: 3
                     objectItem: account-addresses
+                    canLink: true
                   account-classification:
                     id: account-classification
                     name: Classification
@@ -13481,6 +13646,7 @@ paths:
                     slotNumber: 5
                     objectItem: account-opportunities
                     openView: opportunity-main-view
+                    parentField: accountId
                   account-sales-orders-list:
                     id: account-sales-orders-list
                     name: Sales orders
@@ -13542,6 +13708,7 @@ paths:
                     slotNumber: 6
                     objectItem: account-sales-orders
                     openView: sales-order-main-view
+                    parentField: accountId
                   account-invoices-list:
                     id: account-invoices-list
                     name: Invoices
@@ -13603,6 +13770,7 @@ paths:
                     slotNumber: 7
                     objectItem: account-invoices
                     openView: invoice-main-view
+                    parentField: accountId
                   account-support-cases-list:
                     id: account-support-cases-list
                     name: Support cases
@@ -13664,6 +13832,7 @@ paths:
                     slotNumber: 8
                     objectItem: account-support-cases
                     openView: support-case-main-view
+                    parentField: accountId
                   account-assets-list:
                     id: account-assets-list
                     name: Assets
@@ -13715,6 +13884,7 @@ paths:
                     slotNumber: 9
                     objectItem: account-assets
                     openView: asset-main-view
+                    parentField: accountId
                 entityObject:
                   account:
                     id: acc_67890
@@ -14665,6 +14835,106 @@ paths:
           $ref: '#/components/responses/NotAllowed'
         '404':
           $ref: '#/components/responses/NotFound'
+  /api/v1/system/view/{viewId}/{entityId}/linked/{viewItemId}:
+    get:
+      summary: List the records that are linked to an entity, in a system view
+      description: For lists with more linked records than the view contains.
+      operationId: listSystemViewLinked
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+        - $ref: '#/components/parameters/ViewItemIdParam'
+        - $ref: '#/components/parameters/OffsetParam'
+        - $ref: '#/components/parameters/LimitParam'
+      responses:
+        '200':
+          description: One page of the linked records
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UiViewEntity'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '403':
+          $ref: '#/components/responses/NotAllowed'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      summary: Link an existing record to an entity, in a system view
+      description: Only for many-to-many links, which `canLink` marks in the view.
+      operationId: linkSystemViewEntity
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+        - $ref: '#/components/parameters/ViewItemIdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - id
+              properties:
+                id:
+                  type: string
+                  description: Id of the record to link
+                  example: adr_12347
+      responses:
+        '204':
+          description: The records are linked
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '403':
+          $ref: '#/components/responses/NotAllowed'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /api/v1/system/view/{viewId}/{entityId}/linked/{viewItemId}/candidates:
+    get:
+      summary: Search records that can be linked to an entity, in a system view
+      operationId: listSystemViewLinkCandidates
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+        - $ref: '#/components/parameters/ViewItemIdParam'
+        - $ref: '#/components/parameters/SearchParam'
+        - $ref: '#/components/parameters/LimitParam'
+      responses:
+        '200':
+          $ref: '#/components/responses/Choices'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '403':
+          $ref: '#/components/responses/NotAllowed'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /api/v1/system/view/{viewId}/{entityId}/linked/{viewItemId}/{linkedId}:
+    delete:
+      summary: Remove a link, in a system view
+      description: Both records stay. Only for many-to-many links.
+      operationId: unlinkSystemViewEntity
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+        - $ref: '#/components/parameters/ViewItemIdParam'
+        - $ref: '#/components/parameters/LinkedIdParam'
+      responses:
+        '204':
+          description: The records are no longer linked
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '403':
+          $ref: '#/components/responses/NotAllowed'
+        '404':
+          $ref: '#/components/responses/NotFound'
   /api/v1/system/view/{viewId}/{entityId}/events:
     post:
       summary: Run the rules of a UI event in a system view
@@ -14694,6 +14964,8 @@ paths:
       parameters:
         - $ref: '#/components/parameters/ModelIdParam'
         - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/ParentFieldParam'
+        - $ref: '#/components/parameters/ParentIdParam'
       responses:
         '200':
           description: Successful response
@@ -14809,6 +15081,7 @@ paths:
                     slotNumber: 2
                     objectItem: account-contacts
                     openView: contact-main-view
+                    parentField: accountId
                   account-address-list:
                     id: account-address-list
                     name: Addresses
@@ -14869,6 +15142,7 @@ paths:
                     itemType: list
                     slotNumber: 3
                     objectItem: account-addresses
+                    canLink: true
                   account-classification:
                     id: account-classification
                     name: Classification
@@ -14979,6 +15253,7 @@ paths:
                     slotNumber: 5
                     objectItem: account-opportunities
                     openView: opportunity-main-view
+                    parentField: accountId
                   account-sales-orders-list:
                     id: account-sales-orders-list
                     name: Sales orders
@@ -15040,6 +15315,7 @@ paths:
                     slotNumber: 6
                     objectItem: account-sales-orders
                     openView: sales-order-main-view
+                    parentField: accountId
                   account-invoices-list:
                     id: account-invoices-list
                     name: Invoices
@@ -15101,6 +15377,7 @@ paths:
                     slotNumber: 7
                     objectItem: account-invoices
                     openView: invoice-main-view
+                    parentField: accountId
                   account-support-cases-list:
                     id: account-support-cases-list
                     name: Support cases
@@ -15162,6 +15439,7 @@ paths:
                     slotNumber: 8
                     objectItem: account-support-cases
                     openView: support-case-main-view
+                    parentField: accountId
                   account-assets-list:
                     id: account-assets-list
                     name: Assets
@@ -15213,6 +15491,7 @@ paths:
                     slotNumber: 9
                     objectItem: account-assets
                     openView: asset-main-view
+                    parentField: accountId
                 entityObject:
                   account:
                     id: acc_67890
@@ -16114,6 +16393,8 @@ paths:
                     row: 8
                     column: 1
                     columnSpan: 12
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
         '401':
           $ref: '#/components/responses/NotSignedIn'
         '404':
@@ -16246,6 +16527,7 @@ paths:
                     slotNumber: 2
                     objectItem: account-contacts
                     openView: contact-main-view
+                    parentField: accountId
                   account-address-list:
                     id: account-address-list
                     name: Addresses
@@ -16306,6 +16588,7 @@ paths:
                     itemType: list
                     slotNumber: 3
                     objectItem: account-addresses
+                    canLink: true
                   account-classification:
                     id: account-classification
                     name: Classification
@@ -16416,6 +16699,7 @@ paths:
                     slotNumber: 5
                     objectItem: account-opportunities
                     openView: opportunity-main-view
+                    parentField: accountId
                   account-sales-orders-list:
                     id: account-sales-orders-list
                     name: Sales orders
@@ -16477,6 +16761,7 @@ paths:
                     slotNumber: 6
                     objectItem: account-sales-orders
                     openView: sales-order-main-view
+                    parentField: accountId
                   account-invoices-list:
                     id: account-invoices-list
                     name: Invoices
@@ -16538,6 +16823,7 @@ paths:
                     slotNumber: 7
                     objectItem: account-invoices
                     openView: invoice-main-view
+                    parentField: accountId
                   account-support-cases-list:
                     id: account-support-cases-list
                     name: Support cases
@@ -16599,6 +16885,7 @@ paths:
                     slotNumber: 8
                     objectItem: account-support-cases
                     openView: support-case-main-view
+                    parentField: accountId
                   account-assets-list:
                     id: account-assets-list
                     name: Assets
@@ -16650,6 +16937,7 @@ paths:
                     slotNumber: 9
                     objectItem: account-assets
                     openView: asset-main-view
+                    parentField: accountId
                 entityObject:
                   account:
                     id: acc_67890
@@ -17683,6 +17971,7 @@ paths:
                     slotNumber: 2
                     objectItem: account-contacts
                     openView: contact-main-view
+                    parentField: accountId
                   account-address-list:
                     id: account-address-list
                     name: Addresses
@@ -17743,6 +18032,7 @@ paths:
                     itemType: list
                     slotNumber: 3
                     objectItem: account-addresses
+                    canLink: true
                   account-classification:
                     id: account-classification
                     name: Classification
@@ -17853,6 +18143,7 @@ paths:
                     slotNumber: 5
                     objectItem: account-opportunities
                     openView: opportunity-main-view
+                    parentField: accountId
                   account-sales-orders-list:
                     id: account-sales-orders-list
                     name: Sales orders
@@ -17914,6 +18205,7 @@ paths:
                     slotNumber: 6
                     objectItem: account-sales-orders
                     openView: sales-order-main-view
+                    parentField: accountId
                   account-invoices-list:
                     id: account-invoices-list
                     name: Invoices
@@ -17975,6 +18267,7 @@ paths:
                     slotNumber: 7
                     objectItem: account-invoices
                     openView: invoice-main-view
+                    parentField: accountId
                   account-support-cases-list:
                     id: account-support-cases-list
                     name: Support cases
@@ -18036,6 +18329,7 @@ paths:
                     slotNumber: 8
                     objectItem: account-support-cases
                     openView: support-case-main-view
+                    parentField: accountId
                   account-assets-list:
                     id: account-assets-list
                     name: Assets
@@ -18087,6 +18381,7 @@ paths:
                     slotNumber: 9
                     objectItem: account-assets
                     openView: asset-main-view
+                    parentField: accountId
                 entityObject:
                   account:
                     id: acc_67890
@@ -19137,6 +19432,7 @@ paths:
                     slotNumber: 2
                     objectItem: account-contacts
                     openView: contact-main-view
+                    parentField: accountId
                   account-address-list:
                     id: account-address-list
                     name: Addresses
@@ -19197,6 +19493,7 @@ paths:
                     itemType: list
                     slotNumber: 3
                     objectItem: account-addresses
+                    canLink: true
                   account-classification:
                     id: account-classification
                     name: Classification
@@ -19307,6 +19604,7 @@ paths:
                     slotNumber: 5
                     objectItem: account-opportunities
                     openView: opportunity-main-view
+                    parentField: accountId
                   account-sales-orders-list:
                     id: account-sales-orders-list
                     name: Sales orders
@@ -19368,6 +19666,7 @@ paths:
                     slotNumber: 6
                     objectItem: account-sales-orders
                     openView: sales-order-main-view
+                    parentField: accountId
                   account-invoices-list:
                     id: account-invoices-list
                     name: Invoices
@@ -19429,6 +19728,7 @@ paths:
                     slotNumber: 7
                     objectItem: account-invoices
                     openView: invoice-main-view
+                    parentField: accountId
                   account-support-cases-list:
                     id: account-support-cases-list
                     name: Support cases
@@ -19490,6 +19790,7 @@ paths:
                     slotNumber: 8
                     objectItem: account-support-cases
                     openView: support-case-main-view
+                    parentField: accountId
                   account-assets-list:
                     id: account-assets-list
                     name: Assets
@@ -19541,6 +19842,7 @@ paths:
                     slotNumber: 9
                     objectItem: account-assets
                     openView: asset-main-view
+                    parentField: accountId
                 entityObject:
                   account:
                     id: acc_67890
@@ -20578,6 +20880,7 @@ paths:
                     slotNumber: 2
                     objectItem: account-contacts
                     openView: contact-main-view
+                    parentField: accountId
                   account-address-list:
                     id: account-address-list
                     name: Addresses
@@ -20638,6 +20941,7 @@ paths:
                     itemType: list
                     slotNumber: 3
                     objectItem: account-addresses
+                    canLink: true
                   account-classification:
                     id: account-classification
                     name: Classification
@@ -20748,6 +21052,7 @@ paths:
                     slotNumber: 5
                     objectItem: account-opportunities
                     openView: opportunity-main-view
+                    parentField: accountId
                   account-sales-orders-list:
                     id: account-sales-orders-list
                     name: Sales orders
@@ -20809,6 +21114,7 @@ paths:
                     slotNumber: 6
                     objectItem: account-sales-orders
                     openView: sales-order-main-view
+                    parentField: accountId
                   account-invoices-list:
                     id: account-invoices-list
                     name: Invoices
@@ -20870,6 +21176,7 @@ paths:
                     slotNumber: 7
                     objectItem: account-invoices
                     openView: invoice-main-view
+                    parentField: accountId
                   account-support-cases-list:
                     id: account-support-cases-list
                     name: Support cases
@@ -20931,6 +21238,7 @@ paths:
                     slotNumber: 8
                     objectItem: account-support-cases
                     openView: support-case-main-view
+                    parentField: accountId
                   account-assets-list:
                     id: account-assets-list
                     name: Assets
@@ -20982,6 +21290,7 @@ paths:
                     slotNumber: 9
                     objectItem: account-assets
                     openView: asset-main-view
+                    parentField: accountId
                 entityObject:
                   account:
                     id: acc_67890
@@ -21936,6 +22245,102 @@ paths:
           $ref: '#/components/responses/NotSignedIn'
         '404':
           $ref: '#/components/responses/NotFound'
+  /api/v1/model/{modelId}/view/{viewId}/{entityId}/linked/{viewItemId}:
+    get:
+      summary: List the records that are linked to an entity, in another data model
+      description: For lists with more linked records than the view contains.
+      operationId: listModelViewLinked
+      parameters:
+        - $ref: '#/components/parameters/ModelIdParam'
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+        - $ref: '#/components/parameters/ViewItemIdParam'
+        - $ref: '#/components/parameters/OffsetParam'
+        - $ref: '#/components/parameters/LimitParam'
+      responses:
+        '200':
+          description: One page of the linked records
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UiViewEntity'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      summary: Link an existing record to an entity, in another data model
+      description: Only for many-to-many links, which `canLink` marks in the view.
+      operationId: linkModelViewEntity
+      parameters:
+        - $ref: '#/components/parameters/ModelIdParam'
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+        - $ref: '#/components/parameters/ViewItemIdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - id
+              properties:
+                id:
+                  type: string
+                  description: Id of the record to link
+                  example: adr_12347
+      responses:
+        '204':
+          description: The records are linked
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /api/v1/model/{modelId}/view/{viewId}/{entityId}/linked/{viewItemId}/candidates:
+    get:
+      summary: Search records that can be linked to an entity, in another data model
+      operationId: listModelViewLinkCandidates
+      parameters:
+        - $ref: '#/components/parameters/ModelIdParam'
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+        - $ref: '#/components/parameters/ViewItemIdParam'
+        - $ref: '#/components/parameters/SearchParam'
+        - $ref: '#/components/parameters/LimitParam'
+      responses:
+        '200':
+          $ref: '#/components/responses/Choices'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /api/v1/model/{modelId}/view/{viewId}/{entityId}/linked/{viewItemId}/{linkedId}:
+    delete:
+      summary: Remove a link, in another data model
+      description: Both records stay. Only for many-to-many links.
+      operationId: unlinkModelViewEntity
+      parameters:
+        - $ref: '#/components/parameters/ModelIdParam'
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+        - $ref: '#/components/parameters/ViewItemIdParam'
+        - $ref: '#/components/parameters/LinkedIdParam'
+      responses:
+        '204':
+          description: The records are no longer linked
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '404':
+          $ref: '#/components/responses/NotFound'
   /api/v1/model/{modelId}/view/{viewId}/{entityId}/events:
     post:
       summary: Run the rules of a UI event, in another data model
@@ -22170,6 +22575,38 @@ components:
       description: The unique identifier of the view
       schema:
         type: string
+    ParentFieldParam:
+      name: parentField
+      in: query
+      required: false
+      description: Field of the new record that refers to `parentId`; `parentField` of a linked list names it
+      schema:
+        type: string
+      example: accountId
+    ParentIdParam:
+      name: parentId
+      in: query
+      required: false
+      description: Id of the record to which the new one belongs
+      schema:
+        type: string
+      example: acc_67890
+    ViewItemIdParam:
+      name: viewItemId
+      in: path
+      required: true
+      description: Id of the view item with the linked list
+      schema:
+        type: string
+      example: account-address-list
+    LinkedIdParam:
+      name: linkedId
+      in: path
+      required: true
+      description: Id of the linked record
+      schema:
+        type: string
+      example: adr_12345
     FieldParam:
       name: field
       in: path
@@ -26054,6 +26491,14 @@ components:
           type: string
           description: Id of the view that opens a row of a list; left out if its rows cannot be opened
           example: contact-main-view
+        parentField:
+          type: string
+          description: Field with the id of the main record, if a new linked record can be created in `openView`
+          example: accountId
+        canLink:
+          type: boolean
+          description: Whether existing records can be linked to the main record, and links removed
+          example: false
         controls:
           type: object
           additionalProperties:

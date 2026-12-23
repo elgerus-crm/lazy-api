@@ -31,8 +31,18 @@ export class UiViewController extends ViewController {
   }
 
   @Get('{viewId}')
-  public getView(@Request() request: ExpressRequest, @Path() viewId: string): Promise<object> {
-    return this.read(request, viewId, undefined, this.uiViewService);
+  public getView(
+    @Request() request: ExpressRequest,
+    @Path() viewId: string,
+    @QueryParam() parentField?: string,
+    @QueryParam() parentId?: string,
+  ): Promise<object> {
+    return this.readEmpty(
+      request,
+      viewId,
+      { field: parentField, id: parentId },
+      this.uiViewService,
+    );
   }
 
   @Post('{viewId}')
@@ -112,6 +122,62 @@ export class UiViewController extends ViewController {
     @Path() entityId: string,
   ): Promise<object> {
     return this.delete(request, viewId, entityId, this.uiViewService);
+  }
+
+  @Get('{viewId}/{entityId}/linked/{viewItemId}')
+  public listViewLinked(
+    @Request() request: ExpressRequest,
+    @Path() viewId: string,
+    @Path() entityId: string,
+    @Path() viewItemId: string,
+    @QueryParam() offset?: number,
+    @QueryParam() limit?: number,
+  ): Promise<object> {
+    return this.listLinked(
+      request,
+      { viewId, entityId, viewItemId },
+      { offset, limit },
+      this.uiViewService,
+    );
+  }
+
+  @Get('{viewId}/{entityId}/linked/{viewItemId}/candidates')
+  public listViewLinkCandidates(
+    @Request() request: ExpressRequest,
+    @Path() viewId: string,
+    @Path() entityId: string,
+    @Path() viewItemId: string,
+    @QueryParam() query?: string,
+    @QueryParam() limit?: number,
+  ): Promise<object> {
+    return this.searchLinkCandidates(
+      request,
+      { viewId, entityId, viewItemId },
+      { text: query, limit },
+      this.uiViewService,
+    );
+  }
+
+  @Post('{viewId}/{entityId}/linked/{viewItemId}')
+  public linkViewEntity(
+    @Request() request: ExpressRequest,
+    @Path() viewId: string,
+    @Path() entityId: string,
+    @Path() viewItemId: string,
+    @Body() target: unknown,
+  ): Promise<object> {
+    return this.link(request, { viewId, entityId, viewItemId }, target, this.uiViewService);
+  }
+
+  @Delete('{viewId}/{entityId}/linked/{viewItemId}/{linkedId}')
+  public unlinkViewEntity(
+    @Request() request: ExpressRequest,
+    @Path() viewId: string,
+    @Path() entityId: string,
+    @Path() viewItemId: string,
+    @Path() linkedId: string,
+  ): Promise<object> {
+    return this.unlink(request, { viewId, entityId, viewItemId }, linkedId, this.uiViewService);
   }
 
   @Post('{viewId}/{entityId}/events')

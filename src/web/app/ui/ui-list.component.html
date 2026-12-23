@@ -21,9 +21,43 @@
     }
   </div>
 }
+@if (isLinked()) {
+  <div class="title">
+    <h2>{{ item().name }}</h2>
+    @if (item().parentField && item().openView) {
+      <ion-button
+        type="button"
+        fill="clear"
+        [attr.aria-label]="'Add to ' + item().name"
+        (click)="added.emit()"
+        >Add</ion-button
+      >
+    }
+    @if (item().canLink) {
+      <ion-button
+        type="button"
+        fill="clear"
+        [attr.aria-expanded]="isLinking()"
+        [attr.aria-label]="'Link to ' + item().name"
+        (click)="isLinking.set(!isLinking())"
+        >Link</ion-button
+      >
+    }
+  </div>
+  @if (isLinking()) {
+    <app-choice-panel
+      [panelId]="item().id"
+      [label]="item().name"
+      [search]="item().linkSearch"
+      (searched)="linkSearched.emit($event)"
+      (picked)="link($event)"
+      (closed)="isLinking.set(false)"
+    />
+  }
+}
 <div class="scroll">
   <table [attr.aria-busy]="list().isLoading">
-    <caption [class.hidden]="!isLinked()">
+    <caption class="hidden">
       {{
         item().name
       }}
@@ -40,6 +74,9 @@
               {{ column.label }}
             }
           </th>
+        }
+        @if (item().canLink) {
+          <td></td>
         }
       </tr>
       @if (list().criteria; as criteria) {
@@ -98,6 +135,17 @@
           @for (cell of row.others; track $index) {
             <td>{{ cell }}</td>
           }
+          @if (item().canLink) {
+            <td class="unlink">
+              <button
+                type="button"
+                [attr.aria-label]="'Unlink ' + row.first"
+                (click)="unlink($event, row.id)"
+              >
+                Unlink
+              </button>
+            </td>
+          }
         </tr>
       }
     </tbody>
@@ -106,10 +154,8 @@
 @if (rows().length === 0 && !list().isLoading) {
   <p>{{ isLimited() ? 'No records match.' : 'There are no records yet.' }}</p>
 }
-@if (hasMore() && isLinked()) {
-  <p>The first {{ rows().length }} of {{ list().total }} are shown.</p>
-} @else if (hasMore()) {
-  <nav aria-label="Pages of the list">
+@if (hasMore()) {
+  <nav [attr.aria-label]="'Pages of ' + item().name">
     <ion-button
       type="button"
       fill="clear"

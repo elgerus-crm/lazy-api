@@ -116,7 +116,7 @@ describe('GET records', () => {
     ['a field that the view does not show', 'query=status==active', 'Unknown filter field status'],
     ['a wrong filter', 'query=name', 'Invalid filter'],
     ['too many records', 'limit=201', 'limit must be from 1 to 200'],
-    ['no records', 'limit=0', 'limit must be 1 or more'],
+    ['no records', 'limit=0', 'limit must be from 1 to 200'],
     ['a fraction', 'offset=0.5', 'offset must be 0 or more'],
     ['text as number', 'limit=many', ''],
     ['an order by a hidden field', 'sort=status', 'Cannot sort by status'],
