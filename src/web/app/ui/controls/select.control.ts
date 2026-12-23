@@ -10,6 +10,7 @@ import { UiControlDirective } from './ui-control.directive';
   imports: [IonSelect, IonSelectOption],
   template: `
     <ion-select
+      fill="outline"
       interface="popover"
       labelPlacement="stacked"
       [label]="state().label"

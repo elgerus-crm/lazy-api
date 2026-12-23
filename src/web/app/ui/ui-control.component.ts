@@ -24,7 +24,7 @@ import type { IControlState } from './ui.types';
     ToggleControl,
   ],
   templateUrl: './ui-control.component.html',
-  styles: ':host { display: block; width: 100%; }',
+  styleUrl: './ui-control.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UiControlComponent {

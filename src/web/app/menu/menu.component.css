@@ -12,20 +12,26 @@ ion-list {
 }
 
 ion-list-header {
-  color: var(--ion-color-step-700);
-  font-size: 0.75rem;
+  color: var(--app-muted);
+  font-size: 0.6875rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
 ion-item {
   --background: transparent;
-  --border-radius: 0.5rem;
+  --border-radius: var(--app-control-radius);
   margin-inline: 0.5rem;
+  transition: background 120ms ease;
+}
+
+ion-item:hover {
+  --background: var(--app-panel-raised);
 }
 
 .current {
   --background: var(--app-primary-soft);
   --color: var(--app-link);
   font-weight: 600;
+  box-shadow: inset 0.125rem 0 0 var(--ion-color-primary);
 }

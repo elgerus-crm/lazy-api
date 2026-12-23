@@ -10,6 +10,7 @@ import { UiControlDirective } from './ui-control.directive';
   imports: [IonTextarea],
   template: `
     <ion-textarea
+      fill="outline"
       labelPlacement="stacked"
       [autoGrow]="true"
       [label]="state().label"

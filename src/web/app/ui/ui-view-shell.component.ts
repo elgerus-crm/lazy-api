@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component, computed, effect, input, output } f
 import {
   IonButton,
   IonButtons,
+  IonBackButton,
   IonCard,
   IonCardContent,
   IonContent,
@@ -26,6 +27,7 @@ import type { IControlUse, IItemState, IOtherRecord, IPageState, IValueChange } 
   imports: [
     IonButton,
     IonButtons,
+    IonBackButton,
     IonCard,
     IonCardContent,
     IonContent,

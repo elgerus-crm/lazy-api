@@ -8,40 +8,46 @@
 :root {
   color-scheme: dark;
 
-  --ion-color-primary: #7c3aed;
-  --ion-color-primary-rgb: 124, 58, 237;
+  --ion-font-family:
+    Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --ion-color-primary: #4f7cff;
+  --ion-color-primary-rgb: 79, 124, 255;
   --ion-color-primary-contrast: #ffffff;
   --ion-color-primary-contrast-rgb: 255, 255, 255;
-  --ion-color-primary-shade: #6d28d9;
-  --ion-color-primary-tint: #8b5cf6;
+  --ion-color-primary-shade: #3f67d9;
+  --ion-color-primary-tint: #7196ff;
 
-  --ion-background-color: #070708;
-  --ion-background-color-rgb: 7, 7, 8;
-  --ion-text-color: #f5f5f5;
-  --ion-text-color-rgb: 245, 245, 245;
-  --ion-item-background: #18181b;
-  --ion-toolbar-background: #18181b;
+  --ion-background-color: #0a0d12;
+  --ion-background-color-rgb: 10, 13, 18;
+  --ion-text-color: #edf1f7;
+  --ion-text-color-rgb: 237, 241, 247;
+  --ion-item-background: #151922;
+  --ion-toolbar-background: #11151c;
   --ion-toolbar-color: #ffffff;
-  --ion-card-background: #18181b;
-  --ion-border-color: #2d2d31;
+  --ion-card-background: #151922;
+  --ion-border-color: #29313d;
 
-  --app-panel: #18181b;
-  --app-panel-raised: #202024;
-  --app-border: #2d2d31;
-  --app-link: #a78bfa;
-  --app-primary-soft: rgb(124 58 237 / 18%);
+  --app-panel: #151922;
+  --app-panel-raised: #1b2029;
+  --app-border: #29313d;
+  --app-muted: #8f99a8;
+  --app-link: #82aaff;
+  --app-primary-soft: rgb(79 124 255 / 14%);
+  --app-radius: 0.625rem;
+  --app-control-radius: 0.5rem;
 }
 
 html,
 body,
 ion-app,
 ion-router-outlet {
-  background: #070708;
+  background: #0a0d12;
 }
 
 body {
   margin: 0;
-  background: #070708;
+  background: radial-gradient(circle at 50% -20%, rgb(79 124 255 / 9%), transparent 36rem), #0a0d12;
 }
 
 ion-content {
@@ -50,4 +56,10 @@ ion-content {
 
 ion-list {
   --ion-item-background: var(--app-panel);
+}
+
+ion-button {
+  --border-radius: var(--app-control-radius);
+  font-weight: 600;
+  letter-spacing: 0;
 }

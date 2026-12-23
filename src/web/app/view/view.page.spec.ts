@@ -116,6 +116,15 @@ describe('ViewPage', () => {
     ]);
   });
 
+  it('shows a back button in the header', async () => {
+    await open();
+
+    const back = getElement().querySelector('ion-back-button') as
+      (HTMLElement & { defaultHref?: string }) | null;
+    expect(back).not.toBeNull();
+    expect(back?.defaultHref).toBe('/');
+  });
+
   it('leaves out hidden controls and disables others as the view says', async () => {
     const view = createView(({ viewItems }) => {
       const controls = Object.values(viewItems).flatMap((item) => Object.values(item.controls));

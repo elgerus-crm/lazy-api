@@ -36,7 +36,7 @@ async function draw(state: Partial<IControlState>): Promise<AnyControl> {
   fixture.componentRef.setInput('state', { ...STATE, ...state });
   await fixture.whenStable();
   const type = state.controlType ?? 'text';
-  const tag = type === 'date' || type === 'text' ? 'input' : type;
+  const tag = type === 'date' || type === 'text' ? 'input' : type === 'dropdown' ? 'select' : type;
   const control = (fixture.nativeElement as HTMLElement).querySelector(`ion-${tag}`);
   if (control === null) throw new Error(`There is no ion-${tag}`);
   return control as unknown as AnyControl;
@@ -64,6 +64,7 @@ describe.each<[ControlType, string, unknown, string, object, string, string[]]>(
     ['keyChange'],
   ],
   ['select', 'a', 'a', 'ionChange', { value: 'b' }, 'b', ['change']],
+  ['dropdown', 'a', 'a', 'ionChange', { value: 'b' }, 'b', ['change']],
   ['checkbox', 'true', true, 'ionChange', { checked: false }, 'false', ['change']],
   ['toggle', 'true', true, 'ionChange', { checked: false }, 'false', ['change']],
 ])('%s', (controlType, value, shown, eventName, detail, reported, used) => {

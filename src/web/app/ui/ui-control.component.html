@@ -13,6 +13,13 @@
       (used)="used.emit($event)"
     />
   }
+  @case ('dropdown') {
+    <app-select-control
+      [state]="state()"
+      (valueChange)="valueChange.emit($event)"
+      (used)="used.emit($event)"
+    />
+  }
   @case ('checkbox') {
     <app-checkbox-control
       [state]="state()"

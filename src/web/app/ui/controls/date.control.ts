@@ -10,6 +10,7 @@ import { UiControlDirective } from './ui-control.directive';
   imports: [IonInput],
   template: `
     <ion-input
+      fill="outline"
       type="date"
       labelPlacement="stacked"
       [label]="state().label"

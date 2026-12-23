@@ -9,38 +9,38 @@ table {
 
 th,
 td {
-  padding: 0.75rem 1rem;
+  padding: 0.8125rem 1rem;
   text-align: start;
   border-bottom: 1px solid var(--app-border);
 }
 
 thead th {
-  color: var(--ion-color-step-700);
+  color: var(--app-muted);
   background: var(--app-panel-raised);
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
 tbody tr {
   transition:
-    background 150ms ease,
-    box-shadow 150ms ease;
+    background 120ms ease,
+    box-shadow 120ms ease;
 }
 
 tbody tr:hover {
-  background: var(--app-panel-raised);
+  background: rgb(255 255 255 / 2%);
 }
 
 .selected {
   background: var(--app-primary-soft);
-  box-shadow: inset 0.1875rem 0 0 var(--ion-color-primary);
+  box-shadow: inset 0.125rem 0 0 var(--ion-color-primary);
 }
 
 button {
   padding: 0;
   font: inherit;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--app-link);
   text-align: start;
   text-decoration: none;
@@ -51,8 +51,8 @@ button {
 
 caption {
   padding: 0.75rem 1rem;
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.125rem;
+  font-weight: 600;
   text-align: start;
 }
 

@@ -6,8 +6,8 @@
 h2 {
   margin: 0 0 1rem;
   color: var(--ion-text-color);
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.0625rem;
+  font-weight: 600;
 }
 
 ion-list {
@@ -19,5 +19,5 @@ ion-item {
   --background: var(--app-panel);
   --padding-start: 1rem;
   --inner-padding-end: 1rem;
-  --min-height: 4.25rem;
+  --min-height: 4.5rem;
 }
