@@ -1,0 +1,18 @@
+[
+  {
+    "id": "adr_12345",
+    "name": "Head office",
+    "street": "Gran Via 1",
+    "city": "Bilbao",
+    "postalCode": "48001",
+    "country": "ES"
+  },
+  {
+    "id": "adr_12346",
+    "name": "Warehouse",
+    "street": "Rue de la Paix 5",
+    "city": "Paris",
+    "postalCode": "75002",
+    "country": "FR"
+  }
+]

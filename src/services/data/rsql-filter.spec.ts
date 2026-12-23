@@ -1,6 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { matchesFilter, parseFilter } from './rsql-filter.ts';
+import { matchesFilter, parseFilter, quoteValue } from './rsql-filter.ts';
 import type { FieldKind } from './rsql-filter.ts';
 
 const KINDS: Record<string, FieldKind> = {
@@ -66,6 +66,16 @@ describe('filter', () => {
   ])('combines conditions in %s', (text, expected) => {
     expect(matches(text)).toBe(expected);
   });
+
+  it.each(['a"b', 'a\\b', 'a\\', 'x);count==1', "it's, (a)", ' ', ''])(
+    'reads the quoted value %j back unchanged',
+    (value) => {
+      const getKind = (): 'string' => 'string';
+      const [single, list] = [`id==${quoteValue(value)}`, `id=in=(${quoteValue(value)})`];
+      expect(parseFilter(single, getKind)).toMatchObject({ isOk: true, data: { values: [value] } });
+      expect(parseFilter(list, getKind)).toMatchObject({ isOk: true, data: { values: [value] } });
+    },
+  );
 
   it('matches a missing value only with negative operators', () => {
     expect(matches('address.city==Bilbao', {})).toBe(false);

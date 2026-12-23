@@ -93,6 +93,11 @@ function convert(expression: Expression, getFieldKind: GetFieldKind): Result<Fil
   return { isOk: true, data: { type: 'condition', path, kind, operator, values } };
 }
 
+/** Writes a value so that it cannot change the meaning of a filter. */
+export function quoteValue(value: string): string {
+  return `"${value.replace(/[\\"]/g, '\\$&')}"`;
+}
+
 /** Reads an RSQL filter such as `status==active;address.city=in=(Bilbao,Madrid)`. */
 export function parseFilter(text: string, getFieldKind: GetFieldKind): Result<Filter, string> {
   let expression: Expression;

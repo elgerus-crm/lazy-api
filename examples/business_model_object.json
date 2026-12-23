@@ -3,6 +3,23 @@
     "id": "account-object",
     "name": "Account",
     "main": "account",
-    "items": []
+    "items": [
+      {
+        "id": "account-addresses",
+        "name": "Addresses",
+        "item": "address",
+        "link": {
+          "id": "account-address-link",
+          "name": "Account addresses",
+          "source": "account",
+          "sourceField": "id",
+          "target": "address",
+          "targetField": "id",
+          "intermediateEntity": "account_address",
+          "intermediateSourceField": "accountId",
+          "intermediateTargetField": "addressId"
+        }
+      }
+    ]
   }
 ]

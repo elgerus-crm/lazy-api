@@ -4,9 +4,9 @@ import { load } from 'js-yaml';
 import { z } from 'zod';
 
 import { toSnakeCase } from '@api/model/metadata/general/entity-type.ts';
+import type { EntityRow } from '@api/model/metadata/general/entity-row.ts';
 import type { Result } from '@api/model/metadata/general/result.ts';
 import { describeIssues } from './describe-issues.ts';
-import type { EntityRow } from './data-source.adapter.ts';
 import type { FieldKind } from './rsql-filter.ts';
 
 const SpecSchema = z.object({
@@ -26,7 +26,9 @@ function isRecord(value: unknown): value is JsonSchema {
 }
 
 function getProperty(schema: JsonSchema, name: string): JsonSchema | undefined {
-  const property = isRecord(schema.properties) ? schema.properties[name] : undefined;
+  const { properties } = schema;
+  const property =
+    isRecord(properties) && Object.hasOwn(properties, name) ? properties[name] : undefined;
   return isRecord(property) ? property : undefined;
 }
 
@@ -71,6 +73,12 @@ export class EntitySchemas {
 
   has(entityType: string): boolean {
     return this.names.has(entityType);
+  }
+
+  hasField(entityType: string, field: string): boolean {
+    return (
+      getProperty(this.definitions[this.names.get(entityType) ?? ''] ?? {}, field) !== undefined
+    );
   }
 
   /** Checks a complete entity and adds `entityType` and `attributes` where they are missing. */

@@ -2,8 +2,8 @@
 
 A Node.js and TypeScript API whose screens are described by data. Today it has a generator that
 turns `openapi.yaml` into TypeScript classes, an Express server that reads and saves an account through
-a view, and an Angular page that draws that view. Saved data goes to a JSON file. A database, sign-in,
-business rules and linked entities are planned, not built.
+a view, and an Angular page that draws that view. Business rules are checked when saving. Saved data goes
+to a JSON file. A database and sign-in are planned, not built.
 
 ## Try the example
 
@@ -55,11 +55,24 @@ sends a view. The Angular application in `src/web` draws that view and sends cha
 
 Tables hold configuration: which fields a view shows, which control each one uses, where it is placed,
 how entities are linked, and which rule runs on which event. The rules themselves are tested functions
-in the business service layer; they arrive in phase 5.
+in `src/rules`.
 
 The tables are JSON files in `examples/`, named after their entity type, such as `view_item.json`.
 `MetadataService` combines them. Rows do not need `entityType` and `attributes`, because both are added
 when a row is read.
+
+When the server starts, it checks that the tables refer only to entities, fields, views and rules that
+exist. If not, it lists every wrong row and stops.
+
+To add a rule:
+
+1. Write a function that receives an entity and returns messages, for example in
+   `src/rules/account.rules.ts`. Rules must not use server code, because the browser will run them too.
+2. For the first rule of an entity, register the entity in `src/rules/rules.ts`.
+3. Add rows to `examples/entity_event.json`. With a `targetField`, the rule runs only if that field
+   changed. A rule that compares two fields therefore needs a row for each.
+
+Rules with the event `validate` or `save` run before an entity is written. A broken rule stops the save.
 
 ### Storage
 
@@ -85,6 +98,7 @@ against `openapi.yaml`, which the server therefore needs when it runs.
 | `UiEntity` | By hand | Exists | Adds UI events and UI logic; base of every `Ui...` entity |
 | `Account`, `UiView`, `UiViewItem`... | Generated | Exists | One per object schema in `openapi.yaml`, each with its own `entityType` |
 | `View`, `ViewItem`, `ViewItemControl`, `ViewTemplateSlot` | Generated | Exists | Rows of the view tables |
+| `EntityEvent` | Generated | Exists | Row of the event table: which rule runs when |
 | `BusinessModelObject` | Generated | Exists | Groups a main item with its linked items |
 | `EntityMetadata` | By hand | Exists | All metadata tables; response of `/api/v1/metadata` from phase 6; described in `openapi.yaml` but not generated |
 
@@ -92,7 +106,9 @@ Generated entities are listed by schema name: `Account` becomes the class `Busin
 and the interface `IAccount`.
 
 A link in a `BusinessModelObject` names the fields that join two entities, never record ids.
-Many-to-many links also name an intermediate entity.
+Many-to-many links also name an intermediate entity, such as `AccountAddress`. `EntityLinkService` loads
+the linked entities. A view contains them if one of its items names the link in `objectItem`; they cannot
+be edited, and the page does not show them until phase 8.
 
 ### Page layout
 
@@ -102,7 +118,8 @@ item is placed in the slot with its number. This arrives in phase 8.
 ### Events
 
 Controls emit UI events such as `focus` or `change`. A table translates them into business events:
-`validate`, `change`, `submit` and `save`. This arrives in phase 5.
+`validate`, `change`, `submit` and `save`. `UiEventTranslationService` does this on the server; its endpoint
+arrives in phase 6, and the page uses it from phase 7.
 
 ### API
 
@@ -146,6 +163,7 @@ import { UiLabelsService } from '@api/service/ui.label.service.ts';
 | `@api/service/`, `@api/services/` | `src/services/` |
 | `@api/model/entity/` | `src/generated/` |
 | `@api/routes/` | `src/routes/` |
+| `@api/rules/` | `src/rules/` |
 
 The web application can use only the first and third of these, to import types. They are defined again in
 `src/web/tsconfig.json` and `jest.web.config.js`. It must not import server code.

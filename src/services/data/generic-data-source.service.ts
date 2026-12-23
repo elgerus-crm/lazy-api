@@ -1,5 +1,6 @@
 import { inject, injectable } from 'tsyringe';
 
+import type { EntityRow } from '@api/model/metadata/general/entity-row.ts';
 import type { Result } from '@api/model/metadata/general/result.ts';
 import type { BaseEntity } from '@api/model/metadata/model/entity.entity.metadata.ts';
 import { DATA_SOURCE_ADAPTER, fail } from './data-source.adapter.ts';
@@ -8,7 +9,7 @@ import { parseFilter } from './rsql-filter.ts';
 import type {
   DataSourceError,
   EntityChanges,
-  EntityRow,
+  EntityCheck,
   IDataSourceAdapter,
   IParsedQuery,
 } from './data-source.adapter.ts';
@@ -78,11 +79,15 @@ export class GenericDataSourceService {
     return created.isOk ? this.checkStored(entityType, created.data) : created;
   }
 
-  /** Changes only the given fields, so it does not undo simultaneous changes of other fields. */
+  /**
+   * Changes only the given fields, so it does not undo simultaneous changes of other fields. `check` can
+   * stop the update; it receives the entity with the changes, and nobody else can change it meanwhile.
+   */
   async update<T extends BaseEntity = EntityRow>(
     entityType: string,
     id: string,
     changes: EntityChanges,
+    check?: EntityCheck,
   ): Promise<Result<T, DataSourceError>> {
     if (!this.schemas.has(entityType)) return this.unknownType(entityType);
     const checked: Record<string, unknown> = {};
@@ -92,7 +97,11 @@ export class GenericDataSourceService {
       if (!result.isOk) return fail('invalid_data', result.error);
       checked[field] = result.data;
     }
-    const updated = await this.adapter.update(entityType, id, checked);
+    const updated = await this.adapter.update(entityType, id, checked, (row) => {
+      const entity = this.checkStored<EntityRow>(entityType, row);
+      if (!entity.isOk) return entity;
+      return check?.(entity.data) ?? { isOk: true, data: undefined };
+    });
     return updated.isOk ? this.checkStored(entityType, updated.data) : updated;
   }
 

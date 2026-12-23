@@ -1,0 +1,14 @@
+[
+  {
+    "id": "account-address-1",
+    "name": "Acme head office",
+    "accountId": "acc_67890",
+    "addressId": "adr_12345"
+  },
+  {
+    "id": "account-address-2",
+    "name": "Acme warehouse",
+    "accountId": "acc_67890",
+    "addressId": "adr_12346"
+  }
+]

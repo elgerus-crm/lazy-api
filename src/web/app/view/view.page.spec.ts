@@ -69,6 +69,7 @@ describe('ViewPage', () => {
     expect(getInputs().map((input) => [input.label, input.value])).toEqual([
       ['Name', 'Acme Corporation'],
       ['Email', 'contact@example.com'],
+      ['Credit limit', '15000.5'],
     ]);
   });
 
@@ -81,7 +82,10 @@ describe('ViewPage', () => {
     http.expectOne(URL).flush(view);
     await fixture.whenStable();
 
-    expect(getInputs().map((input) => [input.label, input.disabled])).toEqual([['Email', true]]);
+    expect(getInputs().map((input) => [input.label, input.disabled])).toEqual([
+      ['Email', true],
+      ['Credit limit', false],
+    ]);
   });
 
   it('saves only the changed values', async () => {
@@ -134,6 +138,6 @@ describe('ViewPage', () => {
     await fixture.whenStable();
     http.expectOne('/api/v1/view/account-view/acc_67891').flush(createView());
     await fixture.whenStable();
-    expect(getInputs()).toHaveLength(2);
+    expect(getInputs()).toHaveLength(3);
   });
 });

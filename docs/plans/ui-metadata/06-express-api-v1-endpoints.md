@@ -36,6 +36,17 @@ also need open question 4: how users sign in.** The other endpoints do not depen
   id.
 - Changed system tables are saved in `data/`, and from then on the file in `examples/` is ignored.
 
+## Learned in phase 5
+
+- `UiEventTranslationService.handle` is ready for the events endpoint. It needs the entity as the user sees
+  it, so the request must contain the changes that are not saved yet.
+- `getView` already returns linked entities. A broken rule is `invalid_data`, so 400.
+- Errors contain one text such as `creditLimit: only an active account can have credit`. To show it next to
+  the control, add a list with `field` and `message` to the `Error` schema.
+- `create` and `upsert` do not run rules yet. Add this before `POST` uses them.
+- Run `findWrongReferences` before a system table is saved. The server checks the tables only when it
+  starts, so a wrong row would stop the next start.
+
 ## Detailed design
 
 | Method and path | Purpose |

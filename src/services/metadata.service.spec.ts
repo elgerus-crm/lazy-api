@@ -45,16 +45,19 @@ describe('MetadataService', () => {
     const result = await service.load();
     if (!result.isOk) throw new Error(result.error.message);
 
-    const { objects, views, templateSlots, viewItems, controls, entityType } = result.data;
+    const { objects, views, templateSlots, viewItems, controls, events, entityType } = result.data;
     expect(entityType).toBe('entity_metadata');
     expect(
-      [objects, views, templateSlots, viewItems, controls].map((table) => table[0]?.entityType),
+      [objects, views, templateSlots, viewItems, controls, events].map(
+        (table) => table[0]?.entityType,
+      ),
     ).toEqual([
       'business_model_object',
       'view',
       'view_template_slot',
       'view_item',
       'view_item_control',
+      'entity_event',
     ]);
   });
 

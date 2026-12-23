@@ -26,6 +26,16 @@ open question 2. This design assumes the classic NgRx store.
   loaded values next to the edited ones.
 - If two users change the same field, the last save wins and nobody is warned.
 
+## Learned in phase 5
+
+- `runRules` and `EntityBusinessLogicService` in `src/rules` work in the browser. Add the alias `@api/rules/`
+  to `src/web/tsconfig.json` and `jest.web.config.js`.
+- Rules need typed values and the whole entity, but a view contains text and only the fields with a control.
+  `creditNeedsActiveAccount` needs `status`, which the example view does not have. Decide whether the view
+  sends these fields too, or whether the server checks such rules through the events endpoint.
+- `fromText` in the server's `UiViewService` converts text to numbers and booleans. Share it with the browser.
+- `businessLogic` of an attribute is still empty. Fill it, or remove it if the event table is enough.
+
 ## Detailed design
 
 **The store holds plain data, not class instances.** NgRx expects state that can be serialised, and

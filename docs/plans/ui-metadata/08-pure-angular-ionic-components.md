@@ -22,6 +22,13 @@ Draw any view from its metadata. Needs phase 7.
 - Every control has a `controlType`, and `ControlType` in `openapi.yaml` lists the possible ones.
 - `examples/view_template_slot.json` has one slot for each page template.
 
+## Learned in phase 5
+
+- `entityObject` contains the main entity first and then linked entities by item id, with several rows
+  each. `getEntity` in `view-values.ts` uses only the first, and the page mixes the controls of all items.
+  Change both before a view with an `objectItem` is added to the examples.
+- The "Credit limit" control is a text field. `controlType` has no value for numbers yet.
+
 ## Detailed design
 
 Every component uses `OnPush`, receives data through `input()` and reports events through `output()`.

@@ -30,6 +30,15 @@
             "attributeName": "email",
             "controlType": "text",
             "requiredLevel": "REQUIRED"
+          },
+          "accountCreditLimitTextBox": {
+            "id": "accountCreditLimitTextBox",
+            "name": "accountCreditLimitTextBox",
+            "entityType": "ui_view_item_control",
+            "attributes": {},
+            "label": "Credit limit",
+            "attributeName": "creditLimit",
+            "controlType": "text"
           }
         },
         "viewItemMode": "ENABLED"
@@ -64,6 +73,15 @@
                 "attributes": {},
                 "value": "contact@example.com",
                 "type": "string",
+                "businessLogic": []
+              },
+              {
+                "id": "creditLimit",
+                "name": "creditLimit",
+                "entityType": "ui_view_entity_attributes",
+                "attributes": {},
+                "value": "15000.5",
+                "type": "number",
                 "businessLogic": []
               }
             ],

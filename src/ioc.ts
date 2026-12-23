@@ -7,6 +7,8 @@ import { DATA_SOURCE_ADAPTER } from '@api/services/data/data-source.adapter.ts';
 import { EntitySchemas } from '@api/services/data/entity-schemas.ts';
 import { GenericDataSourceService } from '@api/services/data/generic-data-source.service.ts';
 import { LocalJsonAdapter } from '@api/services/data/local-json.adapter.ts';
+import { EntityLinkService } from '@api/services/entity/entity-link.service.ts';
+import { UiEventTranslationService } from '@api/services/entity/ui-event-translation.service.ts';
 import { MetadataService } from '@api/services/metadata.service.ts';
 import { UiViewService } from '@api/services/ui-view.service.ts';
 import type { IocContainer, ServiceIdentifier } from '@tsoa/runtime';
@@ -24,6 +26,8 @@ container.register(EntitySchemas, { useFactory: () => entitySchemas });
 container.registerSingleton(DATA_SOURCE_ADAPTER, LocalJsonAdapter);
 container.registerSingleton(GenericDataSourceService);
 container.registerSingleton(MetadataService);
+container.registerSingleton(EntityLinkService);
+container.registerSingleton(UiEventTranslationService);
 container.registerSingleton(UiViewService);
 
 class TsyringeIocContainer implements IocContainer {

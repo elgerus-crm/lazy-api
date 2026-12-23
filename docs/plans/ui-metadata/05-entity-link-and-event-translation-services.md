@@ -1,6 +1,7 @@
 # Phase 5: Links, rules and events
 
-- **Status:** draft
+- **Status:** done. Decisions made while building are in
+  `docs/plans/2026-12-23-phase-5-links-rules-and-events.md`
 
 ## Goal and prerequisites
 
@@ -39,80 +40,62 @@ Needs phase 4.
 
 ## Detailed design
 
-**Links.** `EntityLinkService` reads the main item and follows its links:
+**Links.** `EntityLinkService` in `src/services/entity`:
 
-```ts
-export class EntityLinkService {
-  load(object: IBusinessModelObject, id: string): Promise<Result<ILoadedObject, DataSourceError>>;
-  resolveField(viewId: string, viewItemId: string, controlId: string): IFieldReference | undefined;
-}
-
-export interface ILoadedObject {
-  main: BaseEntity;
-  items: Record<string, BaseEntity[]>; // by item name
-}
-
-export interface IFieldReference {
-  entityType: string;
-  field: string;
-}
-```
-
-For a many-to-many link it finds the intermediate rows whose `intermediateSourceField` matches, and
-then the target rows named by their `intermediateTargetField`.
+- `load(object, id, itemIds?)` returns the main entity and its linked entities by item id.
+- For a many-to-many link it finds the intermediate rows whose `intermediateSourceField` matches, and then
+  the target rows named by their `intermediateTargetField`. The link's `filter` limits the targets.
+- `resolveField(metadata, address)` returns the entity type and field behind a control.
 
 The brief uses the name `EntityLink` for two things. Here, a link joins two entities, and the
 `objectItem` column of a view item connects the screen to the data.
 
-**Rules.** Rules are functions in the business service layer, registered by name:
+**Rules.** Functions in `src/rules`, registered by entity type and name. They use no server code:
 
 ```ts
-export type EntityEventType = 'validate' | 'change' | 'submit' | 'save';
-
 export interface IRuleResult {
   field?: string;
   message: string;
 }
 
-export type BusinessRule<T extends BaseEntity> = (entity: T, field?: string) => IRuleResult[];
+export type BusinessRule<T> = (entity: T) => IRuleResult[];
 
-export interface IEntityBusinessLogicService<T extends BaseEntity> {
-  event(entity: T, type: EntityEventType, field?: string): IRuleResult[];
+export interface IEntityBusinessLogicService {
+  event(entity: EntityRow, type: EntityEventType, fields?: readonly string[]): IRuleResult[];
 }
 ```
 
-The brief describes two calls, for a field and for an entity. They are one method here, with an
-optional field.
+The brief describes two calls, for a field and for an entity. They are one method here, with optional
+fields.
 
-**Event table**
+**Event table** (`EntityEvent` in `openapi.yaml`, `examples/entity_event.json`)
 
 | Column | Example |
 | --- | --- |
-| `entityType` | `account` |
-| `field` | `creditLimit`; empty for the whole entity |
-| `uiEvent` | `blur` |
-| `entityEvent` | `validate` |
+| `targetEntity` | `account` |
+| `targetField` | `creditLimit`; left out for the whole entity |
+| `uiEvents` | `["blur"]`; empty if the rule runs only when saving |
+| `event` | `validate` |
 | `rule` | `creditNeedsActiveAccount` |
 | `order` | `10` |
 
-`UiEventTranslationService` finds the rows for a UI event and runs their rules in order. At start-up,
-the server stops with a clear message if a row names a rule that does not exist.
+`UiEventTranslationService` finds the rows for a UI event and runs their rules in order, each rule once.
 
-Rules use only the data they receive, so the browser and the server can run the same ones. The server
-always runs `validate` again before saving.
+**Saving.** `update` in the data source accepts a check. It receives the entity with the changes merged,
+while no other save can change it. `UiViewService` runs the `validate` and `save` rules there.
 
-`ValidationEvents` in `openapi.yaml` has `load`, `change` and `save`. It must be aligned with
-`EntityEventType`.
+**Start-up.** `src/services/metadata-references.ts` lists every reference that leads nowhere, and the server
+stops if there are any.
 
 ## Files to create or modify
 
-- `src/services/entity/entity-link.service.ts`, `entity-business-logic.service.ts`,
-  `ui-event-translation.service.ts`, `rules/account.rules.ts`, with specs
-- `openapi.yaml`, the event table in `examples/`, `src/ioc.ts`
+- `src/rules/`, `src/services/entity/`, `src/services/metadata-references.ts`, with specs
+- `src/services/data/`, `src/services/ui-view.service.ts`, `src/ioc.ts`, `src/main.ts`
+- `openapi.yaml`, `examples/*.json`, and the alias `@api/rules/` in `tsconfig.json` and `jest.config.js`
 
 ## Acceptance criteria
 
-- [ ] One-to-many and many-to-many links load the expected rows.
-- [ ] Rules run in the order of the table.
-- [ ] An unknown rule name stops the server at start-up.
-- [ ] A save that breaks a rule is rejected, and the response names the field.
+- [x] One-to-many and many-to-many links load the expected rows.
+- [x] Rules run in the order of the table.
+- [x] An unknown rule name stops the server at start-up.
+- [x] A save that breaks a rule is rejected, and the response names the field.

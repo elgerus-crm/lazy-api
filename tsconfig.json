@@ -26,6 +26,8 @@
       "@api/services/*": ["./src/services/*"],
       "@api/model/entity/*.ts": ["./src/generated/*.ts"],
       "@api/model/entity/*": ["./src/generated/*"],
+      "@api/rules/*.ts": ["./src/rules/*.ts"],
+      "@api/rules/*": ["./src/rules/*"],
       "@api/routes/*.ts": ["./src/routes/*.ts"],
       "@api/routes/*": ["./src/routes/*"]
     }

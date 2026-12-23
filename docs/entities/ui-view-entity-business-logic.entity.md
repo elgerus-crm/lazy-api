@@ -25,7 +25,7 @@ properties:
   events:
     type: array
     items:
-      $ref: '#/components/schemas/ValidationEvents'
+      $ref: '#/components/schemas/EntityEventType'
 ---
 
 <!-- Generated from openapi.yaml by `npm run generate`. Do not edit. -->
@@ -49,7 +49,7 @@ UI attribute business logic
 | `name` | `string` | Yes | Any | `"val"` | - |
 | `entityType` | `string` | Yes | Any | `"ui_view_entity_business_logic"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
-| `events` | array of `ValidationEvents` | Yes | Any | - | - |
+| `events` | array of `EntityEventType` | Yes | Any | - | - |
 
 ### Model entity fields
 

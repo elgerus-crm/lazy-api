@@ -42,5 +42,16 @@
     "controlType": "text",
     "label": "Email",
     "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "accountCreditLimitTextBox",
+    "name": "accountCreditLimitTextBox",
+    "viewItem": {
+      "id": "view-item-003",
+      "name": "AccountDetails"
+    },
+    "attributeName": "creditLimit",
+    "controlType": "text",
+    "label": "Credit limit"
   }
 ]

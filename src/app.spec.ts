@@ -18,6 +18,7 @@ type View = EntityData<IUiView>;
 type ViewEntity = EntityData<IUiViewEntity>;
 
 const ACCOUNT_PATH = '/api/v1/view/account-view/acc_67890';
+const PENDING_PATH = '/api/v1/view/account-view/acc_67891';
 
 let folder: string;
 let server: Server;
@@ -53,14 +54,31 @@ function put(body: unknown): RequestInit {
   };
 }
 
+async function readTable(file: string): Promise<Record<string, unknown>[]> {
+  const text = await readFile(path.join(folder, file), 'utf8');
+  return JSON.parse(text) as Record<string, unknown>[];
+}
+
+async function editTable(
+  file: string,
+  edit: (rows: Record<string, unknown>[]) => void,
+): Promise<void> {
+  const rows = await readTable(file);
+  edit(rows);
+  await writeFile(path.join(folder, file), JSON.stringify(rows));
+}
+
 function getValues(view: unknown): Record<string, string> {
   const attributes = (view as View).entityObject.account?.uiEntityItems[0]?.uiAttributes ?? [];
   return Object.fromEntries(attributes.map(({ id, value }) => [id, value]));
 }
 
 /** The entity as the API returns it, with some values changed. */
-async function readEntity(changes: Record<string, string>): Promise<ViewEntity> {
-  const { body } = await request(ACCOUNT_PATH);
+async function readEntity(
+  changes: Record<string, string>,
+  urlPath = ACCOUNT_PATH,
+): Promise<ViewEntity> {
+  const { body } = await request(urlPath);
   const entity = (body as View).entityObject.account;
   if (entity === undefined) throw new Error('The view has no account');
   for (const attribute of entity.uiEntityItems.flatMap((item) => item.uiAttributes)) {
@@ -105,6 +123,49 @@ describe('GET /api/v1/view', () => {
     expect(body).toMatchObject({ code: 404 });
   });
 
+  it('shows linked entities that cannot be edited', async () => {
+    await editTable('examples/view_item.json', (rows) =>
+      rows.push({
+        id: 'address-item',
+        name: 'Addresses',
+        view: { id: 'account-view', name: 'Account View' },
+        uiElement: { id: 'address-panel', name: 'AddressPanel' },
+        objectItem: 'account-addresses',
+        slotNumber: 2,
+      }),
+    );
+    await editTable('examples/view_item_control.json', (rows) =>
+      rows.push({
+        id: 'cityTextBox',
+        name: 'cityTextBox',
+        viewItem: { id: 'address-item', name: 'Addresses' },
+        attributeName: 'city',
+        controlType: 'text',
+      }),
+    );
+
+    const view = (await request(ACCOUNT_PATH)).body as View;
+    expect(getValues(view)).not.toHaveProperty('city');
+    const addresses = view.entityObject['account-addresses']?.uiEntityItems ?? [];
+    expect(
+      addresses.map(({ id, isEditable, uiAttributes }) => [
+        id,
+        isEditable,
+        uiAttributes.map((attribute) => attribute.value),
+      ]),
+    ).toEqual([
+      ['adr_12345', false, ['Bilbao']],
+      ['adr_12346', false, ['Paris']],
+    ]);
+
+    const entity = await readEntity({});
+    entity.uiEntityItems[0]!.uiAttributes = addresses[0]!.uiAttributes;
+    expect(await request(ACCOUNT_PATH, put(entity))).toMatchObject({
+      status: 400,
+      body: { message: 'Attribute city cannot be changed in view account-view' },
+    });
+  });
+
   it('hides file paths when a table cannot be read', async () => {
     const log = jest.spyOn(console, 'error').mockImplementation(() => undefined);
     await writeFile(path.join(folder, 'examples', 'view.json'), '{');
@@ -122,11 +183,11 @@ describe('PUT /api/v1/view', () => {
     const entity = await readEntity({ name: 'New name', email: 'new@example.com' });
     const saved = await request(ACCOUNT_PATH, put(entity));
     expect(saved.status).toBe(200);
-    expect(getValues(saved.body)).toEqual({ name: 'New name', email: 'new@example.com' });
+    expect(getValues(saved.body)).toMatchObject({ name: 'New name', email: 'new@example.com' });
 
     await stop();
     await start();
-    expect(getValues((await request(ACCOUNT_PATH)).body)).toEqual({
+    expect(getValues((await request(ACCOUNT_PATH)).body)).toMatchObject({
       name: 'New name',
       email: 'new@example.com',
     });
@@ -157,8 +218,8 @@ describe('PUT /api/v1/view', () => {
         ),
       ),
     );
-    expect(responses.map(({ status }) => status)).toEqual([200, 200]);
-    expect(getValues((await request(ACCOUNT_PATH)).body)).toEqual({
+    expect(responses.map(({ status }) => status)).toEqual([200, 200, 200]);
+    expect(getValues((await request(ACCOUNT_PATH)).body)).toMatchObject({
       name: 'New name',
       email: 'new@example.com',
     });
@@ -167,6 +228,8 @@ describe('PUT /api/v1/view', () => {
   it.each([
     ['an empty name', { name: '  ' }],
     ['a wrong email', { email: 'no-email' }],
+    ['a credit limit that is no number', { creditLimit: 'much' }],
+    ['a negative credit limit', { creditLimit: '-1' }],
   ])('returns 400 for %s and saves nothing', async (_case, changes) => {
     const [field] = Object.keys(changes);
     const entity = await readEntity(changes);
@@ -176,21 +239,49 @@ describe('PUT /api/v1/view', () => {
       code: 400,
       message: expect.stringMatching(new RegExp(`^${field}: `)),
     });
-    expect(getValues((await request(ACCOUNT_PATH)).body)).toEqual({
+    expect(getValues((await request(ACCOUNT_PATH)).body)).toMatchObject({
       name: 'Acme Corporation',
       email: 'contact@example.com',
     });
+  });
+
+  it('converts numbers, and removes a value when the control is empty', async () => {
+    const saved = await request(ACCOUNT_PATH, put(await readEntity({ creditLimit: '20.5' })));
+    expect(getValues(saved.body)).toMatchObject({ creditLimit: '20.5' });
+    expect((await readTable('data/account.json'))[0]).toMatchObject({ creditLimit: 20.5 });
+
+    const cleared = await request(ACCOUNT_PATH, put(await readEntity({ creditLimit: '' })));
+    expect(cleared.status).toBe(200);
+    expect(getValues(cleared.body)).toMatchObject({ creditLimit: '' });
+    expect((await readTable('data/account.json'))[0]).not.toHaveProperty('creditLimit');
+  });
+
+  it('rejects a broken rule and names the field', async () => {
+    const entity = await readEntity({ creditLimit: '500' }, PENDING_PATH);
+    expect(await request(PENDING_PATH, put(entity))).toEqual({
+      status: 400,
+      body: { code: 400, message: 'creditLimit: only an active account can have credit' },
+    });
+    expect(getValues((await request(PENDING_PATH)).body)).toMatchObject({ creditLimit: '' });
+  });
+
+  it('checks only the rules of the attributes that it receives', async () => {
+    await editTable('examples/account.json', (rows) => Object.assign(rows[1]!, { creditLimit: 5 }));
+    const entity = await readEntity({ name: 'Renamed' }, PENDING_PATH);
+    const [item] = entity.uiEntityItems;
+    item!.uiAttributes = item!.uiAttributes.filter(({ id }) => id === 'name');
+    expect((await request(PENDING_PATH, put(entity))).status).toBe(200);
   });
 
   it('returns 400 for an attribute without a control', async () => {
     const entity = await readEntity({});
     entity.uiEntityItems[0]?.uiAttributes.push({
       ...entity.uiEntityItems[0].uiAttributes[0]!,
-      id: 'creditLimit',
+      id: 'status',
     });
     expect(await request(ACCOUNT_PATH, put(entity))).toMatchObject({
       status: 400,
-      body: { message: 'Attribute creditLimit cannot be changed in view account-view' },
+      body: { message: 'Attribute status cannot be changed in view account-view' },
     });
   });
 

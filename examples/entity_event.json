@@ -1,0 +1,22 @@
+[
+  {
+    "id": "account-credit-limit",
+    "name": "Check credit limit",
+    "targetEntity": "account",
+    "targetField": "creditLimit",
+    "uiEvents": ["blur"],
+    "event": "validate",
+    "rule": "creditNeedsActiveAccount",
+    "order": 10
+  },
+  {
+    "id": "account-status",
+    "name": "Check credit after a status change",
+    "targetEntity": "account",
+    "targetField": "status",
+    "uiEvents": ["change"],
+    "event": "validate",
+    "rule": "creditNeedsActiveAccount",
+    "order": 20
+  }
+]

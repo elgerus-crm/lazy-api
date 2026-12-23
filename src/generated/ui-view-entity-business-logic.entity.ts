@@ -2,7 +2,7 @@
 
 import type { EntityAttributeName } from '@api/model/metadata/model/entity.entity.metadata.ts';
 import { UiEntity } from '@api/model/metadata/model/ui.entity.ts';
-import type { ValidationEvents } from './validation-events.type.js';
+import type { EntityEventType } from './entity-event-type.type.js';
 
 /** Value of `entityType` in every UiViewEntityBusinessLogic. */
 export const UI_VIEW_ENTITY_BUSINESS_LOGIC = 'ui_view_entity_business_logic';
@@ -13,7 +13,7 @@ export type UiViewEntityBusinessLogicAttributeName = EntityAttributeName | 'even
  * UI attribute business logic
  */
 export interface IUiViewEntityBusinessLogic extends UiEntity<UiViewEntityBusinessLogicAttributeName> {
-  events: ValidationEvents[];
+  events: EntityEventType[];
 }
 
 /**

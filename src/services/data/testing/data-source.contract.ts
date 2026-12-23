@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it } from '@jest/globals';
 
-import type { EntityRow, IDataSourceAdapter } from '../data-source.adapter.ts';
+import type { EntityRow } from '@api/model/metadata/general/entity-row.ts';
+import { fail } from '../data-source.adapter.ts';
+import type { EntityCheck, IDataSourceAdapter } from '../data-source.adapter.ts';
 
 const TYPE = 'account';
 
@@ -53,6 +55,25 @@ export function describeDataSource(
         data: expected,
       });
       expect(await adapter.get(TYPE, '1')).toEqual({ isOk: true, data: expected });
+    });
+
+    it('writes nothing if the check of the merged row fails', async () => {
+      await adapter.create(TYPE, createRow('1', { status: 'active', creditLimit: 0 }));
+      const noCreditWhenSuspended: EntityCheck = ({ status, creditLimit }) =>
+        status === 'suspended' && Number(creditLimit) > 0
+          ? fail('invalid_data', 'no credit')
+          : { isOk: true, data: undefined };
+
+      const results = await Promise.all([
+        adapter.update(TYPE, '1', { status: 'suspended' }, noCreditWhenSuspended),
+        adapter.update(TYPE, '1', { creditLimit: 5 }, noCreditWhenSuspended),
+      ]);
+      expect(results.filter((result) => result.isOk)).toHaveLength(1);
+      expect(results.find((result) => !result.isOk)).toMatchObject({
+        error: { code: 'invalid_data', message: 'no credit' },
+      });
+      const stored = await adapter.get(TYPE, '1');
+      expect(stored.isOk && noCreditWhenSuspended(stored.data).isOk).toBe(true);
     });
 
     it('replaces a complete row, or creates it', async () => {

@@ -5,6 +5,7 @@ import path from 'node:path';
 import { inject, injectable } from 'tsyringe';
 import { z } from 'zod';
 
+import type { EntityRow } from '@api/model/metadata/general/entity-row.ts';
 import type { Result } from '@api/model/metadata/general/result.ts';
 import { DATA_FOLDERS } from '../data-folders.ts';
 import type { IDataFolders } from '../data-folders.ts';
@@ -13,7 +14,7 @@ import { matchesFilter } from './rsql-filter.ts';
 import type {
   DataSourceError,
   EntityChanges,
-  EntityRow,
+  EntityCheck,
   IDataSourceAdapter,
   IParsedQuery,
 } from './data-source.adapter.ts';
@@ -66,12 +67,18 @@ export class LocalJsonAdapter implements IDataSourceAdapter {
     );
   }
 
-  update(entityType: string, id: string, changes: EntityChanges): Promise<RowResult> {
-    return this.write(entityType, id, (current) =>
-      current === undefined
-        ? this.notFound(entityType, id)
-        : { isOk: true, data: { ...current, ...changes, id } },
-    );
+  update(
+    entityType: string,
+    id: string,
+    changes: EntityChanges,
+    check?: EntityCheck,
+  ): Promise<RowResult> {
+    return this.write(entityType, id, (current) => {
+      if (current === undefined) return this.notFound(entityType, id);
+      const merged = { ...current, ...changes, id };
+      const checked = check?.(merged);
+      return checked?.isOk === false ? checked : { isOk: true, data: merged };
+    });
   }
 
   upsert(entityType: string, row: EntityRow): Promise<RowResult> {

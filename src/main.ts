@@ -5,8 +5,12 @@ import path from 'node:path';
 
 import { load } from 'js-yaml';
 import * as swaggerUi from 'swagger-ui-express';
+import { container } from 'tsyringe';
 import type { Express } from 'express';
 
+import { EntitySchemas } from '@api/services/data/entity-schemas.ts';
+import { assertMetadata } from '@api/services/metadata-references.ts';
+import { MetadataService } from '@api/services/metadata.service.ts';
 import { createApp } from './app.ts';
 
 type SwaggerDocument = Record<string, unknown>;
@@ -34,6 +38,7 @@ function addDocumentation(document: SwaggerDocument): (app: Express) => void {
 }
 
 async function main(): Promise<void> {
+  await assertMetadata(container.resolve(MetadataService), container.resolve(EntitySchemas));
   const app =
     process.env.NODE_ENV === 'production'
       ? createApp()

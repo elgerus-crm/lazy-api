@@ -13,6 +13,7 @@ export default {
     '^@api/model/metadata/(.*)$': '<rootDir>/src/model/metadata/$1',
     '^@api/service/(.*)$': '<rootDir>/src/services/$1',
     '^@api/services/(.*)$': '<rootDir>/src/services/$1',
+    '^@api/rules/(.*)$': '<rootDir>/src/rules/$1',
     '^@api/routes/(.*)$': '<rootDir>/src/routes/$1',
     '^@api/model/entity/(.*)$': '<rootDir>/src/generated/$1',
   },

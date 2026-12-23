@@ -317,7 +317,9 @@ describe('generateEntities', () => {
 
   it('lets only UI schemas extend UiEntity', async () => {
     const schema = { type: 'object', properties: { size: { type: 'integer' } } };
-    await writeSpec({ UiPanel: schema, Unit: schema });
+    // UiEntity itself uses the generated UiEventType.
+    const UiEventType = { type: 'string', enum: ['click'] };
+    await writeSpec({ UiPanel: schema, Unit: schema, UiEventType });
     const files = await generateEntities({ input, outputDir, templatesDir, excludedEntities: [] });
 
     const panel = await readFile(path.join(outputDir, 'ui-panel.entity.ts'), 'utf8');

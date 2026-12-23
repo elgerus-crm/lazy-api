@@ -2,12 +2,10 @@ import {
   BusinessModelItemEntityMetadata,
   type BusinessModelItemAttributeName,
 } from './business.model.item.metadata.ts';
+import type { UiEventType } from '@api/model/entity/ui-event-type.type.ts';
 import type { BaseEntity, IEntity } from './entity.entity.metadata.ts';
 
-/** What a user can do with a control. Business events are separate: a table translates them. */
-export type UiEventType = 'click' | 'focus' | 'blur' | 'mouseOver' | 'keyChange' | 'change';
-
-/** Reacts to the UI events of an entity. */
+/** Reacts to the UI events of an entity. Business events are separate: a table translates them. */
 export interface IUiBusinessLogicService {
   handle(entity: BaseEntity, event: UiEventType, field?: string): Promise<void>;
 }

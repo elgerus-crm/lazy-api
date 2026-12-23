@@ -244,6 +244,14 @@ paths:
                         attributeName: email
                         controlType: text
                         requiredLevel: REQUIRED
+                      accountCreditLimitTextBox:
+                        id: accountCreditLimitTextBox
+                        name: accountCreditLimitTextBox
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Credit limit
+                        attributeName: creditLimit
+                        controlType: text
                     viewItemMode: ENABLED
                 entityObject:
                   account:
@@ -270,6 +278,13 @@ paths:
                             attributes: {}
                             value: contact@example.com
                             type: string
+                            businessLogic: []
+                          - id: creditLimit
+                            name: creditLimit
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '15000.5'
+                            type: number
                             businessLogic: []
                         isEditable: true
                         isInactive: false
@@ -324,6 +339,14 @@ paths:
                         attributeName: email
                         controlType: text
                         requiredLevel: REQUIRED
+                      accountCreditLimitTextBox:
+                        id: accountCreditLimitTextBox
+                        name: accountCreditLimitTextBox
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Credit limit
+                        attributeName: creditLimit
+                        controlType: text
                     viewItemMode: ENABLED
                 entityObject:
                   account:
@@ -351,6 +374,13 @@ paths:
                             value: contact@example.com
                             type: string
                             businessLogic: []
+                          - id: creditLimit
+                            name: creditLimit
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '15000.5'
+                            type: number
+                            businessLogic: []
                         isEditable: true
                         isInactive: false
                 loading: false
@@ -362,7 +392,9 @@ paths:
                 $ref: '#/components/schemas/Error'
     put:
       summary: Save an entity through a view
-      description: Changes the attributes that have a control in the view.
+      description: |
+        Changes the attributes that have a control in the view. Send only the attributes that changed: the
+        others keep their value, and rules for them do not run.
       operationId: saveViewEntity
       parameters:
         - $ref: '#/components/parameters/ViewIdParam'
@@ -410,6 +442,14 @@ paths:
                         attributeName: email
                         controlType: text
                         requiredLevel: REQUIRED
+                      accountCreditLimitTextBox:
+                        id: accountCreditLimitTextBox
+                        name: accountCreditLimitTextBox
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Credit limit
+                        attributeName: creditLimit
+                        controlType: text
                     viewItemMode: ENABLED
                 entityObject:
                   account:
@@ -437,11 +477,18 @@ paths:
                             value: contact@example.com
                             type: string
                             businessLogic: []
+                          - id: creditLimit
+                            name: creditLimit
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '15000.5'
+                            type: number
+                            businessLogic: []
                         isEditable: true
                         isInactive: false
                 loading: false
         '400':
-          description: Invalid data
+          description: Invalid data or a broken rule
           content:
             application/json:
               schema:
@@ -598,6 +645,39 @@ components:
           minLength: 2
           maxLength: 2
           example: ES
+    AccountAddress:
+      type: object
+      description: Joins an account and an address
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - accountId
+        - addressId
+      properties:
+        id:
+          type: string
+          example: account-address-1
+        name:
+          type: string
+          example: Acme head office
+        entityType:
+          type: string
+          description: Kind of entity
+          example: account_address
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        accountId:
+          type: string
+          description: Id of the account
+          example: acc_67890
+        addressId:
+          type: string
+          description: Id of the address
+          example: adr_12345
     UiView:
       type: object
       description: UI view with its loading state and keyed view items
@@ -784,12 +864,26 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/UiViewEntityBusinessLogic'
-    ValidationEvents:
+    EntityEventType:
       type: string
+      description: Business event that runs rules
       enum:
-        - load
+        - validate
         - change
+        - submit
         - save
+      example: validate
+    UiEventType:
+      type: string
+      description: What a user can do with a control
+      enum:
+        - click
+        - focus
+        - blur
+        - mouseOver
+        - keyChange
+        - change
+      example: blur
     UiViewEntityAttributesTypes:
       type: string
       enum:
@@ -861,7 +955,7 @@ components:
         events:
           type: array
           items:
-            $ref: '#/components/schemas/ValidationEvents'
+            $ref: '#/components/schemas/EntityEventType'
     UiViewItemControl:
       type: object
       description: UI control metadata for a view item
@@ -1266,6 +1360,57 @@ components:
           example: Email
         requiredLevel:
           $ref: '#/components/schemas/UiViewItemControlRequired'
+    EntityEvent:
+      type: object
+      description: Table row that says when a rule runs
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - targetEntity
+        - uiEvents
+        - event
+        - rule
+        - order
+      properties:
+        id:
+          type: string
+          example: account-credit-limit
+        name:
+          type: string
+          example: Check credit limit
+        entityType:
+          type: string
+          description: Kind of entity
+          example: entity_event
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        targetEntity:
+          type: string
+          description: Entity type that the rule checks
+          example: account
+        targetField:
+          type: string
+          description: Runs the rule only for this field; left out for the whole entity
+          example: creditLimit
+        uiEvents:
+          type: array
+          description: UI events that run the rule; empty if it runs only when saving
+          items:
+            $ref: '#/components/schemas/UiEventType'
+        event:
+          $ref: '#/components/schemas/EntityEventType'
+        rule:
+          type: string
+          description: Name of the rule in the code
+          example: creditNeedsActiveAccount
+        order:
+          type: integer
+          description: Rules with a lower number run first
+          example: 10
     ControlType:
       type: string
       description: Kind of control that edits an attribute
@@ -1291,6 +1436,7 @@ components:
         - templateSlots
         - viewItems
         - controls
+        - events
       properties:
         id:
           type: string
@@ -1331,6 +1477,11 @@ components:
           description: Controls of the view items
           items:
             $ref: '#/components/schemas/ViewItemControl'
+        events:
+          type: array
+          description: Rules and the events that run them
+          items:
+            $ref: '#/components/schemas/EntityEvent'
     Error:
       type: object
       required:

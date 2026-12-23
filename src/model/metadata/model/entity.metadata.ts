@@ -1,4 +1,5 @@
 import type { IBusinessModelObject } from '@api/model/entity/business-model-object.entity.ts';
+import type { IEntityEvent } from '@api/model/entity/entity-event.entity.ts';
 import type { IViewItemControl } from '@api/model/entity/view-item-control.entity.ts';
 import type { IViewItem } from '@api/model/entity/view-item.entity.ts';
 import type { IViewTemplateSlot } from '@api/model/entity/view-template-slot.entity.ts';
@@ -15,6 +16,7 @@ export interface IMetadataTables {
   templateSlots: EntityData<IViewTemplateSlot>[];
   viewItems: EntityData<IViewItem>[];
   controls: EntityData<IViewItemControl>[];
+  events: EntityData<IEntityEvent>[];
 }
 
 /**
@@ -31,6 +33,7 @@ export class EntityMetadata
   readonly templateSlots: EntityData<IViewTemplateSlot>[];
   readonly viewItems: EntityData<IViewItem>[];
   readonly controls: EntityData<IViewItemControl>[];
+  readonly events: EntityData<IEntityEvent>[];
 
   constructor(tables: IMetadataTables) {
     super({ id: 'metadata', name: 'Metadata', attributes: {} });
@@ -39,5 +42,6 @@ export class EntityMetadata
     this.templateSlots = tables.templateSlots;
     this.viewItems = tables.viewItems;
     this.controls = tables.controls;
+    this.events = tables.events;
   }
 }
