@@ -1,6 +1,9 @@
 ---
 type: object
 description: Joins an account and an address
+x-area: Customers
+x-based-on:
+  - ERPNext Dynamic Link
 required:
   - id
   - name
@@ -26,10 +29,12 @@ properties:
   accountId:
     type: string
     description: Id of the account
+    x-references: account
     example: acc_67890
   addressId:
     type: string
     description: Id of the address
+    x-references: address
     example: adr_12345
 ---
 

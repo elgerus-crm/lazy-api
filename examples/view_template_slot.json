@@ -45,7 +45,7 @@
     "slotNumber": 1,
     "row": 1,
     "column": 1,
-    "columnSpan": 12
+    "columnSpan": 6
   },
   {
     "id": "account-view-template-2",
@@ -68,6 +68,66 @@
     },
     "slotNumber": 3,
     "row": 3,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "account-view-template-4",
+    "name": "Classification",
+    "template": {
+      "id": "account-view-template",
+      "name": "Account View Template"
+    },
+    "slotNumber": 4,
+    "row": 1,
+    "column": 7,
+    "columnSpan": 6
+  },
+  {
+    "id": "account-view-template-5",
+    "name": "Opportunities",
+    "template": {
+      "id": "account-view-template",
+      "name": "Account View Template"
+    },
+    "slotNumber": 5,
+    "row": 4,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "account-view-template-6",
+    "name": "Sales orders",
+    "template": {
+      "id": "account-view-template",
+      "name": "Account View Template"
+    },
+    "slotNumber": 6,
+    "row": 5,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "account-view-template-7",
+    "name": "Invoices",
+    "template": {
+      "id": "account-view-template",
+      "name": "Account View Template"
+    },
+    "slotNumber": 7,
+    "row": 6,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "account-view-template-8",
+    "name": "Support cases",
+    "template": {
+      "id": "account-view-template",
+      "name": "Account View Template"
+    },
+    "slotNumber": 8,
+    "row": 7,
     "column": 1,
     "columnSpan": 12
   },
@@ -250,5 +310,197 @@
     "row": 1,
     "column": 1,
     "columnSpan": 12
+  },
+  {
+    "id": "list-template-1",
+    "name": "List",
+    "template": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "record-template-1",
+    "name": "Main data",
+    "template": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 6
+  },
+  {
+    "id": "record-template-2",
+    "name": "State and values",
+    "template": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "slotNumber": 2,
+    "row": 1,
+    "column": 7,
+    "columnSpan": 6
+  },
+  {
+    "id": "record-template-3",
+    "name": "Texts",
+    "template": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "slotNumber": 3,
+    "row": 2,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "record-template-4",
+    "name": "Linked list 1",
+    "template": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "slotNumber": 4,
+    "row": 3,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "record-template-5",
+    "name": "Linked list 2",
+    "template": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "slotNumber": 5,
+    "row": 4,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "record-template-6",
+    "name": "Linked list 3",
+    "template": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "slotNumber": 6,
+    "row": 5,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "record-template-7",
+    "name": "Linked list 4",
+    "template": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "slotNumber": 7,
+    "row": 6,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "document-template-1",
+    "name": "Head of the document",
+    "template": {
+      "id": "document-template",
+      "name": "Document"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 8
+  },
+  {
+    "id": "document-template-2",
+    "name": "State and amounts",
+    "template": {
+      "id": "document-template",
+      "name": "Document"
+    },
+    "slotNumber": 2,
+    "row": 1,
+    "column": 9,
+    "columnSpan": 4
+  },
+  {
+    "id": "document-template-3",
+    "name": "Terms",
+    "template": {
+      "id": "document-template",
+      "name": "Document"
+    },
+    "slotNumber": 3,
+    "row": 2,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "document-template-4",
+    "name": "Lines",
+    "template": {
+      "id": "document-template",
+      "name": "Document"
+    },
+    "slotNumber": 4,
+    "row": 3,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "document-template-5",
+    "name": "Linked list 1",
+    "template": {
+      "id": "document-template",
+      "name": "Document"
+    },
+    "slotNumber": 5,
+    "row": 4,
+    "column": 1,
+    "columnSpan": 6
+  },
+  {
+    "id": "document-template-6",
+    "name": "Linked list 2",
+    "template": {
+      "id": "document-template",
+      "name": "Document"
+    },
+    "slotNumber": 6,
+    "row": 4,
+    "column": 7,
+    "columnSpan": 6
+  },
+  {
+    "id": "master-detail-template-1",
+    "name": "List",
+    "template": {
+      "id": "master-detail-template",
+      "name": "List with form"
+    },
+    "slotNumber": 1,
+    "row": 1,
+    "column": 1,
+    "columnSpan": 5
+  },
+  {
+    "id": "master-detail-template-2",
+    "name": "Selected record",
+    "template": {
+      "id": "master-detail-template",
+      "name": "List with form"
+    },
+    "slotNumber": 2,
+    "row": 1,
+    "column": 6,
+    "columnSpan": 7
   }
 ]

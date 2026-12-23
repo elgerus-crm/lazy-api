@@ -1,0 +1,68 @@
+[
+  {
+    "id": "qul_1_1",
+    "name": "Temperature sensor",
+    "quoteId": "quo_1",
+    "productId": "prd_1",
+    "quantity": 120,
+    "unitPrice": 49,
+    "discountPercent": 10,
+    "taxPercent": 21,
+    "lineAmount": 5292
+  },
+  {
+    "id": "qul_1_2",
+    "name": "Gateway",
+    "quoteId": "quo_1",
+    "productId": "prd_2",
+    "quantity": 4,
+    "unitPrice": 320,
+    "discountPercent": 0,
+    "taxPercent": 21,
+    "lineAmount": 1280
+  },
+  {
+    "id": "qul_1_3",
+    "name": "Installation",
+    "quoteId": "quo_1",
+    "productId": "prd_3",
+    "quantity": 16,
+    "unitPrice": 75,
+    "discountPercent": 0,
+    "taxPercent": 21,
+    "lineAmount": 1200
+  },
+  {
+    "id": "qul_2_1",
+    "name": "Temperature sensor",
+    "quoteId": "quo_2",
+    "productId": "prd_1",
+    "quantity": 40,
+    "unitPrice": 49,
+    "discountPercent": 0,
+    "taxPercent": 21,
+    "lineAmount": 1960
+  },
+  {
+    "id": "qul_2_2",
+    "name": "Gateway",
+    "quoteId": "quo_2",
+    "productId": "prd_2",
+    "quantity": 1,
+    "unitPrice": 320,
+    "discountPercent": 0,
+    "taxPercent": 21,
+    "lineAmount": 320
+  },
+  {
+    "id": "qul_2_3",
+    "name": "Monitoring subscription",
+    "quoteId": "quo_2",
+    "productId": "prd_4",
+    "quantity": 12,
+    "unitPrice": 99,
+    "discountPercent": 0,
+    "taxPercent": 21,
+    "lineAmount": 1188
+  }
+]

@@ -51,6 +51,10 @@ properties:
     type: boolean
     description: Whether the menu shows the view; true if left out
     example: false
+  menuGroup:
+    type: string
+    description: Title in the menu under which the view is listed; without a title if left out
+    example: Sales
   viewUiTemplate:
     type: object
     description: Page template of the view
@@ -91,6 +95,7 @@ Table row that defines a view
 | `object` | `object` | No | Any | - | Business object that the view shows |
 | `viewType` | `string` | No | `list`, `main` | `"main"` | Default layout for this entity view |
 | `isInMenu` | `boolean` | No | `true`, `false` | `false` | Whether the menu shows the view; true if left out |
+| `menuGroup` | `string` | No | Any | `"Sales"` | Title in the menu under which the view is listed; without a title if left out |
 | `viewUiTemplate` | `object` | Yes | Any | - | Page template of the view |
 
 ### Model entity fields

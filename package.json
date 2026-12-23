@@ -8,6 +8,7 @@
     "generate:markdown": "node scripts/generate-markdown.ts",
     "prepare:web-app": "node scripts/prepare-angular-web-app.ts && npm run generate",
     "report:data-model": "node scripts/generate-data-model-report.ts",
+    "report:business-model": "node scripts/generate-business-model-report.ts",
     "docs:html": "redocly build-docs ./openapi.yaml -o ./docs/api.html",
     "docs:preview": "redocly preview-docs ./openapi.yaml",
     "build:api": "npm run generate && npm run docs:html && npm run build",

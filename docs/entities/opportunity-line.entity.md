@@ -1,0 +1,121 @@
+---
+type: object
+description: Product in an opportunity
+x-area: Sales
+x-based-on:
+  - Salesforce OpportunityLineItem
+  - Dynamics 365 OpportunityProduct
+  - HubSpot Line item
+  - ERPNext Opportunity Item
+required:
+  - id
+  - name
+  - entityType
+  - attributes
+  - opportunityId
+  - productId
+  - quantity
+  - unitPrice
+properties:
+  id:
+    type: string
+    description: Unique identifier, assigned by the server
+    example: opl_1_1
+  name:
+    type: string
+    pattern: \S
+    description: Name of the product
+    example: Temperature sensor
+  entityType:
+    type: string
+    description: Kind of entity
+    example: opportunity_line
+  attributes:
+    type: object
+    description: Additional values without a field of their own
+    additionalProperties: true
+  opportunityId:
+    type: string
+    description: Document that has the line
+    x-references: opportunity
+    example: opp_1
+  productId:
+    type: string
+    description: Product or service
+    x-references: product
+    example: prd_1
+  description:
+    type: string
+    description: Text that replaces the product name
+    example: With mounting plate
+  quantity:
+    type: number
+    format: double
+    minimum: 0
+    description: Quantity in the unit of the product
+    example: 120
+  unitPrice:
+    type: number
+    format: double
+    minimum: 0
+    description: Price of one unit without tax
+    example: 49
+  discountPercent:
+    type: number
+    format: double
+    minimum: 0
+    maximum: 100
+    description: Discount on the price
+    example: 10
+  lineAmount:
+    type: number
+    format: double
+    minimum: 0
+    description: Quantity times price, less the discount, without tax
+    example: 5292
+---
+
+<!-- Generated from openapi.yaml by `npm run generate`. Do not edit. -->
+
+# OpportunityLine Entity Documentation
+
+**Domain:** #api/v1/opportunity-line  
+**Version:** v1.0.0
+
+## Overview
+
+Product in an opportunity
+
+## Properties
+
+### API properties
+
+| Property | Type | Required | Possible values | Example | Description |
+| --- | --- | --- | --- | --- | --- |
+| `id` | `string` | Yes | Any | `"opl_1_1"` | Unique identifier, assigned by the server |
+| `name` | `string` | Yes | matches `\S` | `"Temperature sensor"` | Name of the product |
+| `entityType` | `string` | Yes | Any | `"opportunity_line"` | Kind of entity |
+| `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `opportunityId` | `string` | Yes | Any | `"opp_1"` | Document that has the line |
+| `productId` | `string` | Yes | Any | `"prd_1"` | Product or service |
+| `description` | `string` | No | Any | `"With mounting plate"` | Text that replaces the product name |
+| `quantity` | `number` (double) | Yes | 0 or more | `120` | Quantity in the unit of the product |
+| `unitPrice` | `number` (double) | Yes | 0 or more | `49` | Price of one unit without tax |
+| `discountPercent` | `number` (double) | No | 0 to 100 | `10` | Discount on the price |
+| `lineAmount` | `number` (double) | No | 0 or more | `5292` | Quantity times price, less the discount, without tax |
+
+### Model entity fields
+
+The class `BusinessModelOpportunityLineEntity` extends `BusinessModelItemEntityMetadata<OpportunityLineAttributeName>` and inherits its fields and methods. Values other than `id` and `name` are stored in `attributes`; read them with `get(name)`. Only what the class adds is listed here.
+
+| Field | TypeScript type | Required |
+| --- | --- | --- |
+| `entityType` | `OPPORTUNITY_LINE` | Yes |
+
+## Public methods
+
+None.
+
+## Business Rules
+
+None defined in `openapi.yaml`.

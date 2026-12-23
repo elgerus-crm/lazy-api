@@ -4,4 +4,4 @@
  * Kind of control that edits an attribute
  */
 export type ControlType =
-  'text' | 'textarea' | 'select' | 'checkbox' | 'toggle' | 'date' | 'button';
+  'text' | 'textarea' | 'select' | 'dropdown' | 'checkbox' | 'toggle' | 'date' | 'button';

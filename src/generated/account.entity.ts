@@ -18,10 +18,16 @@ export type AccountAttributeName =
   | 'employeeCount'
   | 'creditLimit'
   | 'tags'
-  | 'address';
+  | 'address'
+  | 'accountType'
+  | 'industry'
+  | 'website'
+  | 'taxNumber'
+  | 'parentAccountId'
+  | 'ownerId';
 
 /**
- * Customer account that owns entities
+ * Company or person with whom the own company works: customer, prospect, supplier or partner
  */
 export interface IAccount extends BusinessModelItemEntityMetadata<AccountAttributeName> {
   /**
@@ -60,10 +66,41 @@ export interface IAccount extends BusinessModelItemEntityMetadata<AccountAttribu
    * Postal address
    */
   address?: IAddress;
+  /**
+   * What the account is to the own company
+   */
+  accountType?: 'customer' | 'prospect' | 'supplier' | 'partner';
+  /**
+   * Main business of the account
+   */
+  industry?:
+    | 'manufacturing'
+    | 'retail'
+    | 'logistics'
+    | 'services'
+    | 'agriculture'
+    | 'public sector'
+    | 'other';
+  /**
+   * Address of the website
+   */
+  website?: string;
+  /**
+   * Tax or VAT number
+   */
+  taxNumber?: string;
+  /**
+   * Account to which this one belongs
+   */
+  parentAccountId?: string;
+  /**
+   * Employee who is responsible
+   */
+  ownerId?: string;
 }
 
 /**
- * Customer account that owns entities
+ * Company or person with whom the own company works: customer, prospect, supplier or partner
  */
 export class BusinessModelAccountEntity extends BusinessModelItemEntityMetadata<AccountAttributeName> {
   override readonly entityType = ACCOUNT;

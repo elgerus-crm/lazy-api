@@ -1,0 +1,68 @@
+[
+  {
+    "id": "pli_1",
+    "name": "Temperature sensor",
+    "priceListId": "prl_1",
+    "productId": "prd_1",
+    "unitPrice": 49,
+    "minimumQuantity": 1
+  },
+  {
+    "id": "pli_2",
+    "name": "Gateway",
+    "priceListId": "prl_1",
+    "productId": "prd_2",
+    "unitPrice": 320,
+    "minimumQuantity": 1
+  },
+  {
+    "id": "pli_3",
+    "name": "Installation",
+    "priceListId": "prl_1",
+    "productId": "prd_3",
+    "unitPrice": 75,
+    "minimumQuantity": 1
+  },
+  {
+    "id": "pli_4",
+    "name": "Monitoring subscription",
+    "priceListId": "prl_1",
+    "productId": "prd_4",
+    "unitPrice": 99,
+    "minimumQuantity": 1
+  },
+  {
+    "id": "pli_5",
+    "name": "Temperature sensor",
+    "priceListId": "prl_2",
+    "productId": "prd_1",
+    "unitPrice": 49,
+    "minimumQuantity": 100,
+    "discountPercent": 10
+  },
+  {
+    "id": "pli_6",
+    "name": "Gateway",
+    "priceListId": "prl_2",
+    "productId": "prd_2",
+    "unitPrice": 320,
+    "minimumQuantity": 5,
+    "discountPercent": 5
+  },
+  {
+    "id": "pli_7",
+    "name": "Temperature sensor",
+    "priceListId": "prl_3",
+    "productId": "prd_1",
+    "unitPrice": 22,
+    "minimumQuantity": 100
+  },
+  {
+    "id": "pli_8",
+    "name": "Gateway",
+    "priceListId": "prl_3",
+    "productId": "prd_2",
+    "unitPrice": 180,
+    "minimumQuantity": 1
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "led_1",
+    "name": "Temperature monitoring for a warehouse",
+    "companyName": "Acme Corporation",
+    "contactName": "Alex Morgan",
+    "jobTitle": "Operations manager",
+    "email": "alex@example.com",
+    "phone": "+34 600 111 222",
+    "leadSource": "campaign",
+    "status": "converted",
+    "rating": "hot",
+    "estimatedAmount": 8000,
+    "currency": "EUR",
+    "campaignId": "cmp_1",
+    "ownerId": "emp_2",
+    "convertedAccountId": "acc_67890",
+    "convertedOpportunityId": "opp_1",
+    "description": "Wants to know at once when a room becomes too warm",
+    "createdAt": "2026-02-17T10:15:00Z"
+  },
+  {
+    "id": "led_2",
+    "name": "Sensors for greenhouses",
+    "companyName": "Green Valley Farms",
+    "contactName": "Dana Whitfield",
+    "jobTitle": "Owner",
+    "email": "dana@example.net",
+    "leadSource": "website",
+    "status": "contacted",
+    "rating": "warm",
+    "estimatedAmount": 3500,
+    "currency": "EUR",
+    "ownerId": "emp_2",
+    "description": "Needs sensors that work in humid air",
+    "createdAt": "2026-11-24T08:40:00Z"
+  },
+  {
+    "id": "led_3",
+    "name": "Question about prices",
+    "companyName": "Bluebird Cafe",
+    "contactName": "Jo Hartley",
+    "email": "jo@example.net",
+    "leadSource": "phone",
+    "status": "new",
+    "rating": "cold",
+    "currency": "EUR",
+    "createdAt": "2026-12-09T14:05:00Z"
+  }
+]

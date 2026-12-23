@@ -1,0 +1,36 @@
+[
+  {
+    "id": "cas_1",
+    "name": "Sensor sends no values",
+    "accountId": "acc_67890",
+    "contactId": "con_67890",
+    "productId": "prd_1",
+    "contractId": "ctr_1",
+    "ownerId": "emp_3",
+    "caseType": "problem",
+    "origin": "phone",
+    "priority": "high",
+    "status": "in progress",
+    "dueDate": "2026-12-28",
+    "description": "The sensor in cold room 4 stopped on Monday",
+    "createdAt": "2026-12-21T07:50:00Z"
+  },
+  {
+    "id": "cas_2",
+    "name": "How to add a user",
+    "accountId": "acc_67890",
+    "contactId": "con_67891",
+    "productId": "prd_4",
+    "contractId": "ctr_1",
+    "ownerId": "emp_3",
+    "caseType": "question",
+    "origin": "email",
+    "priority": "low",
+    "status": "resolved",
+    "dueDate": "2026-09-11",
+    "resolvedDate": "2026-09-09",
+    "description": "A new colleague needs the reports",
+    "resolution": "Sent the instructions by email",
+    "createdAt": "2026-09-08T12:20:00Z"
+  }
+]

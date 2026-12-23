@@ -69,7 +69,7 @@ UI control metadata for a view item
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
 | `label` | `string` | Yes | Any | `"Customer name"` | - |
 | `attributeName` | `string` | Yes | Any | `"email"` | Id of the entity attribute that this control edits |
-| `controlType` | `ControlType` | Yes | `text`, `textarea`, `select`, `checkbox`, `toggle`, `date`, `button` | `"text"` | Kind of control that edits an attribute |
+| `controlType` | `ControlType` | Yes | `text`, `textarea`, `select`, `dropdown`, `checkbox`, `toggle`, `date`, `button` | `"text"` | Kind of control that edits an attribute |
 | `isVisible` | `boolean` | No | `true`, `false` | `true` | - |
 | `isDisabled` | `boolean` | No | `true`, `false` | `false` | - |
 | `isDirty` | `boolean` | No | `true`, `false` | `false` | - |

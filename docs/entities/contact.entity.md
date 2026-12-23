@@ -1,6 +1,13 @@
 ---
 type: object
 description: Person linked to an account
+x-area: Customers
+x-based-on:
+  - Salesforce Contact
+  - Dynamics 365 Contact
+  - HubSpot Contact
+  - Odoo res.partner (person)
+  - ERPNext Contact
 required:
   - id
   - name

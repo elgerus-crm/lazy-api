@@ -6,7 +6,7 @@ import { UiEntity } from '@api/model/metadata/model/ui.entity.ts';
 /** Value of `entityType` in every UiMenuItem. */
 export const UI_MENU_ITEM = 'ui_menu_item';
 
-export type UiMenuItemAttributeName = EntityAttributeName | 'area';
+export type UiMenuItemAttributeName = EntityAttributeName | 'area' | 'group';
 
 /**
  * Entry of the menu, which opens a view
@@ -16,6 +16,10 @@ export interface IUiMenuItem extends UiEntity<UiMenuItemAttributeName> {
    * Whether the view shows business data or a system table
    */
   area: 'business' | 'system';
+  /**
+   * Title in the menu under which the view is listed
+   */
+  group?: string;
 }
 
 /**

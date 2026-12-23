@@ -7,6 +7,13 @@ import { z } from 'zod';
 const CONTACT_SCHEMA = `    Contact:
       type: object
       description: Person linked to an account
+      x-area: Customers
+      x-based-on:
+        - Salesforce Contact
+        - Dynamics 365 Contact
+        - HubSpot Contact
+        - Odoo res.partner (person)
+        - ERPNext Contact
       required:
         - id
         - name
@@ -114,6 +121,7 @@ const CONTACT_VIEWS = [
     viewType: 'list',
     object: { id: 'contact-object', name: 'Contact' },
     viewUiTemplate: { id: 'contact-list-template', name: 'Contact List' },
+    menuGroup: 'Customers',
   },
   {
     id: 'contact-main-view',

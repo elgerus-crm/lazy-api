@@ -1,0 +1,41 @@
+[
+  {
+    "id": "tsk_1",
+    "name": "Install the sensors",
+    "projectId": "prj_1",
+    "assigneeId": "emp_3",
+    "status": "completed",
+    "priority": "normal",
+    "startDate": "2026-05-28",
+    "dueDate": "2026-05-29",
+    "estimatedHours": 16,
+    "actualHours": 16,
+    "progressPercent": 100
+  },
+  {
+    "id": "tsk_2",
+    "name": "Install the last gateways",
+    "projectId": "prj_1",
+    "assigneeId": "emp_3",
+    "status": "open",
+    "priority": "high",
+    "startDate": "2027-01-11",
+    "dueDate": "2027-01-15",
+    "estimatedHours": 4,
+    "actualHours": 0,
+    "progressPercent": 0
+  },
+  {
+    "id": "tsk_3",
+    "name": "Write the page texts",
+    "projectId": "prj_2",
+    "assigneeId": "emp_2",
+    "status": "open",
+    "priority": "normal",
+    "startDate": "2027-02-01",
+    "dueDate": "2027-02-26",
+    "estimatedHours": 30,
+    "actualHours": 0,
+    "progressPercent": 0
+  }
+]

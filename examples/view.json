@@ -29,7 +29,8 @@
     "viewUiTemplate": {
       "id": "account-list-template",
       "name": "Accounts"
-    }
+    },
+    "menuGroup": "Customers"
   },
   {
     "id": "account-view",
@@ -141,7 +142,8 @@
     "viewUiTemplate": {
       "id": "contact-list-template",
       "name": "Contact List"
-    }
+    },
+    "menuGroup": "Customers"
   },
   {
     "id": "contact-main-view",
@@ -157,5 +159,761 @@
       "name": "Contact Main"
     },
     "isInMenu": false
+  },
+  {
+    "id": "address-list-view",
+    "name": "Addresses",
+    "description": "List of addresses, with a form for the selected one",
+    "viewType": "list",
+    "object": {
+      "id": "address-object",
+      "name": "Address"
+    },
+    "viewUiTemplate": {
+      "id": "master-detail-template",
+      "name": "List with form"
+    },
+    "menuGroup": "Customers"
+  },
+  {
+    "id": "campaign-list-view",
+    "name": "Campaigns",
+    "description": "List of campaigns; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "campaign-object",
+      "name": "Campaign"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Marketing"
+  },
+  {
+    "id": "campaign-main-view",
+    "name": "Campaign",
+    "description": "Page of one record: campaign",
+    "viewType": "main",
+    "object": {
+      "id": "campaign-object",
+      "name": "Campaign"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "lead-list-view",
+    "name": "Leads",
+    "description": "List of leads; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "lead-object",
+      "name": "Lead"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Sales"
+  },
+  {
+    "id": "lead-main-view",
+    "name": "Lead",
+    "description": "Page of one record: lead",
+    "viewType": "main",
+    "object": {
+      "id": "lead-object",
+      "name": "Lead"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "opportunity-list-view",
+    "name": "Opportunities",
+    "description": "List of opportunities; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "opportunity-object",
+      "name": "Opportunity"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Sales"
+  },
+  {
+    "id": "opportunity-main-view",
+    "name": "Opportunity",
+    "description": "Page of one record: opportunity",
+    "viewType": "main",
+    "object": {
+      "id": "opportunity-object",
+      "name": "Opportunity"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "opportunity-line-list-view",
+    "name": "Opportunity lines",
+    "description": "List of opportunity lines; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "opportunity-line-object",
+      "name": "Opportunity line"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Sales",
+    "isInMenu": false
+  },
+  {
+    "id": "opportunity-line-main-view",
+    "name": "Opportunity line",
+    "description": "Page of one record: opportunity line",
+    "viewType": "main",
+    "object": {
+      "id": "opportunity-line-object",
+      "name": "Opportunity line"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "quote-list-view",
+    "name": "Quotes",
+    "description": "List of quotes; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "quote-object",
+      "name": "Quote"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Sales"
+  },
+  {
+    "id": "quote-main-view",
+    "name": "Quote",
+    "description": "Page of one record: quote",
+    "viewType": "main",
+    "object": {
+      "id": "quote-object",
+      "name": "Quote"
+    },
+    "viewUiTemplate": {
+      "id": "document-template",
+      "name": "Document"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "quote-line-list-view",
+    "name": "Quote lines",
+    "description": "List of quote lines; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "quote-line-object",
+      "name": "Quote line"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Sales",
+    "isInMenu": false
+  },
+  {
+    "id": "quote-line-main-view",
+    "name": "Quote line",
+    "description": "Page of one record: quote line",
+    "viewType": "main",
+    "object": {
+      "id": "quote-line-object",
+      "name": "Quote line"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "sales-order-list-view",
+    "name": "Sales orders",
+    "description": "List of sales orders; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "sales-order-object",
+      "name": "Sales order"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Sales"
+  },
+  {
+    "id": "sales-order-main-view",
+    "name": "Sales order",
+    "description": "Page of one record: sales order",
+    "viewType": "main",
+    "object": {
+      "id": "sales-order-object",
+      "name": "Sales order"
+    },
+    "viewUiTemplate": {
+      "id": "document-template",
+      "name": "Document"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "sales-order-line-list-view",
+    "name": "Sales order lines",
+    "description": "List of sales order lines; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "sales-order-line-object",
+      "name": "Sales order line"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Sales",
+    "isInMenu": false
+  },
+  {
+    "id": "sales-order-line-main-view",
+    "name": "Sales order line",
+    "description": "Page of one record: sales order line",
+    "viewType": "main",
+    "object": {
+      "id": "sales-order-line-object",
+      "name": "Sales order line"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "contract-list-view",
+    "name": "Contracts",
+    "description": "List of contracts; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "contract-object",
+      "name": "Contract"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Sales"
+  },
+  {
+    "id": "contract-main-view",
+    "name": "Contract",
+    "description": "Page of one record: contract",
+    "viewType": "main",
+    "object": {
+      "id": "contract-object",
+      "name": "Contract"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "support-case-list-view",
+    "name": "Support cases",
+    "description": "List of support cases; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "support-case-object",
+      "name": "Support case"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Service"
+  },
+  {
+    "id": "support-case-main-view",
+    "name": "Support case",
+    "description": "Page of one record: support case",
+    "viewType": "main",
+    "object": {
+      "id": "support-case-object",
+      "name": "Support case"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "activity-list-view",
+    "name": "Activities",
+    "description": "List of activities; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "activity-object",
+      "name": "Activity"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Service"
+  },
+  {
+    "id": "activity-main-view",
+    "name": "Activity",
+    "description": "Page of one record: activity",
+    "viewType": "main",
+    "object": {
+      "id": "activity-object",
+      "name": "Activity"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "product-category-list-view",
+    "name": "Product categories",
+    "description": "List of product categories, with a form for the selected one",
+    "viewType": "list",
+    "object": {
+      "id": "product-category-object",
+      "name": "Product category"
+    },
+    "viewUiTemplate": {
+      "id": "master-detail-template",
+      "name": "List with form"
+    },
+    "menuGroup": "Products"
+  },
+  {
+    "id": "product-list-view",
+    "name": "Products",
+    "description": "List of products; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "product-object",
+      "name": "Product"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Products"
+  },
+  {
+    "id": "product-main-view",
+    "name": "Product",
+    "description": "Page of one record: product",
+    "viewType": "main",
+    "object": {
+      "id": "product-object",
+      "name": "Product"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "price-list-list-view",
+    "name": "Price lists",
+    "description": "List of price lists; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "price-list-object",
+      "name": "Price list"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Products"
+  },
+  {
+    "id": "price-list-main-view",
+    "name": "Price list",
+    "description": "Page of one record: price list",
+    "viewType": "main",
+    "object": {
+      "id": "price-list-object",
+      "name": "Price list"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "price-list-item-list-view",
+    "name": "Price list items",
+    "description": "List of price list items; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "price-list-item-object",
+      "name": "Price list item"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Products",
+    "isInMenu": false
+  },
+  {
+    "id": "price-list-item-main-view",
+    "name": "Price list item",
+    "description": "Page of one record: price list item",
+    "viewType": "main",
+    "object": {
+      "id": "price-list-item-object",
+      "name": "Price list item"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "purchase-order-list-view",
+    "name": "Purchase orders",
+    "description": "List of purchase orders; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "purchase-order-object",
+      "name": "Purchase order"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Purchasing"
+  },
+  {
+    "id": "purchase-order-main-view",
+    "name": "Purchase order",
+    "description": "Page of one record: purchase order",
+    "viewType": "main",
+    "object": {
+      "id": "purchase-order-object",
+      "name": "Purchase order"
+    },
+    "viewUiTemplate": {
+      "id": "document-template",
+      "name": "Document"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "purchase-order-line-list-view",
+    "name": "Purchase order lines",
+    "description": "List of purchase order lines; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "purchase-order-line-object",
+      "name": "Purchase order line"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Purchasing",
+    "isInMenu": false
+  },
+  {
+    "id": "purchase-order-line-main-view",
+    "name": "Purchase order line",
+    "description": "Page of one record: purchase order line",
+    "viewType": "main",
+    "object": {
+      "id": "purchase-order-line-object",
+      "name": "Purchase order line"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "warehouse-list-view",
+    "name": "Warehouses",
+    "description": "List of warehouses, with a form for the selected one",
+    "viewType": "list",
+    "object": {
+      "id": "warehouse-object",
+      "name": "Warehouse"
+    },
+    "viewUiTemplate": {
+      "id": "master-detail-template",
+      "name": "List with form"
+    },
+    "menuGroup": "Inventory"
+  },
+  {
+    "id": "stock-level-list-view",
+    "name": "Stock levels",
+    "description": "List of stock levels; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "stock-level-object",
+      "name": "Stock level"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Inventory"
+  },
+  {
+    "id": "stock-level-main-view",
+    "name": "Stock level",
+    "description": "Page of one record: stock level",
+    "viewType": "main",
+    "object": {
+      "id": "stock-level-object",
+      "name": "Stock level"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "stock-movement-list-view",
+    "name": "Stock movements",
+    "description": "List of stock movements; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "stock-movement-object",
+      "name": "Stock movement"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Inventory"
+  },
+  {
+    "id": "stock-movement-main-view",
+    "name": "Stock movement",
+    "description": "Page of one record: stock movement",
+    "viewType": "main",
+    "object": {
+      "id": "stock-movement-object",
+      "name": "Stock movement"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "invoice-list-view",
+    "name": "Invoices",
+    "description": "List of invoices; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "invoice-object",
+      "name": "Invoice"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Finance"
+  },
+  {
+    "id": "invoice-main-view",
+    "name": "Invoice",
+    "description": "Page of one record: invoice",
+    "viewType": "main",
+    "object": {
+      "id": "invoice-object",
+      "name": "Invoice"
+    },
+    "viewUiTemplate": {
+      "id": "document-template",
+      "name": "Document"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "invoice-line-list-view",
+    "name": "Invoice lines",
+    "description": "List of invoice lines; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "invoice-line-object",
+      "name": "Invoice line"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Finance",
+    "isInMenu": false
+  },
+  {
+    "id": "invoice-line-main-view",
+    "name": "Invoice line",
+    "description": "Page of one record: invoice line",
+    "viewType": "main",
+    "object": {
+      "id": "invoice-line-object",
+      "name": "Invoice line"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "payment-list-view",
+    "name": "Payments",
+    "description": "List of payments; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "payment-object",
+      "name": "Payment"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Finance"
+  },
+  {
+    "id": "payment-main-view",
+    "name": "Payment",
+    "description": "Page of one record: payment",
+    "viewType": "main",
+    "object": {
+      "id": "payment-object",
+      "name": "Payment"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "project-list-view",
+    "name": "Projects",
+    "description": "List of projects; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "project-object",
+      "name": "Project"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Projects"
+  },
+  {
+    "id": "project-main-view",
+    "name": "Project",
+    "description": "Page of one record: project",
+    "viewType": "main",
+    "object": {
+      "id": "project-object",
+      "name": "Project"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "project-task-list-view",
+    "name": "Project tasks",
+    "description": "List of project tasks; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "project-task-object",
+      "name": "Project task"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Projects"
+  },
+  {
+    "id": "project-task-main-view",
+    "name": "Project task",
+    "description": "Page of one record: project task",
+    "viewType": "main",
+    "object": {
+      "id": "project-task-object",
+      "name": "Project task"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "employee-list-view",
+    "name": "Employees",
+    "description": "List of employees, with a form for the selected one",
+    "viewType": "list",
+    "object": {
+      "id": "employee-object",
+      "name": "Employee"
+    },
+    "viewUiTemplate": {
+      "id": "master-detail-template",
+      "name": "List with form"
+    },
+    "menuGroup": "Company"
   }
 ]

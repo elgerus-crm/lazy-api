@@ -1,0 +1,62 @@
+[
+  {
+    "id": "opl_1_1",
+    "name": "Temperature sensor",
+    "opportunityId": "opp_1",
+    "productId": "prd_1",
+    "quantity": 120,
+    "unitPrice": 49,
+    "discountPercent": 10,
+    "lineAmount": 5292
+  },
+  {
+    "id": "opl_1_2",
+    "name": "Gateway",
+    "opportunityId": "opp_1",
+    "productId": "prd_2",
+    "quantity": 4,
+    "unitPrice": 320,
+    "discountPercent": 0,
+    "lineAmount": 1280
+  },
+  {
+    "id": "opl_1_3",
+    "name": "Installation",
+    "opportunityId": "opp_1",
+    "productId": "prd_3",
+    "quantity": 16,
+    "unitPrice": 75,
+    "discountPercent": 0,
+    "lineAmount": 1200
+  },
+  {
+    "id": "opl_2_1",
+    "name": "Temperature sensor",
+    "opportunityId": "opp_2",
+    "productId": "prd_1",
+    "quantity": 40,
+    "unitPrice": 49,
+    "discountPercent": 0,
+    "lineAmount": 1960
+  },
+  {
+    "id": "opl_2_2",
+    "name": "Gateway",
+    "opportunityId": "opp_2",
+    "productId": "prd_2",
+    "quantity": 1,
+    "unitPrice": 320,
+    "discountPercent": 0,
+    "lineAmount": 320
+  },
+  {
+    "id": "opl_2_3",
+    "name": "Monitoring subscription",
+    "opportunityId": "opp_2",
+    "productId": "prd_4",
+    "quantity": 12,
+    "unitPrice": 99,
+    "discountPercent": 0,
+    "lineAmount": 1188
+  }
+]

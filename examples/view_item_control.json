@@ -743,5 +743,6389 @@
     "attributeName": "creditLimit",
     "controlType": "text",
     "label": "Credit limit"
+  },
+  {
+    "id": "account-list-accountType",
+    "name": "account-list-accountType",
+    "viewItem": {
+      "id": "account-list",
+      "name": "Accounts"
+    },
+    "attributeName": "accountType",
+    "controlType": "select",
+    "label": "Type"
+  },
+  {
+    "id": "account-list-website",
+    "name": "account-list-website",
+    "viewItem": {
+      "id": "account-list",
+      "name": "Accounts"
+    },
+    "attributeName": "website",
+    "controlType": "text",
+    "label": "Website"
+  },
+  {
+    "id": "account-list-taxNumber",
+    "name": "account-list-taxNumber",
+    "viewItem": {
+      "id": "account-list",
+      "name": "Accounts"
+    },
+    "attributeName": "taxNumber",
+    "controlType": "text",
+    "label": "Tax number"
+  },
+  {
+    "id": "address-list-name",
+    "name": "address-list-name",
+    "viewItem": {
+      "id": "address-list",
+      "name": "Addresses"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "address-list-city",
+    "name": "address-list-city",
+    "viewItem": {
+      "id": "address-list",
+      "name": "Addresses"
+    },
+    "attributeName": "city",
+    "controlType": "text",
+    "label": "City"
+  },
+  {
+    "id": "address-list-country",
+    "name": "address-list-country",
+    "viewItem": {
+      "id": "address-list",
+      "name": "Addresses"
+    },
+    "attributeName": "country",
+    "controlType": "text",
+    "label": "Country"
+  },
+  {
+    "id": "address-form-name",
+    "name": "address-form-name",
+    "viewItem": {
+      "id": "address-form",
+      "name": "Address"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "address-form-street",
+    "name": "address-form-street",
+    "viewItem": {
+      "id": "address-form",
+      "name": "Address"
+    },
+    "attributeName": "street",
+    "controlType": "text",
+    "label": "Street",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "address-form-postalCode",
+    "name": "address-form-postalCode",
+    "viewItem": {
+      "id": "address-form",
+      "name": "Address"
+    },
+    "attributeName": "postalCode",
+    "controlType": "text",
+    "label": "Postal code"
+  },
+  {
+    "id": "address-form-city",
+    "name": "address-form-city",
+    "viewItem": {
+      "id": "address-form",
+      "name": "Address"
+    },
+    "attributeName": "city",
+    "controlType": "text",
+    "label": "City",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "address-form-country",
+    "name": "address-form-country",
+    "viewItem": {
+      "id": "address-form",
+      "name": "Address"
+    },
+    "attributeName": "country",
+    "controlType": "text",
+    "label": "Country",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "campaign-list-name",
+    "name": "campaign-list-name",
+    "viewItem": {
+      "id": "campaign-list",
+      "name": "Campaigns"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "campaign-list-campaignType",
+    "name": "campaign-list-campaignType",
+    "viewItem": {
+      "id": "campaign-list",
+      "name": "Campaigns"
+    },
+    "attributeName": "campaignType",
+    "controlType": "select",
+    "label": "Type"
+  },
+  {
+    "id": "campaign-list-status",
+    "name": "campaign-list-status",
+    "viewItem": {
+      "id": "campaign-list",
+      "name": "Campaigns"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "campaign-list-startDate",
+    "name": "campaign-list-startDate",
+    "viewItem": {
+      "id": "campaign-list",
+      "name": "Campaigns"
+    },
+    "attributeName": "startDate",
+    "controlType": "date",
+    "label": "Start date"
+  },
+  {
+    "id": "campaign-list-budgetAmount",
+    "name": "campaign-list-budgetAmount",
+    "viewItem": {
+      "id": "campaign-list",
+      "name": "Campaigns"
+    },
+    "attributeName": "budgetAmount",
+    "controlType": "text",
+    "label": "Budget"
+  },
+  {
+    "id": "campaign-main-name",
+    "name": "campaign-main-name",
+    "viewItem": {
+      "id": "campaign-main",
+      "name": "Campaign"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "campaign-main-campaignType",
+    "name": "campaign-main-campaignType",
+    "viewItem": {
+      "id": "campaign-main",
+      "name": "Campaign"
+    },
+    "attributeName": "campaignType",
+    "controlType": "select",
+    "label": "Type",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "campaign-main-status",
+    "name": "campaign-main-status",
+    "viewItem": {
+      "id": "campaign-main",
+      "name": "Campaign"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "campaign-main-startDate",
+    "name": "campaign-main-startDate",
+    "viewItem": {
+      "id": "campaign-main",
+      "name": "Campaign"
+    },
+    "attributeName": "startDate",
+    "controlType": "date",
+    "label": "Start date"
+  },
+  {
+    "id": "campaign-main-endDate",
+    "name": "campaign-main-endDate",
+    "viewItem": {
+      "id": "campaign-main",
+      "name": "Campaign"
+    },
+    "attributeName": "endDate",
+    "controlType": "date",
+    "label": "End date"
+  },
+  {
+    "id": "campaign-values-ownerId",
+    "name": "campaign-values-ownerId",
+    "viewItem": {
+      "id": "campaign-values",
+      "name": "State and values"
+    },
+    "attributeName": "ownerId",
+    "controlType": "select",
+    "label": "Owner"
+  },
+  {
+    "id": "campaign-values-budgetAmount",
+    "name": "campaign-values-budgetAmount",
+    "viewItem": {
+      "id": "campaign-values",
+      "name": "State and values"
+    },
+    "attributeName": "budgetAmount",
+    "controlType": "text",
+    "label": "Budget"
+  },
+  {
+    "id": "campaign-values-actualCostAmount",
+    "name": "campaign-values-actualCostAmount",
+    "viewItem": {
+      "id": "campaign-values",
+      "name": "State and values"
+    },
+    "attributeName": "actualCostAmount",
+    "controlType": "text",
+    "label": "Actual cost"
+  },
+  {
+    "id": "campaign-values-expectedRevenueAmount",
+    "name": "campaign-values-expectedRevenueAmount",
+    "viewItem": {
+      "id": "campaign-values",
+      "name": "State and values"
+    },
+    "attributeName": "expectedRevenueAmount",
+    "controlType": "text",
+    "label": "Expected revenue"
+  },
+  {
+    "id": "campaign-values-currency",
+    "name": "campaign-values-currency",
+    "viewItem": {
+      "id": "campaign-values",
+      "name": "State and values"
+    },
+    "attributeName": "currency",
+    "controlType": "select",
+    "label": "Currency",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "campaign-texts-description",
+    "name": "campaign-texts-description",
+    "viewItem": {
+      "id": "campaign-texts",
+      "name": "More information"
+    },
+    "attributeName": "description",
+    "controlType": "textarea",
+    "label": "Description"
+  },
+  {
+    "id": "campaign-leads-list-name",
+    "name": "campaign-leads-list-name",
+    "viewItem": {
+      "id": "campaign-leads-list",
+      "name": "Leads"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "campaign-leads-list-companyName",
+    "name": "campaign-leads-list-companyName",
+    "viewItem": {
+      "id": "campaign-leads-list",
+      "name": "Leads"
+    },
+    "attributeName": "companyName",
+    "controlType": "text",
+    "label": "Company"
+  },
+  {
+    "id": "campaign-leads-list-status",
+    "name": "campaign-leads-list-status",
+    "viewItem": {
+      "id": "campaign-leads-list",
+      "name": "Leads"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "campaign-leads-list-rating",
+    "name": "campaign-leads-list-rating",
+    "viewItem": {
+      "id": "campaign-leads-list",
+      "name": "Leads"
+    },
+    "attributeName": "rating",
+    "controlType": "select",
+    "label": "Rating"
+  },
+  {
+    "id": "campaign-opportunities-list-name",
+    "name": "campaign-opportunities-list-name",
+    "viewItem": {
+      "id": "campaign-opportunities-list",
+      "name": "Opportunities"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "campaign-opportunities-list-stage",
+    "name": "campaign-opportunities-list-stage",
+    "viewItem": {
+      "id": "campaign-opportunities-list",
+      "name": "Opportunities"
+    },
+    "attributeName": "stage",
+    "controlType": "select",
+    "label": "Stage"
+  },
+  {
+    "id": "campaign-opportunities-list-amount",
+    "name": "campaign-opportunities-list-amount",
+    "viewItem": {
+      "id": "campaign-opportunities-list",
+      "name": "Opportunities"
+    },
+    "attributeName": "amount",
+    "controlType": "text",
+    "label": "Amount"
+  },
+  {
+    "id": "campaign-opportunities-list-currency",
+    "name": "campaign-opportunities-list-currency",
+    "viewItem": {
+      "id": "campaign-opportunities-list",
+      "name": "Opportunities"
+    },
+    "attributeName": "currency",
+    "controlType": "select",
+    "label": "Currency"
+  },
+  {
+    "id": "lead-list-name",
+    "name": "lead-list-name",
+    "viewItem": {
+      "id": "lead-list",
+      "name": "Leads"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "lead-list-companyName",
+    "name": "lead-list-companyName",
+    "viewItem": {
+      "id": "lead-list",
+      "name": "Leads"
+    },
+    "attributeName": "companyName",
+    "controlType": "text",
+    "label": "Company"
+  },
+  {
+    "id": "lead-list-status",
+    "name": "lead-list-status",
+    "viewItem": {
+      "id": "lead-list",
+      "name": "Leads"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "lead-list-rating",
+    "name": "lead-list-rating",
+    "viewItem": {
+      "id": "lead-list",
+      "name": "Leads"
+    },
+    "attributeName": "rating",
+    "controlType": "select",
+    "label": "Rating"
+  },
+  {
+    "id": "lead-list-estimatedAmount",
+    "name": "lead-list-estimatedAmount",
+    "viewItem": {
+      "id": "lead-list",
+      "name": "Leads"
+    },
+    "attributeName": "estimatedAmount",
+    "controlType": "text",
+    "label": "Estimated value"
+  },
+  {
+    "id": "lead-main-name",
+    "name": "lead-main-name",
+    "viewItem": {
+      "id": "lead-main",
+      "name": "Lead"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "lead-main-companyName",
+    "name": "lead-main-companyName",
+    "viewItem": {
+      "id": "lead-main",
+      "name": "Lead"
+    },
+    "attributeName": "companyName",
+    "controlType": "text",
+    "label": "Company",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "lead-main-contactName",
+    "name": "lead-main-contactName",
+    "viewItem": {
+      "id": "lead-main",
+      "name": "Lead"
+    },
+    "attributeName": "contactName",
+    "controlType": "text",
+    "label": "Contact person"
+  },
+  {
+    "id": "lead-main-jobTitle",
+    "name": "lead-main-jobTitle",
+    "viewItem": {
+      "id": "lead-main",
+      "name": "Lead"
+    },
+    "attributeName": "jobTitle",
+    "controlType": "text",
+    "label": "Job title"
+  },
+  {
+    "id": "lead-main-email",
+    "name": "lead-main-email",
+    "viewItem": {
+      "id": "lead-main",
+      "name": "Lead"
+    },
+    "attributeName": "email",
+    "controlType": "text",
+    "label": "Email"
+  },
+  {
+    "id": "lead-main-phone",
+    "name": "lead-main-phone",
+    "viewItem": {
+      "id": "lead-main",
+      "name": "Lead"
+    },
+    "attributeName": "phone",
+    "controlType": "text",
+    "label": "Phone"
+  },
+  {
+    "id": "lead-values-status",
+    "name": "lead-values-status",
+    "viewItem": {
+      "id": "lead-values",
+      "name": "State and values"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "lead-values-rating",
+    "name": "lead-values-rating",
+    "viewItem": {
+      "id": "lead-values",
+      "name": "State and values"
+    },
+    "attributeName": "rating",
+    "controlType": "select",
+    "label": "Rating"
+  },
+  {
+    "id": "lead-values-leadSource",
+    "name": "lead-values-leadSource",
+    "viewItem": {
+      "id": "lead-values",
+      "name": "State and values"
+    },
+    "attributeName": "leadSource",
+    "controlType": "select",
+    "label": "Source"
+  },
+  {
+    "id": "lead-values-campaignId",
+    "name": "lead-values-campaignId",
+    "viewItem": {
+      "id": "lead-values",
+      "name": "State and values"
+    },
+    "attributeName": "campaignId",
+    "controlType": "select",
+    "label": "Campaign"
+  },
+  {
+    "id": "lead-values-ownerId",
+    "name": "lead-values-ownerId",
+    "viewItem": {
+      "id": "lead-values",
+      "name": "State and values"
+    },
+    "attributeName": "ownerId",
+    "controlType": "select",
+    "label": "Owner"
+  },
+  {
+    "id": "lead-values-estimatedAmount",
+    "name": "lead-values-estimatedAmount",
+    "viewItem": {
+      "id": "lead-values",
+      "name": "State and values"
+    },
+    "attributeName": "estimatedAmount",
+    "controlType": "text",
+    "label": "Estimated value"
+  },
+  {
+    "id": "lead-values-currency",
+    "name": "lead-values-currency",
+    "viewItem": {
+      "id": "lead-values",
+      "name": "State and values"
+    },
+    "attributeName": "currency",
+    "controlType": "select",
+    "label": "Currency"
+  },
+  {
+    "id": "lead-texts-description",
+    "name": "lead-texts-description",
+    "viewItem": {
+      "id": "lead-texts",
+      "name": "More information"
+    },
+    "attributeName": "description",
+    "controlType": "textarea",
+    "label": "Description"
+  },
+  {
+    "id": "lead-texts-convertedAccountId",
+    "name": "lead-texts-convertedAccountId",
+    "viewItem": {
+      "id": "lead-texts",
+      "name": "More information"
+    },
+    "attributeName": "convertedAccountId",
+    "controlType": "select",
+    "label": "Converted to account"
+  },
+  {
+    "id": "lead-texts-convertedOpportunityId",
+    "name": "lead-texts-convertedOpportunityId",
+    "viewItem": {
+      "id": "lead-texts",
+      "name": "More information"
+    },
+    "attributeName": "convertedOpportunityId",
+    "controlType": "select",
+    "label": "Converted to opportunity"
+  },
+  {
+    "id": "lead-activities-list-name",
+    "name": "lead-activities-list-name",
+    "viewItem": {
+      "id": "lead-activities-list",
+      "name": "Activities"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "lead-activities-list-activityType",
+    "name": "lead-activities-list-activityType",
+    "viewItem": {
+      "id": "lead-activities-list",
+      "name": "Activities"
+    },
+    "attributeName": "activityType",
+    "controlType": "select",
+    "label": "Type"
+  },
+  {
+    "id": "lead-activities-list-status",
+    "name": "lead-activities-list-status",
+    "viewItem": {
+      "id": "lead-activities-list",
+      "name": "Activities"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "lead-activities-list-dueDate",
+    "name": "lead-activities-list-dueDate",
+    "viewItem": {
+      "id": "lead-activities-list",
+      "name": "Activities"
+    },
+    "attributeName": "dueDate",
+    "controlType": "date",
+    "label": "Due date"
+  },
+  {
+    "id": "opportunity-list-name",
+    "name": "opportunity-list-name",
+    "viewItem": {
+      "id": "opportunity-list",
+      "name": "Opportunities"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "opportunity-list-accountId",
+    "name": "opportunity-list-accountId",
+    "viewItem": {
+      "id": "opportunity-list",
+      "name": "Opportunities"
+    },
+    "attributeName": "accountId",
+    "controlType": "select",
+    "label": "Account"
+  },
+  {
+    "id": "opportunity-list-stage",
+    "name": "opportunity-list-stage",
+    "viewItem": {
+      "id": "opportunity-list",
+      "name": "Opportunities"
+    },
+    "attributeName": "stage",
+    "controlType": "select",
+    "label": "Stage"
+  },
+  {
+    "id": "opportunity-list-status",
+    "name": "opportunity-list-status",
+    "viewItem": {
+      "id": "opportunity-list",
+      "name": "Opportunities"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "opportunity-list-amount",
+    "name": "opportunity-list-amount",
+    "viewItem": {
+      "id": "opportunity-list",
+      "name": "Opportunities"
+    },
+    "attributeName": "amount",
+    "controlType": "text",
+    "label": "Amount"
+  },
+  {
+    "id": "opportunity-list-expectedCloseDate",
+    "name": "opportunity-list-expectedCloseDate",
+    "viewItem": {
+      "id": "opportunity-list",
+      "name": "Opportunities"
+    },
+    "attributeName": "expectedCloseDate",
+    "controlType": "date",
+    "label": "Expected close date"
+  },
+  {
+    "id": "opportunity-main-name",
+    "name": "opportunity-main-name",
+    "viewItem": {
+      "id": "opportunity-main",
+      "name": "Opportunity"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "opportunity-main-accountId",
+    "name": "opportunity-main-accountId",
+    "viewItem": {
+      "id": "opportunity-main",
+      "name": "Opportunity"
+    },
+    "attributeName": "accountId",
+    "controlType": "select",
+    "label": "Account",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "opportunity-main-contactId",
+    "name": "opportunity-main-contactId",
+    "viewItem": {
+      "id": "opportunity-main",
+      "name": "Opportunity"
+    },
+    "attributeName": "contactId",
+    "controlType": "select",
+    "label": "Contact"
+  },
+  {
+    "id": "opportunity-main-ownerId",
+    "name": "opportunity-main-ownerId",
+    "viewItem": {
+      "id": "opportunity-main",
+      "name": "Opportunity"
+    },
+    "attributeName": "ownerId",
+    "controlType": "select",
+    "label": "Owner"
+  },
+  {
+    "id": "opportunity-main-leadId",
+    "name": "opportunity-main-leadId",
+    "viewItem": {
+      "id": "opportunity-main",
+      "name": "Opportunity"
+    },
+    "attributeName": "leadId",
+    "controlType": "select",
+    "label": "Lead"
+  },
+  {
+    "id": "opportunity-main-campaignId",
+    "name": "opportunity-main-campaignId",
+    "viewItem": {
+      "id": "opportunity-main",
+      "name": "Opportunity"
+    },
+    "attributeName": "campaignId",
+    "controlType": "select",
+    "label": "Campaign"
+  },
+  {
+    "id": "opportunity-main-priceListId",
+    "name": "opportunity-main-priceListId",
+    "viewItem": {
+      "id": "opportunity-main",
+      "name": "Opportunity"
+    },
+    "attributeName": "priceListId",
+    "controlType": "select",
+    "label": "Price list"
+  },
+  {
+    "id": "opportunity-values-stage",
+    "name": "opportunity-values-stage",
+    "viewItem": {
+      "id": "opportunity-values",
+      "name": "State and values"
+    },
+    "attributeName": "stage",
+    "controlType": "select",
+    "label": "Stage",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "opportunity-values-status",
+    "name": "opportunity-values-status",
+    "viewItem": {
+      "id": "opportunity-values",
+      "name": "State and values"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "opportunity-values-probabilityPercent",
+    "name": "opportunity-values-probabilityPercent",
+    "viewItem": {
+      "id": "opportunity-values",
+      "name": "State and values"
+    },
+    "attributeName": "probabilityPercent",
+    "controlType": "text",
+    "label": "Probability %"
+  },
+  {
+    "id": "opportunity-values-amount",
+    "name": "opportunity-values-amount",
+    "viewItem": {
+      "id": "opportunity-values",
+      "name": "State and values"
+    },
+    "attributeName": "amount",
+    "controlType": "text",
+    "label": "Amount"
+  },
+  {
+    "id": "opportunity-values-currency",
+    "name": "opportunity-values-currency",
+    "viewItem": {
+      "id": "opportunity-values",
+      "name": "State and values"
+    },
+    "attributeName": "currency",
+    "controlType": "select",
+    "label": "Currency",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "opportunity-values-expectedCloseDate",
+    "name": "opportunity-values-expectedCloseDate",
+    "viewItem": {
+      "id": "opportunity-values",
+      "name": "State and values"
+    },
+    "attributeName": "expectedCloseDate",
+    "controlType": "date",
+    "label": "Expected close date",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "opportunity-values-actualCloseDate",
+    "name": "opportunity-values-actualCloseDate",
+    "viewItem": {
+      "id": "opportunity-values",
+      "name": "State and values"
+    },
+    "attributeName": "actualCloseDate",
+    "controlType": "date",
+    "label": "Actual close date"
+  },
+  {
+    "id": "opportunity-values-lostReason",
+    "name": "opportunity-values-lostReason",
+    "viewItem": {
+      "id": "opportunity-values",
+      "name": "State and values"
+    },
+    "attributeName": "lostReason",
+    "controlType": "select",
+    "label": "Lost reason"
+  },
+  {
+    "id": "opportunity-texts-description",
+    "name": "opportunity-texts-description",
+    "viewItem": {
+      "id": "opportunity-texts",
+      "name": "More information"
+    },
+    "attributeName": "description",
+    "controlType": "textarea",
+    "label": "Description"
+  },
+  {
+    "id": "opportunity-opportunity-lines-list-name",
+    "name": "opportunity-opportunity-lines-list-name",
+    "viewItem": {
+      "id": "opportunity-opportunity-lines-list",
+      "name": "Opportunity lines"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "opportunity-opportunity-lines-list-quantity",
+    "name": "opportunity-opportunity-lines-list-quantity",
+    "viewItem": {
+      "id": "opportunity-opportunity-lines-list",
+      "name": "Opportunity lines"
+    },
+    "attributeName": "quantity",
+    "controlType": "text",
+    "label": "Quantity"
+  },
+  {
+    "id": "opportunity-opportunity-lines-list-unitPrice",
+    "name": "opportunity-opportunity-lines-list-unitPrice",
+    "viewItem": {
+      "id": "opportunity-opportunity-lines-list",
+      "name": "Opportunity lines"
+    },
+    "attributeName": "unitPrice",
+    "controlType": "text",
+    "label": "Unit price"
+  },
+  {
+    "id": "opportunity-opportunity-lines-list-lineAmount",
+    "name": "opportunity-opportunity-lines-list-lineAmount",
+    "viewItem": {
+      "id": "opportunity-opportunity-lines-list",
+      "name": "Opportunity lines"
+    },
+    "attributeName": "lineAmount",
+    "controlType": "text",
+    "label": "Amount"
+  },
+  {
+    "id": "opportunity-quotes-list-name",
+    "name": "opportunity-quotes-list-name",
+    "viewItem": {
+      "id": "opportunity-quotes-list",
+      "name": "Quotes"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "opportunity-quotes-list-status",
+    "name": "opportunity-quotes-list-status",
+    "viewItem": {
+      "id": "opportunity-quotes-list",
+      "name": "Quotes"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "opportunity-quotes-list-quoteDate",
+    "name": "opportunity-quotes-list-quoteDate",
+    "viewItem": {
+      "id": "opportunity-quotes-list",
+      "name": "Quotes"
+    },
+    "attributeName": "quoteDate",
+    "controlType": "date",
+    "label": "Quote date"
+  },
+  {
+    "id": "opportunity-quotes-list-totalAmount",
+    "name": "opportunity-quotes-list-totalAmount",
+    "viewItem": {
+      "id": "opportunity-quotes-list",
+      "name": "Quotes"
+    },
+    "attributeName": "totalAmount",
+    "controlType": "text",
+    "label": "Total"
+  },
+  {
+    "id": "opportunity-activities-list-name",
+    "name": "opportunity-activities-list-name",
+    "viewItem": {
+      "id": "opportunity-activities-list",
+      "name": "Activities"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "opportunity-activities-list-activityType",
+    "name": "opportunity-activities-list-activityType",
+    "viewItem": {
+      "id": "opportunity-activities-list",
+      "name": "Activities"
+    },
+    "attributeName": "activityType",
+    "controlType": "select",
+    "label": "Type"
+  },
+  {
+    "id": "opportunity-activities-list-status",
+    "name": "opportunity-activities-list-status",
+    "viewItem": {
+      "id": "opportunity-activities-list",
+      "name": "Activities"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "opportunity-activities-list-dueDate",
+    "name": "opportunity-activities-list-dueDate",
+    "viewItem": {
+      "id": "opportunity-activities-list",
+      "name": "Activities"
+    },
+    "attributeName": "dueDate",
+    "controlType": "date",
+    "label": "Due date"
+  },
+  {
+    "id": "opportunity-line-list-name",
+    "name": "opportunity-line-list-name",
+    "viewItem": {
+      "id": "opportunity-line-list",
+      "name": "Opportunity lines"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "opportunity-line-list-opportunityId",
+    "name": "opportunity-line-list-opportunityId",
+    "viewItem": {
+      "id": "opportunity-line-list",
+      "name": "Opportunity lines"
+    },
+    "attributeName": "opportunityId",
+    "controlType": "select",
+    "label": "Opportunity"
+  },
+  {
+    "id": "opportunity-line-list-productId",
+    "name": "opportunity-line-list-productId",
+    "viewItem": {
+      "id": "opportunity-line-list",
+      "name": "Opportunity lines"
+    },
+    "attributeName": "productId",
+    "controlType": "select",
+    "label": "Product"
+  },
+  {
+    "id": "opportunity-line-list-quantity",
+    "name": "opportunity-line-list-quantity",
+    "viewItem": {
+      "id": "opportunity-line-list",
+      "name": "Opportunity lines"
+    },
+    "attributeName": "quantity",
+    "controlType": "text",
+    "label": "Quantity"
+  },
+  {
+    "id": "opportunity-line-list-lineAmount",
+    "name": "opportunity-line-list-lineAmount",
+    "viewItem": {
+      "id": "opportunity-line-list",
+      "name": "Opportunity lines"
+    },
+    "attributeName": "lineAmount",
+    "controlType": "text",
+    "label": "Amount"
+  },
+  {
+    "id": "opportunity-line-main-name",
+    "name": "opportunity-line-main-name",
+    "viewItem": {
+      "id": "opportunity-line-main",
+      "name": "Opportunity line"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "opportunity-line-main-opportunityId",
+    "name": "opportunity-line-main-opportunityId",
+    "viewItem": {
+      "id": "opportunity-line-main",
+      "name": "Opportunity line"
+    },
+    "attributeName": "opportunityId",
+    "controlType": "select",
+    "label": "Opportunity",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "opportunity-line-main-productId",
+    "name": "opportunity-line-main-productId",
+    "viewItem": {
+      "id": "opportunity-line-main",
+      "name": "Opportunity line"
+    },
+    "attributeName": "productId",
+    "controlType": "select",
+    "label": "Product",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "opportunity-line-main-description",
+    "name": "opportunity-line-main-description",
+    "viewItem": {
+      "id": "opportunity-line-main",
+      "name": "Opportunity line"
+    },
+    "attributeName": "description",
+    "controlType": "text",
+    "label": "Description"
+  },
+  {
+    "id": "opportunity-line-values-quantity",
+    "name": "opportunity-line-values-quantity",
+    "viewItem": {
+      "id": "opportunity-line-values",
+      "name": "State and values"
+    },
+    "attributeName": "quantity",
+    "controlType": "text",
+    "label": "Quantity",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "opportunity-line-values-unitPrice",
+    "name": "opportunity-line-values-unitPrice",
+    "viewItem": {
+      "id": "opportunity-line-values",
+      "name": "State and values"
+    },
+    "attributeName": "unitPrice",
+    "controlType": "text",
+    "label": "Unit price",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "opportunity-line-values-discountPercent",
+    "name": "opportunity-line-values-discountPercent",
+    "viewItem": {
+      "id": "opportunity-line-values",
+      "name": "State and values"
+    },
+    "attributeName": "discountPercent",
+    "controlType": "text",
+    "label": "Discount %"
+  },
+  {
+    "id": "opportunity-line-values-lineAmount",
+    "name": "opportunity-line-values-lineAmount",
+    "viewItem": {
+      "id": "opportunity-line-values",
+      "name": "State and values"
+    },
+    "attributeName": "lineAmount",
+    "controlType": "text",
+    "label": "Amount"
+  },
+  {
+    "id": "quote-list-name",
+    "name": "quote-list-name",
+    "viewItem": {
+      "id": "quote-list",
+      "name": "Quotes"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "quote-list-accountId",
+    "name": "quote-list-accountId",
+    "viewItem": {
+      "id": "quote-list",
+      "name": "Quotes"
+    },
+    "attributeName": "accountId",
+    "controlType": "select",
+    "label": "Account"
+  },
+  {
+    "id": "quote-list-status",
+    "name": "quote-list-status",
+    "viewItem": {
+      "id": "quote-list",
+      "name": "Quotes"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "quote-list-quoteDate",
+    "name": "quote-list-quoteDate",
+    "viewItem": {
+      "id": "quote-list",
+      "name": "Quotes"
+    },
+    "attributeName": "quoteDate",
+    "controlType": "date",
+    "label": "Quote date"
+  },
+  {
+    "id": "quote-list-validUntil",
+    "name": "quote-list-validUntil",
+    "viewItem": {
+      "id": "quote-list",
+      "name": "Quotes"
+    },
+    "attributeName": "validUntil",
+    "controlType": "date",
+    "label": "Valid until"
+  },
+  {
+    "id": "quote-list-totalAmount",
+    "name": "quote-list-totalAmount",
+    "viewItem": {
+      "id": "quote-list",
+      "name": "Quotes"
+    },
+    "attributeName": "totalAmount",
+    "controlType": "text",
+    "label": "Total"
+  },
+  {
+    "id": "quote-main-name",
+    "name": "quote-main-name",
+    "viewItem": {
+      "id": "quote-main",
+      "name": "Quote"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "quote-main-accountId",
+    "name": "quote-main-accountId",
+    "viewItem": {
+      "id": "quote-main",
+      "name": "Quote"
+    },
+    "attributeName": "accountId",
+    "controlType": "select",
+    "label": "Account",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "quote-main-contactId",
+    "name": "quote-main-contactId",
+    "viewItem": {
+      "id": "quote-main",
+      "name": "Quote"
+    },
+    "attributeName": "contactId",
+    "controlType": "select",
+    "label": "Contact"
+  },
+  {
+    "id": "quote-main-opportunityId",
+    "name": "quote-main-opportunityId",
+    "viewItem": {
+      "id": "quote-main",
+      "name": "Quote"
+    },
+    "attributeName": "opportunityId",
+    "controlType": "select",
+    "label": "Opportunity"
+  },
+  {
+    "id": "quote-main-ownerId",
+    "name": "quote-main-ownerId",
+    "viewItem": {
+      "id": "quote-main",
+      "name": "Quote"
+    },
+    "attributeName": "ownerId",
+    "controlType": "select",
+    "label": "Owner"
+  },
+  {
+    "id": "quote-main-quoteDate",
+    "name": "quote-main-quoteDate",
+    "viewItem": {
+      "id": "quote-main",
+      "name": "Quote"
+    },
+    "attributeName": "quoteDate",
+    "controlType": "date",
+    "label": "Quote date",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "quote-main-validUntil",
+    "name": "quote-main-validUntil",
+    "viewItem": {
+      "id": "quote-main",
+      "name": "Quote"
+    },
+    "attributeName": "validUntil",
+    "controlType": "date",
+    "label": "Valid until"
+  },
+  {
+    "id": "quote-values-status",
+    "name": "quote-values-status",
+    "viewItem": {
+      "id": "quote-values",
+      "name": "State and values"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "quote-values-currency",
+    "name": "quote-values-currency",
+    "viewItem": {
+      "id": "quote-values",
+      "name": "State and values"
+    },
+    "attributeName": "currency",
+    "controlType": "select",
+    "label": "Currency",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "quote-values-subtotalAmount",
+    "name": "quote-values-subtotalAmount",
+    "viewItem": {
+      "id": "quote-values",
+      "name": "State and values"
+    },
+    "attributeName": "subtotalAmount",
+    "controlType": "text",
+    "label": "Subtotal"
+  },
+  {
+    "id": "quote-values-taxAmount",
+    "name": "quote-values-taxAmount",
+    "viewItem": {
+      "id": "quote-values",
+      "name": "State and values"
+    },
+    "attributeName": "taxAmount",
+    "controlType": "text",
+    "label": "Tax"
+  },
+  {
+    "id": "quote-values-totalAmount",
+    "name": "quote-values-totalAmount",
+    "viewItem": {
+      "id": "quote-values",
+      "name": "State and values"
+    },
+    "attributeName": "totalAmount",
+    "controlType": "text",
+    "label": "Total"
+  },
+  {
+    "id": "quote-texts-paymentTerms",
+    "name": "quote-texts-paymentTerms",
+    "viewItem": {
+      "id": "quote-texts",
+      "name": "Terms"
+    },
+    "attributeName": "paymentTerms",
+    "controlType": "select",
+    "label": "Payment terms"
+  },
+  {
+    "id": "quote-texts-priceListId",
+    "name": "quote-texts-priceListId",
+    "viewItem": {
+      "id": "quote-texts",
+      "name": "Terms"
+    },
+    "attributeName": "priceListId",
+    "controlType": "select",
+    "label": "Price list"
+  },
+  {
+    "id": "quote-texts-notes",
+    "name": "quote-texts-notes",
+    "viewItem": {
+      "id": "quote-texts",
+      "name": "Terms"
+    },
+    "attributeName": "notes",
+    "controlType": "textarea",
+    "label": "Notes"
+  },
+  {
+    "id": "quote-quote-lines-list-name",
+    "name": "quote-quote-lines-list-name",
+    "viewItem": {
+      "id": "quote-quote-lines-list",
+      "name": "Quote lines"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "quote-quote-lines-list-quantity",
+    "name": "quote-quote-lines-list-quantity",
+    "viewItem": {
+      "id": "quote-quote-lines-list",
+      "name": "Quote lines"
+    },
+    "attributeName": "quantity",
+    "controlType": "text",
+    "label": "Quantity"
+  },
+  {
+    "id": "quote-quote-lines-list-unitPrice",
+    "name": "quote-quote-lines-list-unitPrice",
+    "viewItem": {
+      "id": "quote-quote-lines-list",
+      "name": "Quote lines"
+    },
+    "attributeName": "unitPrice",
+    "controlType": "text",
+    "label": "Unit price"
+  },
+  {
+    "id": "quote-quote-lines-list-discountPercent",
+    "name": "quote-quote-lines-list-discountPercent",
+    "viewItem": {
+      "id": "quote-quote-lines-list",
+      "name": "Quote lines"
+    },
+    "attributeName": "discountPercent",
+    "controlType": "text",
+    "label": "Discount %"
+  },
+  {
+    "id": "quote-quote-lines-list-lineAmount",
+    "name": "quote-quote-lines-list-lineAmount",
+    "viewItem": {
+      "id": "quote-quote-lines-list",
+      "name": "Quote lines"
+    },
+    "attributeName": "lineAmount",
+    "controlType": "text",
+    "label": "Amount"
+  },
+  {
+    "id": "quote-sales-orders-list-name",
+    "name": "quote-sales-orders-list-name",
+    "viewItem": {
+      "id": "quote-sales-orders-list",
+      "name": "Sales orders"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "quote-sales-orders-list-status",
+    "name": "quote-sales-orders-list-status",
+    "viewItem": {
+      "id": "quote-sales-orders-list",
+      "name": "Sales orders"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "quote-sales-orders-list-orderDate",
+    "name": "quote-sales-orders-list-orderDate",
+    "viewItem": {
+      "id": "quote-sales-orders-list",
+      "name": "Sales orders"
+    },
+    "attributeName": "orderDate",
+    "controlType": "date",
+    "label": "Order date"
+  },
+  {
+    "id": "quote-sales-orders-list-totalAmount",
+    "name": "quote-sales-orders-list-totalAmount",
+    "viewItem": {
+      "id": "quote-sales-orders-list",
+      "name": "Sales orders"
+    },
+    "attributeName": "totalAmount",
+    "controlType": "text",
+    "label": "Total"
+  },
+  {
+    "id": "quote-line-list-name",
+    "name": "quote-line-list-name",
+    "viewItem": {
+      "id": "quote-line-list",
+      "name": "Quote lines"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "quote-line-list-quoteId",
+    "name": "quote-line-list-quoteId",
+    "viewItem": {
+      "id": "quote-line-list",
+      "name": "Quote lines"
+    },
+    "attributeName": "quoteId",
+    "controlType": "select",
+    "label": "Quote"
+  },
+  {
+    "id": "quote-line-list-productId",
+    "name": "quote-line-list-productId",
+    "viewItem": {
+      "id": "quote-line-list",
+      "name": "Quote lines"
+    },
+    "attributeName": "productId",
+    "controlType": "select",
+    "label": "Product"
+  },
+  {
+    "id": "quote-line-list-quantity",
+    "name": "quote-line-list-quantity",
+    "viewItem": {
+      "id": "quote-line-list",
+      "name": "Quote lines"
+    },
+    "attributeName": "quantity",
+    "controlType": "text",
+    "label": "Quantity"
+  },
+  {
+    "id": "quote-line-list-lineAmount",
+    "name": "quote-line-list-lineAmount",
+    "viewItem": {
+      "id": "quote-line-list",
+      "name": "Quote lines"
+    },
+    "attributeName": "lineAmount",
+    "controlType": "text",
+    "label": "Amount"
+  },
+  {
+    "id": "quote-line-main-name",
+    "name": "quote-line-main-name",
+    "viewItem": {
+      "id": "quote-line-main",
+      "name": "Quote line"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "quote-line-main-quoteId",
+    "name": "quote-line-main-quoteId",
+    "viewItem": {
+      "id": "quote-line-main",
+      "name": "Quote line"
+    },
+    "attributeName": "quoteId",
+    "controlType": "select",
+    "label": "Quote",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "quote-line-main-productId",
+    "name": "quote-line-main-productId",
+    "viewItem": {
+      "id": "quote-line-main",
+      "name": "Quote line"
+    },
+    "attributeName": "productId",
+    "controlType": "select",
+    "label": "Product",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "quote-line-main-description",
+    "name": "quote-line-main-description",
+    "viewItem": {
+      "id": "quote-line-main",
+      "name": "Quote line"
+    },
+    "attributeName": "description",
+    "controlType": "text",
+    "label": "Description"
+  },
+  {
+    "id": "quote-line-values-quantity",
+    "name": "quote-line-values-quantity",
+    "viewItem": {
+      "id": "quote-line-values",
+      "name": "State and values"
+    },
+    "attributeName": "quantity",
+    "controlType": "text",
+    "label": "Quantity",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "quote-line-values-unitPrice",
+    "name": "quote-line-values-unitPrice",
+    "viewItem": {
+      "id": "quote-line-values",
+      "name": "State and values"
+    },
+    "attributeName": "unitPrice",
+    "controlType": "text",
+    "label": "Unit price",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "quote-line-values-discountPercent",
+    "name": "quote-line-values-discountPercent",
+    "viewItem": {
+      "id": "quote-line-values",
+      "name": "State and values"
+    },
+    "attributeName": "discountPercent",
+    "controlType": "text",
+    "label": "Discount %"
+  },
+  {
+    "id": "quote-line-values-taxPercent",
+    "name": "quote-line-values-taxPercent",
+    "viewItem": {
+      "id": "quote-line-values",
+      "name": "State and values"
+    },
+    "attributeName": "taxPercent",
+    "controlType": "text",
+    "label": "Tax %"
+  },
+  {
+    "id": "quote-line-values-lineAmount",
+    "name": "quote-line-values-lineAmount",
+    "viewItem": {
+      "id": "quote-line-values",
+      "name": "State and values"
+    },
+    "attributeName": "lineAmount",
+    "controlType": "text",
+    "label": "Amount"
+  },
+  {
+    "id": "sales-order-list-name",
+    "name": "sales-order-list-name",
+    "viewItem": {
+      "id": "sales-order-list",
+      "name": "Sales orders"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "sales-order-list-accountId",
+    "name": "sales-order-list-accountId",
+    "viewItem": {
+      "id": "sales-order-list",
+      "name": "Sales orders"
+    },
+    "attributeName": "accountId",
+    "controlType": "select",
+    "label": "Account"
+  },
+  {
+    "id": "sales-order-list-status",
+    "name": "sales-order-list-status",
+    "viewItem": {
+      "id": "sales-order-list",
+      "name": "Sales orders"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "sales-order-list-deliveryStatus",
+    "name": "sales-order-list-deliveryStatus",
+    "viewItem": {
+      "id": "sales-order-list",
+      "name": "Sales orders"
+    },
+    "attributeName": "deliveryStatus",
+    "controlType": "select",
+    "label": "Delivery"
+  },
+  {
+    "id": "sales-order-list-orderDate",
+    "name": "sales-order-list-orderDate",
+    "viewItem": {
+      "id": "sales-order-list",
+      "name": "Sales orders"
+    },
+    "attributeName": "orderDate",
+    "controlType": "date",
+    "label": "Order date"
+  },
+  {
+    "id": "sales-order-list-totalAmount",
+    "name": "sales-order-list-totalAmount",
+    "viewItem": {
+      "id": "sales-order-list",
+      "name": "Sales orders"
+    },
+    "attributeName": "totalAmount",
+    "controlType": "text",
+    "label": "Total"
+  },
+  {
+    "id": "sales-order-main-name",
+    "name": "sales-order-main-name",
+    "viewItem": {
+      "id": "sales-order-main",
+      "name": "Sales order"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "sales-order-main-accountId",
+    "name": "sales-order-main-accountId",
+    "viewItem": {
+      "id": "sales-order-main",
+      "name": "Sales order"
+    },
+    "attributeName": "accountId",
+    "controlType": "select",
+    "label": "Account",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "sales-order-main-contactId",
+    "name": "sales-order-main-contactId",
+    "viewItem": {
+      "id": "sales-order-main",
+      "name": "Sales order"
+    },
+    "attributeName": "contactId",
+    "controlType": "select",
+    "label": "Contact"
+  },
+  {
+    "id": "sales-order-main-quoteId",
+    "name": "sales-order-main-quoteId",
+    "viewItem": {
+      "id": "sales-order-main",
+      "name": "Sales order"
+    },
+    "attributeName": "quoteId",
+    "controlType": "select",
+    "label": "Quote"
+  },
+  {
+    "id": "sales-order-main-opportunityId",
+    "name": "sales-order-main-opportunityId",
+    "viewItem": {
+      "id": "sales-order-main",
+      "name": "Sales order"
+    },
+    "attributeName": "opportunityId",
+    "controlType": "select",
+    "label": "Opportunity"
+  },
+  {
+    "id": "sales-order-main-ownerId",
+    "name": "sales-order-main-ownerId",
+    "viewItem": {
+      "id": "sales-order-main",
+      "name": "Sales order"
+    },
+    "attributeName": "ownerId",
+    "controlType": "select",
+    "label": "Owner"
+  },
+  {
+    "id": "sales-order-main-orderDate",
+    "name": "sales-order-main-orderDate",
+    "viewItem": {
+      "id": "sales-order-main",
+      "name": "Sales order"
+    },
+    "attributeName": "orderDate",
+    "controlType": "date",
+    "label": "Order date",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "sales-order-main-requestedDeliveryDate",
+    "name": "sales-order-main-requestedDeliveryDate",
+    "viewItem": {
+      "id": "sales-order-main",
+      "name": "Sales order"
+    },
+    "attributeName": "requestedDeliveryDate",
+    "controlType": "date",
+    "label": "Requested delivery"
+  },
+  {
+    "id": "sales-order-main-customerReference",
+    "name": "sales-order-main-customerReference",
+    "viewItem": {
+      "id": "sales-order-main",
+      "name": "Sales order"
+    },
+    "attributeName": "customerReference",
+    "controlType": "text",
+    "label": "Customer reference"
+  },
+  {
+    "id": "sales-order-values-status",
+    "name": "sales-order-values-status",
+    "viewItem": {
+      "id": "sales-order-values",
+      "name": "State and values"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "sales-order-values-deliveryStatus",
+    "name": "sales-order-values-deliveryStatus",
+    "viewItem": {
+      "id": "sales-order-values",
+      "name": "State and values"
+    },
+    "attributeName": "deliveryStatus",
+    "controlType": "select",
+    "label": "Delivery",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "sales-order-values-billingStatus",
+    "name": "sales-order-values-billingStatus",
+    "viewItem": {
+      "id": "sales-order-values",
+      "name": "State and values"
+    },
+    "attributeName": "billingStatus",
+    "controlType": "select",
+    "label": "Billing",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "sales-order-values-currency",
+    "name": "sales-order-values-currency",
+    "viewItem": {
+      "id": "sales-order-values",
+      "name": "State and values"
+    },
+    "attributeName": "currency",
+    "controlType": "select",
+    "label": "Currency",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "sales-order-values-subtotalAmount",
+    "name": "sales-order-values-subtotalAmount",
+    "viewItem": {
+      "id": "sales-order-values",
+      "name": "State and values"
+    },
+    "attributeName": "subtotalAmount",
+    "controlType": "text",
+    "label": "Subtotal"
+  },
+  {
+    "id": "sales-order-values-taxAmount",
+    "name": "sales-order-values-taxAmount",
+    "viewItem": {
+      "id": "sales-order-values",
+      "name": "State and values"
+    },
+    "attributeName": "taxAmount",
+    "controlType": "text",
+    "label": "Tax"
+  },
+  {
+    "id": "sales-order-values-totalAmount",
+    "name": "sales-order-values-totalAmount",
+    "viewItem": {
+      "id": "sales-order-values",
+      "name": "State and values"
+    },
+    "attributeName": "totalAmount",
+    "controlType": "text",
+    "label": "Total"
+  },
+  {
+    "id": "sales-order-texts-warehouseId",
+    "name": "sales-order-texts-warehouseId",
+    "viewItem": {
+      "id": "sales-order-texts",
+      "name": "Terms"
+    },
+    "attributeName": "warehouseId",
+    "controlType": "select",
+    "label": "Warehouse"
+  },
+  {
+    "id": "sales-order-texts-shippingAddressId",
+    "name": "sales-order-texts-shippingAddressId",
+    "viewItem": {
+      "id": "sales-order-texts",
+      "name": "Terms"
+    },
+    "attributeName": "shippingAddressId",
+    "controlType": "select",
+    "label": "Shipping address"
+  },
+  {
+    "id": "sales-order-texts-billingAddressId",
+    "name": "sales-order-texts-billingAddressId",
+    "viewItem": {
+      "id": "sales-order-texts",
+      "name": "Terms"
+    },
+    "attributeName": "billingAddressId",
+    "controlType": "select",
+    "label": "Billing address"
+  },
+  {
+    "id": "sales-order-texts-paymentTerms",
+    "name": "sales-order-texts-paymentTerms",
+    "viewItem": {
+      "id": "sales-order-texts",
+      "name": "Terms"
+    },
+    "attributeName": "paymentTerms",
+    "controlType": "select",
+    "label": "Payment terms"
+  },
+  {
+    "id": "sales-order-texts-notes",
+    "name": "sales-order-texts-notes",
+    "viewItem": {
+      "id": "sales-order-texts",
+      "name": "Terms"
+    },
+    "attributeName": "notes",
+    "controlType": "textarea",
+    "label": "Notes"
+  },
+  {
+    "id": "sales-order-sales-order-lines-list-name",
+    "name": "sales-order-sales-order-lines-list-name",
+    "viewItem": {
+      "id": "sales-order-sales-order-lines-list",
+      "name": "Sales order lines"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "sales-order-sales-order-lines-list-quantity",
+    "name": "sales-order-sales-order-lines-list-quantity",
+    "viewItem": {
+      "id": "sales-order-sales-order-lines-list",
+      "name": "Sales order lines"
+    },
+    "attributeName": "quantity",
+    "controlType": "text",
+    "label": "Quantity"
+  },
+  {
+    "id": "sales-order-sales-order-lines-list-deliveredQuantity",
+    "name": "sales-order-sales-order-lines-list-deliveredQuantity",
+    "viewItem": {
+      "id": "sales-order-sales-order-lines-list",
+      "name": "Sales order lines"
+    },
+    "attributeName": "deliveredQuantity",
+    "controlType": "text",
+    "label": "Delivered"
+  },
+  {
+    "id": "sales-order-sales-order-lines-list-unitPrice",
+    "name": "sales-order-sales-order-lines-list-unitPrice",
+    "viewItem": {
+      "id": "sales-order-sales-order-lines-list",
+      "name": "Sales order lines"
+    },
+    "attributeName": "unitPrice",
+    "controlType": "text",
+    "label": "Unit price"
+  },
+  {
+    "id": "sales-order-sales-order-lines-list-lineAmount",
+    "name": "sales-order-sales-order-lines-list-lineAmount",
+    "viewItem": {
+      "id": "sales-order-sales-order-lines-list",
+      "name": "Sales order lines"
+    },
+    "attributeName": "lineAmount",
+    "controlType": "text",
+    "label": "Amount"
+  },
+  {
+    "id": "sales-order-invoices-list-name",
+    "name": "sales-order-invoices-list-name",
+    "viewItem": {
+      "id": "sales-order-invoices-list",
+      "name": "Invoices"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "sales-order-invoices-list-status",
+    "name": "sales-order-invoices-list-status",
+    "viewItem": {
+      "id": "sales-order-invoices-list",
+      "name": "Invoices"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "sales-order-invoices-list-invoiceDate",
+    "name": "sales-order-invoices-list-invoiceDate",
+    "viewItem": {
+      "id": "sales-order-invoices-list",
+      "name": "Invoices"
+    },
+    "attributeName": "invoiceDate",
+    "controlType": "date",
+    "label": "Invoice date"
+  },
+  {
+    "id": "sales-order-invoices-list-totalAmount",
+    "name": "sales-order-invoices-list-totalAmount",
+    "viewItem": {
+      "id": "sales-order-invoices-list",
+      "name": "Invoices"
+    },
+    "attributeName": "totalAmount",
+    "controlType": "text",
+    "label": "Total"
+  },
+  {
+    "id": "sales-order-stock-movements-list-name",
+    "name": "sales-order-stock-movements-list-name",
+    "viewItem": {
+      "id": "sales-order-stock-movements-list",
+      "name": "Stock movements"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "sales-order-stock-movements-list-movementType",
+    "name": "sales-order-stock-movements-list-movementType",
+    "viewItem": {
+      "id": "sales-order-stock-movements-list",
+      "name": "Stock movements"
+    },
+    "attributeName": "movementType",
+    "controlType": "select",
+    "label": "Type"
+  },
+  {
+    "id": "sales-order-stock-movements-list-quantity",
+    "name": "sales-order-stock-movements-list-quantity",
+    "viewItem": {
+      "id": "sales-order-stock-movements-list",
+      "name": "Stock movements"
+    },
+    "attributeName": "quantity",
+    "controlType": "text",
+    "label": "Quantity"
+  },
+  {
+    "id": "sales-order-stock-movements-list-movementDate",
+    "name": "sales-order-stock-movements-list-movementDate",
+    "viewItem": {
+      "id": "sales-order-stock-movements-list",
+      "name": "Stock movements"
+    },
+    "attributeName": "movementDate",
+    "controlType": "date",
+    "label": "Movement date"
+  },
+  {
+    "id": "sales-order-line-list-name",
+    "name": "sales-order-line-list-name",
+    "viewItem": {
+      "id": "sales-order-line-list",
+      "name": "Sales order lines"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "sales-order-line-list-salesOrderId",
+    "name": "sales-order-line-list-salesOrderId",
+    "viewItem": {
+      "id": "sales-order-line-list",
+      "name": "Sales order lines"
+    },
+    "attributeName": "salesOrderId",
+    "controlType": "select",
+    "label": "Sales order"
+  },
+  {
+    "id": "sales-order-line-list-productId",
+    "name": "sales-order-line-list-productId",
+    "viewItem": {
+      "id": "sales-order-line-list",
+      "name": "Sales order lines"
+    },
+    "attributeName": "productId",
+    "controlType": "select",
+    "label": "Product"
+  },
+  {
+    "id": "sales-order-line-list-quantity",
+    "name": "sales-order-line-list-quantity",
+    "viewItem": {
+      "id": "sales-order-line-list",
+      "name": "Sales order lines"
+    },
+    "attributeName": "quantity",
+    "controlType": "text",
+    "label": "Quantity"
+  },
+  {
+    "id": "sales-order-line-list-lineAmount",
+    "name": "sales-order-line-list-lineAmount",
+    "viewItem": {
+      "id": "sales-order-line-list",
+      "name": "Sales order lines"
+    },
+    "attributeName": "lineAmount",
+    "controlType": "text",
+    "label": "Amount"
+  },
+  {
+    "id": "sales-order-line-main-name",
+    "name": "sales-order-line-main-name",
+    "viewItem": {
+      "id": "sales-order-line-main",
+      "name": "Sales order line"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "sales-order-line-main-salesOrderId",
+    "name": "sales-order-line-main-salesOrderId",
+    "viewItem": {
+      "id": "sales-order-line-main",
+      "name": "Sales order line"
+    },
+    "attributeName": "salesOrderId",
+    "controlType": "select",
+    "label": "Sales order",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "sales-order-line-main-productId",
+    "name": "sales-order-line-main-productId",
+    "viewItem": {
+      "id": "sales-order-line-main",
+      "name": "Sales order line"
+    },
+    "attributeName": "productId",
+    "controlType": "select",
+    "label": "Product",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "sales-order-line-main-description",
+    "name": "sales-order-line-main-description",
+    "viewItem": {
+      "id": "sales-order-line-main",
+      "name": "Sales order line"
+    },
+    "attributeName": "description",
+    "controlType": "text",
+    "label": "Description"
+  },
+  {
+    "id": "sales-order-line-values-quantity",
+    "name": "sales-order-line-values-quantity",
+    "viewItem": {
+      "id": "sales-order-line-values",
+      "name": "State and values"
+    },
+    "attributeName": "quantity",
+    "controlType": "text",
+    "label": "Quantity",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "sales-order-line-values-deliveredQuantity",
+    "name": "sales-order-line-values-deliveredQuantity",
+    "viewItem": {
+      "id": "sales-order-line-values",
+      "name": "State and values"
+    },
+    "attributeName": "deliveredQuantity",
+    "controlType": "text",
+    "label": "Delivered"
+  },
+  {
+    "id": "sales-order-line-values-invoicedQuantity",
+    "name": "sales-order-line-values-invoicedQuantity",
+    "viewItem": {
+      "id": "sales-order-line-values",
+      "name": "State and values"
+    },
+    "attributeName": "invoicedQuantity",
+    "controlType": "text",
+    "label": "Invoiced"
+  },
+  {
+    "id": "sales-order-line-values-unitPrice",
+    "name": "sales-order-line-values-unitPrice",
+    "viewItem": {
+      "id": "sales-order-line-values",
+      "name": "State and values"
+    },
+    "attributeName": "unitPrice",
+    "controlType": "text",
+    "label": "Unit price",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "sales-order-line-values-discountPercent",
+    "name": "sales-order-line-values-discountPercent",
+    "viewItem": {
+      "id": "sales-order-line-values",
+      "name": "State and values"
+    },
+    "attributeName": "discountPercent",
+    "controlType": "text",
+    "label": "Discount %"
+  },
+  {
+    "id": "sales-order-line-values-taxPercent",
+    "name": "sales-order-line-values-taxPercent",
+    "viewItem": {
+      "id": "sales-order-line-values",
+      "name": "State and values"
+    },
+    "attributeName": "taxPercent",
+    "controlType": "text",
+    "label": "Tax %"
+  },
+  {
+    "id": "sales-order-line-values-lineAmount",
+    "name": "sales-order-line-values-lineAmount",
+    "viewItem": {
+      "id": "sales-order-line-values",
+      "name": "State and values"
+    },
+    "attributeName": "lineAmount",
+    "controlType": "text",
+    "label": "Amount"
+  },
+  {
+    "id": "contract-list-name",
+    "name": "contract-list-name",
+    "viewItem": {
+      "id": "contract-list",
+      "name": "Contracts"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "contract-list-accountId",
+    "name": "contract-list-accountId",
+    "viewItem": {
+      "id": "contract-list",
+      "name": "Contracts"
+    },
+    "attributeName": "accountId",
+    "controlType": "select",
+    "label": "Account"
+  },
+  {
+    "id": "contract-list-contractType",
+    "name": "contract-list-contractType",
+    "viewItem": {
+      "id": "contract-list",
+      "name": "Contracts"
+    },
+    "attributeName": "contractType",
+    "controlType": "select",
+    "label": "Type"
+  },
+  {
+    "id": "contract-list-status",
+    "name": "contract-list-status",
+    "viewItem": {
+      "id": "contract-list",
+      "name": "Contracts"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "contract-list-startDate",
+    "name": "contract-list-startDate",
+    "viewItem": {
+      "id": "contract-list",
+      "name": "Contracts"
+    },
+    "attributeName": "startDate",
+    "controlType": "date",
+    "label": "Start date"
+  },
+  {
+    "id": "contract-list-endDate",
+    "name": "contract-list-endDate",
+    "viewItem": {
+      "id": "contract-list",
+      "name": "Contracts"
+    },
+    "attributeName": "endDate",
+    "controlType": "date",
+    "label": "End date"
+  },
+  {
+    "id": "contract-main-name",
+    "name": "contract-main-name",
+    "viewItem": {
+      "id": "contract-main",
+      "name": "Contract"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "contract-main-accountId",
+    "name": "contract-main-accountId",
+    "viewItem": {
+      "id": "contract-main",
+      "name": "Contract"
+    },
+    "attributeName": "accountId",
+    "controlType": "select",
+    "label": "Account",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "contract-main-contactId",
+    "name": "contract-main-contactId",
+    "viewItem": {
+      "id": "contract-main",
+      "name": "Contract"
+    },
+    "attributeName": "contactId",
+    "controlType": "select",
+    "label": "Contact"
+  },
+  {
+    "id": "contract-main-salesOrderId",
+    "name": "contract-main-salesOrderId",
+    "viewItem": {
+      "id": "contract-main",
+      "name": "Contract"
+    },
+    "attributeName": "salesOrderId",
+    "controlType": "select",
+    "label": "Sales order"
+  },
+  {
+    "id": "contract-main-ownerId",
+    "name": "contract-main-ownerId",
+    "viewItem": {
+      "id": "contract-main",
+      "name": "Contract"
+    },
+    "attributeName": "ownerId",
+    "controlType": "select",
+    "label": "Owner"
+  },
+  {
+    "id": "contract-main-contractType",
+    "name": "contract-main-contractType",
+    "viewItem": {
+      "id": "contract-main",
+      "name": "Contract"
+    },
+    "attributeName": "contractType",
+    "controlType": "select",
+    "label": "Type",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "contract-values-status",
+    "name": "contract-values-status",
+    "viewItem": {
+      "id": "contract-values",
+      "name": "State and values"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "contract-values-startDate",
+    "name": "contract-values-startDate",
+    "viewItem": {
+      "id": "contract-values",
+      "name": "State and values"
+    },
+    "attributeName": "startDate",
+    "controlType": "date",
+    "label": "Start date",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "contract-values-endDate",
+    "name": "contract-values-endDate",
+    "viewItem": {
+      "id": "contract-values",
+      "name": "State and values"
+    },
+    "attributeName": "endDate",
+    "controlType": "date",
+    "label": "End date"
+  },
+  {
+    "id": "contract-values-isAutoRenewed",
+    "name": "contract-values-isAutoRenewed",
+    "viewItem": {
+      "id": "contract-values",
+      "name": "State and values"
+    },
+    "attributeName": "isAutoRenewed",
+    "controlType": "toggle",
+    "label": "Renews automatically"
+  },
+  {
+    "id": "contract-values-billingFrequency",
+    "name": "contract-values-billingFrequency",
+    "viewItem": {
+      "id": "contract-values",
+      "name": "State and values"
+    },
+    "attributeName": "billingFrequency",
+    "controlType": "select",
+    "label": "Billing"
+  },
+  {
+    "id": "contract-values-amount",
+    "name": "contract-values-amount",
+    "viewItem": {
+      "id": "contract-values",
+      "name": "State and values"
+    },
+    "attributeName": "amount",
+    "controlType": "text",
+    "label": "Amount"
+  },
+  {
+    "id": "contract-values-currency",
+    "name": "contract-values-currency",
+    "viewItem": {
+      "id": "contract-values",
+      "name": "State and values"
+    },
+    "attributeName": "currency",
+    "controlType": "select",
+    "label": "Currency",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "contract-texts-description",
+    "name": "contract-texts-description",
+    "viewItem": {
+      "id": "contract-texts",
+      "name": "More information"
+    },
+    "attributeName": "description",
+    "controlType": "textarea",
+    "label": "Description"
+  },
+  {
+    "id": "contract-invoices-list-name",
+    "name": "contract-invoices-list-name",
+    "viewItem": {
+      "id": "contract-invoices-list",
+      "name": "Invoices"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "contract-invoices-list-status",
+    "name": "contract-invoices-list-status",
+    "viewItem": {
+      "id": "contract-invoices-list",
+      "name": "Invoices"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "contract-invoices-list-invoiceDate",
+    "name": "contract-invoices-list-invoiceDate",
+    "viewItem": {
+      "id": "contract-invoices-list",
+      "name": "Invoices"
+    },
+    "attributeName": "invoiceDate",
+    "controlType": "date",
+    "label": "Invoice date"
+  },
+  {
+    "id": "contract-invoices-list-totalAmount",
+    "name": "contract-invoices-list-totalAmount",
+    "viewItem": {
+      "id": "contract-invoices-list",
+      "name": "Invoices"
+    },
+    "attributeName": "totalAmount",
+    "controlType": "text",
+    "label": "Total"
+  },
+  {
+    "id": "contract-support-cases-list-name",
+    "name": "contract-support-cases-list-name",
+    "viewItem": {
+      "id": "contract-support-cases-list",
+      "name": "Support cases"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "contract-support-cases-list-priority",
+    "name": "contract-support-cases-list-priority",
+    "viewItem": {
+      "id": "contract-support-cases-list",
+      "name": "Support cases"
+    },
+    "attributeName": "priority",
+    "controlType": "select",
+    "label": "Priority"
+  },
+  {
+    "id": "contract-support-cases-list-status",
+    "name": "contract-support-cases-list-status",
+    "viewItem": {
+      "id": "contract-support-cases-list",
+      "name": "Support cases"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "contract-support-cases-list-dueDate",
+    "name": "contract-support-cases-list-dueDate",
+    "viewItem": {
+      "id": "contract-support-cases-list",
+      "name": "Support cases"
+    },
+    "attributeName": "dueDate",
+    "controlType": "date",
+    "label": "Due date"
+  },
+  {
+    "id": "support-case-list-name",
+    "name": "support-case-list-name",
+    "viewItem": {
+      "id": "support-case-list",
+      "name": "Support cases"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "support-case-list-accountId",
+    "name": "support-case-list-accountId",
+    "viewItem": {
+      "id": "support-case-list",
+      "name": "Support cases"
+    },
+    "attributeName": "accountId",
+    "controlType": "select",
+    "label": "Account"
+  },
+  {
+    "id": "support-case-list-caseType",
+    "name": "support-case-list-caseType",
+    "viewItem": {
+      "id": "support-case-list",
+      "name": "Support cases"
+    },
+    "attributeName": "caseType",
+    "controlType": "select",
+    "label": "Type"
+  },
+  {
+    "id": "support-case-list-priority",
+    "name": "support-case-list-priority",
+    "viewItem": {
+      "id": "support-case-list",
+      "name": "Support cases"
+    },
+    "attributeName": "priority",
+    "controlType": "select",
+    "label": "Priority"
+  },
+  {
+    "id": "support-case-list-status",
+    "name": "support-case-list-status",
+    "viewItem": {
+      "id": "support-case-list",
+      "name": "Support cases"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "support-case-list-dueDate",
+    "name": "support-case-list-dueDate",
+    "viewItem": {
+      "id": "support-case-list",
+      "name": "Support cases"
+    },
+    "attributeName": "dueDate",
+    "controlType": "date",
+    "label": "Due date"
+  },
+  {
+    "id": "support-case-main-name",
+    "name": "support-case-main-name",
+    "viewItem": {
+      "id": "support-case-main",
+      "name": "Support case"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "support-case-main-accountId",
+    "name": "support-case-main-accountId",
+    "viewItem": {
+      "id": "support-case-main",
+      "name": "Support case"
+    },
+    "attributeName": "accountId",
+    "controlType": "select",
+    "label": "Account",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "support-case-main-contactId",
+    "name": "support-case-main-contactId",
+    "viewItem": {
+      "id": "support-case-main",
+      "name": "Support case"
+    },
+    "attributeName": "contactId",
+    "controlType": "select",
+    "label": "Contact"
+  },
+  {
+    "id": "support-case-main-productId",
+    "name": "support-case-main-productId",
+    "viewItem": {
+      "id": "support-case-main",
+      "name": "Support case"
+    },
+    "attributeName": "productId",
+    "controlType": "select",
+    "label": "Product"
+  },
+  {
+    "id": "support-case-main-contractId",
+    "name": "support-case-main-contractId",
+    "viewItem": {
+      "id": "support-case-main",
+      "name": "Support case"
+    },
+    "attributeName": "contractId",
+    "controlType": "select",
+    "label": "Contract"
+  },
+  {
+    "id": "support-case-main-ownerId",
+    "name": "support-case-main-ownerId",
+    "viewItem": {
+      "id": "support-case-main",
+      "name": "Support case"
+    },
+    "attributeName": "ownerId",
+    "controlType": "select",
+    "label": "Owner"
+  },
+  {
+    "id": "support-case-values-caseType",
+    "name": "support-case-values-caseType",
+    "viewItem": {
+      "id": "support-case-values",
+      "name": "State and values"
+    },
+    "attributeName": "caseType",
+    "controlType": "select",
+    "label": "Type",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "support-case-values-origin",
+    "name": "support-case-values-origin",
+    "viewItem": {
+      "id": "support-case-values",
+      "name": "State and values"
+    },
+    "attributeName": "origin",
+    "controlType": "select",
+    "label": "Origin"
+  },
+  {
+    "id": "support-case-values-priority",
+    "name": "support-case-values-priority",
+    "viewItem": {
+      "id": "support-case-values",
+      "name": "State and values"
+    },
+    "attributeName": "priority",
+    "controlType": "select",
+    "label": "Priority",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "support-case-values-status",
+    "name": "support-case-values-status",
+    "viewItem": {
+      "id": "support-case-values",
+      "name": "State and values"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "support-case-values-dueDate",
+    "name": "support-case-values-dueDate",
+    "viewItem": {
+      "id": "support-case-values",
+      "name": "State and values"
+    },
+    "attributeName": "dueDate",
+    "controlType": "date",
+    "label": "Due date"
+  },
+  {
+    "id": "support-case-values-resolvedDate",
+    "name": "support-case-values-resolvedDate",
+    "viewItem": {
+      "id": "support-case-values",
+      "name": "State and values"
+    },
+    "attributeName": "resolvedDate",
+    "controlType": "date",
+    "label": "Resolved date"
+  },
+  {
+    "id": "support-case-texts-description",
+    "name": "support-case-texts-description",
+    "viewItem": {
+      "id": "support-case-texts",
+      "name": "More information"
+    },
+    "attributeName": "description",
+    "controlType": "textarea",
+    "label": "Description"
+  },
+  {
+    "id": "support-case-texts-resolution",
+    "name": "support-case-texts-resolution",
+    "viewItem": {
+      "id": "support-case-texts",
+      "name": "More information"
+    },
+    "attributeName": "resolution",
+    "controlType": "textarea",
+    "label": "Resolution"
+  },
+  {
+    "id": "support-case-activities-list-name",
+    "name": "support-case-activities-list-name",
+    "viewItem": {
+      "id": "support-case-activities-list",
+      "name": "Activities"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "support-case-activities-list-activityType",
+    "name": "support-case-activities-list-activityType",
+    "viewItem": {
+      "id": "support-case-activities-list",
+      "name": "Activities"
+    },
+    "attributeName": "activityType",
+    "controlType": "select",
+    "label": "Type"
+  },
+  {
+    "id": "support-case-activities-list-status",
+    "name": "support-case-activities-list-status",
+    "viewItem": {
+      "id": "support-case-activities-list",
+      "name": "Activities"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "support-case-activities-list-dueDate",
+    "name": "support-case-activities-list-dueDate",
+    "viewItem": {
+      "id": "support-case-activities-list",
+      "name": "Activities"
+    },
+    "attributeName": "dueDate",
+    "controlType": "date",
+    "label": "Due date"
+  },
+  {
+    "id": "activity-list-name",
+    "name": "activity-list-name",
+    "viewItem": {
+      "id": "activity-list",
+      "name": "Activities"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "activity-list-activityType",
+    "name": "activity-list-activityType",
+    "viewItem": {
+      "id": "activity-list",
+      "name": "Activities"
+    },
+    "attributeName": "activityType",
+    "controlType": "select",
+    "label": "Type"
+  },
+  {
+    "id": "activity-list-status",
+    "name": "activity-list-status",
+    "viewItem": {
+      "id": "activity-list",
+      "name": "Activities"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "activity-list-priority",
+    "name": "activity-list-priority",
+    "viewItem": {
+      "id": "activity-list",
+      "name": "Activities"
+    },
+    "attributeName": "priority",
+    "controlType": "select",
+    "label": "Priority"
+  },
+  {
+    "id": "activity-list-dueDate",
+    "name": "activity-list-dueDate",
+    "viewItem": {
+      "id": "activity-list",
+      "name": "Activities"
+    },
+    "attributeName": "dueDate",
+    "controlType": "date",
+    "label": "Due date"
+  },
+  {
+    "id": "activity-list-accountId",
+    "name": "activity-list-accountId",
+    "viewItem": {
+      "id": "activity-list",
+      "name": "Activities"
+    },
+    "attributeName": "accountId",
+    "controlType": "select",
+    "label": "Account"
+  },
+  {
+    "id": "activity-main-name",
+    "name": "activity-main-name",
+    "viewItem": {
+      "id": "activity-main",
+      "name": "Activity"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "activity-main-activityType",
+    "name": "activity-main-activityType",
+    "viewItem": {
+      "id": "activity-main",
+      "name": "Activity"
+    },
+    "attributeName": "activityType",
+    "controlType": "select",
+    "label": "Type",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "activity-main-status",
+    "name": "activity-main-status",
+    "viewItem": {
+      "id": "activity-main",
+      "name": "Activity"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "activity-main-priority",
+    "name": "activity-main-priority",
+    "viewItem": {
+      "id": "activity-main",
+      "name": "Activity"
+    },
+    "attributeName": "priority",
+    "controlType": "select",
+    "label": "Priority",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "activity-main-ownerId",
+    "name": "activity-main-ownerId",
+    "viewItem": {
+      "id": "activity-main",
+      "name": "Activity"
+    },
+    "attributeName": "ownerId",
+    "controlType": "select",
+    "label": "Owner"
+  },
+  {
+    "id": "activity-main-dueDate",
+    "name": "activity-main-dueDate",
+    "viewItem": {
+      "id": "activity-main",
+      "name": "Activity"
+    },
+    "attributeName": "dueDate",
+    "controlType": "date",
+    "label": "Due date"
+  },
+  {
+    "id": "activity-main-completedDate",
+    "name": "activity-main-completedDate",
+    "viewItem": {
+      "id": "activity-main",
+      "name": "Activity"
+    },
+    "attributeName": "completedDate",
+    "controlType": "date",
+    "label": "Completed date"
+  },
+  {
+    "id": "activity-main-durationMinutes",
+    "name": "activity-main-durationMinutes",
+    "viewItem": {
+      "id": "activity-main",
+      "name": "Activity"
+    },
+    "attributeName": "durationMinutes",
+    "controlType": "text",
+    "label": "Duration (minutes)"
+  },
+  {
+    "id": "activity-values-accountId",
+    "name": "activity-values-accountId",
+    "viewItem": {
+      "id": "activity-values",
+      "name": "State and values"
+    },
+    "attributeName": "accountId",
+    "controlType": "select",
+    "label": "Account"
+  },
+  {
+    "id": "activity-values-contactId",
+    "name": "activity-values-contactId",
+    "viewItem": {
+      "id": "activity-values",
+      "name": "State and values"
+    },
+    "attributeName": "contactId",
+    "controlType": "select",
+    "label": "Contact"
+  },
+  {
+    "id": "activity-values-leadId",
+    "name": "activity-values-leadId",
+    "viewItem": {
+      "id": "activity-values",
+      "name": "State and values"
+    },
+    "attributeName": "leadId",
+    "controlType": "select",
+    "label": "Lead"
+  },
+  {
+    "id": "activity-values-opportunityId",
+    "name": "activity-values-opportunityId",
+    "viewItem": {
+      "id": "activity-values",
+      "name": "State and values"
+    },
+    "attributeName": "opportunityId",
+    "controlType": "select",
+    "label": "Opportunity"
+  },
+  {
+    "id": "activity-values-supportCaseId",
+    "name": "activity-values-supportCaseId",
+    "viewItem": {
+      "id": "activity-values",
+      "name": "State and values"
+    },
+    "attributeName": "supportCaseId",
+    "controlType": "select",
+    "label": "Support case"
+  },
+  {
+    "id": "activity-texts-description",
+    "name": "activity-texts-description",
+    "viewItem": {
+      "id": "activity-texts",
+      "name": "More information"
+    },
+    "attributeName": "description",
+    "controlType": "textarea",
+    "label": "Description"
+  },
+  {
+    "id": "product-category-list-name",
+    "name": "product-category-list-name",
+    "viewItem": {
+      "id": "product-category-list",
+      "name": "Product categories"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "product-category-list-parentCategoryId",
+    "name": "product-category-list-parentCategoryId",
+    "viewItem": {
+      "id": "product-category-list",
+      "name": "Product categories"
+    },
+    "attributeName": "parentCategoryId",
+    "controlType": "select",
+    "label": "Parent category"
+  },
+  {
+    "id": "product-category-form-name",
+    "name": "product-category-form-name",
+    "viewItem": {
+      "id": "product-category-form",
+      "name": "Product category"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "product-category-form-parentCategoryId",
+    "name": "product-category-form-parentCategoryId",
+    "viewItem": {
+      "id": "product-category-form",
+      "name": "Product category"
+    },
+    "attributeName": "parentCategoryId",
+    "controlType": "select",
+    "label": "Parent category"
+  },
+  {
+    "id": "product-category-form-description",
+    "name": "product-category-form-description",
+    "viewItem": {
+      "id": "product-category-form",
+      "name": "Product category"
+    },
+    "attributeName": "description",
+    "controlType": "textarea",
+    "label": "Description"
+  },
+  {
+    "id": "product-list-name",
+    "name": "product-list-name",
+    "viewItem": {
+      "id": "product-list",
+      "name": "Products"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "product-list-sku",
+    "name": "product-list-sku",
+    "viewItem": {
+      "id": "product-list",
+      "name": "Products"
+    },
+    "attributeName": "sku",
+    "controlType": "text",
+    "label": "SKU"
+  },
+  {
+    "id": "product-list-productCategoryId",
+    "name": "product-list-productCategoryId",
+    "viewItem": {
+      "id": "product-list",
+      "name": "Products"
+    },
+    "attributeName": "productCategoryId",
+    "controlType": "select",
+    "label": "Category"
+  },
+  {
+    "id": "product-list-productType",
+    "name": "product-list-productType",
+    "viewItem": {
+      "id": "product-list",
+      "name": "Products"
+    },
+    "attributeName": "productType",
+    "controlType": "select",
+    "label": "Type"
+  },
+  {
+    "id": "product-list-salesPrice",
+    "name": "product-list-salesPrice",
+    "viewItem": {
+      "id": "product-list",
+      "name": "Products"
+    },
+    "attributeName": "salesPrice",
+    "controlType": "text",
+    "label": "Sales price"
+  },
+  {
+    "id": "product-list-status",
+    "name": "product-list-status",
+    "viewItem": {
+      "id": "product-list",
+      "name": "Products"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "product-main-name",
+    "name": "product-main-name",
+    "viewItem": {
+      "id": "product-main",
+      "name": "Product"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "product-main-sku",
+    "name": "product-main-sku",
+    "viewItem": {
+      "id": "product-main",
+      "name": "Product"
+    },
+    "attributeName": "sku",
+    "controlType": "text",
+    "label": "SKU",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "product-main-productCategoryId",
+    "name": "product-main-productCategoryId",
+    "viewItem": {
+      "id": "product-main",
+      "name": "Product"
+    },
+    "attributeName": "productCategoryId",
+    "controlType": "select",
+    "label": "Category"
+  },
+  {
+    "id": "product-main-productType",
+    "name": "product-main-productType",
+    "viewItem": {
+      "id": "product-main",
+      "name": "Product"
+    },
+    "attributeName": "productType",
+    "controlType": "select",
+    "label": "Type",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "product-main-status",
+    "name": "product-main-status",
+    "viewItem": {
+      "id": "product-main",
+      "name": "Product"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "product-main-unit",
+    "name": "product-main-unit",
+    "viewItem": {
+      "id": "product-main",
+      "name": "Product"
+    },
+    "attributeName": "unit",
+    "controlType": "select",
+    "label": "Unit",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "product-main-barcode",
+    "name": "product-main-barcode",
+    "viewItem": {
+      "id": "product-main",
+      "name": "Product"
+    },
+    "attributeName": "barcode",
+    "controlType": "text",
+    "label": "Barcode"
+  },
+  {
+    "id": "product-values-salesPrice",
+    "name": "product-values-salesPrice",
+    "viewItem": {
+      "id": "product-values",
+      "name": "State and values"
+    },
+    "attributeName": "salesPrice",
+    "controlType": "text",
+    "label": "Sales price"
+  },
+  {
+    "id": "product-values-costPrice",
+    "name": "product-values-costPrice",
+    "viewItem": {
+      "id": "product-values",
+      "name": "State and values"
+    },
+    "attributeName": "costPrice",
+    "controlType": "text",
+    "label": "Cost price"
+  },
+  {
+    "id": "product-values-currency",
+    "name": "product-values-currency",
+    "viewItem": {
+      "id": "product-values",
+      "name": "State and values"
+    },
+    "attributeName": "currency",
+    "controlType": "select",
+    "label": "Currency",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "product-values-taxPercent",
+    "name": "product-values-taxPercent",
+    "viewItem": {
+      "id": "product-values",
+      "name": "State and values"
+    },
+    "attributeName": "taxPercent",
+    "controlType": "text",
+    "label": "Tax %"
+  },
+  {
+    "id": "product-values-supplierId",
+    "name": "product-values-supplierId",
+    "viewItem": {
+      "id": "product-values",
+      "name": "State and values"
+    },
+    "attributeName": "supplierId",
+    "controlType": "select",
+    "label": "Supplier"
+  },
+  {
+    "id": "product-values-isStocked",
+    "name": "product-values-isStocked",
+    "viewItem": {
+      "id": "product-values",
+      "name": "State and values"
+    },
+    "attributeName": "isStocked",
+    "controlType": "toggle",
+    "label": "Stocked"
+  },
+  {
+    "id": "product-values-minimumStock",
+    "name": "product-values-minimumStock",
+    "viewItem": {
+      "id": "product-values",
+      "name": "State and values"
+    },
+    "attributeName": "minimumStock",
+    "controlType": "text",
+    "label": "Minimum stock"
+  },
+  {
+    "id": "product-values-weightKg",
+    "name": "product-values-weightKg",
+    "viewItem": {
+      "id": "product-values",
+      "name": "State and values"
+    },
+    "attributeName": "weightKg",
+    "controlType": "text",
+    "label": "Weight (kg)"
+  },
+  {
+    "id": "product-texts-description",
+    "name": "product-texts-description",
+    "viewItem": {
+      "id": "product-texts",
+      "name": "More information"
+    },
+    "attributeName": "description",
+    "controlType": "textarea",
+    "label": "Description"
+  },
+  {
+    "id": "product-price-list-items-list-name",
+    "name": "product-price-list-items-list-name",
+    "viewItem": {
+      "id": "product-price-list-items-list",
+      "name": "Price list items"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "product-price-list-items-list-unitPrice",
+    "name": "product-price-list-items-list-unitPrice",
+    "viewItem": {
+      "id": "product-price-list-items-list",
+      "name": "Price list items"
+    },
+    "attributeName": "unitPrice",
+    "controlType": "text",
+    "label": "Unit price"
+  },
+  {
+    "id": "product-price-list-items-list-minimumQuantity",
+    "name": "product-price-list-items-list-minimumQuantity",
+    "viewItem": {
+      "id": "product-price-list-items-list",
+      "name": "Price list items"
+    },
+    "attributeName": "minimumQuantity",
+    "controlType": "text",
+    "label": "Minimum quantity"
+  },
+  {
+    "id": "product-stock-levels-list-name",
+    "name": "product-stock-levels-list-name",
+    "viewItem": {
+      "id": "product-stock-levels-list",
+      "name": "Stock levels"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "product-stock-levels-list-onHandQuantity",
+    "name": "product-stock-levels-list-onHandQuantity",
+    "viewItem": {
+      "id": "product-stock-levels-list",
+      "name": "Stock levels"
+    },
+    "attributeName": "onHandQuantity",
+    "controlType": "text",
+    "label": "On hand"
+  },
+  {
+    "id": "product-stock-levels-list-reservedQuantity",
+    "name": "product-stock-levels-list-reservedQuantity",
+    "viewItem": {
+      "id": "product-stock-levels-list",
+      "name": "Stock levels"
+    },
+    "attributeName": "reservedQuantity",
+    "controlType": "text",
+    "label": "Reserved"
+  },
+  {
+    "id": "product-stock-levels-list-availableQuantity",
+    "name": "product-stock-levels-list-availableQuantity",
+    "viewItem": {
+      "id": "product-stock-levels-list",
+      "name": "Stock levels"
+    },
+    "attributeName": "availableQuantity",
+    "controlType": "text",
+    "label": "Available"
+  },
+  {
+    "id": "product-stock-movements-list-name",
+    "name": "product-stock-movements-list-name",
+    "viewItem": {
+      "id": "product-stock-movements-list",
+      "name": "Stock movements"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "product-stock-movements-list-movementType",
+    "name": "product-stock-movements-list-movementType",
+    "viewItem": {
+      "id": "product-stock-movements-list",
+      "name": "Stock movements"
+    },
+    "attributeName": "movementType",
+    "controlType": "select",
+    "label": "Type"
+  },
+  {
+    "id": "product-stock-movements-list-quantity",
+    "name": "product-stock-movements-list-quantity",
+    "viewItem": {
+      "id": "product-stock-movements-list",
+      "name": "Stock movements"
+    },
+    "attributeName": "quantity",
+    "controlType": "text",
+    "label": "Quantity"
+  },
+  {
+    "id": "product-stock-movements-list-movementDate",
+    "name": "product-stock-movements-list-movementDate",
+    "viewItem": {
+      "id": "product-stock-movements-list",
+      "name": "Stock movements"
+    },
+    "attributeName": "movementDate",
+    "controlType": "date",
+    "label": "Movement date"
+  },
+  {
+    "id": "price-list-list-name",
+    "name": "price-list-list-name",
+    "viewItem": {
+      "id": "price-list-list",
+      "name": "Price lists"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "price-list-list-priceListType",
+    "name": "price-list-list-priceListType",
+    "viewItem": {
+      "id": "price-list-list",
+      "name": "Price lists"
+    },
+    "attributeName": "priceListType",
+    "controlType": "select",
+    "label": "Type"
+  },
+  {
+    "id": "price-list-list-currency",
+    "name": "price-list-list-currency",
+    "viewItem": {
+      "id": "price-list-list",
+      "name": "Price lists"
+    },
+    "attributeName": "currency",
+    "controlType": "select",
+    "label": "Currency"
+  },
+  {
+    "id": "price-list-list-validFrom",
+    "name": "price-list-list-validFrom",
+    "viewItem": {
+      "id": "price-list-list",
+      "name": "Price lists"
+    },
+    "attributeName": "validFrom",
+    "controlType": "date",
+    "label": "Valid from"
+  },
+  {
+    "id": "price-list-list-isActive",
+    "name": "price-list-list-isActive",
+    "viewItem": {
+      "id": "price-list-list",
+      "name": "Price lists"
+    },
+    "attributeName": "isActive",
+    "controlType": "toggle",
+    "label": "Active"
+  },
+  {
+    "id": "price-list-main-name",
+    "name": "price-list-main-name",
+    "viewItem": {
+      "id": "price-list-main",
+      "name": "Price list"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "price-list-main-priceListType",
+    "name": "price-list-main-priceListType",
+    "viewItem": {
+      "id": "price-list-main",
+      "name": "Price list"
+    },
+    "attributeName": "priceListType",
+    "controlType": "select",
+    "label": "Type",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "price-list-main-currency",
+    "name": "price-list-main-currency",
+    "viewItem": {
+      "id": "price-list-main",
+      "name": "Price list"
+    },
+    "attributeName": "currency",
+    "controlType": "select",
+    "label": "Currency",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "price-list-values-validFrom",
+    "name": "price-list-values-validFrom",
+    "viewItem": {
+      "id": "price-list-values",
+      "name": "State and values"
+    },
+    "attributeName": "validFrom",
+    "controlType": "date",
+    "label": "Valid from"
+  },
+  {
+    "id": "price-list-values-validUntil",
+    "name": "price-list-values-validUntil",
+    "viewItem": {
+      "id": "price-list-values",
+      "name": "State and values"
+    },
+    "attributeName": "validUntil",
+    "controlType": "date",
+    "label": "Valid until"
+  },
+  {
+    "id": "price-list-values-isActive",
+    "name": "price-list-values-isActive",
+    "viewItem": {
+      "id": "price-list-values",
+      "name": "State and values"
+    },
+    "attributeName": "isActive",
+    "controlType": "toggle",
+    "label": "Active"
+  },
+  {
+    "id": "price-list-texts-description",
+    "name": "price-list-texts-description",
+    "viewItem": {
+      "id": "price-list-texts",
+      "name": "More information"
+    },
+    "attributeName": "description",
+    "controlType": "textarea",
+    "label": "Description"
+  },
+  {
+    "id": "price-list-price-list-items-list-name",
+    "name": "price-list-price-list-items-list-name",
+    "viewItem": {
+      "id": "price-list-price-list-items-list",
+      "name": "Price list items"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "price-list-price-list-items-list-unitPrice",
+    "name": "price-list-price-list-items-list-unitPrice",
+    "viewItem": {
+      "id": "price-list-price-list-items-list",
+      "name": "Price list items"
+    },
+    "attributeName": "unitPrice",
+    "controlType": "text",
+    "label": "Unit price"
+  },
+  {
+    "id": "price-list-price-list-items-list-minimumQuantity",
+    "name": "price-list-price-list-items-list-minimumQuantity",
+    "viewItem": {
+      "id": "price-list-price-list-items-list",
+      "name": "Price list items"
+    },
+    "attributeName": "minimumQuantity",
+    "controlType": "text",
+    "label": "Minimum quantity"
+  },
+  {
+    "id": "price-list-price-list-items-list-discountPercent",
+    "name": "price-list-price-list-items-list-discountPercent",
+    "viewItem": {
+      "id": "price-list-price-list-items-list",
+      "name": "Price list items"
+    },
+    "attributeName": "discountPercent",
+    "controlType": "text",
+    "label": "Discount %"
+  },
+  {
+    "id": "price-list-item-list-name",
+    "name": "price-list-item-list-name",
+    "viewItem": {
+      "id": "price-list-item-list",
+      "name": "Price list items"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "price-list-item-list-priceListId",
+    "name": "price-list-item-list-priceListId",
+    "viewItem": {
+      "id": "price-list-item-list",
+      "name": "Price list items"
+    },
+    "attributeName": "priceListId",
+    "controlType": "select",
+    "label": "Price list"
+  },
+  {
+    "id": "price-list-item-list-productId",
+    "name": "price-list-item-list-productId",
+    "viewItem": {
+      "id": "price-list-item-list",
+      "name": "Price list items"
+    },
+    "attributeName": "productId",
+    "controlType": "select",
+    "label": "Product"
+  },
+  {
+    "id": "price-list-item-list-unitPrice",
+    "name": "price-list-item-list-unitPrice",
+    "viewItem": {
+      "id": "price-list-item-list",
+      "name": "Price list items"
+    },
+    "attributeName": "unitPrice",
+    "controlType": "text",
+    "label": "Unit price"
+  },
+  {
+    "id": "price-list-item-main-name",
+    "name": "price-list-item-main-name",
+    "viewItem": {
+      "id": "price-list-item-main",
+      "name": "Price list item"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "price-list-item-main-priceListId",
+    "name": "price-list-item-main-priceListId",
+    "viewItem": {
+      "id": "price-list-item-main",
+      "name": "Price list item"
+    },
+    "attributeName": "priceListId",
+    "controlType": "select",
+    "label": "Price list",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "price-list-item-main-productId",
+    "name": "price-list-item-main-productId",
+    "viewItem": {
+      "id": "price-list-item-main",
+      "name": "Price list item"
+    },
+    "attributeName": "productId",
+    "controlType": "select",
+    "label": "Product",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "price-list-item-values-unitPrice",
+    "name": "price-list-item-values-unitPrice",
+    "viewItem": {
+      "id": "price-list-item-values",
+      "name": "State and values"
+    },
+    "attributeName": "unitPrice",
+    "controlType": "text",
+    "label": "Unit price",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "price-list-item-values-minimumQuantity",
+    "name": "price-list-item-values-minimumQuantity",
+    "viewItem": {
+      "id": "price-list-item-values",
+      "name": "State and values"
+    },
+    "attributeName": "minimumQuantity",
+    "controlType": "text",
+    "label": "Minimum quantity"
+  },
+  {
+    "id": "price-list-item-values-discountPercent",
+    "name": "price-list-item-values-discountPercent",
+    "viewItem": {
+      "id": "price-list-item-values",
+      "name": "State and values"
+    },
+    "attributeName": "discountPercent",
+    "controlType": "text",
+    "label": "Discount %"
+  },
+  {
+    "id": "purchase-order-list-name",
+    "name": "purchase-order-list-name",
+    "viewItem": {
+      "id": "purchase-order-list",
+      "name": "Purchase orders"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "purchase-order-list-supplierId",
+    "name": "purchase-order-list-supplierId",
+    "viewItem": {
+      "id": "purchase-order-list",
+      "name": "Purchase orders"
+    },
+    "attributeName": "supplierId",
+    "controlType": "select",
+    "label": "Supplier"
+  },
+  {
+    "id": "purchase-order-list-status",
+    "name": "purchase-order-list-status",
+    "viewItem": {
+      "id": "purchase-order-list",
+      "name": "Purchase orders"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "purchase-order-list-receiptStatus",
+    "name": "purchase-order-list-receiptStatus",
+    "viewItem": {
+      "id": "purchase-order-list",
+      "name": "Purchase orders"
+    },
+    "attributeName": "receiptStatus",
+    "controlType": "select",
+    "label": "Receipt"
+  },
+  {
+    "id": "purchase-order-list-orderDate",
+    "name": "purchase-order-list-orderDate",
+    "viewItem": {
+      "id": "purchase-order-list",
+      "name": "Purchase orders"
+    },
+    "attributeName": "orderDate",
+    "controlType": "date",
+    "label": "Order date"
+  },
+  {
+    "id": "purchase-order-list-totalAmount",
+    "name": "purchase-order-list-totalAmount",
+    "viewItem": {
+      "id": "purchase-order-list",
+      "name": "Purchase orders"
+    },
+    "attributeName": "totalAmount",
+    "controlType": "text",
+    "label": "Total"
+  },
+  {
+    "id": "purchase-order-main-name",
+    "name": "purchase-order-main-name",
+    "viewItem": {
+      "id": "purchase-order-main",
+      "name": "Purchase order"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "purchase-order-main-supplierId",
+    "name": "purchase-order-main-supplierId",
+    "viewItem": {
+      "id": "purchase-order-main",
+      "name": "Purchase order"
+    },
+    "attributeName": "supplierId",
+    "controlType": "select",
+    "label": "Supplier",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "purchase-order-main-contactId",
+    "name": "purchase-order-main-contactId",
+    "viewItem": {
+      "id": "purchase-order-main",
+      "name": "Purchase order"
+    },
+    "attributeName": "contactId",
+    "controlType": "select",
+    "label": "Contact"
+  },
+  {
+    "id": "purchase-order-main-ownerId",
+    "name": "purchase-order-main-ownerId",
+    "viewItem": {
+      "id": "purchase-order-main",
+      "name": "Purchase order"
+    },
+    "attributeName": "ownerId",
+    "controlType": "select",
+    "label": "Owner"
+  },
+  {
+    "id": "purchase-order-main-orderDate",
+    "name": "purchase-order-main-orderDate",
+    "viewItem": {
+      "id": "purchase-order-main",
+      "name": "Purchase order"
+    },
+    "attributeName": "orderDate",
+    "controlType": "date",
+    "label": "Order date",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "purchase-order-main-expectedDate",
+    "name": "purchase-order-main-expectedDate",
+    "viewItem": {
+      "id": "purchase-order-main",
+      "name": "Purchase order"
+    },
+    "attributeName": "expectedDate",
+    "controlType": "date",
+    "label": "Expected date"
+  },
+  {
+    "id": "purchase-order-main-supplierReference",
+    "name": "purchase-order-main-supplierReference",
+    "viewItem": {
+      "id": "purchase-order-main",
+      "name": "Purchase order"
+    },
+    "attributeName": "supplierReference",
+    "controlType": "text",
+    "label": "Supplier reference"
+  },
+  {
+    "id": "purchase-order-values-status",
+    "name": "purchase-order-values-status",
+    "viewItem": {
+      "id": "purchase-order-values",
+      "name": "State and values"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "purchase-order-values-receiptStatus",
+    "name": "purchase-order-values-receiptStatus",
+    "viewItem": {
+      "id": "purchase-order-values",
+      "name": "State and values"
+    },
+    "attributeName": "receiptStatus",
+    "controlType": "select",
+    "label": "Receipt",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "purchase-order-values-billingStatus",
+    "name": "purchase-order-values-billingStatus",
+    "viewItem": {
+      "id": "purchase-order-values",
+      "name": "State and values"
+    },
+    "attributeName": "billingStatus",
+    "controlType": "select",
+    "label": "Billing",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "purchase-order-values-currency",
+    "name": "purchase-order-values-currency",
+    "viewItem": {
+      "id": "purchase-order-values",
+      "name": "State and values"
+    },
+    "attributeName": "currency",
+    "controlType": "select",
+    "label": "Currency",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "purchase-order-values-subtotalAmount",
+    "name": "purchase-order-values-subtotalAmount",
+    "viewItem": {
+      "id": "purchase-order-values",
+      "name": "State and values"
+    },
+    "attributeName": "subtotalAmount",
+    "controlType": "text",
+    "label": "Subtotal"
+  },
+  {
+    "id": "purchase-order-values-taxAmount",
+    "name": "purchase-order-values-taxAmount",
+    "viewItem": {
+      "id": "purchase-order-values",
+      "name": "State and values"
+    },
+    "attributeName": "taxAmount",
+    "controlType": "text",
+    "label": "Tax"
+  },
+  {
+    "id": "purchase-order-values-totalAmount",
+    "name": "purchase-order-values-totalAmount",
+    "viewItem": {
+      "id": "purchase-order-values",
+      "name": "State and values"
+    },
+    "attributeName": "totalAmount",
+    "controlType": "text",
+    "label": "Total"
+  },
+  {
+    "id": "purchase-order-texts-warehouseId",
+    "name": "purchase-order-texts-warehouseId",
+    "viewItem": {
+      "id": "purchase-order-texts",
+      "name": "Terms"
+    },
+    "attributeName": "warehouseId",
+    "controlType": "select",
+    "label": "Warehouse"
+  },
+  {
+    "id": "purchase-order-texts-paymentTerms",
+    "name": "purchase-order-texts-paymentTerms",
+    "viewItem": {
+      "id": "purchase-order-texts",
+      "name": "Terms"
+    },
+    "attributeName": "paymentTerms",
+    "controlType": "select",
+    "label": "Payment terms"
+  },
+  {
+    "id": "purchase-order-texts-notes",
+    "name": "purchase-order-texts-notes",
+    "viewItem": {
+      "id": "purchase-order-texts",
+      "name": "Terms"
+    },
+    "attributeName": "notes",
+    "controlType": "textarea",
+    "label": "Notes"
+  },
+  {
+    "id": "purchase-order-purchase-order-lines-list-name",
+    "name": "purchase-order-purchase-order-lines-list-name",
+    "viewItem": {
+      "id": "purchase-order-purchase-order-lines-list",
+      "name": "Purchase order lines"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "purchase-order-purchase-order-lines-list-quantity",
+    "name": "purchase-order-purchase-order-lines-list-quantity",
+    "viewItem": {
+      "id": "purchase-order-purchase-order-lines-list",
+      "name": "Purchase order lines"
+    },
+    "attributeName": "quantity",
+    "controlType": "text",
+    "label": "Quantity"
+  },
+  {
+    "id": "purchase-order-purchase-order-lines-list-receivedQuantity",
+    "name": "purchase-order-purchase-order-lines-list-receivedQuantity",
+    "viewItem": {
+      "id": "purchase-order-purchase-order-lines-list",
+      "name": "Purchase order lines"
+    },
+    "attributeName": "receivedQuantity",
+    "controlType": "text",
+    "label": "Received"
+  },
+  {
+    "id": "purchase-order-purchase-order-lines-list-unitPrice",
+    "name": "purchase-order-purchase-order-lines-list-unitPrice",
+    "viewItem": {
+      "id": "purchase-order-purchase-order-lines-list",
+      "name": "Purchase order lines"
+    },
+    "attributeName": "unitPrice",
+    "controlType": "text",
+    "label": "Unit price"
+  },
+  {
+    "id": "purchase-order-purchase-order-lines-list-lineAmount",
+    "name": "purchase-order-purchase-order-lines-list-lineAmount",
+    "viewItem": {
+      "id": "purchase-order-purchase-order-lines-list",
+      "name": "Purchase order lines"
+    },
+    "attributeName": "lineAmount",
+    "controlType": "text",
+    "label": "Amount"
+  },
+  {
+    "id": "purchase-order-invoices-list-name",
+    "name": "purchase-order-invoices-list-name",
+    "viewItem": {
+      "id": "purchase-order-invoices-list",
+      "name": "Invoices"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "purchase-order-invoices-list-status",
+    "name": "purchase-order-invoices-list-status",
+    "viewItem": {
+      "id": "purchase-order-invoices-list",
+      "name": "Invoices"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "purchase-order-invoices-list-invoiceDate",
+    "name": "purchase-order-invoices-list-invoiceDate",
+    "viewItem": {
+      "id": "purchase-order-invoices-list",
+      "name": "Invoices"
+    },
+    "attributeName": "invoiceDate",
+    "controlType": "date",
+    "label": "Invoice date"
+  },
+  {
+    "id": "purchase-order-invoices-list-totalAmount",
+    "name": "purchase-order-invoices-list-totalAmount",
+    "viewItem": {
+      "id": "purchase-order-invoices-list",
+      "name": "Invoices"
+    },
+    "attributeName": "totalAmount",
+    "controlType": "text",
+    "label": "Total"
+  },
+  {
+    "id": "purchase-order-stock-movements-list-name",
+    "name": "purchase-order-stock-movements-list-name",
+    "viewItem": {
+      "id": "purchase-order-stock-movements-list",
+      "name": "Stock movements"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "purchase-order-stock-movements-list-movementType",
+    "name": "purchase-order-stock-movements-list-movementType",
+    "viewItem": {
+      "id": "purchase-order-stock-movements-list",
+      "name": "Stock movements"
+    },
+    "attributeName": "movementType",
+    "controlType": "select",
+    "label": "Type"
+  },
+  {
+    "id": "purchase-order-stock-movements-list-quantity",
+    "name": "purchase-order-stock-movements-list-quantity",
+    "viewItem": {
+      "id": "purchase-order-stock-movements-list",
+      "name": "Stock movements"
+    },
+    "attributeName": "quantity",
+    "controlType": "text",
+    "label": "Quantity"
+  },
+  {
+    "id": "purchase-order-stock-movements-list-movementDate",
+    "name": "purchase-order-stock-movements-list-movementDate",
+    "viewItem": {
+      "id": "purchase-order-stock-movements-list",
+      "name": "Stock movements"
+    },
+    "attributeName": "movementDate",
+    "controlType": "date",
+    "label": "Movement date"
+  },
+  {
+    "id": "purchase-order-line-list-name",
+    "name": "purchase-order-line-list-name",
+    "viewItem": {
+      "id": "purchase-order-line-list",
+      "name": "Purchase order lines"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "purchase-order-line-list-purchaseOrderId",
+    "name": "purchase-order-line-list-purchaseOrderId",
+    "viewItem": {
+      "id": "purchase-order-line-list",
+      "name": "Purchase order lines"
+    },
+    "attributeName": "purchaseOrderId",
+    "controlType": "select",
+    "label": "Purchase order"
+  },
+  {
+    "id": "purchase-order-line-list-productId",
+    "name": "purchase-order-line-list-productId",
+    "viewItem": {
+      "id": "purchase-order-line-list",
+      "name": "Purchase order lines"
+    },
+    "attributeName": "productId",
+    "controlType": "select",
+    "label": "Product"
+  },
+  {
+    "id": "purchase-order-line-list-quantity",
+    "name": "purchase-order-line-list-quantity",
+    "viewItem": {
+      "id": "purchase-order-line-list",
+      "name": "Purchase order lines"
+    },
+    "attributeName": "quantity",
+    "controlType": "text",
+    "label": "Quantity"
+  },
+  {
+    "id": "purchase-order-line-list-lineAmount",
+    "name": "purchase-order-line-list-lineAmount",
+    "viewItem": {
+      "id": "purchase-order-line-list",
+      "name": "Purchase order lines"
+    },
+    "attributeName": "lineAmount",
+    "controlType": "text",
+    "label": "Amount"
+  },
+  {
+    "id": "purchase-order-line-main-name",
+    "name": "purchase-order-line-main-name",
+    "viewItem": {
+      "id": "purchase-order-line-main",
+      "name": "Purchase order line"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "purchase-order-line-main-purchaseOrderId",
+    "name": "purchase-order-line-main-purchaseOrderId",
+    "viewItem": {
+      "id": "purchase-order-line-main",
+      "name": "Purchase order line"
+    },
+    "attributeName": "purchaseOrderId",
+    "controlType": "select",
+    "label": "Purchase order",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "purchase-order-line-main-productId",
+    "name": "purchase-order-line-main-productId",
+    "viewItem": {
+      "id": "purchase-order-line-main",
+      "name": "Purchase order line"
+    },
+    "attributeName": "productId",
+    "controlType": "select",
+    "label": "Product",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "purchase-order-line-main-description",
+    "name": "purchase-order-line-main-description",
+    "viewItem": {
+      "id": "purchase-order-line-main",
+      "name": "Purchase order line"
+    },
+    "attributeName": "description",
+    "controlType": "text",
+    "label": "Description"
+  },
+  {
+    "id": "purchase-order-line-values-quantity",
+    "name": "purchase-order-line-values-quantity",
+    "viewItem": {
+      "id": "purchase-order-line-values",
+      "name": "State and values"
+    },
+    "attributeName": "quantity",
+    "controlType": "text",
+    "label": "Quantity",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "purchase-order-line-values-receivedQuantity",
+    "name": "purchase-order-line-values-receivedQuantity",
+    "viewItem": {
+      "id": "purchase-order-line-values",
+      "name": "State and values"
+    },
+    "attributeName": "receivedQuantity",
+    "controlType": "text",
+    "label": "Received"
+  },
+  {
+    "id": "purchase-order-line-values-invoicedQuantity",
+    "name": "purchase-order-line-values-invoicedQuantity",
+    "viewItem": {
+      "id": "purchase-order-line-values",
+      "name": "State and values"
+    },
+    "attributeName": "invoicedQuantity",
+    "controlType": "text",
+    "label": "Invoiced"
+  },
+  {
+    "id": "purchase-order-line-values-unitPrice",
+    "name": "purchase-order-line-values-unitPrice",
+    "viewItem": {
+      "id": "purchase-order-line-values",
+      "name": "State and values"
+    },
+    "attributeName": "unitPrice",
+    "controlType": "text",
+    "label": "Unit price",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "purchase-order-line-values-discountPercent",
+    "name": "purchase-order-line-values-discountPercent",
+    "viewItem": {
+      "id": "purchase-order-line-values",
+      "name": "State and values"
+    },
+    "attributeName": "discountPercent",
+    "controlType": "text",
+    "label": "Discount %"
+  },
+  {
+    "id": "purchase-order-line-values-taxPercent",
+    "name": "purchase-order-line-values-taxPercent",
+    "viewItem": {
+      "id": "purchase-order-line-values",
+      "name": "State and values"
+    },
+    "attributeName": "taxPercent",
+    "controlType": "text",
+    "label": "Tax %"
+  },
+  {
+    "id": "purchase-order-line-values-lineAmount",
+    "name": "purchase-order-line-values-lineAmount",
+    "viewItem": {
+      "id": "purchase-order-line-values",
+      "name": "State and values"
+    },
+    "attributeName": "lineAmount",
+    "controlType": "text",
+    "label": "Amount"
+  },
+  {
+    "id": "warehouse-list-name",
+    "name": "warehouse-list-name",
+    "viewItem": {
+      "id": "warehouse-list",
+      "name": "Warehouses"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "warehouse-list-code",
+    "name": "warehouse-list-code",
+    "viewItem": {
+      "id": "warehouse-list",
+      "name": "Warehouses"
+    },
+    "attributeName": "code",
+    "controlType": "text",
+    "label": "Code"
+  },
+  {
+    "id": "warehouse-list-warehouseType",
+    "name": "warehouse-list-warehouseType",
+    "viewItem": {
+      "id": "warehouse-list",
+      "name": "Warehouses"
+    },
+    "attributeName": "warehouseType",
+    "controlType": "select",
+    "label": "Type"
+  },
+  {
+    "id": "warehouse-form-name",
+    "name": "warehouse-form-name",
+    "viewItem": {
+      "id": "warehouse-form",
+      "name": "Warehouse"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "warehouse-form-code",
+    "name": "warehouse-form-code",
+    "viewItem": {
+      "id": "warehouse-form",
+      "name": "Warehouse"
+    },
+    "attributeName": "code",
+    "controlType": "text",
+    "label": "Code",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "warehouse-form-warehouseType",
+    "name": "warehouse-form-warehouseType",
+    "viewItem": {
+      "id": "warehouse-form",
+      "name": "Warehouse"
+    },
+    "attributeName": "warehouseType",
+    "controlType": "select",
+    "label": "Type",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "warehouse-form-addressId",
+    "name": "warehouse-form-addressId",
+    "viewItem": {
+      "id": "warehouse-form",
+      "name": "Warehouse"
+    },
+    "attributeName": "addressId",
+    "controlType": "select",
+    "label": "Address"
+  },
+  {
+    "id": "warehouse-form-managerId",
+    "name": "warehouse-form-managerId",
+    "viewItem": {
+      "id": "warehouse-form",
+      "name": "Warehouse"
+    },
+    "attributeName": "managerId",
+    "controlType": "select",
+    "label": "Manager"
+  },
+  {
+    "id": "warehouse-form-isActive",
+    "name": "warehouse-form-isActive",
+    "viewItem": {
+      "id": "warehouse-form",
+      "name": "Warehouse"
+    },
+    "attributeName": "isActive",
+    "controlType": "toggle",
+    "label": "Active"
+  },
+  {
+    "id": "stock-level-list-name",
+    "name": "stock-level-list-name",
+    "viewItem": {
+      "id": "stock-level-list",
+      "name": "Stock levels"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "stock-level-list-productId",
+    "name": "stock-level-list-productId",
+    "viewItem": {
+      "id": "stock-level-list",
+      "name": "Stock levels"
+    },
+    "attributeName": "productId",
+    "controlType": "select",
+    "label": "Product"
+  },
+  {
+    "id": "stock-level-list-warehouseId",
+    "name": "stock-level-list-warehouseId",
+    "viewItem": {
+      "id": "stock-level-list",
+      "name": "Stock levels"
+    },
+    "attributeName": "warehouseId",
+    "controlType": "select",
+    "label": "Warehouse"
+  },
+  {
+    "id": "stock-level-list-onHandQuantity",
+    "name": "stock-level-list-onHandQuantity",
+    "viewItem": {
+      "id": "stock-level-list",
+      "name": "Stock levels"
+    },
+    "attributeName": "onHandQuantity",
+    "controlType": "text",
+    "label": "On hand"
+  },
+  {
+    "id": "stock-level-list-availableQuantity",
+    "name": "stock-level-list-availableQuantity",
+    "viewItem": {
+      "id": "stock-level-list",
+      "name": "Stock levels"
+    },
+    "attributeName": "availableQuantity",
+    "controlType": "text",
+    "label": "Available"
+  },
+  {
+    "id": "stock-level-main-name",
+    "name": "stock-level-main-name",
+    "viewItem": {
+      "id": "stock-level-main",
+      "name": "Stock level"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "stock-level-main-productId",
+    "name": "stock-level-main-productId",
+    "viewItem": {
+      "id": "stock-level-main",
+      "name": "Stock level"
+    },
+    "attributeName": "productId",
+    "controlType": "select",
+    "label": "Product",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "stock-level-main-warehouseId",
+    "name": "stock-level-main-warehouseId",
+    "viewItem": {
+      "id": "stock-level-main",
+      "name": "Stock level"
+    },
+    "attributeName": "warehouseId",
+    "controlType": "select",
+    "label": "Warehouse",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "stock-level-values-onHandQuantity",
+    "name": "stock-level-values-onHandQuantity",
+    "viewItem": {
+      "id": "stock-level-values",
+      "name": "State and values"
+    },
+    "attributeName": "onHandQuantity",
+    "controlType": "text",
+    "label": "On hand",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "stock-level-values-reservedQuantity",
+    "name": "stock-level-values-reservedQuantity",
+    "viewItem": {
+      "id": "stock-level-values",
+      "name": "State and values"
+    },
+    "attributeName": "reservedQuantity",
+    "controlType": "text",
+    "label": "Reserved"
+  },
+  {
+    "id": "stock-level-values-orderedQuantity",
+    "name": "stock-level-values-orderedQuantity",
+    "viewItem": {
+      "id": "stock-level-values",
+      "name": "State and values"
+    },
+    "attributeName": "orderedQuantity",
+    "controlType": "text",
+    "label": "Ordered"
+  },
+  {
+    "id": "stock-level-values-availableQuantity",
+    "name": "stock-level-values-availableQuantity",
+    "viewItem": {
+      "id": "stock-level-values",
+      "name": "State and values"
+    },
+    "attributeName": "availableQuantity",
+    "controlType": "text",
+    "label": "Available"
+  },
+  {
+    "id": "stock-movement-list-name",
+    "name": "stock-movement-list-name",
+    "viewItem": {
+      "id": "stock-movement-list",
+      "name": "Stock movements"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "stock-movement-list-productId",
+    "name": "stock-movement-list-productId",
+    "viewItem": {
+      "id": "stock-movement-list",
+      "name": "Stock movements"
+    },
+    "attributeName": "productId",
+    "controlType": "select",
+    "label": "Product"
+  },
+  {
+    "id": "stock-movement-list-movementType",
+    "name": "stock-movement-list-movementType",
+    "viewItem": {
+      "id": "stock-movement-list",
+      "name": "Stock movements"
+    },
+    "attributeName": "movementType",
+    "controlType": "select",
+    "label": "Type"
+  },
+  {
+    "id": "stock-movement-list-quantity",
+    "name": "stock-movement-list-quantity",
+    "viewItem": {
+      "id": "stock-movement-list",
+      "name": "Stock movements"
+    },
+    "attributeName": "quantity",
+    "controlType": "text",
+    "label": "Quantity"
+  },
+  {
+    "id": "stock-movement-list-movementDate",
+    "name": "stock-movement-list-movementDate",
+    "viewItem": {
+      "id": "stock-movement-list",
+      "name": "Stock movements"
+    },
+    "attributeName": "movementDate",
+    "controlType": "date",
+    "label": "Movement date"
+  },
+  {
+    "id": "stock-movement-main-name",
+    "name": "stock-movement-main-name",
+    "viewItem": {
+      "id": "stock-movement-main",
+      "name": "Stock movement"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "stock-movement-main-productId",
+    "name": "stock-movement-main-productId",
+    "viewItem": {
+      "id": "stock-movement-main",
+      "name": "Stock movement"
+    },
+    "attributeName": "productId",
+    "controlType": "select",
+    "label": "Product",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "stock-movement-main-movementType",
+    "name": "stock-movement-main-movementType",
+    "viewItem": {
+      "id": "stock-movement-main",
+      "name": "Stock movement"
+    },
+    "attributeName": "movementType",
+    "controlType": "select",
+    "label": "Type",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "stock-movement-main-quantity",
+    "name": "stock-movement-main-quantity",
+    "viewItem": {
+      "id": "stock-movement-main",
+      "name": "Stock movement"
+    },
+    "attributeName": "quantity",
+    "controlType": "text",
+    "label": "Quantity",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "stock-movement-main-movementDate",
+    "name": "stock-movement-main-movementDate",
+    "viewItem": {
+      "id": "stock-movement-main",
+      "name": "Stock movement"
+    },
+    "attributeName": "movementDate",
+    "controlType": "date",
+    "label": "Movement date",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "stock-movement-main-reason",
+    "name": "stock-movement-main-reason",
+    "viewItem": {
+      "id": "stock-movement-main",
+      "name": "Stock movement"
+    },
+    "attributeName": "reason",
+    "controlType": "text",
+    "label": "Reason"
+  },
+  {
+    "id": "stock-movement-values-sourceWarehouseId",
+    "name": "stock-movement-values-sourceWarehouseId",
+    "viewItem": {
+      "id": "stock-movement-values",
+      "name": "State and values"
+    },
+    "attributeName": "sourceWarehouseId",
+    "controlType": "select",
+    "label": "From warehouse"
+  },
+  {
+    "id": "stock-movement-values-targetWarehouseId",
+    "name": "stock-movement-values-targetWarehouseId",
+    "viewItem": {
+      "id": "stock-movement-values",
+      "name": "State and values"
+    },
+    "attributeName": "targetWarehouseId",
+    "controlType": "select",
+    "label": "To warehouse"
+  },
+  {
+    "id": "stock-movement-values-salesOrderId",
+    "name": "stock-movement-values-salesOrderId",
+    "viewItem": {
+      "id": "stock-movement-values",
+      "name": "State and values"
+    },
+    "attributeName": "salesOrderId",
+    "controlType": "select",
+    "label": "Sales order"
+  },
+  {
+    "id": "stock-movement-values-purchaseOrderId",
+    "name": "stock-movement-values-purchaseOrderId",
+    "viewItem": {
+      "id": "stock-movement-values",
+      "name": "State and values"
+    },
+    "attributeName": "purchaseOrderId",
+    "controlType": "select",
+    "label": "Purchase order"
+  },
+  {
+    "id": "invoice-list-name",
+    "name": "invoice-list-name",
+    "viewItem": {
+      "id": "invoice-list",
+      "name": "Invoices"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "invoice-list-accountId",
+    "name": "invoice-list-accountId",
+    "viewItem": {
+      "id": "invoice-list",
+      "name": "Invoices"
+    },
+    "attributeName": "accountId",
+    "controlType": "select",
+    "label": "Account"
+  },
+  {
+    "id": "invoice-list-invoiceType",
+    "name": "invoice-list-invoiceType",
+    "viewItem": {
+      "id": "invoice-list",
+      "name": "Invoices"
+    },
+    "attributeName": "invoiceType",
+    "controlType": "select",
+    "label": "Type"
+  },
+  {
+    "id": "invoice-list-status",
+    "name": "invoice-list-status",
+    "viewItem": {
+      "id": "invoice-list",
+      "name": "Invoices"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "invoice-list-dueDate",
+    "name": "invoice-list-dueDate",
+    "viewItem": {
+      "id": "invoice-list",
+      "name": "Invoices"
+    },
+    "attributeName": "dueDate",
+    "controlType": "date",
+    "label": "Due date"
+  },
+  {
+    "id": "invoice-list-totalAmount",
+    "name": "invoice-list-totalAmount",
+    "viewItem": {
+      "id": "invoice-list",
+      "name": "Invoices"
+    },
+    "attributeName": "totalAmount",
+    "controlType": "text",
+    "label": "Total"
+  },
+  {
+    "id": "invoice-list-openAmount",
+    "name": "invoice-list-openAmount",
+    "viewItem": {
+      "id": "invoice-list",
+      "name": "Invoices"
+    },
+    "attributeName": "openAmount",
+    "controlType": "text",
+    "label": "Open"
+  },
+  {
+    "id": "invoice-main-name",
+    "name": "invoice-main-name",
+    "viewItem": {
+      "id": "invoice-main",
+      "name": "Invoice"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "invoice-main-accountId",
+    "name": "invoice-main-accountId",
+    "viewItem": {
+      "id": "invoice-main",
+      "name": "Invoice"
+    },
+    "attributeName": "accountId",
+    "controlType": "select",
+    "label": "Account",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "invoice-main-contactId",
+    "name": "invoice-main-contactId",
+    "viewItem": {
+      "id": "invoice-main",
+      "name": "Invoice"
+    },
+    "attributeName": "contactId",
+    "controlType": "select",
+    "label": "Contact"
+  },
+  {
+    "id": "invoice-main-invoiceType",
+    "name": "invoice-main-invoiceType",
+    "viewItem": {
+      "id": "invoice-main",
+      "name": "Invoice"
+    },
+    "attributeName": "invoiceType",
+    "controlType": "select",
+    "label": "Type",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "invoice-main-salesOrderId",
+    "name": "invoice-main-salesOrderId",
+    "viewItem": {
+      "id": "invoice-main",
+      "name": "Invoice"
+    },
+    "attributeName": "salesOrderId",
+    "controlType": "select",
+    "label": "Sales order"
+  },
+  {
+    "id": "invoice-main-purchaseOrderId",
+    "name": "invoice-main-purchaseOrderId",
+    "viewItem": {
+      "id": "invoice-main",
+      "name": "Invoice"
+    },
+    "attributeName": "purchaseOrderId",
+    "controlType": "select",
+    "label": "Purchase order"
+  },
+  {
+    "id": "invoice-main-contractId",
+    "name": "invoice-main-contractId",
+    "viewItem": {
+      "id": "invoice-main",
+      "name": "Invoice"
+    },
+    "attributeName": "contractId",
+    "controlType": "select",
+    "label": "Contract"
+  },
+  {
+    "id": "invoice-main-invoiceDate",
+    "name": "invoice-main-invoiceDate",
+    "viewItem": {
+      "id": "invoice-main",
+      "name": "Invoice"
+    },
+    "attributeName": "invoiceDate",
+    "controlType": "date",
+    "label": "Invoice date",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "invoice-main-dueDate",
+    "name": "invoice-main-dueDate",
+    "viewItem": {
+      "id": "invoice-main",
+      "name": "Invoice"
+    },
+    "attributeName": "dueDate",
+    "controlType": "date",
+    "label": "Due date",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "invoice-values-status",
+    "name": "invoice-values-status",
+    "viewItem": {
+      "id": "invoice-values",
+      "name": "State and values"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "invoice-values-currency",
+    "name": "invoice-values-currency",
+    "viewItem": {
+      "id": "invoice-values",
+      "name": "State and values"
+    },
+    "attributeName": "currency",
+    "controlType": "select",
+    "label": "Currency",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "invoice-values-subtotalAmount",
+    "name": "invoice-values-subtotalAmount",
+    "viewItem": {
+      "id": "invoice-values",
+      "name": "State and values"
+    },
+    "attributeName": "subtotalAmount",
+    "controlType": "text",
+    "label": "Subtotal"
+  },
+  {
+    "id": "invoice-values-taxAmount",
+    "name": "invoice-values-taxAmount",
+    "viewItem": {
+      "id": "invoice-values",
+      "name": "State and values"
+    },
+    "attributeName": "taxAmount",
+    "controlType": "text",
+    "label": "Tax"
+  },
+  {
+    "id": "invoice-values-totalAmount",
+    "name": "invoice-values-totalAmount",
+    "viewItem": {
+      "id": "invoice-values",
+      "name": "State and values"
+    },
+    "attributeName": "totalAmount",
+    "controlType": "text",
+    "label": "Total"
+  },
+  {
+    "id": "invoice-values-paidAmount",
+    "name": "invoice-values-paidAmount",
+    "viewItem": {
+      "id": "invoice-values",
+      "name": "State and values"
+    },
+    "attributeName": "paidAmount",
+    "controlType": "text",
+    "label": "Paid"
+  },
+  {
+    "id": "invoice-values-openAmount",
+    "name": "invoice-values-openAmount",
+    "viewItem": {
+      "id": "invoice-values",
+      "name": "State and values"
+    },
+    "attributeName": "openAmount",
+    "controlType": "text",
+    "label": "Open"
+  },
+  {
+    "id": "invoice-texts-notes",
+    "name": "invoice-texts-notes",
+    "viewItem": {
+      "id": "invoice-texts",
+      "name": "Terms"
+    },
+    "attributeName": "notes",
+    "controlType": "textarea",
+    "label": "Notes"
+  },
+  {
+    "id": "invoice-invoice-lines-list-name",
+    "name": "invoice-invoice-lines-list-name",
+    "viewItem": {
+      "id": "invoice-invoice-lines-list",
+      "name": "Invoice lines"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "invoice-invoice-lines-list-quantity",
+    "name": "invoice-invoice-lines-list-quantity",
+    "viewItem": {
+      "id": "invoice-invoice-lines-list",
+      "name": "Invoice lines"
+    },
+    "attributeName": "quantity",
+    "controlType": "text",
+    "label": "Quantity"
+  },
+  {
+    "id": "invoice-invoice-lines-list-unitPrice",
+    "name": "invoice-invoice-lines-list-unitPrice",
+    "viewItem": {
+      "id": "invoice-invoice-lines-list",
+      "name": "Invoice lines"
+    },
+    "attributeName": "unitPrice",
+    "controlType": "text",
+    "label": "Unit price"
+  },
+  {
+    "id": "invoice-invoice-lines-list-taxPercent",
+    "name": "invoice-invoice-lines-list-taxPercent",
+    "viewItem": {
+      "id": "invoice-invoice-lines-list",
+      "name": "Invoice lines"
+    },
+    "attributeName": "taxPercent",
+    "controlType": "text",
+    "label": "Tax %"
+  },
+  {
+    "id": "invoice-invoice-lines-list-lineAmount",
+    "name": "invoice-invoice-lines-list-lineAmount",
+    "viewItem": {
+      "id": "invoice-invoice-lines-list",
+      "name": "Invoice lines"
+    },
+    "attributeName": "lineAmount",
+    "controlType": "text",
+    "label": "Amount"
+  },
+  {
+    "id": "invoice-payments-list-name",
+    "name": "invoice-payments-list-name",
+    "viewItem": {
+      "id": "invoice-payments-list",
+      "name": "Payments"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "invoice-payments-list-method",
+    "name": "invoice-payments-list-method",
+    "viewItem": {
+      "id": "invoice-payments-list",
+      "name": "Payments"
+    },
+    "attributeName": "method",
+    "controlType": "select",
+    "label": "Method"
+  },
+  {
+    "id": "invoice-payments-list-status",
+    "name": "invoice-payments-list-status",
+    "viewItem": {
+      "id": "invoice-payments-list",
+      "name": "Payments"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "invoice-payments-list-paymentDate",
+    "name": "invoice-payments-list-paymentDate",
+    "viewItem": {
+      "id": "invoice-payments-list",
+      "name": "Payments"
+    },
+    "attributeName": "paymentDate",
+    "controlType": "date",
+    "label": "Payment date"
+  },
+  {
+    "id": "invoice-payments-list-amount",
+    "name": "invoice-payments-list-amount",
+    "viewItem": {
+      "id": "invoice-payments-list",
+      "name": "Payments"
+    },
+    "attributeName": "amount",
+    "controlType": "text",
+    "label": "Amount"
+  },
+  {
+    "id": "invoice-line-list-name",
+    "name": "invoice-line-list-name",
+    "viewItem": {
+      "id": "invoice-line-list",
+      "name": "Invoice lines"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "invoice-line-list-invoiceId",
+    "name": "invoice-line-list-invoiceId",
+    "viewItem": {
+      "id": "invoice-line-list",
+      "name": "Invoice lines"
+    },
+    "attributeName": "invoiceId",
+    "controlType": "select",
+    "label": "Invoice"
+  },
+  {
+    "id": "invoice-line-list-productId",
+    "name": "invoice-line-list-productId",
+    "viewItem": {
+      "id": "invoice-line-list",
+      "name": "Invoice lines"
+    },
+    "attributeName": "productId",
+    "controlType": "select",
+    "label": "Product"
+  },
+  {
+    "id": "invoice-line-list-quantity",
+    "name": "invoice-line-list-quantity",
+    "viewItem": {
+      "id": "invoice-line-list",
+      "name": "Invoice lines"
+    },
+    "attributeName": "quantity",
+    "controlType": "text",
+    "label": "Quantity"
+  },
+  {
+    "id": "invoice-line-list-lineAmount",
+    "name": "invoice-line-list-lineAmount",
+    "viewItem": {
+      "id": "invoice-line-list",
+      "name": "Invoice lines"
+    },
+    "attributeName": "lineAmount",
+    "controlType": "text",
+    "label": "Amount"
+  },
+  {
+    "id": "invoice-line-main-name",
+    "name": "invoice-line-main-name",
+    "viewItem": {
+      "id": "invoice-line-main",
+      "name": "Invoice line"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "invoice-line-main-invoiceId",
+    "name": "invoice-line-main-invoiceId",
+    "viewItem": {
+      "id": "invoice-line-main",
+      "name": "Invoice line"
+    },
+    "attributeName": "invoiceId",
+    "controlType": "select",
+    "label": "Invoice",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "invoice-line-main-productId",
+    "name": "invoice-line-main-productId",
+    "viewItem": {
+      "id": "invoice-line-main",
+      "name": "Invoice line"
+    },
+    "attributeName": "productId",
+    "controlType": "select",
+    "label": "Product",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "invoice-line-main-description",
+    "name": "invoice-line-main-description",
+    "viewItem": {
+      "id": "invoice-line-main",
+      "name": "Invoice line"
+    },
+    "attributeName": "description",
+    "controlType": "text",
+    "label": "Description"
+  },
+  {
+    "id": "invoice-line-values-quantity",
+    "name": "invoice-line-values-quantity",
+    "viewItem": {
+      "id": "invoice-line-values",
+      "name": "State and values"
+    },
+    "attributeName": "quantity",
+    "controlType": "text",
+    "label": "Quantity",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "invoice-line-values-unitPrice",
+    "name": "invoice-line-values-unitPrice",
+    "viewItem": {
+      "id": "invoice-line-values",
+      "name": "State and values"
+    },
+    "attributeName": "unitPrice",
+    "controlType": "text",
+    "label": "Unit price",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "invoice-line-values-discountPercent",
+    "name": "invoice-line-values-discountPercent",
+    "viewItem": {
+      "id": "invoice-line-values",
+      "name": "State and values"
+    },
+    "attributeName": "discountPercent",
+    "controlType": "text",
+    "label": "Discount %"
+  },
+  {
+    "id": "invoice-line-values-taxPercent",
+    "name": "invoice-line-values-taxPercent",
+    "viewItem": {
+      "id": "invoice-line-values",
+      "name": "State and values"
+    },
+    "attributeName": "taxPercent",
+    "controlType": "text",
+    "label": "Tax %"
+  },
+  {
+    "id": "invoice-line-values-lineAmount",
+    "name": "invoice-line-values-lineAmount",
+    "viewItem": {
+      "id": "invoice-line-values",
+      "name": "State and values"
+    },
+    "attributeName": "lineAmount",
+    "controlType": "text",
+    "label": "Amount"
+  },
+  {
+    "id": "payment-list-name",
+    "name": "payment-list-name",
+    "viewItem": {
+      "id": "payment-list",
+      "name": "Payments"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "payment-list-accountId",
+    "name": "payment-list-accountId",
+    "viewItem": {
+      "id": "payment-list",
+      "name": "Payments"
+    },
+    "attributeName": "accountId",
+    "controlType": "select",
+    "label": "Account"
+  },
+  {
+    "id": "payment-list-direction",
+    "name": "payment-list-direction",
+    "viewItem": {
+      "id": "payment-list",
+      "name": "Payments"
+    },
+    "attributeName": "direction",
+    "controlType": "select",
+    "label": "Direction"
+  },
+  {
+    "id": "payment-list-status",
+    "name": "payment-list-status",
+    "viewItem": {
+      "id": "payment-list",
+      "name": "Payments"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "payment-list-paymentDate",
+    "name": "payment-list-paymentDate",
+    "viewItem": {
+      "id": "payment-list",
+      "name": "Payments"
+    },
+    "attributeName": "paymentDate",
+    "controlType": "date",
+    "label": "Payment date"
+  },
+  {
+    "id": "payment-list-amount",
+    "name": "payment-list-amount",
+    "viewItem": {
+      "id": "payment-list",
+      "name": "Payments"
+    },
+    "attributeName": "amount",
+    "controlType": "text",
+    "label": "Amount"
+  },
+  {
+    "id": "payment-main-name",
+    "name": "payment-main-name",
+    "viewItem": {
+      "id": "payment-main",
+      "name": "Payment"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "payment-main-accountId",
+    "name": "payment-main-accountId",
+    "viewItem": {
+      "id": "payment-main",
+      "name": "Payment"
+    },
+    "attributeName": "accountId",
+    "controlType": "select",
+    "label": "Account",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "payment-main-invoiceId",
+    "name": "payment-main-invoiceId",
+    "viewItem": {
+      "id": "payment-main",
+      "name": "Payment"
+    },
+    "attributeName": "invoiceId",
+    "controlType": "select",
+    "label": "Invoice"
+  },
+  {
+    "id": "payment-main-direction",
+    "name": "payment-main-direction",
+    "viewItem": {
+      "id": "payment-main",
+      "name": "Payment"
+    },
+    "attributeName": "direction",
+    "controlType": "select",
+    "label": "Direction",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "payment-main-method",
+    "name": "payment-main-method",
+    "viewItem": {
+      "id": "payment-main",
+      "name": "Payment"
+    },
+    "attributeName": "method",
+    "controlType": "select",
+    "label": "Method"
+  },
+  {
+    "id": "payment-main-reference",
+    "name": "payment-main-reference",
+    "viewItem": {
+      "id": "payment-main",
+      "name": "Payment"
+    },
+    "attributeName": "reference",
+    "controlType": "text",
+    "label": "Reference"
+  },
+  {
+    "id": "payment-values-status",
+    "name": "payment-values-status",
+    "viewItem": {
+      "id": "payment-values",
+      "name": "State and values"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "payment-values-paymentDate",
+    "name": "payment-values-paymentDate",
+    "viewItem": {
+      "id": "payment-values",
+      "name": "State and values"
+    },
+    "attributeName": "paymentDate",
+    "controlType": "date",
+    "label": "Payment date",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "payment-values-amount",
+    "name": "payment-values-amount",
+    "viewItem": {
+      "id": "payment-values",
+      "name": "State and values"
+    },
+    "attributeName": "amount",
+    "controlType": "text",
+    "label": "Amount",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "payment-values-currency",
+    "name": "payment-values-currency",
+    "viewItem": {
+      "id": "payment-values",
+      "name": "State and values"
+    },
+    "attributeName": "currency",
+    "controlType": "select",
+    "label": "Currency",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "project-list-name",
+    "name": "project-list-name",
+    "viewItem": {
+      "id": "project-list",
+      "name": "Projects"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "project-list-accountId",
+    "name": "project-list-accountId",
+    "viewItem": {
+      "id": "project-list",
+      "name": "Projects"
+    },
+    "attributeName": "accountId",
+    "controlType": "select",
+    "label": "Account"
+  },
+  {
+    "id": "project-list-managerId",
+    "name": "project-list-managerId",
+    "viewItem": {
+      "id": "project-list",
+      "name": "Projects"
+    },
+    "attributeName": "managerId",
+    "controlType": "select",
+    "label": "Manager"
+  },
+  {
+    "id": "project-list-status",
+    "name": "project-list-status",
+    "viewItem": {
+      "id": "project-list",
+      "name": "Projects"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "project-list-endDate",
+    "name": "project-list-endDate",
+    "viewItem": {
+      "id": "project-list",
+      "name": "Projects"
+    },
+    "attributeName": "endDate",
+    "controlType": "date",
+    "label": "End date"
+  },
+  {
+    "id": "project-list-progressPercent",
+    "name": "project-list-progressPercent",
+    "viewItem": {
+      "id": "project-list",
+      "name": "Projects"
+    },
+    "attributeName": "progressPercent",
+    "controlType": "text",
+    "label": "Progress %"
+  },
+  {
+    "id": "project-main-name",
+    "name": "project-main-name",
+    "viewItem": {
+      "id": "project-main",
+      "name": "Project"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "project-main-accountId",
+    "name": "project-main-accountId",
+    "viewItem": {
+      "id": "project-main",
+      "name": "Project"
+    },
+    "attributeName": "accountId",
+    "controlType": "select",
+    "label": "Account"
+  },
+  {
+    "id": "project-main-salesOrderId",
+    "name": "project-main-salesOrderId",
+    "viewItem": {
+      "id": "project-main",
+      "name": "Project"
+    },
+    "attributeName": "salesOrderId",
+    "controlType": "select",
+    "label": "Sales order"
+  },
+  {
+    "id": "project-main-contractId",
+    "name": "project-main-contractId",
+    "viewItem": {
+      "id": "project-main",
+      "name": "Project"
+    },
+    "attributeName": "contractId",
+    "controlType": "select",
+    "label": "Contract"
+  },
+  {
+    "id": "project-main-managerId",
+    "name": "project-main-managerId",
+    "viewItem": {
+      "id": "project-main",
+      "name": "Project"
+    },
+    "attributeName": "managerId",
+    "controlType": "select",
+    "label": "Manager"
+  },
+  {
+    "id": "project-values-status",
+    "name": "project-values-status",
+    "viewItem": {
+      "id": "project-values",
+      "name": "State and values"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "project-values-startDate",
+    "name": "project-values-startDate",
+    "viewItem": {
+      "id": "project-values",
+      "name": "State and values"
+    },
+    "attributeName": "startDate",
+    "controlType": "date",
+    "label": "Start date"
+  },
+  {
+    "id": "project-values-endDate",
+    "name": "project-values-endDate",
+    "viewItem": {
+      "id": "project-values",
+      "name": "State and values"
+    },
+    "attributeName": "endDate",
+    "controlType": "date",
+    "label": "End date"
+  },
+  {
+    "id": "project-values-progressPercent",
+    "name": "project-values-progressPercent",
+    "viewItem": {
+      "id": "project-values",
+      "name": "State and values"
+    },
+    "attributeName": "progressPercent",
+    "controlType": "text",
+    "label": "Progress %"
+  },
+  {
+    "id": "project-values-budgetAmount",
+    "name": "project-values-budgetAmount",
+    "viewItem": {
+      "id": "project-values",
+      "name": "State and values"
+    },
+    "attributeName": "budgetAmount",
+    "controlType": "text",
+    "label": "Budget"
+  },
+  {
+    "id": "project-values-actualCostAmount",
+    "name": "project-values-actualCostAmount",
+    "viewItem": {
+      "id": "project-values",
+      "name": "State and values"
+    },
+    "attributeName": "actualCostAmount",
+    "controlType": "text",
+    "label": "Actual cost"
+  },
+  {
+    "id": "project-values-currency",
+    "name": "project-values-currency",
+    "viewItem": {
+      "id": "project-values",
+      "name": "State and values"
+    },
+    "attributeName": "currency",
+    "controlType": "select",
+    "label": "Currency",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "project-texts-description",
+    "name": "project-texts-description",
+    "viewItem": {
+      "id": "project-texts",
+      "name": "More information"
+    },
+    "attributeName": "description",
+    "controlType": "textarea",
+    "label": "Description"
+  },
+  {
+    "id": "project-project-tasks-list-name",
+    "name": "project-project-tasks-list-name",
+    "viewItem": {
+      "id": "project-project-tasks-list",
+      "name": "Project tasks"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "project-project-tasks-list-status",
+    "name": "project-project-tasks-list-status",
+    "viewItem": {
+      "id": "project-project-tasks-list",
+      "name": "Project tasks"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "project-project-tasks-list-dueDate",
+    "name": "project-project-tasks-list-dueDate",
+    "viewItem": {
+      "id": "project-project-tasks-list",
+      "name": "Project tasks"
+    },
+    "attributeName": "dueDate",
+    "controlType": "date",
+    "label": "Due date"
+  },
+  {
+    "id": "project-project-tasks-list-progressPercent",
+    "name": "project-project-tasks-list-progressPercent",
+    "viewItem": {
+      "id": "project-project-tasks-list",
+      "name": "Project tasks"
+    },
+    "attributeName": "progressPercent",
+    "controlType": "text",
+    "label": "Progress %"
+  },
+  {
+    "id": "project-task-list-name",
+    "name": "project-task-list-name",
+    "viewItem": {
+      "id": "project-task-list",
+      "name": "Project tasks"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "project-task-list-projectId",
+    "name": "project-task-list-projectId",
+    "viewItem": {
+      "id": "project-task-list",
+      "name": "Project tasks"
+    },
+    "attributeName": "projectId",
+    "controlType": "select",
+    "label": "Project"
+  },
+  {
+    "id": "project-task-list-assigneeId",
+    "name": "project-task-list-assigneeId",
+    "viewItem": {
+      "id": "project-task-list",
+      "name": "Project tasks"
+    },
+    "attributeName": "assigneeId",
+    "controlType": "select",
+    "label": "Assignee"
+  },
+  {
+    "id": "project-task-list-status",
+    "name": "project-task-list-status",
+    "viewItem": {
+      "id": "project-task-list",
+      "name": "Project tasks"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "project-task-list-priority",
+    "name": "project-task-list-priority",
+    "viewItem": {
+      "id": "project-task-list",
+      "name": "Project tasks"
+    },
+    "attributeName": "priority",
+    "controlType": "select",
+    "label": "Priority"
+  },
+  {
+    "id": "project-task-list-dueDate",
+    "name": "project-task-list-dueDate",
+    "viewItem": {
+      "id": "project-task-list",
+      "name": "Project tasks"
+    },
+    "attributeName": "dueDate",
+    "controlType": "date",
+    "label": "Due date"
+  },
+  {
+    "id": "project-task-main-name",
+    "name": "project-task-main-name",
+    "viewItem": {
+      "id": "project-task-main",
+      "name": "Project task"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "project-task-main-projectId",
+    "name": "project-task-main-projectId",
+    "viewItem": {
+      "id": "project-task-main",
+      "name": "Project task"
+    },
+    "attributeName": "projectId",
+    "controlType": "select",
+    "label": "Project",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "project-task-main-assigneeId",
+    "name": "project-task-main-assigneeId",
+    "viewItem": {
+      "id": "project-task-main",
+      "name": "Project task"
+    },
+    "attributeName": "assigneeId",
+    "controlType": "select",
+    "label": "Assignee"
+  },
+  {
+    "id": "project-task-main-status",
+    "name": "project-task-main-status",
+    "viewItem": {
+      "id": "project-task-main",
+      "name": "Project task"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "project-task-main-priority",
+    "name": "project-task-main-priority",
+    "viewItem": {
+      "id": "project-task-main",
+      "name": "Project task"
+    },
+    "attributeName": "priority",
+    "controlType": "select",
+    "label": "Priority",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "project-task-values-startDate",
+    "name": "project-task-values-startDate",
+    "viewItem": {
+      "id": "project-task-values",
+      "name": "State and values"
+    },
+    "attributeName": "startDate",
+    "controlType": "date",
+    "label": "Start date"
+  },
+  {
+    "id": "project-task-values-dueDate",
+    "name": "project-task-values-dueDate",
+    "viewItem": {
+      "id": "project-task-values",
+      "name": "State and values"
+    },
+    "attributeName": "dueDate",
+    "controlType": "date",
+    "label": "Due date"
+  },
+  {
+    "id": "project-task-values-estimatedHours",
+    "name": "project-task-values-estimatedHours",
+    "viewItem": {
+      "id": "project-task-values",
+      "name": "State and values"
+    },
+    "attributeName": "estimatedHours",
+    "controlType": "text",
+    "label": "Estimated hours"
+  },
+  {
+    "id": "project-task-values-actualHours",
+    "name": "project-task-values-actualHours",
+    "viewItem": {
+      "id": "project-task-values",
+      "name": "State and values"
+    },
+    "attributeName": "actualHours",
+    "controlType": "text",
+    "label": "Actual hours"
+  },
+  {
+    "id": "project-task-values-progressPercent",
+    "name": "project-task-values-progressPercent",
+    "viewItem": {
+      "id": "project-task-values",
+      "name": "State and values"
+    },
+    "attributeName": "progressPercent",
+    "controlType": "text",
+    "label": "Progress %"
+  },
+  {
+    "id": "project-task-texts-description",
+    "name": "project-task-texts-description",
+    "viewItem": {
+      "id": "project-task-texts",
+      "name": "More information"
+    },
+    "attributeName": "description",
+    "controlType": "textarea",
+    "label": "Description"
+  },
+  {
+    "id": "employee-list-name",
+    "name": "employee-list-name",
+    "viewItem": {
+      "id": "employee-list",
+      "name": "Employees"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "employee-list-jobTitle",
+    "name": "employee-list-jobTitle",
+    "viewItem": {
+      "id": "employee-list",
+      "name": "Employees"
+    },
+    "attributeName": "jobTitle",
+    "controlType": "text",
+    "label": "Job title"
+  },
+  {
+    "id": "employee-list-department",
+    "name": "employee-list-department",
+    "viewItem": {
+      "id": "employee-list",
+      "name": "Employees"
+    },
+    "attributeName": "department",
+    "controlType": "select",
+    "label": "Department"
+  },
+  {
+    "id": "employee-form-name",
+    "name": "employee-form-name",
+    "viewItem": {
+      "id": "employee-form",
+      "name": "Employee"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "employee-form-email",
+    "name": "employee-form-email",
+    "viewItem": {
+      "id": "employee-form",
+      "name": "Employee"
+    },
+    "attributeName": "email",
+    "controlType": "text",
+    "label": "Email",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "employee-form-jobTitle",
+    "name": "employee-form-jobTitle",
+    "viewItem": {
+      "id": "employee-form",
+      "name": "Employee"
+    },
+    "attributeName": "jobTitle",
+    "controlType": "text",
+    "label": "Job title"
+  },
+  {
+    "id": "employee-form-department",
+    "name": "employee-form-department",
+    "viewItem": {
+      "id": "employee-form",
+      "name": "Employee"
+    },
+    "attributeName": "department",
+    "controlType": "select",
+    "label": "Department"
+  },
+  {
+    "id": "employee-form-phone",
+    "name": "employee-form-phone",
+    "viewItem": {
+      "id": "employee-form",
+      "name": "Employee"
+    },
+    "attributeName": "phone",
+    "controlType": "text",
+    "label": "Phone"
+  },
+  {
+    "id": "employee-form-managerId",
+    "name": "employee-form-managerId",
+    "viewItem": {
+      "id": "employee-form",
+      "name": "Employee"
+    },
+    "attributeName": "managerId",
+    "controlType": "select",
+    "label": "Manager"
+  },
+  {
+    "id": "employee-form-isActive",
+    "name": "employee-form-isActive",
+    "viewItem": {
+      "id": "employee-form",
+      "name": "Employee"
+    },
+    "attributeName": "isActive",
+    "controlType": "toggle",
+    "label": "Active"
+  },
+  {
+    "id": "account-classification-accountType",
+    "name": "account-classification-accountType",
+    "viewItem": {
+      "id": "account-classification",
+      "name": "Classification"
+    },
+    "attributeName": "accountType",
+    "controlType": "select",
+    "label": "Type"
+  },
+  {
+    "id": "account-classification-industry",
+    "name": "account-classification-industry",
+    "viewItem": {
+      "id": "account-classification",
+      "name": "Classification"
+    },
+    "attributeName": "industry",
+    "controlType": "select",
+    "label": "Industry"
+  },
+  {
+    "id": "account-classification-parentAccountId",
+    "name": "account-classification-parentAccountId",
+    "viewItem": {
+      "id": "account-classification",
+      "name": "Classification"
+    },
+    "attributeName": "parentAccountId",
+    "controlType": "select",
+    "label": "Parent account"
+  },
+  {
+    "id": "account-classification-ownerId",
+    "name": "account-classification-ownerId",
+    "viewItem": {
+      "id": "account-classification",
+      "name": "Classification"
+    },
+    "attributeName": "ownerId",
+    "controlType": "select",
+    "label": "Owner"
+  },
+  {
+    "id": "account-opportunities-list-name",
+    "name": "account-opportunities-list-name",
+    "viewItem": {
+      "id": "account-opportunities-list",
+      "name": "Opportunities"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "account-opportunities-list-stage",
+    "name": "account-opportunities-list-stage",
+    "viewItem": {
+      "id": "account-opportunities-list",
+      "name": "Opportunities"
+    },
+    "attributeName": "stage",
+    "controlType": "select",
+    "label": "Stage"
+  },
+  {
+    "id": "account-opportunities-list-status",
+    "name": "account-opportunities-list-status",
+    "viewItem": {
+      "id": "account-opportunities-list",
+      "name": "Opportunities"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "account-opportunities-list-amount",
+    "name": "account-opportunities-list-amount",
+    "viewItem": {
+      "id": "account-opportunities-list",
+      "name": "Opportunities"
+    },
+    "attributeName": "amount",
+    "controlType": "text",
+    "label": "Amount"
+  },
+  {
+    "id": "account-opportunities-list-expectedCloseDate",
+    "name": "account-opportunities-list-expectedCloseDate",
+    "viewItem": {
+      "id": "account-opportunities-list",
+      "name": "Opportunities"
+    },
+    "attributeName": "expectedCloseDate",
+    "controlType": "date",
+    "label": "Expected close date"
+  },
+  {
+    "id": "account-sales-orders-list-name",
+    "name": "account-sales-orders-list-name",
+    "viewItem": {
+      "id": "account-sales-orders-list",
+      "name": "Sales orders"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "account-sales-orders-list-status",
+    "name": "account-sales-orders-list-status",
+    "viewItem": {
+      "id": "account-sales-orders-list",
+      "name": "Sales orders"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "account-sales-orders-list-deliveryStatus",
+    "name": "account-sales-orders-list-deliveryStatus",
+    "viewItem": {
+      "id": "account-sales-orders-list",
+      "name": "Sales orders"
+    },
+    "attributeName": "deliveryStatus",
+    "controlType": "select",
+    "label": "Delivery"
+  },
+  {
+    "id": "account-sales-orders-list-orderDate",
+    "name": "account-sales-orders-list-orderDate",
+    "viewItem": {
+      "id": "account-sales-orders-list",
+      "name": "Sales orders"
+    },
+    "attributeName": "orderDate",
+    "controlType": "date",
+    "label": "Order date"
+  },
+  {
+    "id": "account-sales-orders-list-totalAmount",
+    "name": "account-sales-orders-list-totalAmount",
+    "viewItem": {
+      "id": "account-sales-orders-list",
+      "name": "Sales orders"
+    },
+    "attributeName": "totalAmount",
+    "controlType": "text",
+    "label": "Total"
+  },
+  {
+    "id": "account-invoices-list-name",
+    "name": "account-invoices-list-name",
+    "viewItem": {
+      "id": "account-invoices-list",
+      "name": "Invoices"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "account-invoices-list-invoiceType",
+    "name": "account-invoices-list-invoiceType",
+    "viewItem": {
+      "id": "account-invoices-list",
+      "name": "Invoices"
+    },
+    "attributeName": "invoiceType",
+    "controlType": "select",
+    "label": "Type"
+  },
+  {
+    "id": "account-invoices-list-status",
+    "name": "account-invoices-list-status",
+    "viewItem": {
+      "id": "account-invoices-list",
+      "name": "Invoices"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "account-invoices-list-dueDate",
+    "name": "account-invoices-list-dueDate",
+    "viewItem": {
+      "id": "account-invoices-list",
+      "name": "Invoices"
+    },
+    "attributeName": "dueDate",
+    "controlType": "date",
+    "label": "Due date"
+  },
+  {
+    "id": "account-invoices-list-openAmount",
+    "name": "account-invoices-list-openAmount",
+    "viewItem": {
+      "id": "account-invoices-list",
+      "name": "Invoices"
+    },
+    "attributeName": "openAmount",
+    "controlType": "text",
+    "label": "Open"
+  },
+  {
+    "id": "account-support-cases-list-name",
+    "name": "account-support-cases-list-name",
+    "viewItem": {
+      "id": "account-support-cases-list",
+      "name": "Support cases"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "account-support-cases-list-caseType",
+    "name": "account-support-cases-list-caseType",
+    "viewItem": {
+      "id": "account-support-cases-list",
+      "name": "Support cases"
+    },
+    "attributeName": "caseType",
+    "controlType": "select",
+    "label": "Type"
+  },
+  {
+    "id": "account-support-cases-list-priority",
+    "name": "account-support-cases-list-priority",
+    "viewItem": {
+      "id": "account-support-cases-list",
+      "name": "Support cases"
+    },
+    "attributeName": "priority",
+    "controlType": "select",
+    "label": "Priority"
+  },
+  {
+    "id": "account-support-cases-list-status",
+    "name": "account-support-cases-list-status",
+    "viewItem": {
+      "id": "account-support-cases-list",
+      "name": "Support cases"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "account-support-cases-list-dueDate",
+    "name": "account-support-cases-list-dueDate",
+    "viewItem": {
+      "id": "account-support-cases-list",
+      "name": "Support cases"
+    },
+    "attributeName": "dueDate",
+    "controlType": "date",
+    "label": "Due date"
   }
 ]

@@ -1,0 +1,55 @@
+[
+  {
+    "id": "act_1",
+    "name": "Call about the quote",
+    "activityType": "call",
+    "status": "completed",
+    "priority": "normal",
+    "dueDate": "2026-04-14",
+    "completedDate": "2026-04-14",
+    "durationMinutes": 25,
+    "ownerId": "emp_2",
+    "accountId": "acc_67890",
+    "contactId": "con_67890",
+    "opportunityId": "opp_1",
+    "description": "Asked for installation in May"
+  },
+  {
+    "id": "act_2",
+    "name": "Visit the new site",
+    "activityType": "meeting",
+    "status": "planned",
+    "priority": "high",
+    "dueDate": "2027-01-14",
+    "durationMinutes": 120,
+    "ownerId": "emp_2",
+    "accountId": "acc_67893",
+    "contactId": "con_67894",
+    "opportunityId": "opp_2",
+    "description": "Decide where the gateway goes"
+  },
+  {
+    "id": "act_3",
+    "name": "Replace the sensor",
+    "activityType": "task",
+    "status": "planned",
+    "priority": "high",
+    "dueDate": "2026-12-28",
+    "durationMinutes": 60,
+    "ownerId": "emp_3",
+    "accountId": "acc_67890",
+    "contactId": "con_67890",
+    "supportCaseId": "cas_1",
+    "description": "Take a spare part from the van"
+  },
+  {
+    "id": "act_4",
+    "name": "Send the product sheet",
+    "activityType": "email",
+    "status": "planned",
+    "priority": "normal",
+    "dueDate": "2026-12-29",
+    "ownerId": "emp_2",
+    "leadId": "led_2"
+  }
+]

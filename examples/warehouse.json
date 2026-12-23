@@ -1,0 +1,19 @@
+[
+  {
+    "id": "whs_1",
+    "name": "Central warehouse",
+    "code": "BIO",
+    "warehouseType": "main",
+    "addressId": "adr_12347",
+    "managerId": "emp_4",
+    "isActive": true
+  },
+  {
+    "id": "whs_2",
+    "name": "Service van",
+    "code": "VAN",
+    "warehouseType": "transit",
+    "managerId": "emp_3",
+    "isActive": true
+  }
+]

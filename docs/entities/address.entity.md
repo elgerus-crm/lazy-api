@@ -1,6 +1,11 @@
 ---
 type: object
 description: Postal address
+x-area: Customers
+x-based-on:
+  - Dynamics 365 CustomerAddress
+  - Odoo res.partner (address)
+  - ERPNext Address
 required:
   - id
   - name

@@ -30,6 +30,10 @@ properties:
       - business
       - system
     example: business
+  group:
+    type: string
+    description: Title in the menu under which the view is listed
+    example: Sales
 ---
 
 <!-- Generated from openapi.yaml by `npm run generate`. Do not edit. -->
@@ -54,6 +58,7 @@ Entry of the menu, which opens a view
 | `entityType` | `string` | Yes | Any | `"ui_menu_item"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
 | `area` | `string` | Yes | `business`, `system` | `"business"` | Whether the view shows business data or a system table |
+| `group` | `string` | No | Any | `"Sales"` | Title in the menu under which the view is listed |
 
 ### Model entity fields
 

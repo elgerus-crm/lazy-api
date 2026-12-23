@@ -1,6 +1,13 @@
 ---
 type: object
-description: Customer account that owns entities
+description: 'Company or person with whom the own company works: customer, prospect, supplier or partner'
+x-area: Customers
+x-based-on:
+  - Salesforce Account
+  - Dynamics 365 Account
+  - HubSpot Company
+  - Odoo res.partner (company)
+  - ERPNext Customer and Supplier
 required:
   - id
   - name
@@ -73,6 +80,46 @@ properties:
       - priority
   address:
     $ref: '#/components/schemas/Address'
+  accountType:
+    type: string
+    description: What the account is to the own company
+    enum:
+      - customer
+      - prospect
+      - supplier
+      - partner
+    default: prospect
+    example: customer
+  industry:
+    type: string
+    description: Main business of the account
+    enum:
+      - manufacturing
+      - retail
+      - logistics
+      - services
+      - agriculture
+      - public sector
+      - other
+    example: manufacturing
+  website:
+    type: string
+    description: Address of the website
+    example: https://example.com
+  taxNumber:
+    type: string
+    description: Tax or VAT number
+    example: ESB00000000
+  parentAccountId:
+    type: string
+    description: Account to which this one belongs
+    x-references: account
+    example: acc_67890
+  ownerId:
+    type: string
+    description: Employee who is responsible
+    x-references: employee
+    example: emp_2
 ---
 
 <!-- Generated from openapi.yaml by `npm run generate`. Do not edit. -->
@@ -84,7 +131,7 @@ properties:
 
 ## Overview
 
-Customer account that owns entities
+Company or person with whom the own company works: customer, prospect, supplier or partner
 
 ## Properties
 
@@ -105,6 +152,12 @@ Customer account that owns entities
 | `creditLimit` | `number` (double) | No | 0 or more | `15000.5` | Maximum credit in euros |
 | `tags` | array of `string` | No | Any | `["enterprise","priority"]` | Labels used to classify the account |
 | `address` | [Address](address.entity.md) | No | See [Address](address.entity.md) | - | Postal address |
+| `accountType` | `string` | No | `customer`, `prospect`, `supplier`, `partner`; default `"prospect"` | `"customer"` | What the account is to the own company |
+| `industry` | `string` | No | `manufacturing`, `retail`, `logistics`, `services`, `agriculture`, `public sector`, `other` | `"manufacturing"` | Main business of the account |
+| `website` | `string` | No | Any | `"https://example.com"` | Address of the website |
+| `taxNumber` | `string` | No | Any | `"ESB00000000"` | Tax or VAT number |
+| `parentAccountId` | `string` | No | Any | `"acc_67890"` | Account to which this one belongs |
+| `ownerId` | `string` | No | Any | `"emp_2"` | Employee who is responsible |
 
 ### Model entity fields
 

@@ -95,11 +95,11 @@ describe('GET /api/v1/metadata', () => {
 describe('GET records', () => {
   it('returns a page and the total', async () => {
     const all = await asUser('GET', `${VIEW}/records`);
-    expect(getIds(all, 'account')).toEqual(['acc_67890', 'acc_67891']);
-    expect(getEntity(all, 'account')).toMatchObject({ total: 2 });
+    expect(getIds(all, 'account')).toEqual(['acc_67890', 'acc_67891', 'acc_67892', 'acc_67893']);
+    expect(getEntity(all, 'account')).toMatchObject({ total: 4 });
     const page = await asUser('GET', `${VIEW}/records?offset=1&limit=1`);
     expect(getIds(page, 'account')).toEqual(['acc_67891']);
-    expect(getEntity(page, 'account')).toMatchObject({ total: 2 });
+    expect(getEntity(page, 'account')).toMatchObject({ total: 4 });
   });
 
   it('filters, also without a match', async () => {
@@ -131,7 +131,14 @@ describe('POST a record', () => {
   it('sets the id, the date and the default values', async () => {
     const created = await asUser('POST', VIEW, toBody(NEW));
     expect(created.status).toBe(201);
-    expect(getValues(created, 'account')).toEqual({ ...NEW, creditLimit: '' });
+    expect(getValues(created, 'account')).toEqual({
+      ...NEW,
+      creditLimit: '',
+      accountType: 'prospect',
+      industry: '',
+      parentAccountId: '',
+      ownerId: '',
+    });
     const { id } = getEntity(created, 'account');
     expect(id).toMatch(/^account_[0-9a-f-]{36}$/);
     const stored = await server.dataSource.get('account', id);
@@ -156,7 +163,7 @@ describe('POST a record', () => {
       status: 400,
       body: { code: 400, message: `${field}: ${message}`, errors: [{ field, message }] },
     });
-    expect(await server.dataSource.count('account')).toEqual({ isOk: true, data: 2 });
+    expect(await server.dataSource.count('account')).toEqual({ isOk: true, data: 4 });
   });
 
   it('refuses a request without a body', async () => {
@@ -268,8 +275,9 @@ describe('GET /api/v1/menu', () => {
     (body as { area: string; name: string }[]).map(({ area, name }) => `${area}: ${name}`);
 
   it('lists system views only for administrators', async () => {
-    const business = ['business: Accounts', 'business: Contacts'];
-    expect(getNames(await asUser('GET', MENU))).toEqual(business);
+    const business = getNames(await asUser('GET', MENU));
+    expect(business.slice(0, 2)).toEqual(['business: Accounts', 'business: Contacts']);
+    expect(business.every((name) => name.startsWith('business: '))).toBe(true);
     expect(getNames(await asAdministrator('GET', MENU))).toEqual([
       ...business,
       'system: Users',
@@ -280,6 +288,16 @@ describe('GET /api/v1/menu', () => {
       'system: Views',
     ]);
     expect((await server.request(undefined, 'GET', MENU)).status).toBe(401);
+  });
+
+  it('tells the group of a view', async () => {
+    const { body } = await asAdministrator('GET', MENU);
+    const groups = (body as { id: string; group?: string }[]).map(({ id, group }) => [id, group]);
+    expect(Object.fromEntries(groups)).toMatchObject({
+      'account-list-view': 'Customers',
+      'quote-list-view': 'Sales',
+      'system-user-view': undefined,
+    });
   });
 
   it('shows a new view, unless it is hidden', async () => {
@@ -377,6 +395,8 @@ describe('contacts', () => {
     const accounts = [
       ['acc_67890', 'Acme Corporation'],
       ['acc_67891', expect.any(String)],
+      ['acc_67892', 'Nordic Components'],
+      ['acc_67893', 'Acme Logistics'],
     ];
     expect(getChoices(await asUser('GET', `${LIST}/con_67890`), 'accountId')).toEqual([accounts]);
     expect(getChoices(await asUser('GET', LIST), 'accountId')).toEqual([accounts]);
@@ -384,6 +404,8 @@ describe('contacts', () => {
       [accounts[0]],
       [accounts[0]],
       [accounts[1]],
+      [accounts[2]],
+      [accounts[3]],
     ]);
   });
 

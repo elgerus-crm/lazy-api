@@ -35,11 +35,22 @@ export class MenuService {
       .flatMap(({ id }) => findDefinition(metadata.data, id) ?? [])
       // Without an entity or a part, the page would be empty.
       .filter(({ object, items }) => object !== undefined && items.length > 0);
+    const groups = new Map(metadata.data.views.map(({ id, menuGroup }) => [id, menuGroup]));
     const areas: ViewArea[] = isAdministrator ? ['business', 'system'] : ['business'];
     const data = areas.flatMap((area) =>
       definitions
         .filter((definition) => isInArea(definition, area, this.schemas))
-        .map(({ id, name }) => ({ id, name, entityType: UI_MENU_ITEM, attributes: {}, area })),
+        .map(({ id, name }) => {
+          const group = groups.get(id);
+          return {
+            id,
+            name,
+            entityType: UI_MENU_ITEM,
+            attributes: {},
+            area,
+            ...(group === undefined ? {} : { group }),
+          };
+        }),
     );
     return { isOk: true, data };
   }

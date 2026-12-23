@@ -61,12 +61,15 @@ export class MenuComponent {
     { initialValue: '' },
   );
 
-  protected readonly groups = computed(() =>
-    [
-      { title: '', entries: this.toEntries('business') },
-      { title: 'Administration', entries: this.toEntries('system') },
-    ].filter(({ entries }) => entries.length > 0),
-  );
+  /** One group for each title, in the order in which the titles first appear. */
+  protected readonly groups = computed(() => {
+    const groups = new Map<string, IMenuEntry[]>();
+    for (const item of this.menu.items()) {
+      const title = item.group ?? (item.area === 'system' ? 'Administration' : '');
+      groups.set(title, [...(groups.get(title) ?? []), this.toEntry(item)]);
+    }
+    return [...groups].map(([title, entries]) => ({ title, entries }));
+  });
 
   constructor() {
     // Without a session, the request would only fail.
@@ -75,16 +78,11 @@ export class MenuComponent {
     });
   }
 
-  private toEntries(area: MenuItem['area']): IMenuEntry[] {
-    return this.menu
-      .items()
-      .filter((item) => item.area === area)
-      .map(({ id, name }) => {
-        const commands = getViewCommands({ area, viewId: id });
-        const address = this.router.serializeUrl(this.router.createUrlTree(commands));
-        const path = this.path();
-        const isCurrent = path === address || path.startsWith(`${address}/`);
-        return { id, name, commands, isCurrent };
-      });
+  private toEntry({ id, name, area }: MenuItem): IMenuEntry {
+    const commands = getViewCommands({ area, viewId: id });
+    const address = this.router.serializeUrl(this.router.createUrlTree(commands));
+    const path = this.path();
+    const isCurrent = path === address || path.startsWith(`${address}/`);
+    return { id, name, commands, isCurrent };
   }
 }

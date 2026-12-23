@@ -1,4 +1,4 @@
-name: Generate data model report
+name: Generate data model reports
 
 on:
   schedule:
@@ -15,6 +15,8 @@ on:
       - 'src/services/metadata.service.ts'
       - 'src/web/app/view/**'
       - 'scripts/generate-data-model-report.ts'
+      - 'scripts/*business-model-report.ts'
+      - 'examples/**'
       - 'package.json'
       - '.github/workflows/data-model-report.yml'
 
@@ -38,19 +40,19 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Generate report
-        run: npm run report:data-model
+      - name: Generate reports
+        run: npm run report:data-model && npm run report:business-model
 
       - name: Commit report changes
         shell: bash
         run: |
-          if git diff --quiet -- docs/data-model-report.md; then
-            echo "The report is already current."
+          if git diff --quiet -- docs/data-model-report.md docs/business-model-report.md; then
+            echo "The reports are already current."
             exit 0
           fi
 
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add docs/data-model-report.md
-          git commit -m "docs: update data model report"
+          git add docs/data-model-report.md docs/business-model-report.md
+          git commit -m "docs: update data model reports"
           git push origin "HEAD:${GITHUB_REF_NAME}"

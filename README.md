@@ -75,6 +75,15 @@ The same command documents each object schema and its class in `docs/entities`, 
 Screens are described by data, not code. The server combines metadata tables with business data and
 sends a view. The Angular application in `src/web` draws that view and sends changes back.
 
+### Business entities
+
+The example model covers customers, sales, service, products, purchasing, stock, finance and projects. The
+[business model report](docs/business-model-report.md) shows all entities, their references and their pages. In
+`openapi.yaml`, `x-area` puts an entity in the report, and `x-based-on` names its counterparts in other products.
+
+To add an entity, describe it in `openapi.yaml` and run `npm run generate`. Then add its example rows, a business object
+and views to `examples/`. It needs no endpoint of its own.
+
 ### Tables and rules
 
 Tables hold configuration: which fields a view shows, which control each one uses, where it is placed,
@@ -208,7 +217,7 @@ from using the store or HTTP. `ViewPage` connects them to the store.
 ### Menu
 
 The menu shows every view with data, in the order of `view.json`. Use `"isInMenu": false` for a view that people open
-from a list. Only administrators receive the views of system tables. `/` opens the first view of the menu.
+from a list, and `"menuGroup"` for the title under which the menu lists it. Only administrators receive the views of system tables. `/` opens the first view of the menu.
 
 ### Events
 
@@ -248,6 +257,7 @@ plain data: during development, NgRx reports class instances and direct changes 
 | `npm run prepare:web-app` | Add Account/Contact data, two default views and examples, then regenerate the model |
 | `npm start` | Run the compiled server; run `npm run build` first |
 | `npm run generate` | Validate `openapi.yaml`, generate the model and its documentation, and type-check it |
+| `npm run report:business-model` | Write the report on the business entities to `docs/business-model-report.md` |
 | `npm run lint:api` | Validate `openapi.yaml`; the rules are in `redocly.yaml` |
 | `npm run check` | Format check, lint, type check and tests |
 | `npm test` | Jest tests of the server and scripts (`test:watch`, `test:coverage`) |

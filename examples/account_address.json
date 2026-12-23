@@ -10,5 +10,11 @@
     "name": "Acme warehouse",
     "accountId": "acc_67890",
     "addressId": "adr_12346"
+  },
+  {
+    "id": "account-address-3",
+    "name": "Nordic Components office",
+    "accountId": "acc_67892",
+    "addressId": "adr_12348"
   }
 ]

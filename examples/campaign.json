@@ -1,0 +1,28 @@
+[
+  {
+    "id": "cmp_1",
+    "name": "Smart warehouse 2026",
+    "campaignType": "webinar",
+    "status": "completed",
+    "startDate": "2026-02-02",
+    "endDate": "2026-03-31",
+    "budgetAmount": 4000,
+    "actualCostAmount": 3650,
+    "expectedRevenueAmount": 30000,
+    "currency": "EUR",
+    "ownerId": "emp_2",
+    "description": "Webinars about measuring temperatures in warehouses"
+  },
+  {
+    "id": "cmp_2",
+    "name": "Spring trade fair 2027",
+    "campaignType": "event",
+    "status": "planned",
+    "startDate": "2027-04-12",
+    "endDate": "2027-04-15",
+    "budgetAmount": 9000,
+    "expectedRevenueAmount": 50000,
+    "currency": "EUR",
+    "ownerId": "emp_2"
+  }
+]

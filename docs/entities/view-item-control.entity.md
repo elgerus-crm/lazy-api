@@ -75,7 +75,7 @@ Table row that defines a control of a view item
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
 | `viewItem` | `object` | Yes | Any | - | View item that has the control |
 | `attributeName` | `string` | Yes | Any | `"email"` | Entity attribute that the control edits |
-| `controlType` | `ControlType` | Yes | `text`, `textarea`, `select`, `checkbox`, `toggle`, `date`, `button` | `"text"` | Kind of control that edits an attribute |
+| `controlType` | `ControlType` | Yes | `text`, `textarea`, `select`, `dropdown`, `checkbox`, `toggle`, `date`, `button` | `"text"` | Kind of control that edits an attribute |
 | `label` | `string` | No | Any | `"Email"` | Text next to the control; the attribute name if left out |
 | `requiredLevel` | `UiViewItemControlRequired` | No | `REQUIRED`, `RECOMMENDED` | `"REQUIRED"` | Requirement level for a UI view item control |
 

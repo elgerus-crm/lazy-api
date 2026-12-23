@@ -29,5 +29,25 @@
     "email": "taylor@example.org",
     "role": "Primary contact",
     "isPrimary": true
+  },
+  {
+    "id": "con_67893",
+    "name": "Robin Berg",
+    "entityType": "contact",
+    "attributes": {},
+    "accountId": "acc_67892",
+    "email": "robin@example.net",
+    "role": "Sales contact",
+    "isPrimary": true
+  },
+  {
+    "id": "con_67894",
+    "name": "Sam Ortiz",
+    "entityType": "contact",
+    "attributes": {},
+    "accountId": "acc_67893",
+    "email": "sam@example.com",
+    "role": "Primary contact",
+    "isPrimary": true
   }
 ]

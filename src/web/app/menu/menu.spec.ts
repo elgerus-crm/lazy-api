@@ -18,7 +18,7 @@ import type { User } from '../auth/session.service';
 import type { View } from '../view/view-api.service';
 
 const MENU = '/api/v1/menu';
-const ITEMS = [
+const ITEMS: { id: string; name: string; area: string; group?: string }[] = [
   { id: 'accounts', name: 'Accounts', area: 'business' },
   { id: 'contacts', name: 'Contacts', area: 'business' },
   { id: 'roles', name: 'Roles', area: 'system' },
@@ -87,6 +87,28 @@ describe('MenuComponent', () => {
   it('has no title for system views without any', async () => {
     await signIn(ITEMS.slice(0, 2));
     expect((fixture.nativeElement as HTMLElement).textContent).not.toContain('Administration');
+  });
+
+  it('puts views with the same title together', async () => {
+    await signIn([
+      { ...ITEMS[0]!, group: 'Customers' },
+      { id: 'quotes', name: 'Quotes', area: 'business', group: 'Sales' },
+      { ...ITEMS[1]!, group: 'Customers' },
+      ITEMS[2]!,
+    ]);
+    const element = fixture.nativeElement as HTMLElement;
+    const titles = [...element.querySelectorAll('ion-list-header')];
+    expect(titles.map((title) => title.textContent.trim())).toEqual([
+      'Customers',
+      'Sales',
+      'Administration',
+    ]);
+    expect(getLinks().map((link) => link.textContent.trim())).toEqual([
+      'Accounts',
+      'Contacts',
+      'Quotes',
+      'Roles',
+    ]);
   });
 
   it('opens a view and marks it, also with an open record', async () => {

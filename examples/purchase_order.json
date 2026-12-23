@@ -1,0 +1,22 @@
+[
+  {
+    "id": "por_1",
+    "name": "PO-2026-0001",
+    "supplierId": "acc_67892",
+    "contactId": "con_67893",
+    "ownerId": "emp_4",
+    "warehouseId": "whs_1",
+    "status": "ordered",
+    "receiptStatus": "partial",
+    "billingStatus": "partial",
+    "orderDate": "2026-04-22",
+    "expectedDate": "2026-05-15",
+    "supplierReference": "NC-55102",
+    "paymentTerms": "30 days",
+    "currency": "EUR",
+    "subtotalAmount": 6200,
+    "taxAmount": 1302,
+    "totalAmount": 7502,
+    "notes": "Four gateways are late"
+  }
+]
