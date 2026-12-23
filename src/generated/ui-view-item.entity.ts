@@ -37,7 +37,7 @@ export interface IUiViewItem extends UiEntity<UiViewItemAttributeName> {
    */
   objectItem?: string;
   /**
-   * Id of the view that opens a linked record; left out if its rows cannot be opened
+   * Id of the view that opens a row of a list; left out if its rows cannot be opened
    */
   openView?: string;
   controls: Record<string, IUiViewItemControl>;

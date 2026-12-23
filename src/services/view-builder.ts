@@ -37,6 +37,8 @@ export interface IViewDefinition {
   object: EntityData<IBusinessModelObject> | undefined;
   items: EntityData<IViewItem>[];
   controls: EntityData<IViewItemControl>[];
+  /** Attributes that the user can enter for a new record, here or in the view that opens the rows. */
+  formAttributes: ReadonlySet<string>;
   /** Rules for the main entity that run on UI events. */
   events: EntityData<IEntityEvent>[];
 }
@@ -58,6 +60,27 @@ export type ViewChoices = ReadonlyMap<string, ReadonlyMap<string, string>>;
 
 export type GetFieldKind = (entityType: string, path: readonly string[]) => FieldKind | undefined;
 
+/** Id of the view that opens the rows of the main list, if the list does not have a form of its own. */
+function getRecordView(items: readonly EntityData<IViewItem>[]): string | undefined {
+  return items.find(
+    ({ objectItem, openView }) => objectItem === undefined && openView !== undefined,
+  )?.openView?.id;
+}
+
+function getFormAttributes(
+  { viewItems, controls }: EntityMetadata,
+  viewId: string,
+): ReadonlySet<string> {
+  const forms = viewItems.filter(
+    ({ view, itemType = 'form', objectItem }) =>
+      view.id === viewId && itemType === 'form' && objectItem === undefined,
+  );
+  const ids = new Set(forms.map(({ id }) => id));
+  return new Set(
+    controls.filter(({ viewItem }) => ids.has(viewItem.id)).map((control) => control.attributeName),
+  );
+}
+
 export function findDefinition(
   metadata: EntityMetadata,
   viewId: string,
@@ -78,6 +101,7 @@ export function findDefinition(
     object,
     items,
     controls: controls.filter((control) => itemIds.has(control.viewItem.id)),
+    formAttributes: getFormAttributes(metadata, getRecordView(items) ?? viewId),
     events: events.filter(
       ({ targetEntity, uiEvents }) => targetEntity === object?.main && uiEvents.length > 0,
     ),
@@ -112,12 +136,6 @@ function findAttributes(
       .filter((control) => itemIds.has(control.viewItem.id) && isMatch(control))
       .map((control) => control.attributeName),
   );
-}
-
-/** Attributes of the main entity that the user can enter in a form. */
-export function getFormAttributes(definition: IViewDefinition): ReadonlySet<string> {
-  const forms = definition.items.filter(({ itemType }) => (itemType ?? 'form') === 'form');
-  return getAttributeNames({ ...definition, items: forms });
 }
 
 export function getSelectAttributes(definition: IViewDefinition): ReadonlySet<string> {

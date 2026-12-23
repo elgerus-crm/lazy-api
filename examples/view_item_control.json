@@ -710,5 +710,38 @@
     "attributeName": "country",
     "controlType": "text",
     "label": "Country"
+  },
+  {
+    "id": "account-list-name",
+    "name": "account-list-name",
+    "viewItem": {
+      "id": "account-list",
+      "name": "Accounts"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "account-list-email",
+    "name": "account-list-email",
+    "viewItem": {
+      "id": "account-list",
+      "name": "Accounts"
+    },
+    "attributeName": "email",
+    "controlType": "text",
+    "label": "Email"
+  },
+  {
+    "id": "account-list-creditLimit",
+    "name": "account-list-creditLimit",
+    "viewItem": {
+      "id": "account-list",
+      "name": "Accounts"
+    },
+    "attributeName": "creditLimit",
+    "controlType": "text",
+    "label": "Credit limit"
   }
 ]

@@ -8,21 +8,17 @@ import {
   IonContent,
   IonFooter,
   IonHeader,
+  IonMenuButton,
   IonText,
   IonTitle,
   IonToolbar,
 } from '@ionic/angular';
 
+import { NEW_RECORD } from './ui.types';
 import { toLayout } from './slot-layout';
 import { UiFormComponent } from './ui-form.component';
 import { UiListComponent } from './ui-list.component';
-import type {
-  IControlUse,
-  ILinkedRecord,
-  ILinkedState,
-  IPageState,
-  IValueChange,
-} from './ui.types';
+import type { IControlUse, IItemState, IOtherRecord, IPageState, IValueChange } from './ui.types';
 
 /** A page with a header, the items of a view in their slots, and a footer with buttons and messages. */
 @Component({
@@ -35,6 +31,7 @@ import type {
     IonContent,
     IonFooter,
     IonHeader,
+    IonMenuButton,
     IonText,
     IonTitle,
     IonToolbar,
@@ -55,7 +52,7 @@ export class UiViewShellComponent {
   /** Id of the record that the user wants to open. */
   readonly opened = output<string>();
   readonly pageTurned = output<number>();
-  readonly linkedOpened = output<ILinkedRecord>();
+  readonly otherOpened = output<IOtherRecord>();
 
   protected readonly layout = computed(() => toLayout(this.page().slots, this.page().items));
   protected readonly isSaving = computed(() => this.page().status === 'saving');
@@ -80,7 +77,14 @@ export class UiViewShellComponent {
     });
   }
 
-  protected openLinked({ openView }: ILinkedState, recordId: string): void {
-    if (openView !== undefined) this.linkedOpened.emit({ viewId: openView, recordId });
+  protected open({ openView }: IItemState, recordId: string): void {
+    if (openView === undefined) this.opened.emit(recordId);
+    else this.otherOpened.emit({ viewId: openView, recordId });
+  }
+
+  protected create(): void {
+    const list = this.page().items.find(({ linked, openView }) => !linked && openView);
+    if (list === undefined) this.created.emit();
+    else this.open(list, NEW_RECORD);
   }
 }

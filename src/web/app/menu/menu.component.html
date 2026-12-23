@@ -1,0 +1,26 @@
+<ion-content>
+  <nav aria-label="Main menu">
+    @for (group of groups(); track group.title) {
+      <ion-list lines="none">
+        @if (group.title) {
+          <ion-list-header>
+            <ion-label>{{ group.title }}</ion-label>
+          </ion-list-header>
+        }
+        @for (entry of group.entries; track entry.id) {
+          <ion-menu-toggle [autoHide]="false">
+            <ion-item
+              [routerLink]="entry.commands"
+              routerDirection="root"
+              [detail]="false"
+              [class.current]="entry.isCurrent"
+              [attr.aria-current]="entry.isCurrent ? 'page' : null"
+            >
+              <ion-label>{{ entry.name }}</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+        }
+      </ion-list>
+    }
+  </nav>
+</ion-content>

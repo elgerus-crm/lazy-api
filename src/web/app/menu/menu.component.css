@@ -1,0 +1,31 @@
+:host {
+  display: contents;
+}
+
+ion-content {
+  --background: var(--app-panel);
+  --padding-top: 0.5rem;
+}
+
+ion-list {
+  background: transparent;
+}
+
+ion-list-header {
+  color: var(--ion-color-step-700);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+ion-item {
+  --background: transparent;
+  --border-radius: 0.5rem;
+  margin-inline: 0.5rem;
+}
+
+.current {
+  --background: var(--app-primary-soft);
+  --color: var(--app-link);
+  font-weight: 600;
+}

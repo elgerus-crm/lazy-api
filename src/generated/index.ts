@@ -16,6 +16,7 @@ export * from './position.entity.js';
 export * from './responsibility.entity.js';
 export * from './role.entity.js';
 export * from './ui-event-type.type.js';
+export * from './ui-menu-item.entity.js';
 export * from './ui-view-entity-attribute-choices.entity.js';
 export * from './ui-view-entity-attributes-types.type.js';
 export * from './ui-view-entity-attributes.entity.js';

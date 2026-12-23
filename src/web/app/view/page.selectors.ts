@@ -11,7 +11,7 @@ import {
   selectViewState,
 } from './view.selectors';
 import type { IListState as IListFeatureState } from './list.reducer';
-import type { IItemState, ILinkedState, IListState, IPageState } from '../ui/ui.types';
+import type { IItemState, IListState, IPageState } from '../ui/ui.types';
 
 /** The view that describes the page. The list and the open record both contain it. */
 export const selectLayout = createSelector(
@@ -24,7 +24,7 @@ export const selectLayout = createSelector(
 const selectLinked = createSelector(
   selectView,
   selectAddress,
-  (view, address): ReadonlyMap<string, ILinkedState> => {
+  (view, address): ReadonlyMap<string, IListState> => {
     if (view === null || address?.entityId === NEW_RECORD) return new Map();
     return new Map(
       Object.values(view.viewItems).flatMap((item) => {
@@ -33,7 +33,7 @@ const selectLinked = createSelector(
         const rows = toRows(entity, [item]);
         const total = entity?.total ?? rows.length;
         const list = { rows, total, offset: 0, limit: rows.length, isLoading: false };
-        return [[item.id, { list, openView: item.openView }] as const];
+        return [[item.id, list] as const];
       }),
     );
   },
@@ -54,6 +54,7 @@ const selectItems = createSelector(
         controls: controls.filter(({ viewItemId }) => viewItemId === item.id),
         columns: getVisibleControls(item).map(({ label }) => label),
         linked: linked.get(item.id),
+        openView: item.openView,
       })),
 );
 

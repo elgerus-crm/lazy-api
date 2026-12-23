@@ -26,11 +26,29 @@
     "slotNumber": 1
   },
   {
+    "id": "account-list",
+    "name": "Accounts",
+    "view": {
+      "id": "account-list-view",
+      "name": "Accounts"
+    },
+    "uiElement": {
+      "id": "account-list",
+      "name": "AccountList"
+    },
+    "openView": {
+      "id": "account-view",
+      "name": "Account"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
     "id": "view-item-003",
     "name": "AccountDetails",
     "view": {
       "id": "account-view",
-      "name": "Account View"
+      "name": "Account"
     },
     "uiElement": {
       "id": "ui-element-003",
@@ -43,7 +61,7 @@
     "name": "Contacts",
     "view": {
       "id": "account-view",
-      "name": "Account View"
+      "name": "Account"
     },
     "uiElement": {
       "id": "account-contact-list",
@@ -62,7 +80,7 @@
     "name": "Addresses",
     "view": {
       "id": "account-view",
-      "name": "Account View"
+      "name": "Account"
     },
     "uiElement": {
       "id": "account-address-list",
@@ -239,7 +257,7 @@
     "name": "ContactGrid",
     "view": {
       "id": "contact-list-view",
-      "name": "Contact List"
+      "name": "Contacts"
     },
     "uiElement": {
       "id": "contact-grid",
@@ -253,7 +271,7 @@
     "name": "ContactForm",
     "view": {
       "id": "contact-list-view",
-      "name": "Contact List"
+      "name": "Contacts"
     },
     "uiElement": {
       "id": "contact-form",

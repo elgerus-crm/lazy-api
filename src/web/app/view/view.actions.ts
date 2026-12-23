@@ -8,8 +8,7 @@ import type { IFailure } from './view-failure';
 import type { IViewKey } from './view-key';
 import type { ViewValues } from './view-values';
 
-/** Takes the place of the id while a record is being created. */
-export const NEW_RECORD = 'new';
+export { NEW_RECORD } from '../ui/ui.types';
 
 /** Which entity is open, and in which view. */
 export interface IViewAddress extends IViewKey {

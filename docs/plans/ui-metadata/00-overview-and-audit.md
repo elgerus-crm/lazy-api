@@ -1,7 +1,7 @@
 # Phase 0: Overview and audit
 
 - **Date:** 2026-12-23
-- **Status:** phases 1 to 11 are done; 12 is a draft
+- **Status:** all 12 phases are done
 - **Source:** `docs/plans/evaluate-plan.md`, changed by the decisions below
 
 ## Goal

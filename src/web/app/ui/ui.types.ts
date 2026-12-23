@@ -2,6 +2,9 @@ import type { ControlType } from '@api/model/entity/control-type.type.ts';
 import type { UiEventType } from '@api/model/entity/ui-event-type.type.ts';
 import type { ViewItemType } from '@api/model/entity/view-item-type.type.ts';
 
+/** Takes the place of the id while a record is being created. */
+export const NEW_RECORD = 'new';
+
 export interface IChoice {
   id: string;
   label: string;
@@ -49,17 +52,13 @@ export interface IItemState {
   controls: readonly IControlState[];
   columns: readonly string[];
   /** Set if the item lists records that belong to the open one. */
-  linked?: ILinkedState;
+  linked?: IListState;
+  /** Id of another view that opens a row, if there is one. */
+  openView?: string;
 }
 
-export interface ILinkedState {
-  list: IListState;
-  /** Id of the view that opens a row, if there is one. */
-  openView: string | undefined;
-}
-
-/** A linked record that the user wants to open. */
-export interface ILinkedRecord {
+/** A record that the user wants to open in another view. */
+export interface IOtherRecord {
   viewId: string;
   recordId: string;
 }

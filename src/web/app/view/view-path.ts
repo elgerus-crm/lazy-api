@@ -7,13 +7,17 @@ export interface IViewPath {
   queryParams: { record?: string };
 }
 
+export function getViewCommands({ area, viewId }: IViewKey): string[] {
+  return [area === 'system' ? '/system/view' : '/view', viewId];
+}
+
 export function toViewPath(
-  { area, viewId }: IViewKey,
+  view: IViewKey,
   viewType: IPageState['viewType'],
   recordId: string,
 ): IViewPath {
-  const root = area === 'system' ? '/system/view' : '/view';
+  const commands = getViewCommands(view);
   return viewType === 'list'
-    ? { commands: [root, viewId], queryParams: { record: recordId } }
-    : { commands: [root, viewId, recordId], queryParams: {} };
+    ? { commands, queryParams: { record: recordId } }
+    : { commands: [...commands, recordId], queryParams: {} };
 }

@@ -61,7 +61,13 @@ describe('assertMetadata', () => {
       '"account-view"',
       'view account-view does not show contact',
     ],
-    ['view_item', '"objectItem": "account-contacts",', '', 'openView needs a linked item'],
+    ['view_item', '"objectItem": "account-contacts",', '', 'does not show account'],
+    [
+      'view_item',
+      '"itemType": "list"',
+      '"itemType": "form"',
+      'view item account-list: openView needs a list',
+    ],
     ['view_item_control', '"view-item-003"', '"x"', 'unknown view item x'],
     ['view_item_control', '"creditLimit"', '"x"', 'account has no field x'],
     [

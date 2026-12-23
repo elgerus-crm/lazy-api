@@ -92,6 +92,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+  /api/v1/menu:
+    get:
+      summary: List the views that the signed-in user may open
+      description: Only administrators receive the views of system tables.
+      operationId: getMenu
+      tags:
+        - menu
+      responses:
+        '200':
+          description: Entries in the order of the view table, business views first
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UiMenuItem'
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
   /api/v1/metadata:
     get:
       summary: Get all metadata tables
@@ -958,6 +976,39 @@ components:
           type: string
           description: What it is for
 
+    UiMenuItem:
+      type: object
+      description: Entry of the menu, which opens a view
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - area
+      properties:
+        id:
+          type: string
+          description: Id of the view
+          example: 'account-list-view'
+        name:
+          type: string
+          example: 'Accounts'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'ui_menu_item'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        area:
+          type: string
+          description: Whether the view shows business data or a system table
+          enum:
+            - business
+            - system
+          example: business
+
     UiView:
       type: object
       description: UI view with its loading state and keyed view items
@@ -1103,7 +1154,7 @@ components:
           example: 'account-addresses'
         openView:
           type: string
-          description: Id of the view that opens a linked record; left out if its rows cannot be opened
+          description: Id of the view that opens a row of a list; left out if its rows cannot be opened
           example: 'contact-main-view'
         controls:
           type: object
@@ -1573,6 +1624,10 @@ components:
             - list
             - main
           example: main
+        isInMenu:
+          type: boolean
+          description: Whether the menu shows the view; true if left out
+          example: false
         viewUiTemplate:
           type: object
           description: Page template of the view
@@ -1709,7 +1764,7 @@ components:
           example: 'account-addresses'
         openView:
           type: object
-          description: View that opens a linked record; left out if its rows cannot be opened
+          description: View that opens a row of a list; left out if its rows cannot be opened
           required:
             - id
             - name
@@ -1843,6 +1898,7 @@ components:
         - text
         - textarea
         - select
+        - dropdown
         - checkbox
         - toggle
         - date

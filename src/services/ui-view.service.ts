@@ -24,19 +24,17 @@ import {
   findDefinition,
   fromText,
   getAttributeNames,
-  getFormAttributes,
   getRequiredAttributes,
   getShownItems,
   toText,
   toView,
 } from './view-builder.ts';
+import { isInArea } from './view-area.ts';
 import { ViewChoicesService } from './view-choices.service.ts';
+import type { ViewArea } from './view-area.ts';
 import type { IViewData, IViewDefinition } from './view-builder.ts';
 import type { DataSourceError } from './data/data-source.adapter.ts';
 import type { IQuery } from './data/generic-data-source.service.ts';
-
-/** Which views a request may use: those of business data, or those of system tables. */
-export type ViewArea = 'business' | 'system';
 
 export interface IViewRequest {
   area: ViewArea;
@@ -318,10 +316,9 @@ export class UiViewService {
 
   /** WHY: without a field for a required value, saving a new record could never succeed. */
   private canCreate(definition: IViewDefinition): boolean {
-    const { object } = definition;
+    const { object, formAttributes } = definition;
     if (object === undefined) return false;
-    const fields = getFormAttributes(definition);
-    return this.schemas.getMissingFields(object.main).every((field) => fields.has(field));
+    return this.schemas.getMissingFields(object.main).every((field) => formAttributes.has(field));
   }
 
   private async readView({ definition, object }: IOpenView, entityId: string): Promise<ViewResult> {
@@ -351,20 +348,8 @@ export class UiViewService {
     if (!metadata.isOk) return metadata;
     const definition = findDefinition(metadata.data, viewId);
     // WHY: views of another area count as unknown, so nobody learns that they exist.
-    return definition === undefined || !this.isInArea(definition, area)
+    return definition === undefined || !isInArea(definition, area, this.schemas)
       ? fail('not_found', `View ${viewId} not found`)
       : { isOk: true, data: { definition, metadata: metadata.data } };
-  }
-
-  /** A business view must not show a system table, also not as a linked item. */
-  private isInArea(definition: IViewDefinition, area: ViewArea): boolean {
-    const { object } = definition;
-    const isSystem = object !== undefined && this.schemas.isSystem(object.main);
-    if (area === 'system') return isSystem;
-    const shown = getShownItems(definition);
-    return (
-      !isSystem &&
-      !object?.items.some(({ id, item }) => shown.has(id) && this.schemas.isSystem(item))
-    );
   }
 }

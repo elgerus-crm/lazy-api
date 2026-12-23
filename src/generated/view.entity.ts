@@ -7,7 +7,7 @@ import { BusinessModelItemEntityMetadata } from '@api/model/metadata/model/busin
 export const VIEW = 'view';
 
 export type ViewAttributeName =
-  EntityAttributeName | 'description' | 'object' | 'viewType' | 'viewUiTemplate';
+  EntityAttributeName | 'description' | 'object' | 'viewType' | 'isInMenu' | 'viewUiTemplate';
 
 /**
  * Table row that defines a view
@@ -30,6 +30,10 @@ export interface IView extends BusinessModelItemEntityMetadata<ViewAttributeName
    * Default layout for this entity view
    */
   viewType?: 'list' | 'main';
+  /**
+   * Whether the menu shows the view; true if left out
+   */
+  isInMenu?: boolean;
   /**
    * Page template of the view
    */

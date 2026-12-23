@@ -1,5 +1,8 @@
 <ion-header>
   <ion-toolbar color="primary" class="primary-toolbar">
+    <ion-buttons slot="start">
+      <ion-menu-button aria-label="Open the menu" />
+    </ion-buttons>
     <ion-title>{{ page().title }}</ion-title>
     <ng-content />
   </ion-toolbar>
@@ -20,17 +23,17 @@
                 @if (placed.item.linked; as linked) {
                   <app-ui-list
                     [item]="placed.item"
-                    [list]="linked.list"
+                    [list]="linked"
                     [isLinked]="true"
-                    [canOpen]="linked.openView !== undefined"
-                    (opened)="openLinked(linked, $event)"
+                    [canOpen]="placed.item.openView !== undefined"
+                    (opened)="open(placed.item, $event)"
                   />
                 } @else if (placed.item.itemType === 'list') {
                   <app-ui-list
                     [item]="placed.item"
                     [list]="page().list"
                     [selectedId]="page().record?.id"
-                    (opened)="opened.emit($event)"
+                    (opened)="open(placed.item, $event)"
                     (pageTurned)="pageTurned.emit($event)"
                   />
                 } @else if (page().record; as record) {
@@ -100,7 +103,7 @@
         </ion-button>
       }
       @if (page().canCreate) {
-        <ion-button type="button" [disabled]="isSaving()" (click)="created.emit()">New</ion-button>
+        <ion-button type="button" [disabled]="isSaving()" (click)="create()">New</ion-button>
       }
     </ion-buttons>
     @if (page().viewType === 'main' && page().record) {

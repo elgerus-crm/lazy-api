@@ -28,7 +28,8 @@ Git ignores `.env` and the list of users in `data/user.json`. Never commit them.
 npm run dev
 ```
 
-This builds the application, starts the server and opens `http://localhost:3000`. Sign in; an example account opens. Change it, save it and reload
+This builds the application, starts the server and opens `http://localhost:3000`. Sign in; the list of accounts
+opens. The menu on the left leads to all other pages; on a small screen, a button at the top opens it. Change it, save it and reload
 the page. Saved accounts are in `data/account.json`, which Git ignores; delete that file to start again from
 `examples/account.json`.
 
@@ -104,6 +105,7 @@ To add a screen, add only table rows:
 2. `view.json`: the view. With the `viewType` `list` it starts with a list of records; with `main` it shows one.
 3. `view_template_slot.json`: the places on the page. See "Page layout" below.
 4. `view_item.json`: the parts of the view. The `itemType` is `form` or `list`. For linked records, see "Entities" below.
+   With `openView`, a click on a row of a list opens another view, as for accounts.
 5. `view_item_control.json`: the fields of each part. A list shows them as columns.
 
 A field with the control `select` needs either fixed values (`enum`) or `x-references` in `openapi.yaml`. The server
@@ -203,6 +205,11 @@ buttons for the previous and next record reach only the first 200 records.
 The components in `src/web/app/ui` draw all this. They only receive data and report events; a lint rule prevents them
 from using the store or HTTP. `ViewPage` connects them to the store.
 
+### Menu
+
+The menu shows every view with data, in the order of `view.json`. Use `"isInMenu": false` for a view that people open
+from a list. Only administrators receive the views of system tables. `/` opens the first view of the menu.
+
 ### Events
 
 Controls emit UI events such as `focus` or `change`. A table translates them into business events:
@@ -223,6 +230,7 @@ plain data: during development, NgRx reports class instances and direct changes 
 | Path | State | Purpose |
 | --- | --- | --- |
 | `/api/v1/auth` | Exists | Sign in with GitHub, sign out, and the current user |
+| `/api/v1/menu` | Exists | Views that the signed-in user may open |
 | `/api/v1/metadata` | Exists | Metadata tables |
 | `/api/v1/view/{viewId}` | Exists | Empty record with defaults and choices; `POST` creates a record |
 | `/api/v1/view/{viewId}/records` | Exists | List of records, with filter and paging |

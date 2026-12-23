@@ -37,7 +37,7 @@ properties:
     example: account-addresses
   openView:
     type: string
-    description: Id of the view that opens a linked record; left out if its rows cannot be opened
+    description: Id of the view that opens a row of a list; left out if its rows cannot be opened
     example: contact-main-view
   controls:
     type: object
@@ -84,7 +84,7 @@ A keyed UI view item and its controls
 | `itemType` | `ViewItemType` | Yes | `form`, `list` | `"form"` | Shows the fields of one record, or several records in rows |
 | `slotNumber` | `integer` | Yes | Any | `1` | Number of the slot in which the item is placed |
 | `objectItem` | `string` | No | Any | `"account-addresses"` | Id of the linked item that is shown; left out for the main record |
-| `openView` | `string` | No | Any | `"contact-main-view"` | Id of the view that opens a linked record; left out if its rows cannot be opened |
+| `openView` | `string` | No | Any | `"contact-main-view"` | Id of the view that opens a row of a list; left out if its rows cannot be opened |
 | `controls` | `object` | Yes | Any | - | - |
 | `isLoading` | `boolean` | No | `true`, `false` | `false` | - |
 | `isVisible` | `boolean` | No | `true`, `false` | `true` | - |

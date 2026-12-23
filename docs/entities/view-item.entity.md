@@ -57,7 +57,7 @@ properties:
     example: account-addresses
   openView:
     type: object
-    description: View that opens a linked record; left out if its rows cannot be opened
+    description: View that opens a row of a list; left out if its rows cannot be opened
     required:
       - id
       - name
@@ -103,7 +103,7 @@ Table row that defines a part of a view
 | `view` | `object` | Yes | Any | - | View that has the item |
 | `uiElement` | `object` | Yes | Any | - | Element that draws the item |
 | `objectItem` | `string` | No | Any | `"account-addresses"` | Id of the linked item in the business object; left out for the main item |
-| `openView` | `object` | No | Any | - | View that opens a linked record; left out if its rows cannot be opened |
+| `openView` | `object` | No | Any | - | View that opens a row of a list; left out if its rows cannot be opened |
 | `itemType` | `unknown` | No | Any | - | A form if left out |
 | `slotNumber` | `integer` | Yes | 1 or more | `1` | Number of the slot in the page template |
 

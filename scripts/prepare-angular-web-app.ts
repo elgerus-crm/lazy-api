@@ -109,7 +109,7 @@ const CONTACT_OBJECT = {
 const CONTACT_VIEWS = [
   {
     id: 'contact-list-view',
-    name: 'Contact List',
+    name: 'Contacts',
     description: 'Grid of contacts with a form for the selected record',
     viewType: 'list',
     object: { id: 'contact-object', name: 'Contact' },
@@ -122,6 +122,7 @@ const CONTACT_VIEWS = [
     viewType: 'main',
     object: { id: 'contact-object', name: 'Contact' },
     viewUiTemplate: { id: 'contact-main-template', name: 'Contact Main' },
+    isInMenu: false,
   },
 ] as const;
 
@@ -129,7 +130,7 @@ const CONTACT_VIEW_ITEMS = [
   {
     id: 'contact-list-grid',
     name: 'ContactGrid',
-    view: { id: 'contact-list-view', name: 'Contact List' },
+    view: { id: 'contact-list-view', name: 'Contacts' },
     uiElement: { id: 'contact-grid', name: 'ContactGrid' },
     itemType: 'list',
     slotNumber: 1,
@@ -137,7 +138,7 @@ const CONTACT_VIEW_ITEMS = [
   {
     id: 'contact-list-form',
     name: 'ContactForm',
-    view: { id: 'contact-list-view', name: 'Contact List' },
+    view: { id: 'contact-list-view', name: 'Contacts' },
     uiElement: { id: 'contact-form', name: 'ContactForm' },
     slotNumber: 2,
   },

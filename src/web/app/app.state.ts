@@ -6,6 +6,8 @@ import { provideStore } from '@ngrx/store';
 
 import { SessionEffects } from './auth/session.effects';
 import { SESSION_FEATURE, sessionReducer } from './auth/session.reducer';
+import { MenuEffects } from './menu/menu.effects';
+import { MENU_FEATURE, menuReducer } from './menu/menu.reducer';
 import { ListEffects } from './view/list.effects';
 import { listReducer } from './view/list.reducer';
 import { LIST_FEATURE } from './view/list.selectors';
@@ -21,6 +23,7 @@ export function provideAppState(): EnvironmentProviders {
         [VIEW_FEATURE]: viewReducer,
         [LIST_FEATURE]: listReducer,
         [SESSION_FEATURE]: sessionReducer,
+        [MENU_FEATURE]: menuReducer,
       },
       {
         // NgRx runs these checks only during development and in tests.
@@ -32,6 +35,6 @@ export function provideAppState(): EnvironmentProviders {
         },
       },
     ),
-    provideEffects(ViewEffects, ListEffects, SessionEffects),
+    provideEffects(ViewEffects, ListEffects, SessionEffects, MenuEffects),
   ]);
 }

@@ -18,7 +18,7 @@ import { UiViewShellComponent } from '../ui/ui-view-shell.component';
 import { UiViewFacade } from './ui-view.facade';
 import { toViewPath } from './view-path';
 import { NEW_RECORD } from './view.actions';
-import type { ILinkedRecord } from '../ui/ui.types';
+import type { IOtherRecord } from '../ui/ui.types';
 import type { IViewKey, ViewArea } from './view-key';
 import type { IViewPath } from './view-path';
 
@@ -35,7 +35,7 @@ import type { IViewPath } from './view-path';
       (saved)="facade.save()"
       (created)="open(newRecord)"
       (opened)="open($event)"
-      (linkedOpened)="openLinked($event)"
+      (otherOpened)="openOther($event)"
       (pageTurned)="facade.turnPage(view(), $event)"
     >
       <app-user-menu slot="end" />
@@ -105,8 +105,8 @@ export class ViewPage {
     this.navigate(this.getPath(recordId), false);
   }
 
-  /** The view of a linked record is in the same area; the server checks this. */
-  protected openLinked({ viewId, recordId }: ILinkedRecord): void {
+  /** The other view is in the same area; the server checks this. */
+  protected openOther({ viewId, recordId }: IOtherRecord): void {
     this.navigate(toViewPath({ area: this.area(), viewId }, 'main', recordId), false);
   }
 

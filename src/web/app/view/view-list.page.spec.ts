@@ -222,6 +222,26 @@ describe('a list view', () => {
     expect(getElement().querySelector('h2')?.textContent).toBe('Alex');
   });
 
+  it('opens rows and new records in another view, if the list names one', async () => {
+    const createList = (): View => {
+      const view = createView(['c1'], 'list', 1);
+      const { grid } = view.viewItems;
+      return { ...view, viewItems: { grid: { ...grid, openView: 'person' } } } as View;
+    };
+    await open('/view/contacts');
+    await answer(FIRST_PAGE, createList());
+    await click('Alex');
+    expect(getUrl()).toBe('/view/person/c1');
+    http.match(() => true);
+
+    await open('/view/contacts');
+    http.match(FIRST_PAGE).forEach((request) => request.flush(createList()));
+    await harness.fixture.whenStable();
+    await click('New');
+    expect(getUrl()).toBe('/view/person/new');
+    http.match(() => true);
+  });
+
   it('shows why the list cannot be loaded', async () => {
     await open('/view/contacts');
     const error = { status: 403, statusText: 'Forbidden' };

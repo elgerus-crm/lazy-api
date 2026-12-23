@@ -43,7 +43,7 @@ export interface IViewItem extends BusinessModelItemEntityMetadata<ViewItemAttri
    */
   objectItem?: string;
   /**
-   * View that opens a linked record; left out if its rows cannot be opened
+   * View that opens a row of a list; left out if its rows cannot be opened
    */
   openView?: {
     /** @example "contact-main-view" */

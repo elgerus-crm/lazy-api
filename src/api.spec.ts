@@ -262,6 +262,47 @@ describe('access to system tables', () => {
   });
 });
 
+describe('GET /api/v1/menu', () => {
+  const MENU = '/api/v1/menu';
+  const getNames = ({ body }: ITestResponse): string[] =>
+    (body as { area: string; name: string }[]).map(({ area, name }) => `${area}: ${name}`);
+
+  it('lists system views only for administrators', async () => {
+    const business = ['business: Accounts', 'business: Contacts'];
+    expect(getNames(await asUser('GET', MENU))).toEqual(business);
+    expect(getNames(await asAdministrator('GET', MENU))).toEqual([
+      ...business,
+      'system: Users',
+      'system: Roles',
+      'system: Organizations',
+      'system: Positions',
+      'system: Responsibilities',
+      'system: Views',
+    ]);
+    expect((await server.request(undefined, 'GET', MENU)).status).toBe(401);
+  });
+
+  it('shows a new view, unless it is hidden', async () => {
+    const setHidden = (isHidden: boolean): Promise<void> =>
+      server.editTable('view', (rows) => {
+        const view = rows.find(({ id }) => id === 'contact-main-view')!;
+        if (isHidden) view.isInMenu = false;
+        else delete view.isInMenu;
+      });
+    await setHidden(false);
+    expect(getNames(await asUser('GET', MENU))).toContain('business: Contact');
+    await setHidden(true);
+    expect(getNames(await asUser('GET', MENU))).not.toContain('business: Contact');
+  });
+
+  it('allows new records in a list whose rows open a view with a form', async () => {
+    const { body } = await asUser('GET', '/api/v1/view/account-list-view/records');
+    const view = body as EntityData<IUiView>;
+    expect(view.canCreate).toBe(true);
+    expect(view.viewItems['account-list']?.openView).toBe('account-view');
+  });
+});
+
 describe('contacts', () => {
   const LIST = '/api/v1/view/contact-list-view';
   const CONTACT = { name: 'Kim', email: 'kim@example.com', accountId: 'acc_67891' };

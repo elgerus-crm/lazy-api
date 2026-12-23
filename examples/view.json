@@ -18,8 +18,22 @@
     }
   },
   {
+    "id": "account-list-view",
+    "name": "Accounts",
+    "description": "List of accounts; a row opens the page of the account",
+    "viewType": "list",
+    "object": {
+      "id": "account-object",
+      "name": "Account"
+    },
+    "viewUiTemplate": {
+      "id": "account-list-template",
+      "name": "Accounts"
+    }
+  },
+  {
     "id": "account-view",
-    "name": "Account View",
+    "name": "Account",
     "description": "A view for editing the main data of an account",
     "object": {
       "id": "account-object",
@@ -28,7 +42,8 @@
     "viewUiTemplate": {
       "id": "account-view-template",
       "name": "Account View Template"
-    }
+    },
+    "isInMenu": false
   },
   {
     "id": "system-user-view",
@@ -116,7 +131,7 @@
   },
   {
     "id": "contact-list-view",
-    "name": "Contact List",
+    "name": "Contacts",
     "description": "Grid of contacts with a form for the selected record",
     "viewType": "list",
     "object": {
@@ -140,6 +155,7 @@
     "viewUiTemplate": {
       "id": "contact-main-template",
       "name": "Contact Main"
-    }
+    },
+    "isInMenu": false
   }
 ]

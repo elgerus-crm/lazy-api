@@ -1,7 +1,8 @@
 import type { Request } from 'express';
 
 import type { User } from '@api/auth/users.ts';
-import type { IViewRequest, UiViewService, ViewArea } from '@api/services/ui-view.service.ts';
+import type { IViewRequest, UiViewService } from '@api/services/ui-view.service.ts';
+import type { ViewArea } from '@api/services/view-area.ts';
 import { ApiController } from './api-controller.ts';
 
 /**

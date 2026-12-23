@@ -1,12 +1,34 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 
-import { IonApp, IonRouterOutlet } from '@ionic/angular';
+import { IonApp, IonMenu, IonRouterOutlet, IonSplitPane } from '@ionic/angular';
 
-/** Root of the application: only the frame in which Ionic shows the pages. */
+import { MenuComponent } from './menu/menu.component';
+import { MenuFacade } from './menu/menu.facade';
+
+/** Root of the application: the menu, and the frame in which Ionic shows the pages. */
 @Component({
   selector: 'app-root',
-  imports: [IonApp, IonRouterOutlet],
-  template: '<ion-app><ion-router-outlet /></ion-app>',
+  imports: [IonApp, IonMenu, IonRouterOutlet, IonSplitPane, MenuComponent],
+  template: `
+    <ion-app>
+      <ion-split-pane contentId="main" when="lg" [disabled]="isEmpty()">
+        <ion-menu contentId="main" [disabled]="isEmpty()">
+          <app-menu />
+        </ion-menu>
+        <ion-router-outlet id="main" />
+      </ion-split-pane>
+    </ion-app>
+  `,
+  styles: `
+    ion-split-pane {
+      --side-max-width: 16rem;
+      --border: 1px solid var(--app-border);
+    }
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AppComponent {}
+export class AppComponent {
+  private readonly menu = inject(MenuFacade);
+  /** For example, on the sign-in page. */
+  protected readonly isEmpty = computed(() => this.menu.items().length === 0);
+}

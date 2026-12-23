@@ -1,6 +1,6 @@
 # Phase 12: Navigation
 
-- **Status:** draft
+- **Status:** done, see `docs/plans/2026-12-23-phase-12-navigation.md`
 
 ## Goal and prerequisites
 
@@ -29,5 +29,5 @@ Reach every view without typing its address. Needs phase 8; administration pages
 
 ## Acceptance criteria
 
-- [ ] A new view appears in the menu after adding its row.
-- [ ] Only administrators see system views.
+- [x] A new view appears in the menu after adding its row.
+- [x] Only administrators see system views.

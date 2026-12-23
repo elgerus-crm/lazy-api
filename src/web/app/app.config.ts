@@ -9,11 +9,10 @@ import { provideIonicAngular } from '@ionic/angular';
 import { provideAppState } from './app.state';
 import { signInInterceptor } from './auth/sign-in.interceptor';
 import { SignInPage } from './auth/sign-in.page';
+import { StartPage } from './menu/start.page';
 import { confirmUnsavedChanges } from './view/unsaved-changes.guard';
 import { ViewPage } from './view/view.page';
 import type { ViewArea } from './view/view-key';
-
-const EXAMPLE_VIEW = 'view/account-view/acc_67890';
 
 const VIEW_ROUTE = {
   component: ViewPage,
@@ -31,7 +30,8 @@ export const routes: Routes = [
   { ...VIEW_ROUTE, path: 'system/view/:viewId', data: SYSTEM },
   { ...VIEW_ROUTE, path: 'system/view/:viewId/:entityId', data: SYSTEM },
   { path: 'sign-in', component: SignInPage },
-  { path: '**', redirectTo: EXAMPLE_VIEW },
+  { path: '', pathMatch: 'full', component: StartPage },
+  { path: '**', redirectTo: '' },
 ];
 
 export const appConfig: ApplicationConfig = {
