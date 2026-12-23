@@ -202,6 +202,7 @@ paths:
                         isInactive: false
                 loading: false
                 viewType: main
+                canCreate: true
                 slots:
                   - id: account-view-template-1
                     name: Main data
@@ -320,6 +321,7 @@ paths:
                         isInactive: false
                 loading: false
                 viewType: main
+                canCreate: true
                 slots:
                   - id: account-view-template-1
                     name: Main data
@@ -453,6 +455,7 @@ paths:
                         isInactive: false
                 loading: false
                 viewType: main
+                canCreate: true
                 slots:
                   - id: account-view-template-1
                     name: Main data
@@ -568,6 +571,7 @@ paths:
                         isInactive: false
                 loading: false
                 viewType: main
+                canCreate: true
                 slots:
                   - id: account-view-template-1
                     name: Main data
@@ -693,6 +697,7 @@ paths:
                         isInactive: false
                 loading: false
                 viewType: main
+                canCreate: true
                 slots:
                   - id: account-view-template-1
                     name: Main data
@@ -834,6 +839,7 @@ paths:
                         isInactive: false
                 loading: false
                 viewType: main
+                canCreate: true
                 slots:
                   - id: account-view-template-1
                     name: Main data
@@ -950,6 +956,7 @@ paths:
                         isInactive: false
                 loading: false
                 viewType: main
+                canCreate: true
                 slots:
                   - id: account-view-template-1
                     name: Main data
@@ -1087,6 +1094,7 @@ paths:
                         isInactive: false
                 loading: false
                 viewType: main
+                canCreate: true
                 slots:
                   - id: account-view-template-1
                     name: Main data
@@ -1204,6 +1212,7 @@ paths:
                         isInactive: false
                 loading: false
                 viewType: main
+                canCreate: true
                 slots:
                   - id: account-view-template-1
                     name: Main data
@@ -1325,6 +1334,7 @@ paths:
                         isInactive: false
                 loading: false
                 viewType: main
+                canCreate: true
                 slots:
                   - id: account-view-template-1
                     name: Main data
@@ -1907,6 +1917,7 @@ components:
         - loading
         - entityObject
         - viewType
+        - canCreate
         - slots
       properties:
         id:
@@ -1934,6 +1945,10 @@ components:
             - list
             - main
           example: main
+        canCreate:
+          type: boolean
+          description: Whether the forms of the view have every field that a new record needs
+          example: true
         slots:
           type: array
           description: Layout of the page, ordered by row and column

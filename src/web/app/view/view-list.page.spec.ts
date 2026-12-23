@@ -43,6 +43,7 @@ function createView(ids: string[], viewType: 'list' | 'main', total?: number): V
     id: 'contacts',
     name: 'Contacts',
     viewType,
+    canCreate: true,
     slots: [
       { slotNumber: 1, row: 1, column: 1, columnSpan: 12 },
       { slotNumber: 2, row: 2, column: 1, columnSpan: 6 },
@@ -227,6 +228,52 @@ describe('a list view', () => {
     http.expectOne(FIRST_PAGE).flush({ message: 'Not allowed' }, error);
     await harness.fixture.whenStable();
     expect(getElement().querySelector('p[role=alert]')?.textContent.trim()).toBe('Not allowed');
+  });
+});
+
+describe('a view of system tables', () => {
+  const SYSTEM = '/api/v1/system/view/contacts';
+  const RECORDS = `${SYSTEM}/records?offset=0&limit=50`;
+
+  it('uses its own addresses to list, open, save and create', async () => {
+    await open('/system/view/contacts');
+    await answer(RECORDS, createView(['c1', 'c2'], 'list', 2));
+    await click('Jamie');
+    expect(getUrl()).toBe('/system/view/contacts?record=c2');
+    await answer(`${SYSTEM}/c2`, createView(['c2'], 'list'));
+    await typeName('Jim');
+    await submit();
+    http.expectOne({ method: 'PUT', url: `${SYSTEM}/c2` }).flush(createView(['c2'], 'list'));
+    await answer(RECORDS, createView(['c1', 'c2'], 'list', 2));
+
+    await click('New');
+    expect(getUrl()).toBe('/system/view/contacts?record=new');
+    await answer(SYSTEM, createView([''], 'list'));
+    await typeName('Taylor');
+    await submit();
+    http.expectOne({ method: 'POST', url: SYSTEM }).flush(createView(['c3'], 'list'));
+    await answer(RECORDS, createView(['c1', 'c2', 'c3'], 'list', 3));
+    expect(getUrl()).toBe('/system/view/contacts?record=c3');
+  });
+
+  it('has no button for new records if they could not be saved', async () => {
+    await open('/system/view/contacts');
+    await answer(RECORDS, { ...createView(['c1'], 'list', 1), canCreate: false });
+    expect(isDisabled('New')).toBeUndefined();
+    expect(getElement().textContent).toContain('Choose a record.');
+  });
+
+  it('shows only a message to other users', async () => {
+    await open('/system/view/contacts');
+    const error = { status: 403, statusText: 'Forbidden' };
+    http.expectOne(RECORDS).flush({ message: 'Ask an administrator' }, error);
+    await harness.fixture.whenStable();
+    expect(getElement().querySelector('p[role=alert]')?.textContent.trim()).toBe(
+      'Ask an administrator',
+    );
+    expect(isDisabled('New')).toBeUndefined();
+    expect(getRows()).toEqual([]);
+    expect(getElement().textContent).not.toContain('There are no records yet.');
   });
 });
 

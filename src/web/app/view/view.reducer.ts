@@ -4,6 +4,7 @@ import type { IProblem } from '@api/model/metadata/general/problem.ts';
 
 import { SessionActions } from '../auth/session.actions';
 import { getEntity, getValues } from './view-values';
+import { isSameView } from './view-key';
 import { NEW_RECORD, ViewActions } from './view.actions';
 import type { View } from './view-api.service';
 import type { IFailure } from './view-failure';
@@ -45,7 +46,7 @@ export const initialViewState: IViewState = {
 };
 
 export function isSameAddress(left: IViewAddress | null, right: IViewAddress | null): boolean {
-  return left?.viewId === right?.viewId && left?.entityId === right?.entityId;
+  return isSameView(left, right) && left?.entityId === right?.entityId;
 }
 
 function show(state: IViewState, view: View, status: ViewStatus): IViewState {

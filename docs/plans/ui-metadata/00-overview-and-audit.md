@@ -1,7 +1,7 @@
 # Phase 0: Overview and audit
 
 - **Date:** 2026-12-23
-- **Status:** phases 1 to 9 are done; 10 to 12 are drafts
+- **Status:** phases 1 to 10 are done; 11 and 12 are drafts
 - **Source:** `docs/plans/evaluate-plan.md`, changed by the decisions below
 
 ## Goal
@@ -63,7 +63,7 @@ ends with something that can be checked.
 | Table check | `src/services/metadata-references.ts` | Stops the server at start-up if a table refers to something unknown |
 | Server | `src/main.ts`, `src/app.ts`, `src/ioc.ts`, `src/server`, `tsoa.json` | Express 5, tsoa routes, tsyringe. In development, it also serves the web application |
 | View endpoints | `src/controllers`, `src/services/ui-view.service.ts`, `src/services/view-builder.ts` | List, create, read, change and run events; separate areas for normal and system tables |
-| System tables | `src/services/system-defaults.ts`, `x-system` in `openapi.yaml` | Users, roles, organizations, positions, responsibilities and views; no pages yet |
+| System tables | `src/services/system-defaults.ts`, `x-system` in `openapi.yaml` | Users, roles, organizations, positions, responsibilities and views; managed on pages below `/system/view` |
 | Sample data | `examples/*.json` | Metadata tables, accounts, and one API response (`ui-view.json`) |
 | Frontend | `src/web` | Draws any view from its tables: layout, lists, forms, all control types, new records. Its state is in an NgRx store |
 | Storage | `src/services/data` | One service for all entities, with checks from `openapi.yaml`, filters, and an adapter for JSON files. No database adapter |

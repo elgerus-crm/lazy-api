@@ -67,50 +67,50 @@
     "requiredLevel": "REQUIRED"
   },
   {
-    "id": "userRoleTextBox",
-    "name": "userRoleTextBox",
+    "id": "userRoleSelect",
+    "name": "userRoleSelect",
     "viewItem": {
       "id": "user-details",
       "name": "UserDetails"
     },
     "attributeName": "role",
-    "controlType": "text",
+    "controlType": "select",
     "label": "Role",
     "requiredLevel": "REQUIRED"
   },
   {
-    "id": "userOrganizationIdTextBox",
-    "name": "userOrganizationIdTextBox",
+    "id": "userOrganizationIdSelect",
+    "name": "userOrganizationIdSelect",
     "viewItem": {
       "id": "user-details",
       "name": "UserDetails"
     },
     "attributeName": "organizationId",
-    "controlType": "text",
+    "controlType": "select",
     "label": "Organization",
     "requiredLevel": "REQUIRED"
   },
   {
-    "id": "userPositionIdTextBox",
-    "name": "userPositionIdTextBox",
+    "id": "userPositionIdSelect",
+    "name": "userPositionIdSelect",
     "viewItem": {
       "id": "user-details",
       "name": "UserDetails"
     },
     "attributeName": "positionId",
-    "controlType": "text",
+    "controlType": "select",
     "label": "Position",
     "requiredLevel": "REQUIRED"
   },
   {
-    "id": "userResponsibilityIdTextBox",
-    "name": "userResponsibilityIdTextBox",
+    "id": "userResponsibilityIdSelect",
+    "name": "userResponsibilityIdSelect",
     "viewItem": {
       "id": "user-details",
       "name": "UserDetails"
     },
     "attributeName": "responsibilityId",
-    "controlType": "text",
+    "controlType": "select",
     "label": "Responsibility",
     "requiredLevel": "REQUIRED"
   },
@@ -435,5 +435,170 @@
     "attributeName": "isPrimary",
     "controlType": "toggle",
     "label": "Primary contact"
+  },
+  {
+    "id": "user-list-name",
+    "name": "user-list-name",
+    "viewItem": {
+      "id": "user-list",
+      "name": "Users"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "user-list-role",
+    "name": "user-list-role",
+    "viewItem": {
+      "id": "user-list",
+      "name": "Users"
+    },
+    "attributeName": "role",
+    "controlType": "select",
+    "label": "Role"
+  },
+  {
+    "id": "user-list-organizationId",
+    "name": "user-list-organizationId",
+    "viewItem": {
+      "id": "user-list",
+      "name": "Users"
+    },
+    "attributeName": "organizationId",
+    "controlType": "select",
+    "label": "Organization"
+  },
+  {
+    "id": "user-list-positionId",
+    "name": "user-list-positionId",
+    "viewItem": {
+      "id": "user-list",
+      "name": "Users"
+    },
+    "attributeName": "positionId",
+    "controlType": "select",
+    "label": "Position"
+  },
+  {
+    "id": "user-list-responsibilityId",
+    "name": "user-list-responsibilityId",
+    "viewItem": {
+      "id": "user-list",
+      "name": "Users"
+    },
+    "attributeName": "responsibilityId",
+    "controlType": "select",
+    "label": "Responsibility"
+  },
+  {
+    "id": "role-list-name",
+    "name": "role-list-name",
+    "viewItem": {
+      "id": "role-list",
+      "name": "Roles"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "role-list-description",
+    "name": "role-list-description",
+    "viewItem": {
+      "id": "role-list",
+      "name": "Roles"
+    },
+    "attributeName": "description",
+    "controlType": "text",
+    "label": "Description"
+  },
+  {
+    "id": "organization-list-name",
+    "name": "organization-list-name",
+    "viewItem": {
+      "id": "organization-list",
+      "name": "Organizations"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "organization-list-description",
+    "name": "organization-list-description",
+    "viewItem": {
+      "id": "organization-list",
+      "name": "Organizations"
+    },
+    "attributeName": "description",
+    "controlType": "text",
+    "label": "Description"
+  },
+  {
+    "id": "position-list-name",
+    "name": "position-list-name",
+    "viewItem": {
+      "id": "position-list",
+      "name": "Positions"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "position-list-description",
+    "name": "position-list-description",
+    "viewItem": {
+      "id": "position-list",
+      "name": "Positions"
+    },
+    "attributeName": "description",
+    "controlType": "text",
+    "label": "Description"
+  },
+  {
+    "id": "responsibility-list-name",
+    "name": "responsibility-list-name",
+    "viewItem": {
+      "id": "responsibility-list",
+      "name": "Responsibilities"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "responsibility-list-description",
+    "name": "responsibility-list-description",
+    "viewItem": {
+      "id": "responsibility-list",
+      "name": "Responsibilities"
+    },
+    "attributeName": "description",
+    "controlType": "text",
+    "label": "Description"
+  },
+  {
+    "id": "view-list-name",
+    "name": "view-list-name",
+    "viewItem": {
+      "id": "view-list",
+      "name": "Views"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "view-list-description",
+    "name": "view-list-description",
+    "viewItem": {
+      "id": "view-list",
+      "name": "Views"
+    },
+    "attributeName": "description",
+    "controlType": "text",
+    "label": "Description"
   }
 ]

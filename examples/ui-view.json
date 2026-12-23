@@ -104,6 +104,7 @@
     },
     "loading": false,
     "viewType": "main",
+    "canCreate": true,
     "slots": [
       {
         "id": "account-view-template-1",

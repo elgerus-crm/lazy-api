@@ -54,7 +54,7 @@ export class ViewEffects {
           mergeMap((checked) => {
             const { viewItemId, controlId, event } = checked;
             const body = { viewItemId, controlId, event, attributes };
-            return this.api.runEvent(address.viewId, address.entityId, body).pipe(
+            return this.api.runEvent(address, address.entityId, body).pipe(
               map(({ errors }) =>
                 ViewActions.rulesChecked({ action: checked, values, problems: errors }),
               ),
@@ -75,8 +75,8 @@ export class ViewEffects {
         address === null || entity === undefined
           ? EMPTY
           : (address.entityId === NEW_RECORD
-              ? this.api.create(address.viewId, entity)
-              : this.api.save(address.viewId, entity)
+              ? this.api.create(address, entity)
+              : this.api.save(address, entity)
             ).pipe(
               map((view) => ViewActions.saved({ address, view })),
               catchError((error: unknown) =>
@@ -87,7 +87,8 @@ export class ViewEffects {
     ),
   );
 
-  private request({ viewId, entityId }: IViewAddress): Observable<View> {
-    return entityId === NEW_RECORD ? this.api.loadEmpty(viewId) : this.api.load(viewId, entityId);
+  private request(address: IViewAddress): Observable<View> {
+    const { entityId } = address;
+    return entityId === NEW_RECORD ? this.api.loadEmpty(address) : this.api.load(address, entityId);
   }
 }

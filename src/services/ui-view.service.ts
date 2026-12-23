@@ -24,6 +24,7 @@ import {
   findDefinition,
   fromText,
   getAttributeNames,
+  getFormAttributes,
   getRequiredAttributes,
   getShownItems,
   toText,
@@ -306,10 +307,21 @@ export class UiViewService {
     const isForm = data?.total === undefined;
     const choices = await this.choicesService.load(definition, rows, isForm);
     if (!choices.isOk) return choices;
-    const view = toView(definition, data && { ...data, choices: choices.data }, (type, path) =>
-      this.schemas.getFieldKind(type, path),
+    const view = toView(
+      definition,
+      data && { ...data, choices: choices.data },
+      this.canCreate(definition),
+      (type, path) => this.schemas.getFieldKind(type, path),
     );
     return { isOk: true, data: view };
+  }
+
+  /** WHY: without a field for a required value, saving a new record could never succeed. */
+  private canCreate(definition: IViewDefinition): boolean {
+    const { object } = definition;
+    if (object === undefined) return false;
+    const fields = getFormAttributes(definition);
+    return this.schemas.getMissingFields(object.main).every((field) => fields.has(field));
   }
 
   private async readView({ definition, object }: IOpenView, entityId: string): Promise<ViewResult> {

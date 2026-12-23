@@ -11,6 +11,7 @@ import { signInInterceptor } from './auth/sign-in.interceptor';
 import { SignInPage } from './auth/sign-in.page';
 import { confirmUnsavedChanges } from './view/unsaved-changes.guard';
 import { ViewPage } from './view/view.page';
+import type { ViewArea } from './view/view-key';
 
 const EXAMPLE_VIEW = 'view/account-view/acc_67890';
 
@@ -21,9 +22,14 @@ const VIEW_ROUTE = {
   runGuardsAndResolvers: 'paramsOrQueryParamsChange',
 } as const satisfies Route;
 
+const BUSINESS: { area: ViewArea } = { area: 'business' };
+const SYSTEM: { area: ViewArea } = { area: 'system' };
+
 export const routes: Routes = [
-  { ...VIEW_ROUTE, path: 'view/:viewId' },
-  { ...VIEW_ROUTE, path: 'view/:viewId/:entityId' },
+  { ...VIEW_ROUTE, path: 'view/:viewId', data: BUSINESS },
+  { ...VIEW_ROUTE, path: 'view/:viewId/:entityId', data: BUSINESS },
+  { ...VIEW_ROUTE, path: 'system/view/:viewId', data: SYSTEM },
+  { ...VIEW_ROUTE, path: 'system/view/:viewId/:entityId', data: SYSTEM },
   { path: 'sign-in', component: SignInPage },
   { path: '**', redirectTo: EXAMPLE_VIEW },
 ];

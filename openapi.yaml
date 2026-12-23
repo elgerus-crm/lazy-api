@@ -970,6 +970,7 @@ components:
         - loading
         - entityObject
         - viewType
+        - canCreate
         - slots
       properties:
         id:
@@ -997,6 +998,10 @@ components:
             - list
             - main
           example: main
+        canCreate:
+          type: boolean
+          description: Whether the forms of the view have every field that a new record needs
+          example: true
         slots:
           type: array
           description: Layout of the page, ordered by row and column

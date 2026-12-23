@@ -26,7 +26,7 @@ export class ListEffects {
       switchMap(([, { request, status }]) =>
         request === null || status !== 'loading'
           ? EMPTY
-          : this.api.list(request.viewId, request.offset, request.limit).pipe(
+          : this.api.list(request, request.offset, request.limit).pipe(
               map((view) => ListActions.loaded({ request, view })),
               catchError((error: unknown) =>
                 of(ListActions.loadFailed({ request, failure: toFailure(error) })),

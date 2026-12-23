@@ -129,6 +129,8 @@ Tables with settings are marked with `x-system: true` in `openapi.yaml`: users, 
 positions, responsibilities, and all metadata tables. Only administrators can read and change them, through
 `/api/v1/system/view`. The normal views never show them. Mark new tables of this kind in the same way.
 
+Administrators manage them on pages with a list and a form, at `/system/view/<viewId>`:
+
 | View | Fields |
 | --- | --- |
 | `system-user-view` | Name, role, organization, position and responsibility |
@@ -141,6 +143,8 @@ positions, responsibilities, and all metadata tables. Only administrators can re
   stored, but have no effect yet.
 - A field marked with `x-references` must contain the id of a row in the named table.
 - Nobody can change their own role.
+- New users are added only with `npm run user:add`, because their id is the number of their GitHub account. New
+  views need more than the page offers. These two pages therefore have no "New" button.
 
 ### Storage
 
@@ -189,9 +193,11 @@ item without a matching slot is shown at the end, with a warning in the console 
 | `/view/contact-list-view` | A list. `?record=<id>` opens a record below it |
 | `/view/contact-main-view/<id>` | One record, with buttons for the previous and next one |
 | `/view/contact-main-view` | The first record |
+| `/system/view/system-role-view` | A list of a system table; administrators only |
 
-`new` instead of an id creates a record. The page asks before unsaved changes are lost. The buttons for the previous
-and next record reach only the first 200 records.
+`new` instead of an id creates a record. The "New" button appears only if the forms of the view have every field
+that a new record needs; the server reports this in `canCreate`. The page asks before unsaved changes are lost. The
+buttons for the previous and next record reach only the first 200 records.
 
 The components in `src/web/app/ui` draw all this. They only receive data and report events; a lint rule prevents them
 from using the store or HTTP. `ViewPage` connects them to the store.

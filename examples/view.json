@@ -32,8 +32,9 @@
   },
   {
     "id": "system-user-view",
-    "name": "User",
+    "name": "Users",
     "description": "Manages the user table; for administrators",
+    "viewType": "list",
     "object": {
       "id": "user-object",
       "name": "User"
@@ -45,8 +46,9 @@
   },
   {
     "id": "system-role-view",
-    "name": "Role",
+    "name": "Roles",
     "description": "Manages the role table; for administrators",
+    "viewType": "list",
     "object": {
       "id": "role-object",
       "name": "Role"
@@ -58,8 +60,9 @@
   },
   {
     "id": "system-organization-view",
-    "name": "Organization",
+    "name": "Organizations",
     "description": "Manages the organization table; for administrators",
+    "viewType": "list",
     "object": {
       "id": "organization-object",
       "name": "Organization"
@@ -71,8 +74,9 @@
   },
   {
     "id": "system-position-view",
-    "name": "Position",
+    "name": "Positions",
     "description": "Manages the position table; for administrators",
+    "viewType": "list",
     "object": {
       "id": "position-object",
       "name": "Position"
@@ -84,8 +88,9 @@
   },
   {
     "id": "system-responsibility-view",
-    "name": "Responsibility",
+    "name": "Responsibilities",
     "description": "Manages the responsibility table; for administrators",
+    "viewType": "list",
     "object": {
       "id": "responsibility-object",
       "name": "Responsibility"
@@ -97,8 +102,9 @@
   },
   {
     "id": "system-view-view",
-    "name": "View",
+    "name": "Views",
     "description": "Manages the view table; for administrators",
+    "viewType": "list",
     "object": {
       "id": "view-object",
       "name": "View"

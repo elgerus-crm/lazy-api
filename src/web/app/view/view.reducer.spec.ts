@@ -11,12 +11,12 @@ import {
   selectFormMessage,
   VIEW_FEATURE,
 } from './view.selectors';
-import type { IControlAction } from './view.actions';
+import type { IControlAction, IViewAddress } from './view.actions';
 import type { IViewState } from './view.reducer';
 import type { View } from './view-api.service';
 
-const address = { viewId: 'account-view', entityId: 'acc_67890' };
-const other = { viewId: 'account-view', entityId: 'acc_67891' };
+const address: IViewAddress = { area: 'business', viewId: 'account-view', entityId: 'acc_67890' };
+const other: IViewAddress = { area: 'business', viewId: 'account-view', entityId: 'acc_67891' };
 const view = examples[0] as unknown as View;
 const failure = { message: 'Failed', errors: [], isSignedOut: false };
 const action: IControlAction = {

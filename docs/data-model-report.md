@@ -13,6 +13,7 @@ classDiagram
         <<interface>>
         entityObject: Record<string, IUiViewEntity>
         viewType: 'list' | 'main'
+        canCreate: boolean
         slots: IUiViewSlot[]
         viewItems: Record<string, IUiViewItem>
         loading: boolean

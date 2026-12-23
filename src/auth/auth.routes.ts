@@ -89,7 +89,8 @@ export function requireUser(auth: AuthService): RequestHandler {
 export const requireAdministrator: RequestHandler = (_request, response, next) => {
   const user = response.locals.user as User;
   if (user.role !== ADMINISTRATOR_ROLE) {
-    response.status(403).json({ code: 403, message: 'Only administrators may do this' });
+    const message = 'Only administrators may do this. Ask an administrator for help.';
+    response.status(403).json({ code: 403, message });
     return;
   }
   next();

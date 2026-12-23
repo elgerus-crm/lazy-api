@@ -10,6 +10,7 @@ required:
   - loading
   - entityObject
   - viewType
+  - canCreate
   - slots
 properties:
   id:
@@ -37,6 +38,10 @@ properties:
       - list
       - main
     example: main
+  canCreate:
+    type: boolean
+    description: Whether the forms of the view have every field that a new record needs
+    example: true
   slots:
     type: array
     description: Layout of the page, ordered by row and column
@@ -74,6 +79,7 @@ UI view with its loading state and keyed view items
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
 | `entityObject` | `object` | Yes | Any | - | - |
 | `viewType` | `string` | Yes | `list`, `main` | `"main"` | Whether the view starts with a list of records or shows one record |
+| `canCreate` | `boolean` | Yes | `true`, `false` | `true` | Whether the forms of the view have every field that a new record needs |
 | `slots` | array of [UiViewSlot](ui-view-slot.entity.md) | Yes | Any | - | Layout of the page, ordered by row and column |
 | `viewItems` | `object` | Yes | Any | - | - |
 | `loading` | `boolean` | Yes | `true`, `false` | `false` | - |

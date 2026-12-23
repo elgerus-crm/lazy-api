@@ -39,16 +39,44 @@
     "slotNumber": 1
   },
   {
+    "id": "user-list",
+    "name": "Users",
+    "view": {
+      "id": "system-user-view",
+      "name": "Users"
+    },
+    "uiElement": {
+      "id": "user-list",
+      "name": "UserList"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
     "id": "user-details",
     "name": "UserDetails",
     "view": {
       "id": "system-user-view",
-      "name": "User"
+      "name": "Users"
     },
     "uiElement": {
       "id": "user-panel",
       "name": "UserDetailsPanel"
     },
+    "slotNumber": 2
+  },
+  {
+    "id": "role-list",
+    "name": "Roles",
+    "view": {
+      "id": "system-role-view",
+      "name": "Roles"
+    },
+    "uiElement": {
+      "id": "role-list",
+      "name": "RoleList"
+    },
+    "itemType": "list",
     "slotNumber": 1
   },
   {
@@ -56,12 +84,26 @@
     "name": "RoleDetails",
     "view": {
       "id": "system-role-view",
-      "name": "Role"
+      "name": "Roles"
     },
     "uiElement": {
       "id": "role-panel",
       "name": "RoleDetailsPanel"
     },
+    "slotNumber": 2
+  },
+  {
+    "id": "organization-list",
+    "name": "Organizations",
+    "view": {
+      "id": "system-organization-view",
+      "name": "Organizations"
+    },
+    "uiElement": {
+      "id": "organization-list",
+      "name": "OrganizationList"
+    },
+    "itemType": "list",
     "slotNumber": 1
   },
   {
@@ -69,12 +111,26 @@
     "name": "OrganizationDetails",
     "view": {
       "id": "system-organization-view",
-      "name": "Organization"
+      "name": "Organizations"
     },
     "uiElement": {
       "id": "organization-panel",
       "name": "OrganizationDetailsPanel"
     },
+    "slotNumber": 2
+  },
+  {
+    "id": "position-list",
+    "name": "Positions",
+    "view": {
+      "id": "system-position-view",
+      "name": "Positions"
+    },
+    "uiElement": {
+      "id": "position-list",
+      "name": "PositionList"
+    },
+    "itemType": "list",
     "slotNumber": 1
   },
   {
@@ -82,12 +138,26 @@
     "name": "PositionDetails",
     "view": {
       "id": "system-position-view",
-      "name": "Position"
+      "name": "Positions"
     },
     "uiElement": {
       "id": "position-panel",
       "name": "PositionDetailsPanel"
     },
+    "slotNumber": 2
+  },
+  {
+    "id": "responsibility-list",
+    "name": "Responsibilities",
+    "view": {
+      "id": "system-responsibility-view",
+      "name": "Responsibilities"
+    },
+    "uiElement": {
+      "id": "responsibility-list",
+      "name": "ResponsibilityList"
+    },
+    "itemType": "list",
     "slotNumber": 1
   },
   {
@@ -95,12 +165,26 @@
     "name": "ResponsibilityDetails",
     "view": {
       "id": "system-responsibility-view",
-      "name": "Responsibility"
+      "name": "Responsibilities"
     },
     "uiElement": {
       "id": "responsibility-panel",
       "name": "ResponsibilityDetailsPanel"
     },
+    "slotNumber": 2
+  },
+  {
+    "id": "view-list",
+    "name": "Views",
+    "view": {
+      "id": "system-view-view",
+      "name": "Views"
+    },
+    "uiElement": {
+      "id": "view-list",
+      "name": "ViewList"
+    },
+    "itemType": "list",
     "slotNumber": 1
   },
   {
@@ -108,13 +192,13 @@
     "name": "ViewDetails",
     "view": {
       "id": "system-view-view",
-      "name": "View"
+      "name": "Views"
     },
     "uiElement": {
       "id": "view-panel",
       "name": "ViewDetailsPanel"
     },
-    "slotNumber": 1
+    "slotNumber": 2
   },
   {
     "id": "contact-list-grid",

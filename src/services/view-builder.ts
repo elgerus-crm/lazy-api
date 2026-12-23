@@ -112,6 +112,12 @@ function findAttributes(
   );
 }
 
+/** Attributes of the main entity that the user can enter in a form. */
+export function getFormAttributes(definition: IViewDefinition): ReadonlySet<string> {
+  const forms = definition.items.filter(({ itemType }) => (itemType ?? 'form') === 'form');
+  return getAttributeNames({ ...definition, items: forms });
+}
+
 export function getSelectAttributes(definition: IViewDefinition): ReadonlySet<string> {
   return findAttributes(definition, ({ controlType }) => controlType === 'select');
 }
@@ -229,6 +235,7 @@ function toAttribute(
 export function toView(
   definition: IViewDefinition,
   data: IViewData | undefined,
+  canCreate: boolean,
   getFieldKind: GetFieldKind,
 ): EntityData<IUiView> {
   const { object } = definition;
@@ -282,6 +289,7 @@ export function toView(
   return {
     ...toEntity(UI_VIEW, definition),
     viewType: definition.viewType,
+    canCreate,
     slots: toSlots(definition),
     viewItems: toViewItems(definition),
     entityObject,

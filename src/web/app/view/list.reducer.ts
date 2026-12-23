@@ -2,6 +2,7 @@ import { createReducer, on } from '@ngrx/store';
 
 import { SessionActions } from '../auth/session.actions';
 import { ListActions } from './list.actions';
+import { isSameView } from './view-key';
 import { ViewActions } from './view.actions';
 import type { IListRequest } from './list.actions';
 import type { View } from './view-api.service';
@@ -23,16 +24,14 @@ export const initialListState: IListState = {
 };
 
 function isSameRequest(left: IListRequest | null, right: IListRequest): boolean {
-  return (
-    left?.viewId === right.viewId && left.offset === right.offset && left.limit === right.limit
-  );
+  return isSameView(left, right) && left?.offset === right.offset && left.limit === right.limit;
 }
 
 export const listReducer = createReducer(
   initialListState,
   on(ListActions.opened, (state, { request }): IListState => ({
     request,
-    view: state.request?.viewId === request.viewId ? state.view : null,
+    view: isSameView(state.request, request) ? state.view : null,
     status: 'loading',
     failure: null,
   })),
@@ -46,7 +45,7 @@ export const listReducer = createReducer(
   ),
   // The effect loads the list again, because the names in it may have changed.
   on(ViewActions.saved, (state, { address }): IListState =>
-    state.request?.viewId === address.viewId ? { ...state, status: 'loading' } : state,
+    isSameView(state.request, address) ? { ...state, status: 'loading' } : state,
   ),
   on(SessionActions.signedOut, () => initialListState),
 );

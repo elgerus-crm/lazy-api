@@ -2,10 +2,10 @@ import { createActionGroup, props } from '@ngrx/store';
 
 import type { View } from './view-api.service';
 import type { IFailure } from './view-failure';
+import type { IViewKey } from './view-key';
 
 /** Which records of a view are shown. */
-export interface IListRequest {
-  viewId: string;
+export interface IListRequest extends IViewKey {
   offset: number;
   limit: number;
 }

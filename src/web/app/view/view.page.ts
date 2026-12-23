@@ -18,6 +18,7 @@ import { UiViewShellComponent } from '../ui/ui-view-shell.component';
 import { UiViewFacade } from './ui-view.facade';
 import { toViewPath } from './view-path';
 import { NEW_RECORD } from './view.actions';
+import type { IViewKey, ViewArea } from './view-key';
 import type { IViewPath } from './view-path';
 
 /** Connects a view with the address of the page and with the store. It draws nothing itself. */
@@ -33,7 +34,7 @@ import type { IViewPath } from './view-path';
       (saved)="facade.save()"
       (created)="open(newRecord)"
       (opened)="open($event)"
-      (pageTurned)="facade.turnPage(viewId(), $event)"
+      (pageTurned)="facade.turnPage(view(), $event)"
     >
       <app-user-menu slot="end" />
     </app-ui-view-shell>
@@ -43,6 +44,8 @@ import type { IViewPath } from './view-path';
 })
 export class ViewPage {
   readonly viewId = input.required<string>();
+  /** Comes from the route. */
+  readonly area = input<ViewArea>('business');
   /** The record in the path, for views of one record. */
   readonly entityId = input<string>();
   /** The record in the query, for views with a list. */
@@ -50,6 +53,10 @@ export class ViewPage {
 
   protected readonly facade = inject(UiViewFacade);
   protected readonly newRecord = NEW_RECORD;
+  protected readonly view = computed((): IViewKey => ({
+    area: this.area(),
+    viewId: this.viewId(),
+  }));
   protected readonly signInAddress = computed(() => {
     const { commands, queryParams } = this.getPath(this.recordId() ?? '');
     const page = this.router.serializeUrl(this.router.createUrlTree(commands, { queryParams }));
@@ -64,9 +71,9 @@ export class ViewPage {
 
   constructor() {
     effect(() => {
-      const viewId = this.viewId();
+      const view = this.view();
       const recordId = this.recordId();
-      untracked(() => this.load(viewId, recordId));
+      untracked(() => this.load(view, recordId));
     });
     effect(() => {
       const path = this.findBetterPath();
@@ -74,9 +81,9 @@ export class ViewPage {
     });
     // The buttons for the previous and next record need the list.
     effect(() => {
-      const viewId = this.viewId();
-      if (this.facade.getViewType(viewId) === 'main' && this.entityId() !== undefined) {
-        untracked(() => this.facade.openNeighbours(viewId));
+      const view = this.view();
+      if (this.facade.getViewType(view.viewId) === 'main' && this.entityId() !== undefined) {
+        untracked(() => this.facade.openNeighbours(view));
       }
     });
     inject(DestroyRef).onDestroy(() => this.facade.close(this));
@@ -85,7 +92,7 @@ export class ViewPage {
   /** Another page may have used the store meanwhile. */
   ionViewWillEnter(): void {
     this.isShown.set(true);
-    this.load(this.viewId(), this.recordId());
+    this.load(this.view(), this.recordId());
   }
 
   ionViewWillLeave(): void {
@@ -100,14 +107,13 @@ export class ViewPage {
     if (this.isShown() && this.facade.hasChanges()) event.preventDefault();
   }
 
-  private load(viewId: string, recordId: string | undefined): void {
-    if (this.entityId() === undefined) this.facade.openList(viewId);
-    this.facade.open(this, recordId === undefined ? undefined : { viewId, entityId: recordId });
+  private load(view: IViewKey, recordId: string | undefined): void {
+    if (this.entityId() === undefined) this.facade.openList(view);
+    this.facade.open(this, recordId === undefined ? undefined : { ...view, entityId: recordId });
   }
 
   private getPath(recordId: string): IViewPath {
-    const viewId = this.viewId();
-    return toViewPath(viewId, this.facade.getViewType(viewId) ?? 'main', recordId);
+    return toViewPath(this.view(), this.facade.getViewType(this.viewId()) ?? 'main', recordId);
   }
 
   /** The address to use instead, if this one does not show the right record in the right place. */
@@ -115,7 +121,8 @@ export class ViewPage {
     const viewId = this.viewId();
     const viewType = this.facade.getViewType(viewId);
     if (viewType === undefined) return undefined;
-    const created = this.recordId() === NEW_RECORD ? this.facade.getCreatedId(viewId) : undefined;
+    const created =
+      this.recordId() === NEW_RECORD ? this.facade.getCreatedId(this.view()) : undefined;
     if (created !== undefined) return this.getPath(created);
     if (viewType === 'list') {
       const entityId = this.entityId();

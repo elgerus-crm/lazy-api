@@ -11,6 +11,11 @@ Reach every view without typing its address. Needs phase 8; administration pages
 - `examples/view.json`
 - `UiViewShellComponent`, which has the header
 
+## Learned in phase 10
+
+- System views are at `/system/view/<viewId>`; `toViewPath` builds the address from the area of a view.
+- The endpoint for the menu must therefore return the area of each view.
+
 ## Detailed design
 
 - An endpoint returns the views that the user may open, so new views appear by themselves. The rules of

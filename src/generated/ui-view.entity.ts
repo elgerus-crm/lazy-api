@@ -10,7 +10,13 @@ import type { IUiViewSlot } from './ui-view-slot.entity.js';
 export const UI_VIEW = 'ui_view';
 
 export type UiViewAttributeName =
-  EntityAttributeName | 'entityObject' | 'viewType' | 'slots' | 'viewItems' | 'loading';
+  | EntityAttributeName
+  | 'entityObject'
+  | 'viewType'
+  | 'canCreate'
+  | 'slots'
+  | 'viewItems'
+  | 'loading';
 
 /**
  * UI view with its loading state and keyed view items
@@ -21,6 +27,10 @@ export interface IUiView extends UiEntity<UiViewAttributeName> {
    * Whether the view starts with a list of records or shows one record
    */
   viewType: 'list' | 'main';
+  /**
+   * Whether the forms of the view have every field that a new record needs
+   */
+  canCreate: boolean;
   /**
    * Layout of the page, ordered by row and column
    */

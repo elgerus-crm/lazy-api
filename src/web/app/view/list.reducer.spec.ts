@@ -4,9 +4,10 @@ import { SessionActions } from '../auth/session.actions';
 import { ListActions } from './list.actions';
 import { initialListState, listReducer } from './list.reducer';
 import { ViewActions } from './view.actions';
+import type { IListRequest } from './list.actions';
 import type { View } from './view-api.service';
 
-const first = { viewId: 'contacts', offset: 0, limit: 50 };
+const first: IListRequest = { area: 'business', viewId: 'contacts', offset: 0, limit: 50 };
 const second = { ...first, offset: 50 };
 const view = { id: 'contacts' } as View;
 const failure = { message: 'Failed', errors: [], isSignedOut: false };
@@ -29,7 +30,7 @@ describe('listReducer', () => {
 
   it('loads again after saving, but not for a record of another view', () => {
     const save = (viewId: string): ReturnType<typeof ViewActions.saved> =>
-      ViewActions.saved({ address: { viewId, entityId: '1' }, view });
+      ViewActions.saved({ address: { area: 'business', viewId, entityId: '1' }, view });
     expect(listReducer(loaded, save('contacts')).status).toBe('loading');
     expect(listReducer(loaded, save('accounts'))).toBe(loaded);
   });

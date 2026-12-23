@@ -37,7 +37,7 @@
   },
   {
     "id": "system-user-template-1",
-    "name": "Main data",
+    "name": "List",
     "template": {
       "id": "system-user-template",
       "name": "User"
@@ -48,8 +48,20 @@
     "columnSpan": 12
   },
   {
+    "id": "system-user-template-2",
+    "name": "Selected record",
+    "template": {
+      "id": "system-user-template",
+      "name": "User"
+    },
+    "slotNumber": 2,
+    "row": 2,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
     "id": "system-role-template-1",
-    "name": "Main data",
+    "name": "List",
     "template": {
       "id": "system-role-template",
       "name": "Role"
@@ -60,8 +72,20 @@
     "columnSpan": 12
   },
   {
+    "id": "system-role-template-2",
+    "name": "Selected record",
+    "template": {
+      "id": "system-role-template",
+      "name": "Role"
+    },
+    "slotNumber": 2,
+    "row": 2,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
     "id": "system-organization-template-1",
-    "name": "Main data",
+    "name": "List",
     "template": {
       "id": "system-organization-template",
       "name": "Organization"
@@ -72,8 +96,20 @@
     "columnSpan": 12
   },
   {
+    "id": "system-organization-template-2",
+    "name": "Selected record",
+    "template": {
+      "id": "system-organization-template",
+      "name": "Organization"
+    },
+    "slotNumber": 2,
+    "row": 2,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
     "id": "system-position-template-1",
-    "name": "Main data",
+    "name": "List",
     "template": {
       "id": "system-position-template",
       "name": "Position"
@@ -84,8 +120,20 @@
     "columnSpan": 12
   },
   {
+    "id": "system-position-template-2",
+    "name": "Selected record",
+    "template": {
+      "id": "system-position-template",
+      "name": "Position"
+    },
+    "slotNumber": 2,
+    "row": 2,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
     "id": "system-responsibility-template-1",
-    "name": "Main data",
+    "name": "List",
     "template": {
       "id": "system-responsibility-template",
       "name": "Responsibility"
@@ -96,14 +144,38 @@
     "columnSpan": 12
   },
   {
+    "id": "system-responsibility-template-2",
+    "name": "Selected record",
+    "template": {
+      "id": "system-responsibility-template",
+      "name": "Responsibility"
+    },
+    "slotNumber": 2,
+    "row": 2,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
     "id": "system-view-template-1",
-    "name": "Main data",
+    "name": "List",
     "template": {
       "id": "system-view-template",
       "name": "View"
     },
     "slotNumber": 1,
     "row": 1,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
+    "id": "system-view-template-2",
+    "name": "Selected record",
+    "template": {
+      "id": "system-view-template",
+      "name": "View"
+    },
+    "slotNumber": 2,
+    "row": 2,
     "column": 1,
     "columnSpan": 12
   },

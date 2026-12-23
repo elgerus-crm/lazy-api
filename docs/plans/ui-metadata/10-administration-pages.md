@@ -1,6 +1,6 @@
 # Phase 10: Administration pages
 
-- **Status:** draft
+- **Status:** done, see `docs/plans/2026-12-23-phase-10-administration-pages.md`
 
 ## Goal and prerequisites
 
@@ -23,5 +23,5 @@ Let administrators manage users, roles, organizations, positions, responsibiliti
 
 ## Acceptance criteria
 
-- [ ] An administrator can add a role and give it to a user without typing an id.
-- [ ] Other users see neither the pages nor their data.
+- [x] An administrator can add a role and give it to a user without typing an id.
+- [x] Other users see neither the pages nor their data.

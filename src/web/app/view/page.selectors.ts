@@ -10,6 +10,7 @@ import {
   selectView,
   selectViewState,
 } from './view.selectors';
+import type { IListState as IListFeatureState } from './list.reducer';
 import type { IItemState, IListState, IPageState } from '../ui/ui.types';
 
 /** The view that describes the page. The list and the open record both contain it. */
@@ -60,6 +61,11 @@ const selectRecord = createSelector(selectView, selectAddress, (view, address) =
     : { id: entity.id, name: entity.name, isNew: address?.entityId === NEW_RECORD };
 });
 
+/** The status of a page without an open record. WHY not `ready` after an error: the list would seem empty. */
+function toPageStatus(status: IListFeatureState['status']): IPageState['status'] {
+  return status === 'idle' ? 'ready' : status;
+}
+
 /** Everything that the page draws. */
 export const selectPage = createSelector(
   selectLayout,
@@ -70,15 +76,25 @@ export const selectPage = createSelector(
   selectViewState,
   selectListState,
   selectFormMessage,
-  (layout, items, list, neighbours, record, view, { failure }, formMessage): IPageState => ({
+  (
+    layout,
+    items,
+    list,
+    neighbours,
+    record,
+    view,
+    { failure, status },
+    formMessage,
+  ): IPageState => ({
     title: layout?.name ?? '',
     viewType: layout?.viewType ?? 'main',
+    canCreate: layout?.canCreate === true,
     slots: layout?.slots ?? [],
     items,
     list,
     ...neighbours,
     record,
-    status: view.address === null ? (list.isLoading ? 'loading' : 'ready') : view.status,
+    status: view.address === null ? toPageStatus(status) : view.status,
     message: formMessage || (failure?.message ?? ''),
     isSignedOut: view.failure?.isSignedOut === true,
   }),

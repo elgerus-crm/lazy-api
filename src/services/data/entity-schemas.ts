@@ -22,6 +22,9 @@ const API_REFERENCE = '#/components/schemas/';
 // WHY: Zod resolves references only within `definitions`.
 const ZOD_REFERENCE = '#/definitions/';
 
+/** The server sets these fields when it creates an entity. */
+const SERVER_FIELDS: ReadonlySet<string> = new Set(['id', 'createdAt']);
+
 function isRecord(value: unknown): value is JsonSchema {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
@@ -98,6 +101,15 @@ export class EntitySchemas {
   getEnum(entityType: string, field: string): string[] | undefined {
     const values = this.resolve(getProperty(this.getDefinition(entityType) ?? {}, field))?.enum;
     return Array.isArray(values) ? values.map(String) : undefined;
+  }
+
+  /** Fields that a new entity must have, although the server gives them no value. */
+  getMissingFields(entityType: string): string[] {
+    const required = this.getDefinition(entityType)?.required;
+    const defaults = this.getDefaults(entityType);
+    return (Array.isArray(required) ? required.map(String) : []).filter(
+      (field) => !SERVER_FIELDS.has(field) && !Object.hasOwn(defaults, field),
+    );
   }
 
   /** The values of a new entity, from the `default` of each field. */

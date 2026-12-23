@@ -32,7 +32,11 @@
                 (used)="used.emit($event)"
               />
             } @else if (page().viewType === 'list' && page().status === 'ready') {
-              <p>Choose a record, or create a new one.</p>
+              <p>
+                {{
+                  page().canCreate ? 'Choose a record, or create a new one.' : 'Choose a record.'
+                }}
+              </p>
             }
           </div>
         }
@@ -81,7 +85,7 @@
           Save
         </ion-button>
       }
-      @if (page().title) {
+      @if (page().canCreate) {
         <ion-button type="button" [disabled]="isSaving()" (click)="created.emit()">New</ion-button>
       }
     </ion-buttons>

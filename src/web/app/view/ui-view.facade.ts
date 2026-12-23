@@ -6,9 +6,11 @@ import type { IControlUse, IPageState, IValueChange } from '../ui/ui.types';
 import { ListActions } from './list.actions';
 import { selectListState, selectRows, selectTotal } from './list.selectors';
 import { selectLayout, selectPage } from './page.selectors';
+import { isSameView } from './view-key';
 import { NEW_RECORD, ViewActions } from './view.actions';
 import { isSameAddress } from './view.reducer';
 import { selectAddress, selectChangedEntity, selectChanges, selectStatus } from './view.selectors';
+import type { IViewKey } from './view-key';
 import type { IViewAddress } from './view.actions';
 
 const PAGE_LIMIT = 50;
@@ -44,10 +46,11 @@ export class UiViewFacade {
   }
 
   /** The id that the server gave to the new record on this page. */
-  getCreatedId(viewId: string): string | undefined {
+  getCreatedId(view: IViewKey): string | undefined {
     const address = this.address();
     return this.status() === 'saved' &&
-      address?.viewId === viewId &&
+      address !== null &&
+      isSameView(address, view) &&
       address.entityId !== NEW_RECORD
       ? address.entityId
       : undefined;
@@ -66,23 +69,24 @@ export class UiViewFacade {
   }
 
   /** Loads the first page of the list, unless the list is open already. */
-  openList(viewId: string): void {
+  openList(view: IViewKey): void {
     const { request, status } = this.list();
-    if (request?.viewId !== viewId || status === 'error') this.loadList(viewId, 0, PAGE_LIMIT);
+    if (!isSameView(request, view) || status === 'error') this.loadList(view, 0, PAGE_LIMIT);
   }
 
   /** Loads enough records to find the previous and the next one. */
-  openNeighbours(viewId: string): void {
+  openNeighbours(view: IViewKey): void {
     const { request, status } = this.list();
     const isEnough =
-      request?.viewId === viewId &&
+      request !== null &&
+      isSameView(request, view) &&
       (request.limit === MAXIMUM_LIMIT ||
         (status === 'ready' && this.rows().length === this.total()));
-    if (!isEnough) this.loadList(viewId, 0, MAXIMUM_LIMIT);
+    if (!isEnough) this.loadList(view, 0, MAXIMUM_LIMIT);
   }
 
-  turnPage(viewId: string, offset: number): void {
-    this.loadList(viewId, Math.max(offset, 0), PAGE_LIMIT);
+  turnPage(view: IViewKey, offset: number): void {
+    this.loadList(view, Math.max(offset, 0), PAGE_LIMIT);
   }
 
   change({ control, value }: IValueChange): void {
@@ -112,7 +116,7 @@ export class UiViewFacade {
     if (address !== null) this.store.dispatch(ViewActions.closed({ address }));
   }
 
-  private loadList(viewId: string, offset: number, limit: number): void {
-    this.store.dispatch(ListActions.opened({ request: { viewId, offset, limit } }));
+  private loadList({ area, viewId }: IViewKey, offset: number, limit: number): void {
+    this.store.dispatch(ListActions.opened({ request: { area, viewId, offset, limit } }));
   }
 }

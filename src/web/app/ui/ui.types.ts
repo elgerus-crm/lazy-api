@@ -68,6 +68,8 @@ export interface IListState {
 export interface IPageState {
   title: string;
   viewType: 'list' | 'main';
+  /** Whether a new record can be saved with these forms. */
+  canCreate: boolean;
   slots: readonly ISlot[];
   items: readonly IItemState[];
   list: IListState;

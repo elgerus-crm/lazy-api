@@ -5,14 +5,14 @@ import type { IProblem } from '@api/model/metadata/general/problem.ts';
 
 import type { View } from './view-api.service';
 import type { IFailure } from './view-failure';
+import type { IViewKey } from './view-key';
 import type { ViewValues } from './view-values';
 
 /** Takes the place of the id while a record is being created. */
 export const NEW_RECORD = 'new';
 
 /** Which entity is open, and in which view. */
-export interface IViewAddress {
-  viewId: string;
+export interface IViewAddress extends IViewKey {
   entityId: string;
 }
 

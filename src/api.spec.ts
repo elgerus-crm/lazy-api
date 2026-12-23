@@ -418,6 +418,53 @@ describe('system administration', () => {
     expect((await asUser('GET', `${USERS}/records`)).status).toBe(200);
   });
 
+  it('tells other users whom to ask', async () => {
+    expect(await asUser('GET', `${USERS}/records`)).toMatchObject({
+      status: 403,
+      body: { message: 'Only administrators may do this. Ask an administrator for help.' },
+    });
+  });
+
+  it('allows new records only where a form has every required field', async () => {
+    const allowed = await Promise.all(
+      SYSTEM_TABLES.map(async (table) => {
+        const { body } = await asAdministrator('GET', `${SYSTEM}/system-${table}-view/records`);
+        return [table, (body as EntityData<IUiView>).canCreate];
+      }),
+    );
+    // A user needs a GitHub account number, and a view needs a template.
+    expect(Object.fromEntries(allowed)).toEqual({
+      user: false,
+      role: true,
+      organization: true,
+      position: true,
+      responsibility: true,
+      view: false,
+    });
+  });
+
+  it('creates a role without an id and offers it by name for a user', async () => {
+    const created = await asAdministrator(
+      'POST',
+      `${SYSTEM}/system-role-view`,
+      toBody({ name: 'Sales' }),
+    );
+    expect(created.status).toBe(201);
+    const [role = ''] = getIds(created, 'role');
+    const findRole = (response: ITestResponse): unknown =>
+      getEntity(response, 'user')
+        .uiEntityItems.find(({ id }) => id === USER_ID)
+        ?.uiAttributes.find(({ id }) => id === 'role')
+        ?.choices?.map(({ label }) => label);
+    expect(findRole(await asAdministrator('GET', `${USERS}/${USER_ID}`))).toEqual(
+      expect.arrayContaining(['Administrator', 'Sales', 'User']),
+    );
+
+    const body = toBody({ role }, USER_ID);
+    expect((await asAdministrator('PUT', `${USERS}/${USER_ID}`, body)).status).toBe(200);
+    expect(findRole(await asAdministrator('GET', `${USERS}/records`))).toEqual(['Sales']);
+  });
+
   it('creates an organization and moves a user to it', async () => {
     const organizations = `${SYSTEM}/system-organization-view`;
     const body = toBody({ name: 'Sales' }, 'sales');
@@ -483,12 +530,12 @@ describe('system administration', () => {
       object: { id: 'events', name: 'Events' },
     });
     await server.editTable('view_item_control', (rows) => {
-      Object.assign(
-        rows.find(({ id }) => id === 'roleDescriptionTextBox')!,
-        {
-          attributeName: 'rule',
-        },
-      );
+      for (const id of ['role-list-description', 'roleDescriptionTextBox']) {
+        Object.assign(
+          rows.find((row) => row.id === id)!,
+          { attributeName: 'rule' },
+        );
+      }
     });
     const id = 'account-status';
     expect(
