@@ -13,9 +13,10 @@ allows `^22.22.3 || ^24.15.0 || >=26.0.0`).
   `@ngrx/effects`).
 - **Models & codegen:** `openapi.yaml` (main app model), `models/siebel/openapi.yaml` (isolated
   secondary model), Redocly CLI, custom generators in `scripts/` using `templates/`.
-- **Storage:** `GenericDataSourceService` -> `IDataSourceAdapter` -> `LocalJsonAdapter` (reads
-  `data/<entity_type>.json`, falling back to `examples/<entity_type>.json`). No database adapter
-  exists yet.
+- **Storage:** `GenericDataSourceService` -> `IDataSourceAdapter`, created by `DataStorage` from
+  `DATA_SOURCE`: `LocalJsonAdapter` (default; reads `data/<entity_type>.json`, falling back to
+  `examples/<entity_type>.json`) or `MongoAdapter` (filled with `npm run db:seed`). Both must pass
+  `src/services/data/testing/data-source.contract.ts`.
 - **Quality & tests:** TypeScript 6 strict, ESLint 10 (`--max-warnings 0`), Prettier 3, Jest 30
   (server/scripts and web configs).
 
@@ -117,6 +118,7 @@ Do not edit these directly; edit their sources and re-run the matching command:
   before finishing changes.
 - `npm run test:e2e` — build the web app and test it in a real browser (`e2e/*.e2e.ts`, Playwright).
 - `npm run lint` / `npm run lint:fix` / `npm run format` — ESLint and Prettier.
+- `npm run db:seed` — fill the empty tables of MongoDB; `-- --metadata` replaces the metadata tables.
 - `npm run docs:toc` — update the generated table of contents in `README.md`; commits do this too.
 - `npm run docs:repository` — mirror tracked non-ignored `*.md` files into `docs/repository/`.
 - `npm run report:business-model` / `npm run report:siebel` — regenerate model reports in `docs/`.

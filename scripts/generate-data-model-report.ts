@@ -119,6 +119,10 @@ ${interfaces}
         Stores entities in JSON files
     }
 
+    class MongoAdapter {
+        Stores entities in MongoDB
+    }
+
     class EntitySchemas {
         Builds validation from OpenAPI
     }
@@ -145,6 +149,7 @@ ${interfaces}
     GenericDataSourceService --> EntitySchemas
     GenericDataSourceService --> IDataSourceAdapter
     LocalJsonAdapter ..|> IDataSourceAdapter
+    MongoAdapter ..|> IDataSourceAdapter
 \`\`\`
 
 ## Resume
@@ -163,9 +168,10 @@ The model separates **what is displayed** from **what is stored**.
 - \`UiViewService\` builds views from metadata and entity rows, validates saves, and delegates
   persistence to \`GenericDataSourceService\`.
 - \`GenericDataSourceService\` validates entity types and fields through \`EntitySchemas\`, then
-  delegates storage to \`IDataSourceAdapter\`. \`LocalJsonAdapter\` is the current implementation.
+  delegates storage to \`IDataSourceAdapter\`. \`LocalJsonAdapter\` and
+  \`MongoAdapter\` implement it.
 
-The adapter boundary keeps storage replaceable. A database adapter can be introduced without
+The adapter boundary keeps storage replaceable: MongoDB was added without
 changing the UI model, \`ViewPage\`, \`UiViewService\`, or validation rules.
 
 ## Sources

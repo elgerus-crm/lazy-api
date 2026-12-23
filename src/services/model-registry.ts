@@ -1,12 +1,11 @@
-import path from 'node:path';
-
 import { inject, injectable } from 'tsyringe';
 
 import { DATA_FOLDERS } from './data-folders.ts';
 import type { IDataFolders } from './data-folders.ts';
+import { DATA_STORAGE } from './data/data-storage.ts';
+import type { DataStorage } from './data/data-storage.ts';
 import type { EntitySchemas } from './data/entity-schemas.ts';
 import { GenericDataSourceService } from './data/generic-data-source.service.ts';
-import { LocalJsonAdapter } from './data/local-json.adapter.ts';
 import { EntityLinkService } from './entity/entity-link.service.ts';
 import { UiEventTranslationService } from './entity/ui-event-translation.service.ts';
 import { assertMetadata } from './metadata-references.ts';
@@ -47,9 +46,10 @@ export class ModelRegistry {
   constructor(
     @inject(MODEL_SOURCES) sources: readonly IModelSource[],
     @inject(DATA_FOLDERS) folders: IDataFolders,
+    @inject(DATA_STORAGE) storage: DataStorage,
   ) {
     this.models = sources.map(({ id, name, schemas, examples }) => {
-      const adapter = new LocalJsonAdapter({ examples, data: path.join(folders.data, id) });
+      const adapter = storage.createAdapter({ examples, data: folders.data }, id);
       const dataSource = new GenericDataSourceService(adapter, schemas);
       const metadata = new MetadataService(dataSource);
       const links = new EntityLinkService(dataSource);

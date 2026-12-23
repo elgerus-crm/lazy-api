@@ -1,12 +1,12 @@
 import path from 'node:path';
 
-import { container } from 'tsyringe';
+import { container, instanceCachingFactory } from 'tsyringe';
 
 import { DATA_FOLDERS } from '@api/service/data-folders.ts';
 import { DATA_SOURCE_ADAPTER } from '@api/service/data/data-source.adapter.ts';
+import { DATA_STORAGE, DataStorage, readStorageSettings } from '@api/service/data/data-storage.ts';
 import { EntitySchemas } from '@api/service/data/entity-schemas.ts';
 import { GenericDataSourceService } from '@api/service/data/generic-data-source.service.ts';
-import { LocalJsonAdapter } from '@api/service/data/local-json.adapter.ts';
 import { EntityLinkService } from '@api/service/entity/entity-link.service.ts';
 import { UiEventTranslationService } from '@api/service/entity/ui-event-translation.service.ts';
 import { ModelRegistry, MODEL_SOURCES } from '@api/service/model-registry.ts';
@@ -57,8 +57,16 @@ container.register<FindUse>(FIND_USE, {
       id,
     ),
 });
-// Replace this adapter to keep the entities in a database.
-container.registerSingleton(DATA_SOURCE_ADAPTER, LocalJsonAdapter);
+// WHY not at once: `main.ts` reads `.env` after this file.
+container.register<DataStorage>(DATA_STORAGE, {
+  useFactory: instanceCachingFactory(() => new DataStorage(readStorageSettings(process.env))),
+});
+container.register(DATA_SOURCE_ADAPTER, {
+  useFactory: (services) =>
+    services
+      .resolve<DataStorage>(DATA_STORAGE)
+      .createAdapter(services.resolve<IDataFolders>(DATA_FOLDERS)),
+});
 container.registerSingleton(GenericDataSourceService);
 container.registerSingleton(MetadataService);
 container.registerSingleton(EntityLinkService);

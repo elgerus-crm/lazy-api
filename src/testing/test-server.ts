@@ -10,6 +10,8 @@ import { container } from 'tsyringe';
 import type { IGithubClient } from '@api/auth/github-client.ts';
 import { createTestAuth, USER_ROW } from '@api/auth/testing/test-auth.ts';
 import { DATA_FOLDERS } from '@api/service/data-folders.ts';
+import { DATA_STORAGE } from '@api/service/data/data-storage.ts';
+import type { DataStorage } from '@api/service/data/data-storage.ts';
 import { GenericDataSourceService } from '@api/service/data/generic-data-source.service.ts';
 import { ensureSystemDefaults } from '@api/service/system-defaults.ts';
 import { createApp } from '../app.ts';
@@ -43,6 +45,8 @@ export interface ITestServerOptions {
   appOrigin?: string;
   github?: IGithubClient;
   addRoutes?: (app: Express) => void;
+  /** Where the rows are, instead of files in the temporary folder. */
+  storage?: DataStorage;
 }
 
 /** The real application with a copy of the example tables, a user and an administrator. */
@@ -51,12 +55,14 @@ export async function startTestServer({
   appOrigin,
   github,
   addRoutes,
+  storage,
 }: ITestServerOptions = {}): Promise<ITestServer> {
   const folder = await mkdtemp(path.join(tmpdir(), 'lazy-api-server-'));
   const examples = path.join(folder, 'examples');
   await cp(path.join(process.cwd(), 'examples'), examples, { recursive: true });
   container.clearInstances();
   container.register(DATA_FOLDERS, { useValue: { examples, data: path.join(folder, 'data') } });
+  if (storage !== undefined) container.register(DATA_STORAGE, { useValue: storage });
 
   const dataSource = container.resolve(GenericDataSourceService);
   await ensureSystemDefaults(dataSource);

@@ -23,7 +23,7 @@ const API_REFERENCE = '#/components/schemas/';
 const ZOD_REFERENCE = '#/definitions/';
 
 /** The tables that describe the views of a model. */
-const METADATA_TABLES: ReadonlySet<string> = new Set([
+export const METADATA_TABLES: ReadonlySet<string> = new Set([
   'business_model_object',
   'view',
   'view_template_slot',

@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from '@jest/globals';
 import type { EntityRow } from '@api/model/metadata/general/entity-row.ts';
 import { fail } from '../data-source.adapter.ts';
 import type { EntityCheck, IDataSourceAdapter } from '../data-source.adapter.ts';
-import type { Filter } from '../rsql-filter.ts';
+import type { Filter, FilterOperator } from '../rsql-filter.ts';
 
 const TYPE = 'account';
 
@@ -177,6 +177,69 @@ export function describeDataSource(
       expect(await find({ type: 'or', left: missing, right: isIn(['a']) })).toEqual(['1', '2']);
       expect(await find({ type: 'and', left: missing, right: isIn(['a']) })).toEqual([]);
       expect(await find(isIn([]))).toEqual([]);
+    });
+
+    it('compares texts exactly, also in a sorted list', async () => {
+      const labels = { 1: 'b', 2: 'B', 3: 'a', 4: 'b\n', 5: 'a.b' };
+      for (const [id, label] of Object.entries(labels)) {
+        await adapter.create(TYPE, createRow(id, { label }));
+      }
+      for (const sort of [undefined, { field: 'label', isDescending: false }]) {
+        const find = async (operator: FilterOperator, value: string): Promise<unknown> => {
+          const filter: Filter = {
+            type: 'condition',
+            path: ['label'],
+            kind: 'string',
+            operator,
+            values: [value],
+          };
+          const rows = await adapter.find(TYPE, { filter, sort });
+          return rows.isOk && rows.data.map(({ id }) => id).toSorted();
+        };
+        expect(await find('==', 'b')).toEqual(['1']);
+        expect(await find('!=', 'b')).toEqual(['2', '3', '4', '5']);
+        expect(await find('=in=', 'a.b')).toEqual(['5']);
+        expect(await find('>', 'a')).toEqual(['1', '4', '5']);
+      }
+    });
+
+    it('compares dates by their time, with or without an hour', async () => {
+      const days = { 1: '2026-05-01', 2: '2026-05-01T10:00:00Z', 3: '2026-05-02', 4: undefined };
+      for (const [id, day] of Object.entries(days)) {
+        await adapter.create(TYPE, createRow(id, day === undefined ? {} : { day }));
+      }
+      const find = async (operator: FilterOperator, day: string): Promise<unknown> => {
+        const values = [Date.parse(day)];
+        const rows = await adapter.find(TYPE, {
+          filter: { type: 'condition', path: ['day'], kind: 'date', operator, values },
+        });
+        return rows.isOk && rows.data.map(({ id }) => id);
+      };
+      expect(await find('==', '2026-05-01')).toEqual(['1']);
+      expect(await find('!=', '2026-05-01')).toEqual(['2', '3', '4']);
+      expect(await find('>', '2026-05-01')).toEqual(['2', '3']);
+      expect(await find('<=', '2026-05-01T10:00:00Z')).toEqual(['1', '2']);
+    });
+
+    it('finds values in lists, and treats an empty list as no value', async () => {
+      await adapter.create(TYPE, createRow('1', { lines: [{ size: 1 }, { size: 5 }] }));
+      await adapter.create(TYPE, createRow('2', { lines: [] }));
+      await adapter.create(TYPE, createRow('3', { lines: [{ size: 2 }, {}] }));
+      const path = ['lines', 'size'];
+      const find = async (filter: Filter): Promise<unknown> => {
+        const rows = await adapter.find(TYPE, { filter });
+        return rows.isOk && rows.data.map(({ id }) => id);
+      };
+      const size = (operator: FilterOperator, value: number): Filter => ({
+        type: 'condition',
+        path,
+        kind: 'number',
+        operator,
+        values: [value],
+      });
+      expect(await find(size('>', 2))).toEqual(['1']);
+      expect(await find(size('!=', 5))).toEqual(['2', '3']);
+      expect(await find({ type: 'missing', path })).toEqual(['2']);
     });
 
     it('hides a deleted row everywhere, but still finds it if asked', async () => {

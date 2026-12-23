@@ -36,6 +36,12 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+      # The server tests download MongoDB if it is not here.
+      - uses: actions/cache@v4
+        if: matrix.name == 'Server tests'
+        with:
+          path: ~/.cache/mongodb-binaries
+          key: mongodb-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
       - run: npm ci
       - run: ${{ matrix.run }}
 

@@ -1,6 +1,5 @@
 import 'reflect-metadata';
 
-import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -21,6 +20,7 @@ import { AuthService } from './auth/auth.service.ts';
 import { GithubClient } from './auth/github-client.ts';
 import { hostMarkdownDocs } from './server/host-markdown-docs.ts';
 import { hostWebApp, NOT_BUILT_MESSAGE } from './server/host-web-app.ts';
+import { readSettings } from './settings.ts';
 
 type SwaggerDocument = Record<string, unknown>;
 
@@ -50,16 +50,11 @@ function addDevelopmentPages(document: SwaggerDocument): (app: Express) => void 
   };
 }
 
-/** Values that are already in the environment win over those in `.env`. */
-function readSettings(): NodeJS.ProcessEnv {
-  const file = path.resolve(import.meta.dirname, '..', '.env');
-  if (existsSync(file)) process.loadEnvFile(file);
-  return process.env;
-}
-
 async function main(): Promise<void> {
+  // WHY first: the services below also need the settings.
+  const settings = readSettings();
   const auth = new AuthService(
-    readAuthConfig(readSettings()),
+    readAuthConfig(settings),
     new GithubClient(),
     container.resolve(GenericDataSourceService),
   );

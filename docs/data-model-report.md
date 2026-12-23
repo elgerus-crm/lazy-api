@@ -14,6 +14,7 @@ classDiagram
         entityObject: Record<string, IUiViewEntity>
         viewType: 'list' | 'main'
         canCreate: boolean
+        canDelete: boolean
         slots: IUiViewSlot[]
         viewItems: Record<string, IUiViewItem>
         loading: boolean
@@ -38,6 +39,7 @@ classDiagram
         value: string
         type: UiViewEntityAttributesTypes
         choices?: IUiViewEntityAttributeChoices[]
+        hasMoreChoices?: boolean
         businessLogic: IUiViewEntityBusinessLogic[]
     }
 
@@ -47,6 +49,8 @@ classDiagram
         slotNumber: number
         objectItem?: string
         openView?: string
+        parentField?: string
+        canLink?: boolean
         controls: Record<string, IUiViewItemControl>
         isLoading?: boolean
         isVisible?: boolean
@@ -59,6 +63,8 @@ classDiagram
         label: string
         attributeName: string
         controlType: ControlType
+        valueType?: 'string' | 'number' | 'boolean' | 'date'
+        isSortable?: boolean
         isVisible?: boolean
         isDisabled?: boolean
         isDirty?: boolean
@@ -105,6 +111,10 @@ classDiagram
         Stores entities in JSON files
     }
 
+    class MongoAdapter {
+        Stores entities in MongoDB
+    }
+
     class EntitySchemas {
         Builds validation from OpenAPI
     }
@@ -131,6 +141,7 @@ classDiagram
     GenericDataSourceService --> EntitySchemas
     GenericDataSourceService --> IDataSourceAdapter
     LocalJsonAdapter ..|> IDataSourceAdapter
+    MongoAdapter ..|> IDataSourceAdapter
 ```
 
 ## Resume
@@ -149,9 +160,10 @@ The model separates **what is displayed** from **what is stored**.
 - `UiViewService` builds views from metadata and entity rows, validates saves, and delegates
   persistence to `GenericDataSourceService`.
 - `GenericDataSourceService` validates entity types and fields through `EntitySchemas`, then
-  delegates storage to `IDataSourceAdapter`. `LocalJsonAdapter` is the current implementation.
+  delegates storage to `IDataSourceAdapter`. `LocalJsonAdapter` and
+  `MongoAdapter` implement it.
 
-The adapter boundary keeps storage replaceable. A database adapter can be introduced without
+The adapter boundary keeps storage replaceable: MongoDB was added without
 changing the UI model, `ViewPage`, `UiViewService`, or validation rules.
 
 ## Sources

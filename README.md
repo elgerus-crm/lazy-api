@@ -3,7 +3,7 @@
 A Node.js and TypeScript API whose screens are described by data. Today it has a generator that
 turns `openapi.yaml` into TypeScript classes, an Express server that reads and saves an account through
 a view, and an Angular page that draws that view. Users sign in with GitHub. Business rules are checked while
-editing and when saving. Saved data goes to a JSON file. A database is planned, not built.
+editing and when saving. Saved data goes to JSON files or to MongoDB.
 
 <!-- toc -->
 <!-- Generated from the headings; run `npm run docs:toc`. -->
@@ -233,12 +233,28 @@ against `openapi.yaml`, which the server therefore needs when it runs.
 - Rows come from `data/<entity type>.json` or, until the first save, from `examples/<entity type>.json`.
   After that, changes to the example file have no effect until you delete the file in `data/`.
 - `update` takes only the changed fields, so simultaneous changes of different fields are all kept. If
-  two users change the same field, the last save wins. This works within one server process.
+  two users change the same field, the last save wins. With JSON files, this works within one server
+  process; with MongoDB, also with several.
 - `delete` keeps the row and hides it. `create` can use its id again.
 - `find` accepts the filters and the order described for `/records` in `openapi.yaml`. `=contains=` on a field that
   refers to another table searches the names of its records.
-- To use a database, write an `IDataSourceAdapter`, register it in `src/ioc.ts` and run the tests in
+- `DATA_SOURCE` in `.env` selects the storage: `json`, which is the default, or `mongodb`. `DataStorage` creates the
+  adapter. For another database, write an `IDataSourceAdapter`, and run the tests in
   `src/services/data/testing/data-source.contract.ts` against it.
+
+To use MongoDB, set `DATA_SOURCE=mongodb` and `MONGODB_URL` in `.env`, and fill the database once:
+
+| Command                         | What it does                                                                        |
+| ------------------------------- | ----------------------------------------------------------------------------------- |
+| `npm run db:seed`               | Copies the example rows into every empty table. Tables with rows stay as they are   |
+| `npm run db:seed -- --metadata` | Replaces the tables that describe the screens with the files in Git, and only these |
+
+- The second command overwrites changes made in the application, so it asks first; `--yes` answers for you. Use it after
+  changing the tables in `examples/`, because MongoDB does not read these files.
+- Each table is a collection, and each additional data model has a database of its own, such as `lazy_api_siebel`.
+- Users are not copied. Add yourself with `npm run user:add` again.
+- The server tests start a MongoDB of their own. The first run downloads it, about 90 MB, to
+  `~/.cache/mongodb-binaries`.
 
 ### Entities
 
@@ -420,6 +436,7 @@ of the selected record (`selections`); selectors calculate `isSelected` for each
 | `npm run dev`                                           | Build the application, start the server and open port 3000; the API documentation is at `/docs` |
 | `npm run dev:stop`                                      | Stop this repository's local Angular and server development processes                           |
 | `npm run dev:web`                                       | Also show the application on port 4200, where it reloads after each change; needs `npm run dev` |
+| `npm run db:seed`                                       | Fill the empty tables of MongoDB; see [Storage](#storage)                                       |
 | `npm run user:add -- <github-username> [administrator]` | Let someone sign in, or change their role                                                       |
 | `npm run prepare:web-app`                               | Add Account/Contact data, two default views and examples, then regenerate the model             |
 | `npm start`                                             | Run the compiled server; run `npm run build` first                                              |

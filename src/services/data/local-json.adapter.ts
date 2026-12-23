@@ -2,29 +2,19 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
-import { inject, injectable } from 'tsyringe';
 import { z } from 'zod';
 
 import type { EntityRow } from '@api/model/metadata/general/entity-row.ts';
 import type { Result } from '@api/model/metadata/general/result.ts';
-import { DATA_FOLDERS } from '../data-folders.ts';
 import type { IDataFolders } from '../data-folders.ts';
+import { BaseAdapter } from './base.adapter.ts';
+import type { RowChange, RowResult, RowsResult } from './base.adapter.ts';
 import { DELETED_FIELD, fail } from './data-source.adapter.ts';
 import { matchesFilter } from './rsql-filter.ts';
 import { sortRows } from './sort-rows.ts';
-import type {
-  DataSourceError,
-  EntityChanges,
-  EntityCheck,
-  IDataSourceAdapter,
-  INeighbours,
-  IParsedQuery,
-} from './data-source.adapter.ts';
+import type { DataSourceError, INeighbours, IParsedQuery } from './data-source.adapter.ts';
 
 const RowsSchema = z.array(z.looseObject({ id: z.string(), name: z.string() }));
-
-type RowsResult = Result<EntityRow[], DataSourceError>;
-type RowResult = Result<EntityRow, DataSourceError>;
 
 function isMissingFile(error: unknown): boolean {
   return typeof error === 'object' && error !== null && 'code' in error && error.code === 'ENOENT';
@@ -38,12 +28,12 @@ function isDeleted(row: EntityRow): boolean {
  * Keeps each entity type in a JSON file named after it. Rows come from the examples until the first
  * write; the examples themselves never change.
  */
-@injectable()
-export class LocalJsonAdapter implements IDataSourceAdapter {
+export class LocalJsonAdapter extends BaseAdapter {
   private readonly folders: IDataFolders;
   private readonly lastWrites = new Map<string, Promise<unknown>>();
 
-  constructor(@inject(DATA_FOLDERS) folders: IDataFolders) {
+  constructor(folders: IDataFolders) {
+    super();
     this.folders = folders;
   }
 
@@ -97,57 +87,8 @@ export class LocalJsonAdapter implements IDataSourceAdapter {
     return row === undefined ? this.notFound(entityType, id) : { isOk: true, data: row };
   }
 
-  create(entityType: string, row: EntityRow): Promise<RowResult> {
-    return this.write(entityType, row.id, (current) =>
-      current === undefined
-        ? { isOk: true, data: row }
-        : fail('conflict', `${entityType} ${row.id} already exists`),
-    );
-  }
-
-  update(
-    entityType: string,
-    id: string,
-    changes: EntityChanges,
-    check?: EntityCheck,
-  ): Promise<RowResult> {
-    return this.write(entityType, id, (current) => {
-      if (current === undefined) return this.notFound(entityType, id);
-      const merged = { ...current, ...changes, id };
-      const checked = check?.(merged);
-      return checked?.isOk === false ? checked : { isOk: true, data: merged };
-    });
-  }
-
-  upsert(entityType: string, row: EntityRow): Promise<RowResult> {
-    return this.write(entityType, row.id, () => ({ isOk: true, data: row }));
-  }
-
-  async delete(
-    entityType: string,
-    id: string,
-    check?: EntityCheck,
-  ): Promise<Result<void, DataSourceError>> {
-    const deleted = await this.write(entityType, id, (current) => {
-      if (current === undefined) return this.notFound(entityType, id);
-      const checked = check?.(current);
-      return checked?.isOk === false
-        ? checked
-        : { isOk: true, data: { ...current, [DELETED_FIELD]: new Date().toISOString() } };
-    });
-    return deleted.isOk ? { isOk: true, data: undefined } : deleted;
-  }
-
-  private notFound(entityType: string, id: string): { isOk: false; error: DataSourceError } {
-    return fail('not_found', `${entityType} ${id} not found`);
-  }
-
   /** Writes to the same file wait for each other, so each one starts from the latest rows. */
-  private async write(
-    entityType: string,
-    id: string,
-    change: (current: EntityRow | undefined) => RowResult,
-  ): Promise<RowResult> {
+  protected async write(entityType: string, id: string, change: RowChange): Promise<RowResult> {
     const previous = this.lastWrites.get(entityType);
     const current = this.writeAfter(previous, entityType, id, change);
     this.lastWrites.set(entityType, Promise.allSettled([current]));
@@ -158,7 +99,7 @@ export class LocalJsonAdapter implements IDataSourceAdapter {
     previous: Promise<unknown> | undefined,
     entityType: string,
     id: string,
-    change: (current: EntityRow | undefined) => RowResult,
+    change: RowChange,
   ): Promise<RowResult> {
     await previous;
     const rows = await this.readRows(entityType);
@@ -180,10 +121,8 @@ export class LocalJsonAdapter implements IDataSourceAdapter {
   }
 
   private async readRows(entityType: string): Promise<RowsResult> {
-    // WHY: the type becomes a file name, so it must not lead to another folder.
-    if (!/^[a-z0-9_]+$/.test(entityType)) {
-      return fail('unknown_type', `Invalid entity type ${entityType}`);
-    }
+    const checked = this.checkType(entityType);
+    if (!checked.isOk) return checked;
     const saved = await this.readFile(this.getFile('data', entityType), entityType);
     if (saved !== undefined) return saved;
     const example = await this.readFile(this.getFile('examples', entityType), entityType);

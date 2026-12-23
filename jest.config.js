@@ -1,6 +1,8 @@
 /** @type {import('jest').Config} */
 export default {
   testEnvironment: 'node',
+  // WHY more than 5 seconds: some tests generate all entities or fill a database, on busy computers.
+  testTimeout: 30_000,
   roots: ['<rootDir>/src', '<rootDir>/scripts'],
   testMatch: ['**/*.spec.ts'],
   // Tested with jest.web.config.js.
