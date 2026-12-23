@@ -11,7 +11,7 @@ const HINTS: Record<string, string> = {
   GITHUB_CLIENT_ID: 'is missing',
   GITHUB_CLIENT_SECRET: 'is missing',
   SESSION_SECRET: 'needs at least 32 characters',
-  APP_URL: 'must be an address such as http://localhost:4200',
+  APP_URL: 'must be an address such as http://localhost:3000',
 };
 
 export interface IAuthConfig {

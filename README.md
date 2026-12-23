@@ -9,8 +9,8 @@ editing and when saving. Saved data goes to a JSON file. A database is planned, 
 
 The server starts only when these settings exist. You need them once per computer.
 
-1. In the developer settings of GitHub, create an **OAuth App**. Use `http://localhost:4200` as the homepage
-   and `http://localhost:4200/api/v1/auth/callback` as the callback address. It needs no permissions.
+1. In the developer settings of GitHub, create an **OAuth App**. Use `http://localhost:3000` as the homepage
+   and `http://localhost:3000/api/v1/auth/callback` as the callback address. It needs no permissions.
 2. Copy `.env.example` to `.env`, and enter the client id and a new client secret of that app.
 3. Create the value for `SESSION_SECRET` with `openssl rand -hex 32`.
 4. Add yourself as the first administrator:
@@ -25,13 +25,19 @@ Git ignores `.env` and the list of users in `data/user.json`. Never commit them.
 ## Try the example
 
 ```bash
-npm run dev      # API on port 3000
-npm run dev:web  # in a second terminal: application on port 4200
+npm run dev
 ```
 
-Open the application on port 4200 and sign in. It opens an example account. Change it, save it and reload
+This builds the application, starts the server and opens `http://localhost:3000`. Sign in; an example account opens. Change it, save it and reload
 the page. Saved accounts are in `data/account.json`, which Git ignores; delete that file to start again from
 `examples/account.json`.
+
+The application is built again after each change; reload the page to see it. To reload by itself, also run
+`npm run dev:web` in a second terminal and use port 4200. Sign in on port 3000 first, because GitHub sends you
+back there; the session is valid on both ports.
+
+With `NODE_ENV=production`, the server offers only the API: neither the application nor `/docs`. How to host the
+application in production is not decided yet.
 
 ## Generate the TypeScript model
 
@@ -221,8 +227,8 @@ plain data: during development, NgRx reports class instances and direct changes 
 
 | Command | Purpose |
 | --- | --- |
-| `npm run dev` | Start the server and open the API documentation at `/docs` |
-| `npm run dev:web` | Start the web application on port 4200; it needs the API on port 3000 |
+| `npm run dev` | Build the application, start the server and open port 3000; the API documentation is at `/docs` |
+| `npm run dev:web` | Also show the application on port 4200, where it reloads after each change; needs `npm run dev` |
 | `npm run user:add -- <github-username> [administrator]` | Let someone sign in, or change their role |
 | `npm run prepare:web-app` | Add Account/Contact data, two default views and examples, then regenerate the model |
 | `npm start` | Run the compiled server; run `npm run build` first |

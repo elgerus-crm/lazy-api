@@ -1,6 +1,6 @@
 # Phase 9: Development hosting
 
-- **Status:** draft
+- **Status:** done, see `docs/plans/2026-12-23-phase-9-development-hosting.md`
 
 ## Goal and prerequisites
 
@@ -61,7 +61,7 @@ export function hostWebApp(app: Express, webRoot: string): boolean;
 
 ## Acceptance criteria
 
-- [ ] `npm run dev` opens the application, and it reaches the API without CORS settings.
-- [ ] Reloading a page inside the application works.
-- [ ] An unknown `/api/...` path returns `404` as JSON.
-- [ ] `/docs` still works in development and is off in production.
+- [x] `npm run dev` opens the application, and it reaches the API without CORS settings.
+- [x] Reloading a page inside the application works.
+- [x] An unknown `/api/...` path returns `404` as JSON.
+- [x] `/docs` still works in development and is off in production.

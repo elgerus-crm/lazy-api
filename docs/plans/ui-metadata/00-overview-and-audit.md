@@ -1,7 +1,7 @@
 # Phase 0: Overview and audit
 
 - **Date:** 2026-12-23
-- **Status:** draft, waiting for review
+- **Status:** phases 1 to 9 are done; 10 to 12 are drafts
 - **Source:** `docs/plans/evaluate-plan.md`, changed by the decisions below
 
 ## Goal
@@ -61,7 +61,7 @@ ends with something that can be checked.
 | Metadata tables | `src/services/metadata.service.ts`, `examples/*.json` | Read through the data source and combined in `EntityMetadata` |
 | Rules and events | `src/rules`, `src/services/entity`, `examples/entity_event.json` | Run when saving, and while editing if the table lists a UI event |
 | Table check | `src/services/metadata-references.ts` | Stops the server at start-up if a table refers to something unknown |
-| Server | `src/main.ts`, `src/app.ts`, `src/ioc.ts`, `tsoa.json` | Express 5, tsoa routes, tsyringe |
+| Server | `src/main.ts`, `src/app.ts`, `src/ioc.ts`, `src/server`, `tsoa.json` | Express 5, tsoa routes, tsyringe. In development, it also serves the web application |
 | View endpoints | `src/controllers`, `src/services/ui-view.service.ts`, `src/services/view-builder.ts` | List, create, read, change and run events; separate areas for normal and system tables |
 | System tables | `src/services/system-defaults.ts`, `x-system` in `openapi.yaml` | Users, roles, organizations, positions, responsibilities and views; no pages yet |
 | Sample data | `examples/*.json` | Metadata tables, accounts, and one API response (`ui-view.json`) |

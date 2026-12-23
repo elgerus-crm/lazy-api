@@ -18,6 +18,7 @@ import { createApp } from './app.ts';
 import { readAuthConfig } from './auth/auth-config.ts';
 import { AuthService } from './auth/auth.service.ts';
 import { GithubClient } from './auth/github-client.ts';
+import { hostWebApp, NOT_BUILT_MESSAGE } from './server/host-web-app.ts';
 
 type SwaggerDocument = Record<string, unknown>;
 
@@ -34,12 +35,13 @@ async function readSwaggerDocument(): Promise<SwaggerDocument> {
   return parsedDocument;
 }
 
-function addDocumentation(document: SwaggerDocument): (app: Express) => void {
+const WEB_ROOT = path.resolve(import.meta.dirname, '..', 'dist-web');
+
+/** Pages that exist only in development: the API documentation and the web application. */
+function addDevelopmentPages(document: SwaggerDocument): (app: Express) => void {
   return (app) => {
     app.use('/docs', swaggerUi.serve, swaggerUi.setup(document));
-    app.get('/', (_request, response) => {
-      response.redirect('/docs');
-    });
+    if (!hostWebApp(app, WEB_ROOT)) console.warn(NOT_BUILT_MESSAGE);
   };
 }
 
@@ -61,7 +63,7 @@ async function main(): Promise<void> {
   const app =
     process.env.NODE_ENV === 'production'
       ? createApp(auth)
-      : createApp(auth, addDocumentation(await readSwaggerDocument()));
+      : createApp(auth, addDevelopmentPages(await readSwaggerDocument()));
 
   const port = Number.parseInt(process.env.PORT ?? '3000', 10);
   if (!Number.isInteger(port) || port < 0) {
