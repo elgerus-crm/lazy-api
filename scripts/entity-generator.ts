@@ -10,11 +10,26 @@ export interface IGenerateOptions {
   outputDir: string;
   templatesDir: string;
   excludedEntities: string[];
+  /** Receives the differences between the schemas and the base class. */
+  onMismatches?: (mismatches: IBaseMismatch[]) => void;
 }
 
 export interface IGeneratedFile {
   fileName: string;
   content: string;
+}
+
+export interface IBaseMismatch {
+  field: string;
+  problem: string;
+  schemas: string[];
+}
+
+interface IInheritedField {
+  name: string;
+  isRequired: boolean;
+  expected: string;
+  accepts: RegExp;
 }
 
 interface IRawField {
@@ -40,7 +55,23 @@ interface ITemplateField {
 }
 
 /** Schemas that get neither generated code nor documentation. */
-export const EXCLUDED_ENTITIES = ['Error', 'View'];
+export const EXCLUDED_ENTITIES = ['Error', 'View', 'ViewResponse'];
+
+const BASE_CLASS = 'BusinessModelItemEntityMetadata';
+
+/** Fields every generated interface inherits from the base class, so they are not generated again. */
+export const INHERITED_FIELDS: readonly IInheritedField[] = [
+  { name: 'id', isRequired: true, expected: 'string', accepts: /^string$/ },
+  { name: 'name', isRequired: true, expected: 'string', accepts: /^string$/ },
+  { name: 'entityType', isRequired: true, expected: 'string', accepts: /^string$/ },
+  {
+    name: 'attributes',
+    isRequired: true,
+    expected: 'object',
+    accepts: /^(object$|Record<string,)/,
+  },
+  { name: 'uiLabel', isRequired: false, expected: 'string', accepts: /^string$/ },
+];
 
 const INDEX_SIGNATURE = '[key: string]: unknown;';
 
@@ -86,12 +117,53 @@ export function rewriteReferences(
   return { type, references };
 }
 
+function describeMismatch(
+  inherited: IInheritedField,
+  field: Pick<IRawField, 'value' | 'isRequired'> | undefined,
+): string | undefined {
+  if (field === undefined) return inherited.isRequired ? 'is missing in' : undefined;
+  if (!inherited.accepts.test(field.value?.trim() ?? '')) {
+    return `is not of type ${inherited.expected} in`;
+  }
+  return inherited.isRequired && !field.isRequired ? 'is optional in' : undefined;
+}
+
+/**
+ * Compares object schemas with the base class. The generated interfaces leave inherited fields out,
+ * so a difference would otherwise go unnoticed.
+ */
+export function findBaseMismatches(
+  models: readonly { name: string; fields: readonly Omit<IRawField, 'description'>[] }[],
+): IBaseMismatch[] {
+  const mismatches = new Map<string, IBaseMismatch>();
+  for (const inherited of INHERITED_FIELDS) {
+    for (const model of models) {
+      const field = model.fields.find((candidate) => candidate.name === inherited.name);
+      const problem = describeMismatch(inherited, field);
+      if (problem === undefined) continue;
+
+      const key = `${inherited.name} ${problem}`;
+      const mismatch = mismatches.get(key) ?? { field: inherited.name, problem, schemas: [] };
+      mismatch.schemas.push(model.name);
+      mismatches.set(key, mismatch);
+    }
+  }
+  return [...mismatches.values()];
+}
+
+export function formatMismatches(mismatches: readonly IBaseMismatch[]): string {
+  const lines = mismatches.map(
+    ({ field, problem, schemas }) => `  ${field} ${problem}: ${schemas.join(', ')}`,
+  );
+  return [`Warning: openapi.yaml does not match ${BASE_CLASS}`, ...lines].join('\n');
+}
+
 function toDocLines(description: string | undefined): string {
   return (description ?? '').replaceAll('*/', '*\\/').trim();
 }
 
 export async function renderEntities(
-  options: Pick<IGenerateOptions, 'input' | 'templatesDir' | 'excludedEntities'>,
+  options: Omit<IGenerateOptions, 'outputDir'>,
 ): Promise<IGeneratedFile[]> {
   const [entityTemplate, indexTemplate] = await Promise.all([
     readFile(path.join(options.templatesDir, 'entity.ejs'), 'utf8'),
@@ -126,6 +198,17 @@ export async function renderEntities(
   if (duplicate !== undefined) {
     throw new Error(`Several schemas would be written to the same file: ${duplicate}.ts`);
   }
+
+  const mismatches = findBaseMismatches(
+    includedModels
+      // The Entity schema defines the base type itself.
+      .filter((model) => interfaceNames.has(model.name) && model.name !== 'Entity')
+      .map(({ name, rawContent }) => ({
+        name,
+        fields: Array.isArray(rawContent) ? rawContent : [],
+      })),
+  );
+  if (mismatches.length > 0) options.onMismatches?.(mismatches);
 
   const render = async (template: string, data: object): Promise<string> => {
     const prettierConfig = await resolveConfig(path.join(options.templatesDir, 'entity.ts'));
@@ -166,6 +249,7 @@ export async function renderEntities(
       isInterface,
       type,
       fields,
+      inheritedNames: INHERITED_FIELDS.map((field) => field.name),
       // WHY: `unknown` even for typed additionalProperties; a narrower index signature
       // would have to be compatible with every named property and with toJSON().
       indexSignature: rawFields.some((field) => field.name === undefined) ? INDEX_SIGNATURE : '',

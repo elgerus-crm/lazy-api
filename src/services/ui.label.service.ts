@@ -1,9 +1,11 @@
+import { injectable } from 'tsyringe';
 import {
   type IMetaDataUiLabelValues,
   type MetaDataLangName,
   type MetaDataUiLabelKey,
 } from '@api/model/metadata/general/ui.label.metadata.ts';
 
+@injectable()
 export class UiLabelsService {
   lang: MetaDataLangName;
   labels: IMetaDataUiLabelValues;

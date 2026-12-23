@@ -1,11 +1,24 @@
 # lazy-api
 
-A small CRUD API and a Angular Ngrx UI built on top with Node.js and TypeScript. It stores records in a local
-JSON file or a mongo db with the HTTP layer depending on a repository interface so storage can be replaced without changing the API contract.
+A Node.js and TypeScript API whose screens are described by data. Today it has a generator that
+turns `openapi.yaml` into TypeScript classes, an Express server that reads and saves an account through
+a view, and an Angular page that draws that view. Saved data goes to a JSON file. A database, sign-in
+and most of the metadata tables are planned, not built.
+
+## Try the example
+
+```bash
+npm install
+npm run dev      # API on port 3000
+npm run dev:web  # in a second terminal: application on port 4200
+```
+
+The application opens an example account. Change it, save it and reload the page. Saved accounts are in
+`data/account.json`, which Git ignores; delete that file to start again from `examples/accounts.json`.
 
 ## Generate the TypeScript model
 
-Requires Node.js 22.18 or later.
+Requires Node.js 24.15 or later, or 22.22.3 or later in version 22. With `nvm`, run `nvm install`.
 
 ```bash
 npm install
@@ -13,25 +26,88 @@ npm run generate
 ```
 
 This reads `openapi.yaml` and writes one file per schema to `src/generated`, plus an `index.ts`.
-Each object schema becomes an interface and a class, for example `IAccount` and `AccountEntity`.
-Both extend `BusinessModelItemEntityMetadata`. The interfaces add their own typed fields; the classes
-keep values other than `id` and `name` in `attributes`. Enums and
-combined schemas (`allOf`, `oneOf`) become types. Do not edit these files: change `openapi.yaml` or
-`templates/` and run the command again.
+Each object schema becomes an interface and a class, for example `IAccount` and
+`BusinessModelAccountEntity`. Both extend `BusinessModelItemEntityMetadata`. The interfaces add their
+own typed fields; the classes keep values other than `id` and `name` in `attributes`. From phase 3 of
+the [architecture](#architecture), `Ui...` classes will extend `UiEntity`. Enums and combined schemas
+(`allOf`, `oneOf`) become types. Do not edit these files: change `openapi.yaml` or `templates/` and run
+the command again.
+
+The generated interfaces leave out the fields they inherit. If a schema does not have those fields, or
+defines them differently, the command prints a warning and continues.
+
+An interface that extends a class also requires its methods, which JSON does not have. Use
+`EntityData<IUiView>` for data that was received or stored, and `IUiView` for class instances.
 
 The same command documents each object schema and its class in `docs/entities`, for example
 `account.entity.md`, using `templates/entity.md`. Do not edit those files either.
+
+## Architecture
+
+> This describes the target. The [overview](docs/plans/ui-metadata/00-overview-and-audit.md) lists what
+> is built. Phase numbers refer to the plans in the same folder.
+
+Screens are described by data, not code. The server combines metadata tables with business data and
+sends a view. The Angular application in `src/web` draws that view and sends changes back.
+
+### Tables and rules
+
+Tables hold configuration: which fields a view shows, which control each one uses, where it is placed,
+how entities are linked, and which rule runs on which event. The rules themselves are tested functions
+in the business service layer. The tables arrive in phase 3 and the rules in phase 5.
+
+### Entities
+
+| Class | Written | State | Purpose |
+| --- | --- | --- | --- |
+| `BaseEntity` | By hand | Exists | Interface with only `id` and `name` |
+| `EntityEntityMetadata` | By hand | Exists | Root class: adds `attributes` |
+| `BusinessModelItemEntityMetadata` | By hand | Exists | Adds `entityType`; base of business entities such as `Account` |
+| `UiEntity` | By hand | Phase 3 | Adds UI events and UI logic; base of every `Ui...` entity |
+| `Account`, `UiView`, `UiViewItem`... | Generated | Exists | One per object schema in `openapi.yaml`. From phase 3, each has its own `entityType` |
+| `BusinessModelObject` | Generated | Phase 3 | Groups a main item with its linked items |
+| `EntityMetadata` | By hand | Phase 3 | Response of `/api/v1/metadata`; described in `openapi.yaml` but not generated |
+
+Generated entities are listed by schema name: `Account` becomes the class `BusinessModelAccountEntity`
+and the interface `IAccount`.
+
+A link in a `BusinessModelObject` names the fields that join two entities, never record ids.
+Many-to-many links also name an intermediate entity.
+
+### Page layout
+
+A view has a header, a central area and a footer. The central area has numbered slots, and each view
+item is placed in the slot with its number. This arrives in phase 8.
+
+### Events
+
+Controls emit UI events such as `focus` or `change`. A table translates them into business events:
+`validate`, `change`, `submit` and `save`. This arrives in phase 5.
+
+### API
+
+| Path | State | Purpose |
+| --- | --- | --- |
+| `/api/v1/metadata` | Phase 6 | Metadata tables |
+| `/api/v1/view` | Exists for one example account; the general version comes in phase 6 | Read and save data through a view |
+| `/api/v1/system/view` | Phase 6 | The same for system tables; administrators only |
 
 ## Scripts
 
 | Command | Purpose |
 | --- | --- |
-| `npm run generate` | Generate the model and its documentation, and type-check it |
+| `npm run dev` | Start the server and open the API documentation at `/docs` |
+| `npm run dev:web` | Start the web application on port 4200; it needs the API on port 3000 |
+| `npm start` | Run the compiled server; run `npm run build` first |
+| `npm run generate` | Validate `openapi.yaml`, generate the model and its documentation, and type-check it |
+| `npm run lint:api` | Validate `openapi.yaml`; the rules are in `redocly.yaml` |
 | `npm run check` | Format check, lint, type check and tests |
-| `npm test` | Jest unit tests (`test:watch`, `test:coverage`) |
+| `npm test` | Jest tests of the server and scripts (`test:watch`, `test:coverage`) |
+| `npm run test:web` | Jest tests of the web application |
 | `npm run lint` | Report lint problems without changing files |
 | `npm run lint:fix` / `npm run format` | Fix lint and formatting problems |
-| `npm run build` | Compile `src` to `dist` |
+| `npm run build` | Compile the server to `dist` |
+| `npm run build:web` | Build the web application in `dist-web` |
 | `npm run docs:html` | Build the API documentation in `docs/api.html` |
 | `npm run build:api` | Generate, document and build |
 
@@ -47,8 +123,12 @@ import { UiLabelsService } from '@api/service/ui.label.service.ts';
 | Alias | Folder |
 | --- | --- |
 | `@api/model/metadata/` | `src/model/metadata/` |
-| `@api/service/` | `src/services/` |
+| `@api/service/`, `@api/services/` | `src/services/` |
 | `@api/model/entity/` | `src/generated/` |
+| `@api/routes/` | `src/routes/` |
+
+The web application can use only the first and third of these, to import types. They are defined again in
+`src/web/tsconfig.json` and `jest.web.config.js`. It must not import server code.
 
 To add one, define it in `tsconfig.json` (two entries, like the existing ones) and in
 `jest.config.js`. `npm run build` replaces the aliases with relative paths in `dist`. Files in

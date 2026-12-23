@@ -1,0 +1,64 @@
+# Phase 6: API endpoints
+
+- **Status:** draft
+
+## Goal and prerequisites
+
+Offer metadata, views and system administration through the API. Needs phase 5. **The system endpoints
+also need open question 4: how users sign in.** The other endpoints do not depend on it.
+
+## References
+
+- `src/controllers/ui-view.controller.ts`, `src/routes/routes.ts` (generated), `tsoa.json`
+- `src/ioc.ts`, `src/main.ts`, `openapi.yaml`, `redocly.yaml` (`security-defined` is off)
+
+## Learned in phase 2
+
+- Reading and `PUT` exist in `UiViewController`, with the status codes below.
+- Controllers declare `object` as the return type, because tsoa cannot resolve `EntityData<...>`.
+- Constructor parameters need `@inject(...)`, because `tsx` does not emit decorator metadata.
+- `src/app.ts` turns every error into the `Error` schema and answers unknown `/api` paths with `404`.
+
+## Detailed design
+
+| Method and path | Purpose |
+| --- | --- |
+| `GET /api/v1/metadata` | All metadata tables, as `EntityMetadata` |
+| `GET /api/v1/view/{viewId}` | An empty view, to create a record |
+| `GET /api/v1/view/{viewId}/{entityId}` | A view with data |
+| `GET /api/v1/view/{viewId}/records` | Records of a view, with filter and paging |
+| `POST /api/v1/view/{viewId}` | Create a record |
+| `PUT /api/v1/view/{viewId}/{entityId}` | Create or update a record |
+| `POST /api/v1/view/{viewId}/{entityId}/events` | Run a UI event |
+| `/api/v1/system/view/...` | The same operations for system tables |
+
+- `/records` has the same shape as `/{entityId}`, so it must be registered first and `records` cannot
+  be used as an id.
+- Controllers stay thin: they call a service and turn a `Result` into a status code. `not_found` is
+  404, `conflict` is 409, and `invalid_query` or a broken rule is 400.
+- `openapi.yaml` stays the source of truth. A test compares its paths with the tsoa routes, so the two
+  cannot drift apart.
+
+**System endpoints.** They use the same services with system entities. Two checks are needed:
+
+1. The request comes from a signed-in system administrator: otherwise 401 or 403. With tsoa this is
+   `@Security('system_admin')` and an `expressAuthentication` function.
+2. The normal view endpoints refuse system entities. Otherwise a normal user could read `user` through
+   `/api/v1/view`.
+
+Passwords and other secrets are never part of the `User` schema. When security is added, turn
+`security-defined` back on in `redocly.yaml`.
+
+## Files to create or modify
+
+- `openapi.yaml`, `redocly.yaml`, `tsoa.json`, `src/ioc.ts`
+- `src/controllers/metadata.controller.ts`, `ui-view.controller.ts`, `system-view.controller.ts`
+- `src/services/ui-view.service.ts`, `src/auth/authentication.ts`
+- Sample system tables in `examples/`
+
+## Acceptance criteria
+
+- [ ] Every path in `openapi.yaml` has a route, and the other way round.
+- [ ] System endpoints return 401 when not signed in and 403 to normal users.
+- [ ] System entities cannot be reached through `/api/v1/view`.
+- [ ] Errors use the `Error` schema.

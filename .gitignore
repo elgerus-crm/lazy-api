@@ -1,7 +1,8 @@
 node_modules/
 dist/
-data/items.json
-data/items.json.*.tmp
+dist-web/
+.angular/
+data/
 npm-debug.log*
 coverage/
 testResources

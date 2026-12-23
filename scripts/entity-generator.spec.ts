@@ -5,9 +5,14 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from '@jest/globals';
 import ts from 'typescript';
 
+import { BusinessModelItemEntityMetadata } from '../src/model/metadata/model/business.model.item.metadata.ts';
+
 import {
   EXCLUDED_ENTITIES,
+  findBaseMismatches,
+  formatMismatches,
   generateEntities,
+  INHERITED_FIELDS,
   renderEntities,
   rewriteReferences,
   toKebabCase,
@@ -123,7 +128,68 @@ describe('rewriteReferences', () => {
   });
 });
 
+describe('findBaseMismatches', () => {
+  const matching = [
+    { name: 'id', value: 'string', isRequired: true },
+    { name: 'name', value: 'string', isRequired: true },
+    { name: 'entityType', value: 'string', isRequired: true },
+    { name: 'attributes', value: 'Record<string, unknown>', isRequired: true },
+  ];
+
+  it('accepts a schema that matches the base class', () => {
+    expect(findBaseMismatches([{ name: 'Good', fields: matching }])).toEqual([]);
+  });
+
+  it('reports missing, optional and wrongly typed fields once per problem', () => {
+    const id = { name: 'id', value: 'string', isRequired: true };
+    const wrongName = { name: 'name', value: 'string | null', isRequired: true };
+    const optionalType = { name: 'entityType', value: 'string', isRequired: false };
+    const mismatches = findBaseMismatches([
+      { name: 'First', fields: [id, wrongName] },
+      { name: 'Second', fields: [...matching.slice(0, 2), optionalType] },
+    ]);
+
+    expect(formatMismatches(mismatches).split('\n').slice(1)).toEqual([
+      '  name is not of type string in: First',
+      '  entityType is missing in: First',
+      '  entityType is optional in: Second',
+      '  attributes is missing in: First, Second',
+    ]);
+  });
+
+  it('checks an optional inherited field only when the schema has it', () => {
+    const uiLabel = { name: 'uiLabel', value: 'number', isRequired: false };
+    expect(findBaseMismatches([{ name: 'Label', fields: [...matching, uiLabel] }])).toEqual([
+      { field: 'uiLabel', problem: 'is not of type string in', schemas: ['Label'] },
+    ]);
+  });
+
+  it('knows every field of the base class', () => {
+    const item = new BusinessModelItemEntityMetadata({
+      id: '1',
+      name: 'Item',
+      entityType: 'item',
+      attributes: {},
+    });
+    expect(INHERITED_FIELDS.map((field) => field.name).sort()).toEqual(Object.keys(item).sort());
+  });
+});
+
 describe('generateEntities', () => {
+  it('reports mismatches of included object schemas and still generates', async () => {
+    await writeSpec(schemas);
+    const reported: string[] = [];
+    const files = await generateEntities({
+      input,
+      outputDir,
+      templatesDir,
+      excludedEntities: ['Open'],
+      onMismatches: (mismatches) => reported.push(...mismatches.flatMap((item) => item.schemas)),
+    });
+    expect([...new Set(reported)].sort()).toEqual(['Address', 'User']);
+    expect(files).toContain('user.entity.ts');
+  });
+
   it('writes strict-mode code for every schema', async () => {
     await writeSpec(schemas);
     const files = await generateEntities({ input, outputDir, templatesDir, excludedEntities: [] });
@@ -141,8 +207,8 @@ describe('generateEntities', () => {
     const user = await readFile(path.join(outputDir, 'user.entity.ts'), 'utf8');
     expect(user).toContain("import type { IAddress } from './address.entity.js';");
     expect(user).toContain('extends BusinessModelItemEntityMetadata<UserAttributeName> {}');
-    expect(user).toContain("kind: 'Address' | 'User';");
-    expect(user).toContain('nick: string | null;');
+    expect(user).toContain("kind?: 'Address' | 'User';");
+    expect(user).toContain('nick?: string | null;');
     expect(user).not.toMatch(/\bany\b/);
   });
 
@@ -156,7 +222,7 @@ describe('generateEntities', () => {
 
     const user = await readFile(path.join(outputDir, 'user.entity.ts'), 'utf8');
     expect(user).toContain("import type { Status } from './status.type.js';");
-    expect(user).toContain('status: Status;');
+    expect(user).toContain('status?: Status;');
     expect(user).not.toContain('IStatus');
   });
 
@@ -200,15 +266,15 @@ describe('generateEntities', () => {
     const account = await readFile(path.join(outputDir, 'account.entity.ts'), 'utf8');
     expect(account).toContain("export type AccountAttributeName = EntityAttributeName | 'email';");
     expect(account).toMatch(
-      /export interface IAccount extends BusinessModelItemEntityMetadata<AccountAttributeName> \{\s*email: string;\s*\}/,
+      /export interface IAccount extends BusinessModelItemEntityMetadata<AccountAttributeName> \{\s*email\?: string;\s*\}/,
     );
     expect(account).toMatch(
-      /export class AccountEntity extends BusinessModelItemEntityMetadata<AccountAttributeName> \{\s*\}/,
+      /export class BusinessModelAccountEntity extends BusinessModelItemEntityMetadata<AccountAttributeName> \{\s*\}/,
     );
     await writeFile(
       path.join(outputDir, 'usage.ts'),
-      "import { AccountEntity, type IAccount } from './account.entity.js';\n" +
-        'export const create = (data: IAccount): AccountEntity => new AccountEntity(data);',
+      "import { BusinessModelAccountEntity, type IAccount } from './account.entity.js';\n" +
+        'export const create = (data: IAccount): BusinessModelAccountEntity => new BusinessModelAccountEntity(data);',
     );
     expect(compile(outputDir, [...files, 'usage.ts'])).toEqual([]);
   });

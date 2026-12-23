@@ -40,23 +40,23 @@ export interface IAccount extends BusinessModelItemEntityMetadata<AccountAttribu
   /**
    * Contact phone number, or null if removed
    */
-  phone: string | null;
+  phone?: string | null;
   /**
    * Number of employees
    */
-  employeeCount: number;
+  employeeCount?: number;
   /**
    * Maximum credit in euros
    */
-  creditLimit: number;
+  creditLimit?: number;
   /**
    * Labels used to classify the account
    */
-  tags: string[];
+  tags?: string[];
   /**
    * Postal address
    */
-  address: IAddress;
+  address?: IAddress;
 }
 
 /**

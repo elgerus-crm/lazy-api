@@ -1,0 +1,194 @@
+import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import type { Server } from 'node:http';
+import type { AddressInfo } from 'node:net';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+
+import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
+import { container } from 'tsyringe';
+
+import { DATA_FOLDERS } from '@api/services/ui-view.service.ts';
+import type { IUiViewEntity } from '@api/model/entity/ui-view-entity.entity.ts';
+import type { IUiView } from '@api/model/entity/ui-view.entity.ts';
+import type { EntityData } from '@api/model/metadata/general/entity.data.ts';
+
+import { createApp } from './app.ts';
+
+type View = EntityData<IUiView>;
+type ViewEntity = EntityData<IUiViewEntity>;
+
+const ACCOUNT_PATH = '/api/v1/view/account-view/acc_67890';
+
+let folder: string;
+let server: Server;
+
+async function start(): Promise<void> {
+  container.clearInstances();
+  container.register(DATA_FOLDERS, {
+    useValue: { examples: path.join(folder, 'examples'), data: path.join(folder, 'data') },
+  });
+  await new Promise<void>((resolve) => {
+    server = createApp().listen(0, () => resolve());
+  });
+}
+
+async function stop(): Promise<void> {
+  await new Promise<void>((resolve) => server.close(() => resolve()));
+}
+
+async function request(
+  urlPath: string,
+  init?: RequestInit,
+): Promise<{ status: number; body: unknown }> {
+  const { port } = server.address() as AddressInfo;
+  const response = await fetch(`http://localhost:${port}${urlPath}`, init);
+  return { status: response.status, body: await response.json() };
+}
+
+function put(body: unknown): RequestInit {
+  return {
+    method: 'PUT',
+    headers: { 'content-type': 'application/json' },
+    body: typeof body === 'string' ? body : JSON.stringify(body),
+  };
+}
+
+function getValues(view: unknown): Record<string, string> {
+  const attributes = (view as View).entityObject.account?.uiEntityItems[0]?.uiAttributes ?? [];
+  return Object.fromEntries(attributes.map(({ id, value }) => [id, value]));
+}
+
+/** The entity as the API returns it, with some values changed. */
+async function readEntity(changes: Record<string, string>): Promise<ViewEntity> {
+  const { body } = await request(ACCOUNT_PATH);
+  const entity = (body as View).entityObject.account;
+  if (entity === undefined) throw new Error('The view has no account');
+  for (const attribute of entity.uiEntityItems.flatMap((item) => item.uiAttributes)) {
+    attribute.value = changes[attribute.id] ?? attribute.value;
+  }
+  return entity;
+}
+
+beforeEach(async () => {
+  folder = await mkdtemp(path.join(tmpdir(), 'lazy-api-app-'));
+  await cp(path.join(process.cwd(), 'examples'), path.join(folder, 'examples'), {
+    recursive: true,
+  });
+  await start();
+});
+
+afterEach(async () => {
+  await stop();
+  await rm(folder, { recursive: true, force: true });
+});
+
+describe('GET /api/v1/view', () => {
+  it('returns the documented example', async () => {
+    const examples = JSON.parse(await readFile('examples/ui-view.json', 'utf8')) as unknown[];
+    expect(await request(ACCOUNT_PATH)).toEqual({ status: 200, body: examples[0] });
+  });
+
+  it('returns a view without an entity', async () => {
+    const { status, body } = await request('/api/v1/view/account-view');
+    expect(status).toBe(200);
+    expect(body).toMatchObject({ id: 'account-view', entityObject: {} });
+  });
+
+  it.each([
+    ['view', '/api/v1/view/unknown'],
+    ['view with an entity', '/api/v1/view/unknown/acc_67890'],
+    ['entity', '/api/v1/view/account-view/unknown'],
+    ['path', '/api/v1/unknown'],
+  ])('returns 404 for an unknown %s', async (_case, urlPath) => {
+    const { status, body } = await request(urlPath);
+    expect(status).toBe(404);
+    expect(body).toMatchObject({ code: 404 });
+  });
+
+  it('hides file paths when a table cannot be read', async () => {
+    const log = jest.spyOn(console, 'error').mockImplementation(() => undefined);
+    await writeFile(path.join(folder, 'examples', 'views.json'), '{');
+    expect(await request(ACCOUNT_PATH)).toEqual({
+      status: 500,
+      body: { code: 500, message: 'Internal server error' },
+    });
+    expect(log).toHaveBeenCalledTimes(1);
+    log.mockRestore();
+  });
+});
+
+describe('PUT /api/v1/view', () => {
+  it('keeps a saved change after a restart, without changing the examples', async () => {
+    const entity = await readEntity({ name: 'New name', email: 'new@example.com' });
+    const saved = await request(ACCOUNT_PATH, put(entity));
+    expect(saved.status).toBe(200);
+    expect(getValues(saved.body)).toEqual({ name: 'New name', email: 'new@example.com' });
+
+    await stop();
+    await start();
+    expect(getValues((await request(ACCOUNT_PATH)).body)).toEqual({
+      name: 'New name',
+      email: 'new@example.com',
+    });
+
+    const [original, stored] = await Promise.all(
+      ['examples/accounts.json', 'data/account.json'].map(
+        async (file) =>
+          JSON.parse(await readFile(path.join(folder, file), 'utf8')) as Record<string, unknown>[],
+      ),
+    );
+    expect(original?.[0]).toMatchObject({ name: 'Acme Corporation' });
+    // Fields without a control, and other accounts, stay as they were.
+    expect(stored).toEqual([
+      { ...original?.[0], name: 'New name', email: 'new@example.com' },
+      original?.[1],
+    ]);
+  });
+
+  it.each([
+    ['an empty name', { name: '  ' }],
+    ['a wrong email', { email: 'no-email' }],
+  ])('returns 400 for %s and saves nothing', async (_case, changes) => {
+    const [field] = Object.keys(changes);
+    const entity = await readEntity(changes);
+    const { status, body } = await request(ACCOUNT_PATH, put(entity));
+    expect(status).toBe(400);
+    expect(body).toMatchObject({
+      code: 400,
+      message: expect.stringMatching(new RegExp(`^${field}: `)),
+    });
+    expect(getValues((await request(ACCOUNT_PATH)).body)).toEqual({
+      name: 'Acme Corporation',
+      email: 'contact@example.com',
+    });
+  });
+
+  it('returns 400 for an attribute without a control', async () => {
+    const entity = await readEntity({});
+    entity.uiEntityItems[0]?.uiAttributes.push({
+      ...entity.uiEntityItems[0].uiAttributes[0]!,
+      id: 'creditLimit',
+    });
+    expect(await request(ACCOUNT_PATH, put(entity))).toMatchObject({
+      status: 400,
+      body: { message: 'Attribute creditLimit cannot be changed in view account-view' },
+    });
+  });
+
+  it.each([
+    ['another id', { id: 'acc_67891', uiEntityItems: [] }],
+    ['a wrong structure', { id: 'acc_67890' }],
+    ['malformed JSON', '{'],
+  ])('returns 400 for %s', async (_case, body) => {
+    expect(await request(ACCOUNT_PATH, put(body))).toMatchObject({
+      status: 400,
+      body: { code: 400 },
+    });
+  });
+
+  it('returns 404 for an unknown entity', async () => {
+    const entity = await readEntity({});
+    const result = await request('/api/v1/view/account-view/unknown', put(entity));
+    expect(result).toMatchObject({ status: 404, body: { code: 404 } });
+  });
+});

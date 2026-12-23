@@ -11,7 +11,7 @@ Closes #
 ## Workspaces Affected
 
 - [ ] `apps/api` (Express REST API)
-- [ ] `apps/web` (Angular Frontend & SDUI Renderer)
+- [ ] `src/web` (Angular Frontend & SDUI Renderer)
 - [ ] `model/` (`model/api`, `model/metadata`, `model/entity`)
 - [ ] `packages/` (Stencil.js UI Library & Angular Output Wrappers)
 - [ ] `tests/` (Playwright Integration & E2E)
@@ -32,7 +32,7 @@ Closes #
 
 ### Shared Models (`model/`)
 
-- [ ] Contracts are defined once in `model/api`, `model/metadata`, or `model/entity` (no duplicate DTOs in `apps/api` or `apps/web`).
+- [ ] Contracts are defined once in `model/api`, `model/metadata`, or `model/entity` (no duplicate DTOs in `apps/api` or `src/web`).
 
 ### Backend (`apps/api`)
 
@@ -41,7 +41,7 @@ Closes #
 - [ ] **Zod Validation:** Incoming HTTP requests, query params, and static JSON sources are validated via `.safeParse()` or `.parse()`.
 - [ ] **Error Handling:** Errors propagate cleanly to the centralized Express error middleware.
 
-### Frontend (`apps/web`)
+### Frontend (`src/web`)
 
 - [ ] **Modern Angular:** Uses standalone components, `@if`/`@for` (with `track`)/`@switch`, and signal `input()`/`output()`.
 - [ ] **State Management:** Feature/app state uses `NgRx SignalStore` (`signalStore`, `withState`, `withComputed`, `withMethods`).

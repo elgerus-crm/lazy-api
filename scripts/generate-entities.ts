@@ -1,6 +1,6 @@
 import path from 'node:path';
 
-import { EXCLUDED_ENTITIES, generateEntities } from './entity-generator.ts';
+import { EXCLUDED_ENTITIES, formatMismatches, generateEntities } from './entity-generator.ts';
 
 const root = path.resolve(import.meta.dirname, '..');
 const files = await generateEntities({
@@ -8,5 +8,6 @@ const files = await generateEntities({
   outputDir: path.join(root, 'src/generated'),
   templatesDir: path.join(root, 'templates'),
   excludedEntities: EXCLUDED_ENTITIES,
+  onMismatches: (mismatches) => console.warn(formatMismatches(mismatches)),
 });
 console.log(`Generated in src/generated: ${files.join(', ')}`);

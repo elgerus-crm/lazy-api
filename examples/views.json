@@ -1,0 +1,30 @@
+[
+  {
+    "id": "customer-view",
+    "name": "Customer View",
+    "description": "A view for managing customer records",
+    "viewUiTemplate": {
+      "id": "customer-view-template",
+      "name": "Customer View Template"
+    }
+  },
+  {
+    "id": "order-view",
+    "name": "Order View",
+    "description": "A view for managing order records",
+    "viewUiTemplate": {
+      "id": "order-view-template",
+      "name": "Order View Template"
+    }
+  },
+  {
+    "id": "account-view",
+    "name": "Account View",
+    "description": "A view for editing the main data of an account",
+    "object": "account",
+    "viewUiTemplate": {
+      "id": "account-view-template",
+      "name": "Account View Template"
+    }
+  }
+]

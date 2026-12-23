@@ -5,8 +5,8 @@ info:
   description: API for retrieving entity details.
 
 servers:
-  - url: https://example.com
-    description: Production server
+  - url: /
+    description: Same server that hosts the API
 
 paths:
   /api/v1/accounts:
@@ -104,14 +104,101 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/Entity'
+                  $ref: '#/components/schemas/Account'
         '404':
           description: Account not found or no entities available
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+  /api/v1/view/{viewId}:
+    get:
+      summary: Get view without entity ID
+      operationId: getView
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UiView'
+        '404':
+          description: View not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/v1/view/{viewId}/{entityId}:
+    get:
+      summary: Get view for a specific entity
+      operationId: getViewByEntity
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UiView'
+        '404':
+          description: View or entity not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    put:
+      summary: Save an entity through a view
+      description: Changes the attributes that have a control in the view.
+      operationId: saveViewEntity
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UiViewEntity'
+      responses:
+        '200':
+          description: The view with the saved entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UiView'
+        '400':
+          description: Invalid data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: View or entity not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
 components:
+  parameters:
+    ViewIdParam:
+      name: viewId
+      in: path
+      required: true
+      description: The unique identifier of the view
+      schema:
+        type: string
+    EntityIdParam:
+      name: entityId
+      in: path
+      required: true
+      description: The unique identifier of the entity
+      schema:
+        type: string
   schemas:
     Account:
       type: object
@@ -217,6 +304,331 @@ components:
           minLength: 2
           maxLength: 2
           example: 'ES'
+
+    UiView:
+      type: object
+      description: UI view with its loading state and keyed view items
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - viewItems
+        - loading
+        - entityObject
+      properties:
+        id:
+          type: string
+          example: 'customer-view'
+        name:
+          type: string
+          example: 'Customer View'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'business_component'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        entityObject:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/UiViewEntity'
+        viewItems:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/UiViewItem'
+        loading:
+          type: boolean
+          example: false
+
+    UiViewItem:
+      type: object
+      description: A keyed UI view item and its controls
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - controls
+        - viewItemMode
+      properties:
+        id:
+          type: string
+          example: 'customer-details'
+        name:
+          type: string
+          example: 'Customer Details'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'business_component'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        controls:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/UiViewItemControl'
+        isLoading:
+          type: boolean
+          example: false
+        isVisible:
+          type: boolean
+          example: true
+        isValid:
+          type: boolean
+          example: true
+        viewItemMode:
+          type: string
+          enum:
+            - ENABLED
+            - DISABLED
+          example: ENABLED
+
+    UiViewEntity:
+      type: object
+      description: UI view entity data
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - uiEntityItems
+      properties:
+        id:
+          type: string
+          example: 'customer-view'
+        name:
+          type: string
+          example: 'Customer View'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'business_component'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        uiEntityItems:
+          type: array
+          items:
+            $ref: '#/components/schemas/UiViewEntityItem'
+        loading:
+          type: boolean
+          example: false
+
+    UiViewEntityItem:
+      type: object
+      description: UI view entity data
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - isEditable
+        - isInactive
+        - uiAttributes
+      properties:
+        id:
+          type: string
+          example: 'customer-view'
+        name:
+          type: string
+          example: 'Customer View'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'business_component'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        uiAttributes:
+          type: array
+          items:
+            $ref: '#/components/schemas/UiViewEntityAttributes'
+        isEditable:
+          type: boolean
+        isInactive:
+          type: boolean
+
+    UiViewEntityAttributes:
+      type: object
+      description: UI view entity data
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - value
+        - type
+        - businessLogic
+      properties:
+        id:
+          type: string
+          example: 'customer-view'
+        name:
+          type: string
+          example: 'attribute name'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'business_component'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        value:
+          type: string
+          example: anything can come here
+        type:
+          $ref: '#/components/schemas/UiViewEntityAttributesTypes'
+        choices:
+          type: array
+          description: Options of a selection; left out for other types
+          items:
+            $ref: '#/components/schemas/UiViewEntityAttributeChoices'
+        businessLogic:
+          type: array
+          items:
+            $ref: '#/components/schemas/UiViewEntityBusinessLogic'
+
+    ValidationEvents:
+      type: string
+      enum:
+        - load
+        - change
+        - save
+
+    UiViewEntityAttributesTypes:
+      type: string
+      enum:
+        - string
+        - single-select
+        - multi-select
+        - number
+        - boolean
+        - lookup
+
+    UiViewEntityAttributeChoices:
+      type: object
+      description: UI view choices
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - label
+        - isVisible
+        - isInactive
+      properties:
+        id:
+          type: string
+          example: 'key'
+        name:
+          type: string
+          example: 'val'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'business_component'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        label:
+          type: string
+          example: 'Value'
+        isInactive:
+          type: boolean
+          example: false
+        isVisible:
+          type: boolean
+          example: true
+
+    UiViewEntityBusinessLogic:
+      type: object
+      description: UI attribute business logic
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - events
+      properties:
+        id:
+          type: string
+          example: 'key'
+        name:
+          type: string
+          example: 'val'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'business_component'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        events:
+          type: array
+          items:
+            $ref: '#/components/schemas/ValidationEvents'
+
+    UiViewItemControl:
+      type: object
+      description: UI control metadata for a view item
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - label
+        - attributeName
+      properties:
+        id:
+          type: string
+          example: 'customer-name'
+        name:
+          type: string
+          example: 'Customer Name'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'business_component'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        label:
+          type: string
+          example: 'Customer name'
+        attributeName:
+          type: string
+          description: Id of the entity attribute that this control edits
+          example: 'email'
+        isVisible:
+          type: boolean
+          example: true
+        isDisabled:
+          type: boolean
+          example: false
+        isDirty:
+          type: boolean
+          example: false
+        requiredLevel:
+          $ref: '#/components/schemas/UiViewItemControlRequired'
+
+    UiViewItemControlRequired:
+      type: string
+      description: Requirement level for a UI view item control
+      enum:
+        - REQUIRED
+        - RECOMMENDED
+      example: REQUIRED
     Error:
       type: object
       required:

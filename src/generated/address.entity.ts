@@ -12,11 +12,14 @@ export type AddressAttributeName =
 export interface IAddress extends BusinessModelItemEntityMetadata<AddressAttributeName> {
   street: string;
   city: string;
-  postalCode: string;
+  postalCode?: string;
   /**
    * Two-letter ISO 3166-1 country code
    */
   country: string;
 }
 
+/**
+ * Postal address
+ */
 export class BusinessModelAddressEntity extends BusinessModelItemEntityMetadata<AddressAttributeName> {}

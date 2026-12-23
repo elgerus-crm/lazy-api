@@ -1,0 +1,76 @@
+[
+  {
+    "id": "account-view",
+    "name": "Account View",
+    "entityType": "business_component",
+    "attributes": {},
+    "viewItems": {
+      "view-item-003": {
+        "id": "view-item-003",
+        "name": "AccountDetails",
+        "entityType": "business_component",
+        "attributes": {},
+        "controls": {
+          "accountNameTextBox": {
+            "id": "accountNameTextBox",
+            "name": "accountNameTextBox",
+            "entityType": "business_component",
+            "attributes": {},
+            "label": "Name",
+            "attributeName": "name",
+            "requiredLevel": "REQUIRED"
+          },
+          "accountEmailTextBox": {
+            "id": "accountEmailTextBox",
+            "name": "accountEmailTextBox",
+            "entityType": "business_component",
+            "attributes": {},
+            "label": "Email",
+            "attributeName": "email",
+            "requiredLevel": "REQUIRED"
+          }
+        },
+        "viewItemMode": "ENABLED"
+      }
+    },
+    "entityObject": {
+      "account": {
+        "id": "acc_67890",
+        "name": "Acme Corporation",
+        "entityType": "business_component",
+        "attributes": {},
+        "uiEntityItems": [
+          {
+            "id": "acc_67890",
+            "name": "Acme Corporation",
+            "entityType": "business_component",
+            "attributes": {},
+            "uiAttributes": [
+              {
+                "id": "name",
+                "name": "name",
+                "entityType": "business_component",
+                "attributes": {},
+                "value": "Acme Corporation",
+                "type": "string",
+                "businessLogic": []
+              },
+              {
+                "id": "email",
+                "name": "email",
+                "entityType": "business_component",
+                "attributes": {},
+                "value": "contact@example.com",
+                "type": "string",
+                "businessLogic": []
+              }
+            ],
+            "isEditable": true,
+            "isInactive": false
+          }
+        ]
+      }
+    },
+    "loading": false
+  }
+]

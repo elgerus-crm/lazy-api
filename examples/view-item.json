@@ -1,0 +1,38 @@
+[
+  {
+    "id": "view-item-001",
+    "name": "CustomerDetails",
+    "view": {
+      "id": "customer-view",
+      "name": "Customer View"
+    },
+    "uiElement": {
+      "id": "ui-element-001",
+      "name": "CustomerDetailsPanel"
+    }
+  },
+  {
+    "id": "view-item-002",
+    "name": "OrderSummary",
+    "view": {
+      "id": "order-view",
+      "name": "Order View"
+    },
+    "uiElement": {
+      "id": "ui-element-002",
+      "name": "OrderSummaryCard"
+    }
+  },
+  {
+    "id": "view-item-003",
+    "name": "AccountDetails",
+    "view": {
+      "id": "account-view",
+      "name": "Account View"
+    },
+    "uiElement": {
+      "id": "ui-element-003",
+      "name": "AccountDetailsPanel"
+    }
+  }
+]

@@ -12,6 +12,8 @@
     "forceConsistentCasingInFileNames": true,
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
     "erasableSyntaxOnly": true,
     "rewriteRelativeImportExtensions": true,
     "skipLibCheck": true,
@@ -20,13 +22,18 @@
       "@api/model/metadata/*": ["./src/model/metadata/*"],
       "@api/service/*.ts": ["./src/services/*.ts"],
       "@api/service/*": ["./src/services/*"],
+      "@api/services/*.ts": ["./src/services/*.ts"],
+      "@api/services/*": ["./src/services/*"],
       "@api/model/entity/*.ts": ["./src/generated/*.ts"],
-      "@api/model/entity/*": ["./src/generated/*"]
+      "@api/model/entity/*": ["./src/generated/*"],
+      "@api/routes/*.ts": ["./src/routes/*.ts"],
+      "@api/routes/*": ["./src/routes/*"]
     }
   },
   "include": [
     "src/**/*.ts",
     "scripts/**/*.ts",
     "src/model/metadata/business.model.item.metadata.ts"
-  ]
+  ],
+  "exclude": ["node_modules", "src/web"]
 }

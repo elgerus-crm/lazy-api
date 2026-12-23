@@ -1,0 +1,72 @@
+# Phase 7: NgRx store and reactive view services
+
+- **Status:** draft
+
+## Goal and prerequisites
+
+Keep the open view in one client store and react to every change in it. Needs phase 6 and an answer to
+open question 2. This design assumes the classic NgRx store.
+
+## References
+
+- `src/web/` from phase 2
+- `IUiView`, `IUiViewItem` and `IUiViewEntity` in `src/generated`
+- Rules and event table from phase 5
+
+## Learned in phase 2
+
+- `ViewPage` holds the view, the values and the status. This state moves to the store.
+- The functions in `src/web/app/view/view-values.ts` do not depend on Angular and can be used in reducers
+  and selectors.
+- Opening another view already cancels the previous request; keep the test.
+
+## Detailed design
+
+**The store holds plain data, not class instances.** NgRx expects state that can be serialised, and
+classes such as `BusinessModelUiViewEntity` have methods and a private service. State therefore uses
+`EntityData<...>` of the generated interfaces (see phase 2), and services create the classes when they need their behaviour.
+
+```ts
+export interface IViewState {
+  view: EntityData<IUiView> | null;
+  status: 'idle' | 'loading' | 'saving' | 'error';
+  errors: IRuleResult[];
+}
+
+export const ViewActions = createActionGroup({
+  source: 'View',
+  events: {
+    Open: props<{ viewId: string; entityId?: string }>(),
+    Opened: props<{ view: EntityData<IUiView> }>(),
+    'Control Event': props<{ viewItemId: string; controlId: string; event: UiEventType; value?: unknown }>(),
+    'Rules Checked': props<{ errors: IRuleResult[] }>(),
+    Save: emptyProps(),
+    Saved: props<{ view: EntityData<IUiView> }>(),
+    Failed: props<{ message: string }>(),
+  },
+});
+```
+
+**Flow:** a component emits an event, the page dispatches `Control Event`, the reducer updates the value,
+an effect runs the rules, and selectors send the new view to the components.
+
+- `UiViewService` in the web application opens, saves and selects a view.
+- `UiViewItemService` finds the rules for a control event.
+- Neither has the same job as the server's `UiViewService`; name them `UiViewFacade` and
+  `UiViewItemFacade` to avoid confusion.
+- `mouseOver` and `keyChange` are only sent to the store when the event table has a row for them.
+  Otherwise every mouse movement would update the store.
+- Opening another view cancels the previous request.
+
+## Files to create or modify
+
+- `src/web/app/view/`: `view.actions.ts`, `view.reducer.ts`, `view.selectors.ts`,
+  `view.effects.ts`, `ui-view.facade.ts`, `ui-view-item.facade.ts`, with specs
+- `.github/copilot-instructions.md` and the code standards, if the classic store is confirmed
+
+## Acceptance criteria
+
+- [ ] The example of phase 2 uses the store.
+- [ ] A broken rule shows its message without a request to the server.
+- [ ] NgRx's serialisation checks are on and report nothing.
+- [ ] A failed save keeps what the user typed.

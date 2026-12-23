@@ -1,0 +1,22 @@
+[
+  {
+    "id": "acc_67890",
+    "name": "Acme Corporation",
+    "email": "contact@example.com",
+    "status": "active",
+    "isActive": true,
+    "createdAt": "2026-01-15T09:30:00Z",
+    "phone": "+34 600 000 000",
+    "employeeCount": 250,
+    "creditLimit": 15000.5,
+    "tags": ["enterprise", "priority"]
+  },
+  {
+    "id": "acc_67891",
+    "name": "Example Studio",
+    "email": "hello@example.org",
+    "status": "pending",
+    "isActive": false,
+    "createdAt": "2026-03-02T11:00:00Z"
+  }
+]

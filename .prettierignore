@@ -1,4 +1,6 @@
 dist/
+dist-web/
+.angular/
 coverage/
 docs/
 # Prettier breaks the {{placeholders}} in the templates.

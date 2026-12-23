@@ -1,0 +1,23 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": [],
+    "resolveJsonModule": true,
+    "emitDecoratorMetadata": false,
+    "erasableSyntaxOnly": false,
+    "paths": {
+      "@api/model/metadata/*.ts": ["../model/metadata/*.ts"],
+      "@api/model/entity/*.ts": ["../generated/*.ts"]
+    }
+  },
+  "angularCompilerOptions": {
+    "strictTemplates": true,
+    "strictInjectionParameters": true
+  },
+  "files": [],
+  "include": ["**/*.ts"],
+  "exclude": []
+}

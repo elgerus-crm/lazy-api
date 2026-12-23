@@ -1,0 +1,68 @@
+# Phase 8: Angular and Ionic components
+
+- **Status:** draft
+
+## Goal and prerequisites
+
+Draw any view from its metadata. Needs phase 7.
+
+## References
+
+- `src/web/`, template slots and controls from phase 3
+- `.github/copilot-instructions.md`, sections 5 and "API-Driven UI"
+
+## Learned in phase 2
+
+- The application works without `zone.js`, so components must keep their state in signals.
+- Ionic 9 exports its standalone components directly from `@ionic/angular`.
+- `ViewPage` draws every control as a text field. This part moves to `UiControlComponent`.
+
+## Detailed design
+
+Every component uses `OnPush`, receives data through `input()` and reports events through `output()`.
+None uses the store, HTTP or business rules. The only exception is the routed page, which connects the
+facade to the components; the brief calls this a container.
+
+| Component | Purpose |
+| --- | --- |
+| `ViewPage` | Container: reads the route and uses the facade |
+| `UiViewShellComponent` | `ion-header`, central flexbox area and `ion-footer` |
+| `UiViewItemComponent` | One view item in its slot |
+| `UiControlComponent` | Chooses the control for a `controlType` |
+| `TextControl`, `SelectControl`... | One small component per Ionic control |
+
+```ts
+export class UiViewShellComponent {
+  readonly view = input.required<EntityData<IUiView>>();
+  readonly slots = input.required<ITemplateSlot[]>();
+  readonly controlEvent = output<IControlEvent>();
+}
+
+export const CONTROL_COMPONENTS: Record<ControlType, Type<unknown>> = {
+  text: TextControl,
+  textarea: TextareaControl,
+  select: SelectControl,
+  checkbox: CheckboxControl,
+  toggle: ToggleControl,
+  date: DateControl,
+  button: ButtonControl,
+};
+```
+
+- **Slots:** items are placed by `slotNumber`, not by their position in the array. An item without a
+  valid slot is reported in the console and shown at the end, never dropped.
+- **Small screens:** slots stack in one column.
+- **Accessibility:** every control has a label, and error messages are linked to their control.
+- **Stencil:** Ionic's controls are already Stencil components with Angular wrappers. A separate Stencil
+  library is only needed if we write our own controls.
+
+## Files to create or modify
+
+- `src/web/app/ui/`: the components above, with specs
+
+## Acceptance criteria
+
+- [ ] A new view with existing control types needs only new table rows.
+- [ ] No component in `ui/` imports the store, `HttpClient` or a facade.
+- [ ] Each control type has a test for its value and its events.
+- [ ] The page can be used with only the keyboard.

@@ -1,0 +1,38 @@
+[
+  {
+    "viewItem": {
+      "id": "view-item-001",
+      "name": "CustomerDetails"
+    },
+    "attributeName": "customerName",
+    "controlName": "customerNameTextBox"
+  },
+  {
+    "viewItem": {
+      "id": "view-item-002",
+      "name": "OrderSummary"
+    },
+    "attributeName": "orderDate",
+    "controlName": "orderDatePicker"
+  },
+  {
+    "viewItem": {
+      "id": "view-item-003",
+      "name": "AccountDetails"
+    },
+    "attributeName": "name",
+    "controlName": "accountNameTextBox",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "viewItem": {
+      "id": "view-item-003",
+      "name": "AccountDetails"
+    },
+    "attributeName": "email",
+    "controlName": "accountEmailTextBox",
+    "label": "Email",
+    "requiredLevel": "REQUIRED"
+  }
+]

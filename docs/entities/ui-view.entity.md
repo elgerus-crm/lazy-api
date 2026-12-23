@@ -1,0 +1,77 @@
+---
+type: object
+description: UI view with its loading state and keyed view items
+required:
+  - id
+  - name
+  - entityType
+  - attributes
+  - viewItems
+  - loading
+  - entityObject
+properties:
+  id:
+    type: string
+    example: customer-view
+  name:
+    type: string
+    example: Customer View
+  entityType:
+    type: string
+    description: Kind of entity
+    example: business_component
+  attributes:
+    type: object
+    description: Additional values without a field of their own
+    additionalProperties: true
+  entityObject:
+    type: object
+    additionalProperties:
+      $ref: '#/components/schemas/UiViewEntity'
+  viewItems:
+    type: object
+    additionalProperties:
+      $ref: '#/components/schemas/UiViewItem'
+  loading:
+    type: boolean
+    example: false
+---
+
+<!-- Generated from openapi.yaml by `npm run generate`. Do not edit. -->
+
+# UiView Entity Documentation
+
+**Domain:** #api/v1/ui-view  
+**Version:** v1.0.0
+
+## Overview
+
+UI view with its loading state and keyed view items
+
+## Properties
+
+### API properties
+
+| Property | Type | Required | Possible values | Example | Description |
+| --- | --- | --- | --- | --- | --- |
+| `id` | `string` | Yes | Any | `"customer-view"` | - |
+| `name` | `string` | Yes | Any | `"Customer View"` | - |
+| `entityType` | `string` | Yes | Any | `"business_component"` | Kind of entity |
+| `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
+| `entityObject` | `object` | Yes | Any | - | - |
+| `viewItems` | `object` | Yes | Any | - | - |
+| `loading` | `boolean` | Yes | `true`, `false` | `false` | - |
+
+### Model entity fields
+
+The class `UiViewEntity` extends `BusinessModelItemEntityMetadata<UiViewAttributeName>` and inherits its fields and methods. Values other than `id` and `name` are stored in `attributes`; read them with `get(name)`. Only what the class adds is listed here.
+
+None.
+
+## Public methods
+
+None.
+
+## Business Rules
+
+None defined in `openapi.yaml`.

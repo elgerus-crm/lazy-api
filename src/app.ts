@@ -1,0 +1,49 @@
+import 'reflect-metadata';
+
+import express from 'express';
+import type { ErrorRequestHandler, Express } from 'express';
+
+import { RegisterRoutes } from '@api/routes/routes.ts';
+
+interface IClientError {
+  status: number;
+  message: string;
+}
+
+/** Errors of Express and tsoa have a `status`; one below 500 means that the request was wrong. */
+function isClientError(error: unknown): error is IClientError {
+  if (typeof error !== 'object' || error === null) return false;
+  const { status, message } = error as Partial<Record<keyof IClientError, unknown>>;
+  return typeof status === 'number' && status >= 400 && status < 500 && typeof message === 'string';
+}
+
+// WHY: Express recognises an error handler by its four parameters.
+const handleError: ErrorRequestHandler = (error: unknown, _request, response, next) => {
+  if (response.headersSent) {
+    next(error);
+    return;
+  }
+  if (!isClientError(error)) {
+    console.error(error);
+    response.status(500).json({ code: 500, message: 'Internal server error' });
+    return;
+  }
+  const { status, message } = error;
+  response.status(status).json({ code: status, message: message || 'Invalid request' });
+};
+
+/**
+ * Creates the server without starting it, so tests can run it on a free port.
+ * `addRoutes` adds routes that must come before the error handler.
+ */
+export function createApp(addRoutes?: (app: Express) => void): Express {
+  const app = express();
+  app.use(express.json());
+  RegisterRoutes(app);
+  addRoutes?.(app);
+  app.use('/api', (_request, response) => {
+    response.status(404).json({ code: 404, message: 'Path not found' });
+  });
+  app.use(handleError);
+  return app;
+}

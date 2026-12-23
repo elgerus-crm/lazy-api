@@ -1,0 +1,38 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ view()?.name ?? 'View' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @if (view()) {
+  <form novalidate (submit)="$event.preventDefault(); save()">
+    <ion-list>
+      @for (control of controls(); track control.id) {
+      <ion-item>
+        <ion-input
+          labelPlacement="stacked"
+          [label]="control.label"
+          [name]="control.attributeName"
+          [required]="control.requiredLevel === 'REQUIRED'"
+          [disabled]="control.isDisabled === true || status() === 'saving'"
+          [value]="values()[control.attributeName] ?? ''"
+          (ionInput)="change(control.attributeName, $event.detail.value)"
+        />
+      </ion-item>
+      }
+    </ion-list>
+    <ion-button type="submit" [disabled]="status() === 'saving'"> Save </ion-button>
+  </form>
+  } @switch (status()) { @case ('loading') {
+  <p role="status">Loading...</p>
+  } @case ('saving') {
+  <p role="status">Saving...</p>
+  } @case ('saved') {
+  <p role="status">Saved</p>
+  } @case ('error') {
+  <ion-text color="danger">
+    <p role="alert">{{ errorMessage() }}</p>
+  </ion-text>
+  } }
+</ion-content>

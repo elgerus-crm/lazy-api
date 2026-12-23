@@ -5,7 +5,7 @@
 This is a TypeScript monorepo running on **Node.js 22 (ESM)** managed with **npm workspaces**.
 
 - **Backend (`apps/api`):** Node.js 22, Express, Mongoose, Zod, Repository Strategy Pattern (Static JSON & MongoDB, extensible to SQL).
-- **Frontend (`apps/web`):** Latest Angular (Standalone Components, Signals, modern control flow `@if`/`@for`/`@switch`), **NgRx SignalStore**, and **Stencil.js** UI library via `@stencil/angular-output-target`.
+- **Frontend (`src/web`):** Latest Angular (Standalone Components, Signals, modern control flow `@if`/`@for`/`@switch`), **NgRx SignalStore**, and **Stencil.js** UI library via `@stencil/angular-output-target`.
 - **Shared Models (`model/`):** Shared TypeScript contracts, metadata schemas, and domain entities.
 - **Testing:** **Jest** for unit tests, **Playwright** for integration/E2E tests.
 - **Code Quality:** ESLint + Prettier with strict TypeScript rules.
@@ -21,7 +21,8 @@ Respect the workspace boundaries and import paths strictly:
 ├── .github/
 │   └── copilot-instructions.md
 ├── apps/
-│   ├── api/                 # Express REST API (Node 22 ESM)
+│   └── api/                 # Express REST API (Node 22 ESM)
+├── src/
 │   └── web/                 # Angular frontend + SDUI renderer
 ├── model/                   # Shared packages across api & web
 │   ├── api/                 # Shared REST DTOs, request/response & SDUI UI schema contracts
@@ -32,7 +33,7 @@ Respect the workspace boundaries and import paths strictly:
 └── package.json             # npm workspaces root configuration
 ```
 
-- **Cross-Workspace Imports:** Both `apps/api` and `apps/web` must import shared API contracts and Server-Driven UI (SDUI) types directly from `model/api`, `model/metadata`, and `model/entity`. Never duplicate DTOs or interfaces across `apps/api` and `apps/web`.
+- **Cross-Workspace Imports:** Both `apps/api` and `src/web` must import shared API contracts and Server-Driven UI (SDUI) types directly from `model/api`, `model/metadata`, and `model/entity`. Never duplicate DTOs or interfaces across `apps/api` and `src/web`.
 
 ---
 
@@ -69,7 +70,7 @@ Respect the workspace boundaries and import paths strictly:
 
 ---
 
-## 5. Frontend Guidelines (`apps/web`)
+## 5. Frontend Guidelines (`src/web`)
 
 ### Modern Angular & State Management
 

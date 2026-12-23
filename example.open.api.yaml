@@ -1,0 +1,876 @@
+openapi: 3.0.3
+info:
+  title: Entity API
+  version: 1.0.0
+  description: API for retrieving entity details.
+servers:
+  - url: /
+    description: Same server that hosts the API
+paths:
+  /api/v1/accounts:
+    get:
+      summary: List accounts using RSQL / FIQL
+      description: |
+        Retrieves accounts filtered by an RSQL / FIQL query string.
+
+        **Supported RSQL / FIQL Operators:**
+        * `==` (Equal to)
+        * `!=` (Not equal to)
+        * `=gt=` or `>` (Greater than)
+        * `=ge=` or `>=` (Greater than or equal to)
+        * `=lt=` or `<` (Less than)
+        * `=le=` or `<=` (Less than or equal to)
+        * `=in=` (In list, e.g., `status=in=(active,pending)`)
+        * `=out=` (Not in list)
+        * `;` (Logical AND)
+        * `,` (Logical OR)
+
+        **Filterable Fields:** `id`, `name`, `email`, `status`, `isActive`, `createdAt`, `employeeCount`, `creditLimit`, `tags`, `address.city`, `address.country`.
+      operationId: listAccounts
+      parameters:
+        - name: query
+          in: query
+          required: false
+          description: RSQL / FIQL filter expression
+          schema:
+            type: string
+            minLength: 1
+          examples:
+            activeLargeAccounts:
+              summary: Active accounts with over 100 employees
+              value: status==active;employeeCount=gt=100
+            spanishCities:
+              summary: Accounts in Bilbao or Madrid
+              value: address.country==ES;(address.city==Bilbao,address.city==Madrid)
+            creditAndTags:
+              summary: Enterprise accounts with minimum credit limit
+              value: tags==enterprise;creditLimit=ge=10000
+      responses:
+        '200':
+          description: Accounts retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Accounts'
+              example:
+                - id: acc_67890
+                  name: Acme Corporation
+                  email: contact@example.com
+                  status: active
+                  isActive: true
+                  createdAt: '2026-01-15T09:30:00Z'
+                  phone: +34 600 000 000
+                  employeeCount: 250
+                  creditLimit: 15000.5
+                  tags:
+                    - enterprise
+                    - priority
+                - id: acc_67891
+                  name: Example Studio
+                  email: hello@example.org
+                  status: pending
+                  isActive: false
+                  createdAt: '2026-03-02T11:00:00Z'
+        '400':
+          description: Invalid RSQL / FIQL query syntax or unknown field
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Create an account
+      description: Creates or updates a list of accounts. The server assigns the ID and creation date.
+      operationId: createAccount
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Accounts'
+            example:
+              - id: acc_67890
+                name: Acme Corporation
+                email: contact@example.com
+                status: active
+                isActive: true
+                createdAt: '2026-01-15T09:30:00Z'
+                phone: +34 600 000 000
+                employeeCount: 250
+                creditLimit: 15000.5
+                tags:
+                  - enterprise
+                  - priority
+              - id: acc_67891
+                name: Example Studio
+                email: hello@example.org
+                status: pending
+                isActive: false
+                createdAt: '2026-03-02T11:00:00Z'
+      responses:
+        '201':
+          description: Account created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Accounts'
+              example:
+                - id: acc_67890
+                  name: Acme Corporation
+                  email: contact@example.com
+                  status: active
+                  isActive: true
+                  createdAt: '2026-01-15T09:30:00Z'
+                  phone: +34 600 000 000
+                  employeeCount: 250
+                  creditLimit: 15000.5
+                  tags:
+                    - enterprise
+                    - priority
+                - id: acc_67891
+                  name: Example Studio
+                  email: hello@example.org
+                  status: pending
+                  isActive: false
+                  createdAt: '2026-03-02T11:00:00Z'
+        '400':
+          description: Invalid account data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/account/{accountId}:
+    get:
+      summary: Get all entities for an account
+      description: Retrieves a list of entities associated with a specific account.
+      operationId: getEntitiesByAccount
+      parameters:
+        - name: accountId
+          in: path
+          required: true
+          description: Unique identifier of the account
+          schema:
+            type: string
+            example: acc_67890
+      responses:
+        '200':
+          description: List of entities retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Account'
+              example:
+                - id: acc_67890
+                  name: Acme Corporation
+                  email: contact@example.com
+                  status: active
+                  isActive: true
+                  createdAt: '2026-01-15T09:30:00Z'
+                  phone: +34 600 000 000
+                  employeeCount: 250
+                  creditLimit: 15000.5
+                  tags:
+                    - enterprise
+                    - priority
+                - id: acc_67891
+                  name: Example Studio
+                  email: hello@example.org
+                  status: pending
+                  isActive: false
+                  createdAt: '2026-03-02T11:00:00Z'
+        '404':
+          description: Account not found or no entities available
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/view/{viewId}:
+    get:
+      summary: Get view without entity ID
+      operationId: getView
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UiView'
+              example:
+                id: account-view
+                name: Account View
+                entityType: business_component
+                attributes: {}
+                viewItems:
+                  view-item-003:
+                    id: view-item-003
+                    name: AccountDetails
+                    entityType: business_component
+                    attributes: {}
+                    controls:
+                      accountNameTextBox:
+                        id: accountNameTextBox
+                        name: accountNameTextBox
+                        entityType: business_component
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        requiredLevel: REQUIRED
+                      accountEmailTextBox:
+                        id: accountEmailTextBox
+                        name: accountEmailTextBox
+                        entityType: business_component
+                        attributes: {}
+                        label: Email
+                        attributeName: email
+                        requiredLevel: REQUIRED
+                    viewItemMode: ENABLED
+                entityObject:
+                  account:
+                    id: acc_67890
+                    name: Acme Corporation
+                    entityType: business_component
+                    attributes: {}
+                    uiEntityItems:
+                      - id: acc_67890
+                        name: Acme Corporation
+                        entityType: business_component
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: business_component
+                            attributes: {}
+                            value: Acme Corporation
+                            type: string
+                            businessLogic: []
+                          - id: email
+                            name: email
+                            entityType: business_component
+                            attributes: {}
+                            value: contact@example.com
+                            type: string
+                            businessLogic: []
+                        isEditable: true
+                        isInactive: false
+                loading: false
+        '404':
+          description: View not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/view/{viewId}/{entityId}:
+    get:
+      summary: Get view for a specific entity
+      operationId: getViewByEntity
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UiView'
+              example:
+                id: account-view
+                name: Account View
+                entityType: business_component
+                attributes: {}
+                viewItems:
+                  view-item-003:
+                    id: view-item-003
+                    name: AccountDetails
+                    entityType: business_component
+                    attributes: {}
+                    controls:
+                      accountNameTextBox:
+                        id: accountNameTextBox
+                        name: accountNameTextBox
+                        entityType: business_component
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        requiredLevel: REQUIRED
+                      accountEmailTextBox:
+                        id: accountEmailTextBox
+                        name: accountEmailTextBox
+                        entityType: business_component
+                        attributes: {}
+                        label: Email
+                        attributeName: email
+                        requiredLevel: REQUIRED
+                    viewItemMode: ENABLED
+                entityObject:
+                  account:
+                    id: acc_67890
+                    name: Acme Corporation
+                    entityType: business_component
+                    attributes: {}
+                    uiEntityItems:
+                      - id: acc_67890
+                        name: Acme Corporation
+                        entityType: business_component
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: business_component
+                            attributes: {}
+                            value: Acme Corporation
+                            type: string
+                            businessLogic: []
+                          - id: email
+                            name: email
+                            entityType: business_component
+                            attributes: {}
+                            value: contact@example.com
+                            type: string
+                            businessLogic: []
+                        isEditable: true
+                        isInactive: false
+                loading: false
+        '404':
+          description: View or entity not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    put:
+      summary: Save an entity through a view
+      description: Changes the attributes that have a control in the view.
+      operationId: saveViewEntity
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UiViewEntity'
+      responses:
+        '200':
+          description: The view with the saved entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UiView'
+              example:
+                id: account-view
+                name: Account View
+                entityType: business_component
+                attributes: {}
+                viewItems:
+                  view-item-003:
+                    id: view-item-003
+                    name: AccountDetails
+                    entityType: business_component
+                    attributes: {}
+                    controls:
+                      accountNameTextBox:
+                        id: accountNameTextBox
+                        name: accountNameTextBox
+                        entityType: business_component
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        requiredLevel: REQUIRED
+                      accountEmailTextBox:
+                        id: accountEmailTextBox
+                        name: accountEmailTextBox
+                        entityType: business_component
+                        attributes: {}
+                        label: Email
+                        attributeName: email
+                        requiredLevel: REQUIRED
+                    viewItemMode: ENABLED
+                entityObject:
+                  account:
+                    id: acc_67890
+                    name: Acme Corporation
+                    entityType: business_component
+                    attributes: {}
+                    uiEntityItems:
+                      - id: acc_67890
+                        name: Acme Corporation
+                        entityType: business_component
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: business_component
+                            attributes: {}
+                            value: Acme Corporation
+                            type: string
+                            businessLogic: []
+                          - id: email
+                            name: email
+                            entityType: business_component
+                            attributes: {}
+                            value: contact@example.com
+                            type: string
+                            businessLogic: []
+                        isEditable: true
+                        isInactive: false
+                loading: false
+        '400':
+          description: Invalid data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: View or entity not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  parameters:
+    ViewIdParam:
+      name: viewId
+      in: path
+      required: true
+      description: The unique identifier of the view
+      schema:
+        type: string
+    EntityIdParam:
+      name: entityId
+      in: path
+      required: true
+      description: The unique identifier of the entity
+      schema:
+        type: string
+  schemas:
+    Account:
+      type: object
+      description: Customer account that owns entities
+      required:
+        - id
+        - name
+        - email
+        - status
+        - isActive
+        - createdAt
+      properties:
+        id:
+          type: string
+          readOnly: true
+          description: Unique identifier of the account, assigned by the server
+          example: acc_67890
+        name:
+          type: string
+          minLength: 1
+          description: Display name of the account
+          example: Acme Corporation
+        email:
+          type: string
+          format: email
+          description: Primary contact email address
+          example: contact@example.com
+        status:
+          $ref: '#/components/schemas/AccountStatus'
+        isActive:
+          type: boolean
+          description: Whether the account can currently be used
+          example: true
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          example: '2026-01-15T09:30:00Z'
+        phone:
+          type: string
+          nullable: true
+          description: Contact phone number, or null if removed
+          example: +34 600 000 000
+        employeeCount:
+          type: integer
+          minimum: 0
+          description: Number of employees
+          example: 250
+        creditLimit:
+          type: number
+          format: double
+          minimum: 0
+          description: Maximum credit in euros
+          example: 15000.5
+        tags:
+          type: array
+          description: Labels used to classify the account
+          items:
+            type: string
+          example:
+            - enterprise
+            - priority
+        address:
+          $ref: '#/components/schemas/Address'
+    Accounts:
+      type: array
+      description: List of accounts
+      items:
+        $ref: '#/components/schemas/Account'
+    AccountStatus:
+      type: string
+      description: Lifecycle state of the account
+      enum:
+        - pending
+        - active
+        - suspended
+        - closed
+      example: active
+    Address:
+      type: object
+      description: Postal address
+      required:
+        - street
+        - city
+        - country
+      properties:
+        street:
+          type: string
+          example: Gran Via 1
+        city:
+          type: string
+          example: Bilbao
+        postalCode:
+          type: string
+          example: '48001'
+        country:
+          type: string
+          description: Two-letter ISO 3166-1 country code
+          minLength: 2
+          maxLength: 2
+          example: ES
+    UiView:
+      type: object
+      description: UI view with its loading state and keyed view items
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - viewItems
+        - loading
+        - entityObject
+      properties:
+        id:
+          type: string
+          example: customer-view
+        name:
+          type: string
+          example: Customer View
+        entityType:
+          type: string
+          description: Kind of entity
+          example: business_component
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        entityObject:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/UiViewEntity'
+        viewItems:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/UiViewItem'
+        loading:
+          type: boolean
+          example: false
+    UiViewItem:
+      type: object
+      description: A keyed UI view item and its controls
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - controls
+        - viewItemMode
+      properties:
+        id:
+          type: string
+          example: customer-details
+        name:
+          type: string
+          example: Customer Details
+        entityType:
+          type: string
+          description: Kind of entity
+          example: business_component
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        controls:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/UiViewItemControl'
+        isLoading:
+          type: boolean
+          example: false
+        isVisible:
+          type: boolean
+          example: true
+        isValid:
+          type: boolean
+          example: true
+        viewItemMode:
+          type: string
+          enum:
+            - ENABLED
+            - DISABLED
+          example: ENABLED
+    UiViewEntity:
+      type: object
+      description: UI view entity data
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - uiEntityItems
+      properties:
+        id:
+          type: string
+          example: customer-view
+        name:
+          type: string
+          example: Customer View
+        entityType:
+          type: string
+          description: Kind of entity
+          example: business_component
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        uiEntityItems:
+          type: array
+          items:
+            $ref: '#/components/schemas/UiViewEntityItem'
+        loading:
+          type: boolean
+          example: false
+    UiViewEntityItem:
+      type: object
+      description: UI view entity data
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - isEditable
+        - isInactive
+        - uiAttributes
+      properties:
+        id:
+          type: string
+          example: customer-view
+        name:
+          type: string
+          example: Customer View
+        entityType:
+          type: string
+          description: Kind of entity
+          example: business_component
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        uiAttributes:
+          type: array
+          items:
+            $ref: '#/components/schemas/UiViewEntityAttributes'
+        isEditable:
+          type: boolean
+        isInactive:
+          type: boolean
+    UiViewEntityAttributes:
+      type: object
+      description: UI view entity data
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - value
+        - type
+        - businessLogic
+      properties:
+        id:
+          type: string
+          example: customer-view
+        name:
+          type: string
+          example: attribute name
+        entityType:
+          type: string
+          description: Kind of entity
+          example: business_component
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        value:
+          type: string
+          example: anything can come here
+        type:
+          $ref: '#/components/schemas/UiViewEntityAttributesTypes'
+        choices:
+          type: array
+          description: Options of a selection; left out for other types
+          items:
+            $ref: '#/components/schemas/UiViewEntityAttributeChoices'
+        businessLogic:
+          type: array
+          items:
+            $ref: '#/components/schemas/UiViewEntityBusinessLogic'
+    ValidationEvents:
+      type: string
+      enum:
+        - load
+        - change
+        - save
+    UiViewEntityAttributesTypes:
+      type: string
+      enum:
+        - string
+        - single-select
+        - multi-select
+        - number
+        - boolean
+        - lookup
+    UiViewEntityAttributeChoices:
+      type: object
+      description: UI view choices
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - label
+        - isVisible
+        - isInactive
+      properties:
+        id:
+          type: string
+          example: key
+        name:
+          type: string
+          example: val
+        entityType:
+          type: string
+          description: Kind of entity
+          example: business_component
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        label:
+          type: string
+          example: Value
+        isInactive:
+          type: boolean
+          example: false
+        isVisible:
+          type: boolean
+          example: true
+    UiViewEntityBusinessLogic:
+      type: object
+      description: UI attribute business logic
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - events
+      properties:
+        id:
+          type: string
+          example: key
+        name:
+          type: string
+          example: val
+        entityType:
+          type: string
+          description: Kind of entity
+          example: business_component
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        events:
+          type: array
+          items:
+            $ref: '#/components/schemas/ValidationEvents'
+    UiViewItemControl:
+      type: object
+      description: UI control metadata for a view item
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - label
+        - attributeName
+      properties:
+        id:
+          type: string
+          example: customer-name
+        name:
+          type: string
+          example: Customer Name
+        entityType:
+          type: string
+          description: Kind of entity
+          example: business_component
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        label:
+          type: string
+          example: Customer name
+        attributeName:
+          type: string
+          description: Id of the entity attribute that this control edits
+          example: email
+        isVisible:
+          type: boolean
+          example: true
+        isDisabled:
+          type: boolean
+          example: false
+        isDirty:
+          type: boolean
+          example: false
+        requiredLevel:
+          $ref: '#/components/schemas/UiViewItemControlRequired'
+    UiViewItemControlRequired:
+      type: string
+      description: Requirement level for a UI view item control
+      enum:
+        - REQUIRED
+        - RECOMMENDED
+      example: REQUIRED
+    Error:
+      type: object
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: integer
+          example: 404
+        message:
+          type: string
+          example: Entity not found

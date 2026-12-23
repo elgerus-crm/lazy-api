@@ -1,6 +1,6 @@
 # Repository Coding Standards
 
-This document defines the mandatory coding standards, naming conventions, and architectural patterns for all workspaces (`apps/api`, `apps/web`, `model/*`, `packages/*`, and `tests/`).
+This document defines the mandatory coding standards, naming conventions, and architectural patterns for all workspaces (`apps/api`, `src/web`, `model/*`, `packages/*`, and `tests/`).
 
 ---
 
@@ -106,7 +106,7 @@ export type Result<T, E = IAppError> =
 
 ---
 
-## 6. Angular & SignalStore Conventions (`apps/web`)
+## 6. Angular & SignalStore Conventions (`src/web`)
 
 - **Standalone & OnPush:** Every component must be `standalone: true` and set `changeDetection: ChangeDetectionStrategy.OnPush`.
 - **Signal Inputs & Outputs:** Use `input()`, `input.required()`, and `output()` instead of `@Input()` and `@Output()` decorators.
@@ -119,7 +119,8 @@ export type Result<T, E = IAppError> =
 
 ## 7. Comments & Formatting
 
-- **Minimalist Comments:** Write self-documenting code with clear variable and function names. Do not add JSDoc blocks to obvious methods or leave commented-out dead code in files.
+- **Minimalist Comments:** Write self-documenting code with clear variable and function names. Do not leave commented-out code in files.
+- **TSDoc:** Exported classes, interfaces and services have a TSDoc comment that explains their purpose. Do not repeat what the name or type already says, and do not document obvious methods.
 - **When to Comment:** Add brief inline comments _only_ to explain non-obvious business constraints, regex patterns, or external API workarounds (`// WHY: ...`).
 - **Prettier Baseline:**
   - Single quotes (`'`)

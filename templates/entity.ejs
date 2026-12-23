@@ -2,12 +2,11 @@
 const doc = (text) => text
   ? `/**\n${text.split('\n').map((line) => ` * ${line}`).join('\n')}\n */\n`
   : '';
-const declare = (field) => `${field.name}: ${field.type};`;
+const declare = (field) => `${field.name}${field.isRequired ? '' : '?'}: ${field.type};`;
 // The Entity schema defines the base type itself, so it must not import it.
 const isBase = it.name === 'Entity';
-// Declared by BusinessModelItem, so the generated interface must not redeclare them.
-const inheritedNames = ['id', 'name', 'entityType', 'attributes'];
-const ownFields = it.fields.filter((field) => !inheritedNames.includes(field.name));
+// Inherited from the base class, so the generated interface must not redeclare them.
+const ownFields = it.fields.filter((field) => !it.inheritedNames.includes(field.name));
 const attributeUnion = [
   ...(isBase ? ["'id'", "'name'"] : ['EntityAttributeName']),
   ...ownFields.map((field) => /^[\w$]/.test(field.name) ? `'${field.name}'` : field.name),
