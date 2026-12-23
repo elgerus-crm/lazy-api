@@ -184,6 +184,7 @@ paths:
         * `=le=` or `<=` (Less than or equal to)
         * `=in=` (In list, e.g., `name=in=(Acme,Example)`)
         * `=out=` (Not in list)
+        * `=contains=` (Contains the text, in upper or lower case; for a reference, the name of the record)
         * `;` (Logical AND)
         * `,` (Logical OR)
 
@@ -192,6 +193,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/ViewIdParam'
         - $ref: '#/components/parameters/FilterParam'
+        - $ref: '#/components/parameters/SortParam'
         - $ref: '#/components/parameters/OffsetParam'
         - $ref: '#/components/parameters/LimitParam'
       responses:
@@ -343,6 +345,7 @@ paths:
         * `=le=` or `<=` (Less than or equal to)
         * `=in=` (In list, e.g., `name=in=(Acme,Example)`)
         * `=out=` (Not in list)
+        * `=contains=` (Contains the text, in upper or lower case; for a reference, the name of the record)
         * `;` (Logical AND)
         * `,` (Logical OR)
 
@@ -351,6 +354,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/ViewIdParam'
         - $ref: '#/components/parameters/FilterParam'
+        - $ref: '#/components/parameters/SortParam'
         - $ref: '#/components/parameters/OffsetParam'
         - $ref: '#/components/parameters/LimitParam'
       responses:
@@ -490,6 +494,7 @@ paths:
         - $ref: '#/components/parameters/ModelIdParam'
         - $ref: '#/components/parameters/ViewIdParam'
         - $ref: '#/components/parameters/FilterParam'
+        - $ref: '#/components/parameters/SortParam'
         - $ref: '#/components/parameters/OffsetParam'
         - $ref: '#/components/parameters/LimitParam'
       responses:
@@ -707,6 +712,23 @@ components:
         byCredit:
           summary: Accounts with a minimum credit limit
           value: 'creditLimit=ge=10000'
+    SortParam:
+      name: sort
+      in: query
+      required: false
+      description: |
+        Field that sets the order, with `-` in front for the reverse order. Only fields with a control in the
+        view, and none that refers to another table. Records without a value come first.
+      schema:
+        type: string
+        minLength: 1
+      examples:
+        byName:
+          summary: From A to Z
+          value: name
+        byCredit:
+          summary: Highest credit limit first
+          value: '-creditLimit'
     OffsetParam:
       name: offset
       in: query
@@ -4921,6 +4943,19 @@ components:
           example: 'email'
         controlType:
           $ref: '#/components/schemas/ControlType'
+        valueType:
+          type: string
+          description: How the values are compared in a filter
+          enum:
+            - string
+            - number
+            - boolean
+            - date
+          example: 'string'
+        isSortable:
+          type: boolean
+          description: Whether a list can be sorted by this field
+          example: true
         isVisible:
           type: boolean
           example: true

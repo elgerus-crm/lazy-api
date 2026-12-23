@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it } from '@jest/globals';
 import type { EntityRow } from '@api/model/metadata/general/entity-row.ts';
 import { fail } from '../data-source.adapter.ts';
 import type { EntityCheck, IDataSourceAdapter } from '../data-source.adapter.ts';
+import type { Filter } from '../rsql-filter.ts';
 
 const TYPE = 'account';
 
@@ -105,6 +106,77 @@ export function describeDataSource(
         limit: 1,
       });
       expect(result.isOk && result.data.map((row) => row.id)).toEqual(['3']);
+    });
+
+    it('sorts texts without looking at the case, and breaks ties with the id', async () => {
+      const names = { 1: 'beta', 2: 'Alpha', 3: 'alpha', 4: 'Ädler', 5: undefined };
+      for (const [id, label] of Object.entries(names).toReversed()) {
+        await adapter.create(TYPE, createRow(id, label === undefined ? {} : { label }));
+      }
+      const sort = async (isDescending: boolean, page = {}): Promise<unknown> => {
+        const rows = await adapter.find(TYPE, { sort: { field: 'label', isDescending }, ...page });
+        return rows.isOk && rows.data.map(({ id }) => id);
+      };
+      expect(await sort(false)).toEqual(['5', '4', '2', '3', '1']);
+      expect(await sort(true)).toEqual(['1', '2', '3', '4', '5']);
+      expect(await sort(false, { offset: 1, limit: 2 })).toEqual(['4', '2']);
+    });
+
+    it('sorts numbers and yes or no by their value', async () => {
+      const rows = { 1: { size: 10, isOn: true }, 2: { size: 9, isOn: false }, 3: { size: -1 } };
+      for (const [id, fields] of Object.entries(rows)) {
+        await adapter.create(TYPE, createRow(id, fields));
+      }
+      const sort = async (field: string): Promise<unknown> => {
+        const found = await adapter.find(TYPE, { sort: { field, isDescending: false } });
+        return found.isOk && found.data.map(({ id }) => id);
+      };
+      expect(await sort('size')).toEqual(['3', '2', '1']);
+      expect(await sort('isOn')).toEqual(['3', '2', '1']);
+    });
+
+    it('finds a part of a text, without a special meaning for any character', async () => {
+      const names = { 1: 'Acme (Spain)', 2: 'ACME.', 3: 'Other' };
+      for (const [id, label] of Object.entries(names)) {
+        await adapter.create(TYPE, createRow(id, { label }));
+      }
+      const search = async (text: string): Promise<unknown> => {
+        const rows = await adapter.find(TYPE, {
+          filter: {
+            type: 'condition',
+            path: ['label'],
+            kind: 'string',
+            operator: '=contains=',
+            values: [text],
+          },
+        });
+        return rows.isOk && rows.data.map(({ id }) => id);
+      };
+      expect(await search('acme')).toEqual(['1', '2']);
+      expect(await search('(S')).toEqual(['1']);
+      expect(await search('.')).toEqual(['2']);
+    });
+
+    it('finds rows without a value, and combines conditions', async () => {
+      await adapter.create(TYPE, createRow('1', { owner: 'a' }));
+      await adapter.create(TYPE, createRow('2'));
+      await adapter.create(TYPE, createRow('3', { owner: 'b' }));
+      const find = async (filter: Filter): Promise<unknown> => {
+        const rows = await adapter.find(TYPE, { filter });
+        return rows.isOk && rows.data.map(({ id }) => id);
+      };
+      const missing: Filter = { type: 'missing', path: ['owner'] };
+      const isIn = (values: string[]): Filter => ({
+        type: 'condition',
+        path: ['owner'],
+        kind: 'string',
+        operator: '=in=',
+        values,
+      });
+      expect(await find(missing)).toEqual(['2']);
+      expect(await find({ type: 'or', left: missing, right: isIn(['a']) })).toEqual(['1', '2']);
+      expect(await find({ type: 'and', left: missing, right: isIn(['a']) })).toEqual([]);
+      expect(await find(isIn([]))).toEqual([]);
     });
 
     it('counts all matches', async () => {

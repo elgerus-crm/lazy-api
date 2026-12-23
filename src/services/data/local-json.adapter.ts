@@ -11,6 +11,7 @@ import { DATA_FOLDERS } from '../data-folders.ts';
 import type { IDataFolders } from '../data-folders.ts';
 import { fail } from './data-source.adapter.ts';
 import { matchesFilter } from './rsql-filter.ts';
+import { sortRows } from './sort-rows.ts';
 import type {
   DataSourceError,
   EntityChanges,
@@ -45,11 +46,12 @@ export class LocalJsonAdapter implements IDataSourceAdapter {
     const rows = await this.readRows(entityType);
     if (!rows.isOk) return rows;
 
-    const { filter, offset = 0, limit } = query;
+    const { filter, sort, offset = 0, limit } = query;
     const matches =
       filter === undefined ? rows.data : rows.data.filter((row) => matchesFilter(row, filter));
+    const sorted = sort === undefined ? matches : sortRows(matches, sort);
     const end = limit === undefined ? undefined : offset + limit;
-    return { isOk: true, data: matches.slice(offset, end) };
+    return { isOk: true, data: sorted.slice(offset, end) };
   }
 
   async count(

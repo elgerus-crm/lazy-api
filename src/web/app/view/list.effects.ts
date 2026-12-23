@@ -2,7 +2,17 @@ import { inject, Injectable } from '@angular/core';
 
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
-import { catchError, EMPTY, filter, map, mergeMap, of, switchMap, withLatestFrom } from 'rxjs';
+import {
+  catchError,
+  debounceTime,
+  EMPTY,
+  filter,
+  map,
+  mergeMap,
+  of,
+  switchMap,
+  withLatestFrom,
+} from 'rxjs';
 
 import { SessionActions } from '../auth/session.actions';
 import { ListActions } from './list.actions';
@@ -13,6 +23,9 @@ import { toFailure } from './view-failure';
 import { isSameView } from './view-key';
 import { ViewActions } from './view.actions';
 import { selectAddress } from './view.selectors';
+
+/** Milliseconds without another change, so that not every key sends a request. */
+const SEARCH_DELAY = 300;
 
 /** Loads the records of a view, and selects the first one when a list opens. */
 @Injectable()
@@ -29,13 +42,29 @@ export class ListEffects {
       switchMap(([, { request, status }]) =>
         request === null || status !== 'loading'
           ? EMPTY
-          : this.api.list(request, request.offset, request.limit).pipe(
+          : this.api.list(request).pipe(
               map((view) => ListActions.loaded({ request, view })),
               catchError((error: unknown) =>
                 of(ListActions.loadFailed({ request, failure: toFailure(error) })),
               ),
             ),
       ),
+    ),
+  );
+
+  readonly search = createEffect(() =>
+    this.actions.pipe(
+      ofType(ListActions.criteriaChanged),
+      debounceTime(SEARCH_DELAY),
+      withLatestFrom(this.store.select(selectListState)),
+      mergeMap(([{ list, stored }, { request }]) => {
+        // The user may have left the list meanwhile. It is loaded when they come back.
+        if (request === null || !isSameView(request, list)) return EMPTY;
+        const { area, viewId, limit } = request;
+        const { query, sort } = stored;
+        if (request.query === query && request.sort === sort) return EMPTY;
+        return of(ListActions.opened({ request: { area, viewId, offset: 0, limit, query, sort } }));
+      }),
     ),
   );
 

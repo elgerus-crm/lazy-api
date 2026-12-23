@@ -19,7 +19,9 @@
             "label": "Name",
             "attributeName": "name",
             "controlType": "text",
-            "requiredLevel": "REQUIRED"
+            "requiredLevel": "REQUIRED",
+            "valueType": "string",
+            "isSortable": true
           },
           "accountEmailTextBox": {
             "id": "accountEmailTextBox",
@@ -29,7 +31,9 @@
             "label": "Email",
             "attributeName": "email",
             "controlType": "text",
-            "requiredLevel": "REQUIRED"
+            "requiredLevel": "REQUIRED",
+            "valueType": "string",
+            "isSortable": true
           },
           "accountCreditLimitTextBox": {
             "id": "accountCreditLimitTextBox",
@@ -38,7 +42,9 @@
             "attributes": {},
             "label": "Credit limit",
             "attributeName": "creditLimit",
-            "controlType": "text"
+            "controlType": "text",
+            "valueType": "number",
+            "isSortable": true
           }
         },
         "viewItemMode": "ENABLED",
@@ -58,7 +64,9 @@
             "attributes": {},
             "label": "Name",
             "attributeName": "name",
-            "controlType": "text"
+            "controlType": "text",
+            "valueType": "string",
+            "isSortable": true
           },
           "account-contact-list-email": {
             "id": "account-contact-list-email",
@@ -67,7 +75,9 @@
             "attributes": {},
             "label": "Email",
             "attributeName": "email",
-            "controlType": "text"
+            "controlType": "text",
+            "valueType": "string",
+            "isSortable": true
           },
           "account-contact-list-phone": {
             "id": "account-contact-list-phone",
@@ -76,7 +86,9 @@
             "attributes": {},
             "label": "Phone",
             "attributeName": "phone",
-            "controlType": "text"
+            "controlType": "text",
+            "valueType": "string",
+            "isSortable": true
           },
           "account-contact-list-role": {
             "id": "account-contact-list-role",
@@ -85,7 +97,9 @@
             "attributes": {},
             "label": "Role",
             "attributeName": "role",
-            "controlType": "text"
+            "controlType": "text",
+            "valueType": "string",
+            "isSortable": true
           },
           "account-contact-list-isPrimary": {
             "id": "account-contact-list-isPrimary",
@@ -94,7 +108,9 @@
             "attributes": {},
             "label": "Primary contact",
             "attributeName": "isPrimary",
-            "controlType": "toggle"
+            "controlType": "toggle",
+            "valueType": "boolean",
+            "isSortable": true
           }
         },
         "viewItemMode": "ENABLED",
@@ -116,7 +132,9 @@
             "attributes": {},
             "label": "Name",
             "attributeName": "name",
-            "controlType": "text"
+            "controlType": "text",
+            "valueType": "string",
+            "isSortable": true
           },
           "account-address-list-street": {
             "id": "account-address-list-street",
@@ -125,7 +143,9 @@
             "attributes": {},
             "label": "Street",
             "attributeName": "street",
-            "controlType": "text"
+            "controlType": "text",
+            "valueType": "string",
+            "isSortable": true
           },
           "account-address-list-city": {
             "id": "account-address-list-city",
@@ -134,7 +154,9 @@
             "attributes": {},
             "label": "City",
             "attributeName": "city",
-            "controlType": "text"
+            "controlType": "text",
+            "valueType": "string",
+            "isSortable": true
           },
           "account-address-list-postalCode": {
             "id": "account-address-list-postalCode",
@@ -143,7 +165,9 @@
             "attributes": {},
             "label": "Postal code",
             "attributeName": "postalCode",
-            "controlType": "text"
+            "controlType": "text",
+            "valueType": "string",
+            "isSortable": true
           },
           "account-address-list-country": {
             "id": "account-address-list-country",
@@ -152,7 +176,9 @@
             "attributes": {},
             "label": "Country",
             "attributeName": "country",
-            "controlType": "text"
+            "controlType": "text",
+            "valueType": "string",
+            "isSortable": true
           }
         },
         "viewItemMode": "ENABLED",
@@ -173,7 +199,9 @@
             "attributes": {},
             "label": "Type",
             "attributeName": "accountType",
-            "controlType": "select"
+            "controlType": "select",
+            "valueType": "string",
+            "isSortable": true
           },
           "account-classification-industry": {
             "id": "account-classification-industry",
@@ -182,7 +210,9 @@
             "attributes": {},
             "label": "Industry",
             "attributeName": "industry",
-            "controlType": "select"
+            "controlType": "select",
+            "valueType": "string",
+            "isSortable": true
           },
           "account-classification-parentAccountId": {
             "id": "account-classification-parentAccountId",
@@ -191,7 +221,9 @@
             "attributes": {},
             "label": "Parent account",
             "attributeName": "parentAccountId",
-            "controlType": "select"
+            "controlType": "select",
+            "valueType": "string",
+            "isSortable": false
           },
           "account-classification-ownerId": {
             "id": "account-classification-ownerId",
@@ -200,7 +232,9 @@
             "attributes": {},
             "label": "Owner",
             "attributeName": "ownerId",
-            "controlType": "select"
+            "controlType": "select",
+            "valueType": "string",
+            "isSortable": false
           }
         },
         "viewItemMode": "ENABLED",
@@ -220,7 +254,9 @@
             "attributes": {},
             "label": "Name",
             "attributeName": "name",
-            "controlType": "text"
+            "controlType": "text",
+            "valueType": "string",
+            "isSortable": true
           },
           "account-opportunities-list-stage": {
             "id": "account-opportunities-list-stage",
@@ -229,7 +265,9 @@
             "attributes": {},
             "label": "Stage",
             "attributeName": "stage",
-            "controlType": "select"
+            "controlType": "select",
+            "valueType": "string",
+            "isSortable": true
           },
           "account-opportunities-list-status": {
             "id": "account-opportunities-list-status",
@@ -238,7 +276,9 @@
             "attributes": {},
             "label": "Status",
             "attributeName": "status",
-            "controlType": "select"
+            "controlType": "select",
+            "valueType": "string",
+            "isSortable": true
           },
           "account-opportunities-list-amount": {
             "id": "account-opportunities-list-amount",
@@ -247,7 +287,9 @@
             "attributes": {},
             "label": "Amount",
             "attributeName": "amount",
-            "controlType": "text"
+            "controlType": "text",
+            "valueType": "number",
+            "isSortable": true
           },
           "account-opportunities-list-expectedCloseDate": {
             "id": "account-opportunities-list-expectedCloseDate",
@@ -256,7 +298,9 @@
             "attributes": {},
             "label": "Expected close date",
             "attributeName": "expectedCloseDate",
-            "controlType": "date"
+            "controlType": "date",
+            "valueType": "date",
+            "isSortable": true
           }
         },
         "viewItemMode": "ENABLED",
@@ -278,7 +322,9 @@
             "attributes": {},
             "label": "Name",
             "attributeName": "name",
-            "controlType": "text"
+            "controlType": "text",
+            "valueType": "string",
+            "isSortable": true
           },
           "account-sales-orders-list-status": {
             "id": "account-sales-orders-list-status",
@@ -287,7 +333,9 @@
             "attributes": {},
             "label": "Status",
             "attributeName": "status",
-            "controlType": "select"
+            "controlType": "select",
+            "valueType": "string",
+            "isSortable": true
           },
           "account-sales-orders-list-deliveryStatus": {
             "id": "account-sales-orders-list-deliveryStatus",
@@ -296,7 +344,9 @@
             "attributes": {},
             "label": "Delivery",
             "attributeName": "deliveryStatus",
-            "controlType": "select"
+            "controlType": "select",
+            "valueType": "string",
+            "isSortable": true
           },
           "account-sales-orders-list-orderDate": {
             "id": "account-sales-orders-list-orderDate",
@@ -305,7 +355,9 @@
             "attributes": {},
             "label": "Order date",
             "attributeName": "orderDate",
-            "controlType": "date"
+            "controlType": "date",
+            "valueType": "date",
+            "isSortable": true
           },
           "account-sales-orders-list-totalAmount": {
             "id": "account-sales-orders-list-totalAmount",
@@ -314,7 +366,9 @@
             "attributes": {},
             "label": "Total",
             "attributeName": "totalAmount",
-            "controlType": "text"
+            "controlType": "text",
+            "valueType": "number",
+            "isSortable": true
           }
         },
         "viewItemMode": "ENABLED",
@@ -336,7 +390,9 @@
             "attributes": {},
             "label": "Name",
             "attributeName": "name",
-            "controlType": "text"
+            "controlType": "text",
+            "valueType": "string",
+            "isSortable": true
           },
           "account-invoices-list-invoiceType": {
             "id": "account-invoices-list-invoiceType",
@@ -345,7 +401,9 @@
             "attributes": {},
             "label": "Type",
             "attributeName": "invoiceType",
-            "controlType": "select"
+            "controlType": "select",
+            "valueType": "string",
+            "isSortable": true
           },
           "account-invoices-list-status": {
             "id": "account-invoices-list-status",
@@ -354,7 +412,9 @@
             "attributes": {},
             "label": "Status",
             "attributeName": "status",
-            "controlType": "select"
+            "controlType": "select",
+            "valueType": "string",
+            "isSortable": true
           },
           "account-invoices-list-dueDate": {
             "id": "account-invoices-list-dueDate",
@@ -363,7 +423,9 @@
             "attributes": {},
             "label": "Due date",
             "attributeName": "dueDate",
-            "controlType": "date"
+            "controlType": "date",
+            "valueType": "date",
+            "isSortable": true
           },
           "account-invoices-list-openAmount": {
             "id": "account-invoices-list-openAmount",
@@ -372,7 +434,9 @@
             "attributes": {},
             "label": "Open",
             "attributeName": "openAmount",
-            "controlType": "text"
+            "controlType": "text",
+            "valueType": "number",
+            "isSortable": true
           }
         },
         "viewItemMode": "ENABLED",
@@ -394,7 +458,9 @@
             "attributes": {},
             "label": "Name",
             "attributeName": "name",
-            "controlType": "text"
+            "controlType": "text",
+            "valueType": "string",
+            "isSortable": true
           },
           "account-support-cases-list-caseType": {
             "id": "account-support-cases-list-caseType",
@@ -403,7 +469,9 @@
             "attributes": {},
             "label": "Type",
             "attributeName": "caseType",
-            "controlType": "select"
+            "controlType": "select",
+            "valueType": "string",
+            "isSortable": true
           },
           "account-support-cases-list-priority": {
             "id": "account-support-cases-list-priority",
@@ -412,7 +480,9 @@
             "attributes": {},
             "label": "Priority",
             "attributeName": "priority",
-            "controlType": "select"
+            "controlType": "select",
+            "valueType": "string",
+            "isSortable": true
           },
           "account-support-cases-list-status": {
             "id": "account-support-cases-list-status",
@@ -421,7 +491,9 @@
             "attributes": {},
             "label": "Status",
             "attributeName": "status",
-            "controlType": "select"
+            "controlType": "select",
+            "valueType": "string",
+            "isSortable": true
           },
           "account-support-cases-list-dueDate": {
             "id": "account-support-cases-list-dueDate",
@@ -430,7 +502,9 @@
             "attributes": {},
             "label": "Due date",
             "attributeName": "dueDate",
-            "controlType": "date"
+            "controlType": "date",
+            "valueType": "date",
+            "isSortable": true
           }
         },
         "viewItemMode": "ENABLED",
@@ -452,7 +526,9 @@
             "attributes": {},
             "label": "Name",
             "attributeName": "name",
-            "controlType": "text"
+            "controlType": "text",
+            "valueType": "string",
+            "isSortable": true
           },
           "account-assets-list-serialNumber": {
             "id": "account-assets-list-serialNumber",
@@ -461,7 +537,9 @@
             "attributes": {},
             "label": "Serial number",
             "attributeName": "serialNumber",
-            "controlType": "text"
+            "controlType": "text",
+            "valueType": "string",
+            "isSortable": true
           },
           "account-assets-list-status": {
             "id": "account-assets-list-status",
@@ -470,7 +548,9 @@
             "attributes": {},
             "label": "Status",
             "attributeName": "status",
-            "controlType": "select"
+            "controlType": "select",
+            "valueType": "string",
+            "isSortable": true
           },
           "account-assets-list-warrantyEndDate": {
             "id": "account-assets-list-warrantyEndDate",
@@ -479,7 +559,9 @@
             "attributes": {},
             "label": "Warranty until",
             "attributeName": "warrantyEndDate",
-            "controlType": "date"
+            "controlType": "date",
+            "valueType": "date",
+            "isSortable": true
           }
         },
         "viewItemMode": "ENABLED",

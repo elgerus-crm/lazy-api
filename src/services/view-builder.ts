@@ -14,6 +14,7 @@ import type { IUiViewEntityAttributes } from '@api/model/entity/ui-view-entity-a
 import type { IUiViewEntityBusinessLogic } from '@api/model/entity/ui-view-entity-business-logic.entity.ts';
 import type { IUiViewEntityItem } from '@api/model/entity/ui-view-entity-item.entity.ts';
 import type { IUiViewEntity } from '@api/model/entity/ui-view-entity.entity.ts';
+import type { IUiViewItemControl } from '@api/model/entity/ui-view-item-control.entity.ts';
 import type { IUiViewItem } from '@api/model/entity/ui-view-item.entity.ts';
 import type { IUiViewSlot } from '@api/model/entity/ui-view-slot.entity.ts';
 import type { IUiView } from '@api/model/entity/ui-view.entity.ts';
@@ -25,6 +26,7 @@ import type { EntityRow } from '@api/model/metadata/general/entity-row.ts';
 import type { EntityData } from '@api/model/metadata/general/entity.data.ts';
 import type { EntityMetadata } from '@api/model/metadata/model/entity.metadata.ts';
 import type { BaseEntity } from '@api/model/metadata/model/entity.entity.metadata.ts';
+import type { EntitySchemas } from './data/entity-schemas.ts';
 import type { FieldKind } from './data/rsql-filter.ts';
 
 /** The rows of the metadata tables that belong to one view. */
@@ -57,8 +59,6 @@ export interface IViewData {
 
 /** Labels by value. */
 export type ViewChoices = ReadonlyMap<string, ReadonlyMap<string, string>>;
-
-export type GetFieldKind = (entityType: string, path: readonly string[]) => FieldKind | undefined;
 
 /** Id of the view that opens the rows of the main list, if the list does not have a form of its own. */
 export function getRecordView(items: readonly EntityData<IViewItem>[]): string | undefined {
@@ -174,9 +174,25 @@ function toEntity(
   return { id, name, entityType, attributes: {} };
 }
 
-function toViewItems(definition: IViewDefinition): Record<string, EntityData<IUiViewItem>> {
+function toViewItems(
+  definition: IViewDefinition,
+  schemas: EntitySchemas,
+): Record<string, EntityData<IUiViewItem>> {
+  const { object } = definition;
   return Object.fromEntries(
     definition.items.map((item) => {
+      const entityType =
+        item.objectItem === undefined
+          ? object?.main
+          : object?.items.find(({ id }) => id === item.objectItem)?.item;
+      const toComparison = (
+        field: string,
+      ): Pick<IUiViewItemControl, 'valueType' | 'isSortable'> => {
+        const valueType = entityType && schemas.getFieldKind(entityType, [field]);
+        return entityType === undefined || !valueType
+          ? {}
+          : { valueType, isSortable: schemas.isSortable(entityType, field) };
+      };
       const controls = definition.controls
         .filter((control) => control.viewItem.id === item.id)
         .map(({ id, name, attributeName, controlType, label, requiredLevel }) => ({
@@ -184,6 +200,7 @@ function toViewItems(definition: IViewDefinition): Record<string, EntityData<IUi
           label: label ?? attributeName,
           attributeName,
           controlType,
+          ...toComparison(attributeName),
           ...(requiredLevel === undefined ? {} : { requiredLevel }),
         }));
       return [
@@ -263,7 +280,7 @@ export function toView(
   definition: IViewDefinition,
   data: IViewData | undefined,
   canCreate: boolean,
-  getFieldKind: GetFieldKind,
+  schemas: EntitySchemas,
 ): EntityData<IUiView> {
   const { object } = definition;
   /** A row of a list only needs the label of its own value. */
@@ -284,7 +301,7 @@ export function toView(
       toAttribute(
         name,
         row,
-        getFieldKind(entityType, [name]),
+        schemas.getFieldKind(entityType, [name]),
         // Linked entities cannot be edited, so they need no rules.
         objectItem === undefined ? toBusinessLogic(definition, name) : [],
         objectItem === undefined ? getChoices(name, row) : undefined,
@@ -319,7 +336,7 @@ export function toView(
     viewType: definition.viewType,
     canCreate,
     slots: toSlots(definition),
-    viewItems: toViewItems(definition),
+    viewItems: toViewItems(definition, schemas),
     entityObject,
     loading: false,
   };

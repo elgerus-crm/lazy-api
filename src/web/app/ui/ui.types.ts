@@ -43,6 +43,23 @@ export interface ISlot {
   columnSpan: number;
 }
 
+export interface IColumn {
+  attributeName: string;
+  label: string;
+  /** How its values are compared; undefined if they cannot be. */
+  valueType?: 'string' | 'number' | 'boolean' | 'date';
+  isSortable: boolean;
+}
+
+/** Which records of a list the user wants to see, and in which order. */
+export interface IListCriteria {
+  /** A text that any column can contain. */
+  search: string;
+  /** What the user typed for each column, by attribute name. */
+  filters: Readonly<Record<string, string>>;
+  sort?: { attributeName: string; isDescending: boolean };
+}
+
 /** One part of a page. A form has controls, and a list has columns. */
 export interface IItemState {
   id: string;
@@ -50,7 +67,7 @@ export interface IItemState {
   itemType: ViewItemType;
   slotNumber: number;
   controls: readonly IControlState[];
-  columns: readonly string[];
+  columns: readonly IColumn[];
   /** Set if the item lists records that belong to the open one. */
   linked?: IListState;
   /** Id of another view that opens a row, if there is one. */
@@ -85,6 +102,8 @@ export interface IListState {
   limit: number;
   total: number;
   isLoading: boolean;
+  /** Undefined if the list cannot be searched. */
+  criteria?: IListCriteria;
 }
 
 /** Where a page is. */

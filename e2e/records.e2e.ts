@@ -25,3 +25,41 @@ test('marks the empty required fields of a new record, and does not save it', as
   await expect(page.getByText('Correct the marked fields.')).toBeVisible();
   await expect(page).toHaveURL(/\/new$/);
 });
+
+test('searches, filters and sorts a list, and keeps this when the user comes back', async ({
+  page,
+}) => {
+  await signIn(page, 'user', '/view/contact-list-view');
+  const rows = page.locator('tbody tr');
+  await expect(rows.nth(1)).toBeVisible();
+  const total = await rows.count();
+
+  await page.getByRole('searchbox', { name: 'Search' }).fill('acme');
+  await expect(rows).not.toHaveCount(total);
+  await expect(rows.first()).toContainText('Acme');
+
+  await page.getByRole('button', { name: 'Clear' }).click();
+  await expect(rows).toHaveCount(total);
+  const names = page.locator('tbody th');
+  const getNames = async (): Promise<string[]> =>
+    (await names.allTextContents()).map((name) => name.trim());
+  await page.getByRole('button', { name: 'Name', exact: true }).click();
+  await expect.poll(getNames).toEqual((await getNames()).toSorted((a, b) => a.localeCompare(b)));
+  const ascending = await getNames();
+  await page.getByRole('button', { name: 'Name', exact: true }).click();
+  await expect.poll(getNames).toEqual(ascending.toReversed());
+
+  await page.getByRole('button', { name: 'Filters' }).click();
+  await page.getByLabel('Filter by Name').fill('no such name');
+  await expect(page.getByText('No records match.')).toBeVisible();
+  await page.getByLabel('Filter by Name').fill(ascending[0] ?? '');
+  await expect(rows).toHaveCount(1);
+
+  const menu = page.getByRole('navigation');
+  await menu.getByText('Accounts', { exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Accounts' })).toBeVisible();
+  await menu.getByText('Contacts', { exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Contacts' })).toBeVisible();
+  await expect(rows).toHaveCount(1);
+  await expect(page.getByRole('button', { name: 'Filters (1)' })).toBeVisible();
+});

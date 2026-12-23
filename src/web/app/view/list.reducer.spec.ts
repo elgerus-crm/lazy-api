@@ -36,6 +36,17 @@ describe('listReducer', () => {
     expect(listReducer(loaded, save('accounts'))).toBe(loaded);
   });
 
+  it('ignores answers for another search, and selects a row again', () => {
+    const search = { ...first, query: 'x' };
+    expect(loaded.isFresh).toBe(true);
+    const next = listReducer(
+      { ...loaded, isFresh: false },
+      ListActions.opened({ request: search }),
+    );
+    expect(next).toMatchObject({ view, isFresh: true });
+    expect(listReducer(next, ListActions.loaded({ request: first, view }))).toBe(next);
+  });
+
   it('forgets everything when the user signs out', () => {
     expect(listReducer(loaded, SessionActions.signedOut())).toEqual(initialListState);
   });

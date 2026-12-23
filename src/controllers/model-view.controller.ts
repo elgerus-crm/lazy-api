@@ -46,10 +46,16 @@ export class ModelViewController extends ViewController {
     @Path() modelId: string,
     @Path() viewId: string,
     @QueryParam() query?: string,
+    @QueryParam() sort?: string,
     @QueryParam() offset?: number,
     @QueryParam() limit?: number,
   ): Promise<object> {
-    return this.list(request, viewId, { filter: query, offset, limit }, this.findViews(modelId));
+    return this.list(
+      request,
+      viewId,
+      { filter: query, sort, offset, limit },
+      this.findViews(modelId),
+    );
   }
 
   @Get('{viewId}/{entityId}')

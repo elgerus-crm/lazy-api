@@ -1,3 +1,26 @@
+<!-- WHY preventDefault: the Enter key in a field would save the form around the list. -->
+@if (list().criteria; as criteria) {
+  <div class="tools" role="search">
+    <input
+      type="search"
+      aria-label="Search"
+      placeholder="Search"
+      [value]="criteria.search"
+      (input)="search($event)"
+      (keydown.enter)="$event.preventDefault()"
+    />
+    <ion-button
+      type="button"
+      fill="clear"
+      [attr.aria-expanded]="hasFilters()"
+      (click)="hasFilters.set(!hasFilters())"
+      >{{ filterCount() === 0 ? 'Filters' : 'Filters (' + filterCount() + ')' }}</ion-button
+    >
+    @if (isLimited()) {
+      <ion-button type="button" fill="clear" (click)="clear()">Clear</ion-button>
+    }
+  </div>
+}
 <div class="scroll">
   <table [attr.aria-busy]="list().isLoading">
     <caption [class.hidden]="!isLinked()">
@@ -8,9 +31,51 @@
     <thead>
       <tr>
         @for (column of item().columns; track $index) {
-          <th scope="col">{{ column }}</th>
+          <th scope="col" [attr.aria-sort]="getOrder(column)">
+            @if (column.isSortable && list().criteria) {
+              <button type="button" class="sort" (click)="sort(column)">
+                {{ column.label }}
+              </button>
+            } @else {
+              {{ column.label }}
+            }
+          </th>
         }
       </tr>
+      @if (list().criteria; as criteria) {
+        @if (hasFilters()) {
+          <tr class="filters">
+            @for (column of item().columns; track $index) {
+              <td>
+                @switch (column.valueType) {
+                  @case ('boolean') {
+                    <select
+                      [attr.aria-label]="'Filter by ' + column.label"
+                      [value]="criteria.filters[column.attributeName] ?? ''"
+                      (change)="filter(column, $event)"
+                    >
+                      <option value="">All</option>
+                      <option value="true">Yes</option>
+                      <option value="false">No</option>
+                    </select>
+                  }
+                  @case (undefined) {}
+                  @default {
+                    <input
+                      [type]="column.valueType === 'date' ? 'date' : 'text'"
+                      [attr.aria-label]="'Filter by ' + column.label"
+                      [placeholder]="column.valueType === 'number' ? 'e.g. >100' : ''"
+                      [value]="criteria.filters[column.attributeName] ?? ''"
+                      (input)="filter(column, $event)"
+                      (keydown.enter)="$event.preventDefault()"
+                    />
+                  }
+                }
+              </td>
+            }
+          </tr>
+        }
+      }
     </thead>
     <tbody>
       @for (row of rows(); track row.id) {
@@ -39,7 +104,7 @@
   </table>
 </div>
 @if (rows().length === 0 && !list().isLoading) {
-  <p>There are no records yet.</p>
+  <p>{{ isLimited() ? 'No records match.' : 'There are no records yet.' }}</p>
 }
 @if (hasMore() && isLinked()) {
   <p>The first {{ rows().length }} of {{ list().total }} are shown.</p>

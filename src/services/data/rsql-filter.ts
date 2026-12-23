@@ -5,7 +5,8 @@ import type { Result } from '@api/model/metadata/general/result.ts';
 /** How the values of a field are compared. */
 export type FieldKind = 'string' | 'number' | 'boolean' | 'date';
 
-export type FilterOperator = '==' | '!=' | '>' | '>=' | '<' | '<=' | '=in=' | '=out=';
+export type FilterOperator =
+  '==' | '!=' | '>' | '>=' | '<' | '<=' | '=in=' | '=out=' | '=contains=';
 
 export type FilterValue = string | number | boolean;
 
@@ -49,6 +50,7 @@ const OPERATORS = new Map<string, FilterOperator>([
   ['=le=', '<='],
   ['=in=', '=in='],
   ['=out=', '=out='],
+  ['=contains=', '=contains='],
 ]);
 
 function isLogic(operator: string, symbol: ';' | ',', word: 'and' | 'or'): boolean {
@@ -85,6 +87,10 @@ function convert(expression: Expression, getFieldKind: GetFieldKind): Result<Fil
   const operator = OPERATORS.get(expression.operator);
   if (operator === undefined) {
     return { isOk: false, error: `Unknown filter operator ${expression.operator}` };
+  }
+
+  if (operator === '=contains=' && kind !== 'string') {
+    return { isOk: false, error: `${selector} is no text, so ${operator} does not work` };
   }
 
   const texts = [expression.right.value].flat();
@@ -136,6 +142,8 @@ function compare(actual: FilterValue, operator: FilterOperator, expected: Filter
       return actual < expected;
     case '<=':
       return actual <= expected;
+    case '=contains=':
+      return String(actual).toLowerCase().includes(String(expected).toLowerCase());
     default:
       return actual === expected;
   }

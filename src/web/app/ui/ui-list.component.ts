@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 
 import { IonButton } from '@ionic/angular';
 
-import type { IItemState, IListState } from './ui.types';
+import type { IColumn, IItemState, IListCriteria, IListState } from './ui.types';
 
 /** Records as rows of a table. A click on a row selects it, and its first cell opens the record. */
 @Component({
@@ -25,6 +25,15 @@ export class UiListComponent {
   /** Number of the first record on the page that the user wants to see. */
   readonly pageTurned = output<number>();
 
+  readonly criteriaChange = output<IListCriteria>();
+
+  protected readonly hasFilters = signal(false);
+  protected readonly filterCount = computed(
+    () => Object.values(this.list().criteria?.filters ?? {}).filter((value) => value !== '').length,
+  );
+  protected readonly isLimited = computed(
+    () => this.filterCount() > 0 || (this.list().criteria?.search ?? '') !== '',
+  );
   protected readonly rows = computed(() =>
     this.list().rows.map((row) => {
       const [first = '', ...others] = row.cells[this.item().id] ?? [];
@@ -37,6 +46,40 @@ export class UiListComponent {
   );
   protected readonly last = computed(() => this.list().offset + this.list().rows.length);
   protected readonly hasMore = computed(() => this.list().total > this.list().limit);
+
+  protected getOrder({ attributeName }: IColumn): 'ascending' | 'descending' | null {
+    const sort = this.list().criteria?.sort;
+    if (sort?.attributeName !== attributeName) return null;
+    return sort.isDescending ? 'descending' : 'ascending';
+  }
+
+  protected search(event: Event): void {
+    this.change({ search: (event.target as HTMLInputElement).value });
+  }
+
+  protected filter({ attributeName }: IColumn, event: Event): void {
+    const { value } = event.target as HTMLInputElement | HTMLSelectElement;
+    this.change({ filters: { ...this.list().criteria?.filters, [attributeName]: value } });
+  }
+
+  protected clear(): void {
+    this.change({ search: '', filters: {} });
+  }
+
+  /** The first click sorts from A to Z, the second one from Z to A, and the third one not at all. */
+  protected sort(column: IColumn): void {
+    const { attributeName } = column;
+    const order = this.getOrder(column);
+    this.change({
+      sort:
+        order === 'descending' ? undefined : { attributeName, isDescending: order === 'ascending' },
+    });
+  }
+
+  private change(changes: Partial<IListCriteria>): void {
+    const { criteria } = this.list();
+    if (criteria !== undefined) this.criteriaChange.emit({ ...criteria, ...changes });
+  }
 
   protected open(event: Event, id: string): void {
     // The row would report the same click again.

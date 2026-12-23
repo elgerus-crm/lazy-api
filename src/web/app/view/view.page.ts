@@ -41,6 +41,7 @@ import type { IViewPath } from './view-path';
       (otherOpened)="openOther($event)"
       (rowSelected)="facade.select(view(), $event)"
       (pageTurned)="facade.turnPage(view(), $event)"
+      (criteriaChange)="facade.search(view(), $event)"
       (listOpened)="openList()"
     />
   `,

@@ -45,12 +45,11 @@ export class ViewChoicesService {
     access: DataAccess,
   ): Promise<Result<ViewChoices, DataSourceError>> {
     const entityType = definition.object?.main ?? '';
-    const references = new Map(this.schemas.getReferences(entityType));
     const choices = new Map<string, ReadonlyMap<string, string>>();
     for (const name of getSelectAttributes(definition)) {
-      const target = references.get(name);
+      const target = this.schemas.getOfferedReference(entityType, name);
       const values = this.schemas.getEnum(entityType, name);
-      if (target !== undefined && this.isOffered(entityType, target)) {
+      if (target !== undefined) {
         const used = rows.flatMap((row) => (typeof row[name] === 'string' ? [row[name]] : []));
         const labels = await this.loadLabels(target, new Set(used), isForm, access);
         if (!labels.isOk) return labels;
@@ -71,11 +70,6 @@ export class ViewChoicesService {
     const views = await this.loadViews?.();
     if (views?.isOk === false) return views;
     return { isOk: true, data: views?.data.has(key) === true };
-  }
-
-  /** WHY: choices from a system table would show users and roles to everyone. */
-  private isOffered(entityType: string, target: string): boolean {
-    return this.schemas.isSystem(entityType) || !this.schemas.isSystem(target);
   }
 
   private async loadLabels(

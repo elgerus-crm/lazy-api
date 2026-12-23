@@ -221,7 +221,8 @@ against `openapi.yaml`, which the server therefore needs when it runs.
   After that, changes to the example file have no effect until you delete the file in `data/`.
 - `update` takes only the changed fields, so simultaneous changes of different fields are all kept. If
   two users change the same field, the last save wins. This works within one server process.
-- `find` accepts the filters described for `/records` in `openapi.yaml`.
+- `find` accepts the filters and the order described for `/records` in `openapi.yaml`. `=contains=` on a field that
+  refers to another table searches the names of its records.
 - To use a database, write an `IDataSourceAdapter`, register it in `src/ioc.ts` and run the tests in
   `src/services/data/testing/data-source.contract.ts` against it.
 
@@ -332,6 +333,11 @@ item without a matching slot is shown at the end, with a warning in the console 
 that a new record needs; the server reports this in `canCreate`. The page asks before unsaved changes are lost. The
 buttons for the previous and next record reach only the first 200 records.
 
+The server searches, filters and sorts a list, so this covers all records and not only the shown page. The search field
+looks in every column with text, and in number columns if the text is a number. "Filters" opens a field for each column;
+number columns also accept `>`, `>=`, `<` and `<=`. A click on a column title sorts. Columns that refer to another
+record cannot be sorted. The application remembers all this for each list until the page is loaded again.
+
 A list always has one selected row: at first the first one, then the one that the user clicks. The name in the first
 column opens the record. If the list has no `openView`, the form is on the same page and shows the selected record. The
 arrow keys move between the rows, and Enter selects one.
@@ -372,7 +378,7 @@ of the selected record (`selections`); selectors calculate `isSelected` for each
 | `/api/v1/menu`                            | Exists | Views that the signed-in user may open                          |
 | `/api/v1/metadata`                        | Exists | Metadata tables; administrators only                            |
 | `/api/v1/view/{viewId}`                   | Exists | Empty record with defaults and choices; `POST` creates a record |
-| `/api/v1/view/{viewId}/records`           | Exists | List of records, with filter and paging                         |
+| `/api/v1/view/{viewId}/records`           | Exists | List of records, with filter, order and paging                  |
 | `/api/v1/view/{viewId}/{entityId}`        | Exists | Read and change one record                                      |
 | `/api/v1/view/{viewId}/{entityId}/events` | Exists | Run the rules of a UI event without saving                      |
 | `/api/v1/model/{modelId}/view/...`        | Exists | The same for another data model, such as `siebel`               |

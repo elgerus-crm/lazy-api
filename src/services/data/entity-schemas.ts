@@ -124,10 +124,30 @@ export class EntitySchemas {
     return getProperty(this.getDefinition(entityType) ?? {}, field)?.['x-choices'] === 'views';
   }
 
+  /**
+   * The table to which a field refers, if its rows may be shown.
+   * WHY: business data must not reveal the rows of a system table, such as users and roles.
+   */
+  getOfferedReference(entityType: string, field: string): string | undefined {
+    const target = this.getReferences(entityType).find(([name]) => name === field)?.[1];
+    if (target === undefined) return undefined;
+    return this.isSystem(entityType) || !this.isSystem(target) ? target : undefined;
+  }
+
   /** The allowed values of a field, or undefined if it accepts others. */
   getEnum(entityType: string, field: string): string[] | undefined {
     const values = this.resolve(getProperty(this.getDefinition(entityType) ?? {}, field))?.enum;
     return Array.isArray(values) ? values.map(String) : undefined;
+  }
+
+  /** WHY no references: the order would follow the ids and not the names that the user sees. */
+  isSortable(entityType: string, field: string): boolean {
+    return (
+      this.getFieldKind(entityType, [field]) !== undefined &&
+      !this.isList(entityType, field) &&
+      !this.hasViewChoices(entityType, field) &&
+      !this.getReferences(entityType).some(([name]) => name === field)
+    );
   }
 
   /** Whether a field offers choices instead of free text. */
@@ -202,6 +222,10 @@ export class EntitySchemas {
       return this.resolve(this.definitions[schema.$ref.slice(ZOD_REFERENCE.length)]);
     }
     return schema?.type === 'array' && isRecord(schema.items) ? this.resolve(schema.items) : schema;
+  }
+
+  private isList(entityType: string, field: string): boolean {
+    return getProperty(this.getDefinition(entityType) ?? {}, field)?.type === 'array';
   }
 
   private getDefinition(entityType: string): JsonSchema | undefined {

@@ -8,6 +8,7 @@ import type { UiEventType } from '@api/model/entity/ui-event-type.type.ts';
 import type { EntityData } from '@api/model/metadata/general/entity.data.ts';
 import type { IProblem } from '@api/model/metadata/general/problem.ts';
 
+import type { IListRequest } from './list.actions';
 import { getAreaPath } from './view-key';
 import type { IViewKey } from './view-key';
 
@@ -32,8 +33,15 @@ export class ViewApiService {
     return this.http.get<View>(this.getViewUrl(view));
   }
 
-  list(view: IViewKey, offset: number, limit: number): Observable<View> {
-    return this.http.get<View>(`${this.getViewUrl(view)}/records`, { params: { offset, limit } });
+  list(request: IListRequest): Observable<View> {
+    const { offset, limit, query, sort } = request;
+    const params = {
+      offset,
+      limit,
+      ...(query === undefined ? {} : { query }),
+      ...(sort === undefined ? {} : { sort }),
+    };
+    return this.http.get<View>(`${this.getViewUrl(request)}/records`, { params });
   }
 
   /** The server sets the id, and returns the view with the new record. */

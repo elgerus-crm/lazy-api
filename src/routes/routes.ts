@@ -133,6 +133,7 @@ export function RegisterRoutes(app: Router) {
     request: { in: 'request', name: 'request', required: true, dataType: 'object' },
     viewId: { in: 'path', name: 'viewId', required: true, dataType: 'string' },
     query: { in: 'query', name: 'query', dataType: 'string' },
+    sort: { in: 'query', name: 'sort', dataType: 'string' },
     offset: { in: 'query', name: 'offset', dataType: 'double' },
     limit: { in: 'query', name: 'limit', dataType: 'double' },
   };
@@ -438,6 +439,7 @@ export function RegisterRoutes(app: Router) {
       request: { in: 'request', name: 'request', required: true, dataType: 'object' },
       viewId: { in: 'path', name: 'viewId', required: true, dataType: 'string' },
       query: { in: 'query', name: 'query', dataType: 'string' },
+      sort: { in: 'query', name: 'sort', dataType: 'string' },
       offset: { in: 'query', name: 'offset', dataType: 'double' },
       limit: { in: 'query', name: 'limit', dataType: 'double' },
     };
@@ -745,6 +747,7 @@ export function RegisterRoutes(app: Router) {
     modelId: { in: 'path', name: 'modelId', required: true, dataType: 'string' },
     viewId: { in: 'path', name: 'viewId', required: true, dataType: 'string' },
     query: { in: 'query', name: 'query', dataType: 'string' },
+    sort: { in: 'query', name: 'sort', dataType: 'string' },
     offset: { in: 'query', name: 'offset', dataType: 'double' },
     limit: { in: 'query', name: 'limit', dataType: 'double' },
   };

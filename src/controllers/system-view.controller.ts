@@ -42,10 +42,11 @@ export class SystemViewController extends ViewController {
     @Request() request: ExpressRequest,
     @Path() viewId: string,
     @QueryParam() query?: string,
+    @QueryParam() sort?: string,
     @QueryParam() offset?: number,
     @QueryParam() limit?: number,
   ): Promise<object> {
-    return this.list(request, viewId, { filter: query, offset, limit }, this.uiViewService);
+    return this.list(request, viewId, { filter: query, sort, offset, limit }, this.uiViewService);
   }
 
   @Get('{viewId}/{entityId}')

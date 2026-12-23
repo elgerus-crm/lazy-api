@@ -7,7 +7,7 @@ import type { Router } from 'express';
 import type { IUiViewEntity } from '@api/model/entity/ui-view-entity.entity.ts';
 import type { IUiView } from '@api/model/entity/ui-view.entity.ts';
 import type { EntityData } from '@api/model/metadata/general/entity.data.ts';
-import type { EntitySchemas } from '@api/service/data/entity-schemas.ts';
+import { EntitySchemas } from '@api/service/data/entity-schemas.ts';
 import { ViewChoicesService } from '@api/service/view-choices.service.ts';
 import type { IViewDefinition } from '@api/service/view-builder.ts';
 import { createTestAuth } from './auth/testing/test-auth.ts';
@@ -119,10 +119,55 @@ describe('GET records', () => {
     ['no records', 'limit=0', 'limit must be 1 or more'],
     ['a fraction', 'offset=0.5', 'offset must be 0 or more'],
     ['text as number', 'limit=many', ''],
+    ['an order by a hidden field', 'sort=status', 'Cannot sort by status'],
+    ['an order by a reference', 'sort=-ownerId', 'Cannot sort by ownerId'],
+    ['an order by an unknown field', 'sort=x', 'Cannot sort by x'],
   ])('refuses %s', async (_case, parameters, message) => {
     const { status, body } = await asUser('GET', `${VIEW}/records?${parameters}`);
     expect(status).toBe(400);
     expect(body).toMatchObject({ code: 400, message: expect.stringContaining(message) });
+  });
+});
+
+describe('search and order', () => {
+  const list = async (parameters: string): Promise<string[]> =>
+    getIds(await asUser('GET', `/api/v1/view/contact-list-view/records?${parameters}`), 'contact');
+  const search = (query: string): Promise<string[]> => list(`query=${encodeURIComponent(query)}`);
+
+  it('finds a part of a text, in upper or lower case', async () => {
+    expect(await search('name=contains=MORG')).toEqual(['con_67890']);
+    expect(await search('name=contains="%"')).toEqual([]);
+  });
+
+  it('finds a reference by the name of its record', async () => {
+    const acme = await search('accountId=contains=acme');
+    expect(acme.length).toBeGreaterThan(0);
+    expect(acme).toEqual(expect.arrayContaining(await search('accountId==acc_67890')));
+    expect(await search('accountId=contains=acc_67890')).toEqual([]);
+    expect(await search('accountId=contains=x9,name=contains=morgan')).toEqual(['con_67890']);
+  });
+
+  it('orders in both directions, and the pages together have every record once', async () => {
+    const all = await list('sort=name');
+    expect(await list('sort=-name')).toEqual(all.toReversed());
+    const pages = await Promise.all(
+      all.map((_id, offset) => list(`sort=isPrimary&limit=1&offset=${offset}`)),
+    );
+    expect(pages.flat().toSorted()).toEqual(all.toSorted());
+  });
+
+  it('says how each column can be compared', async () => {
+    const { body } = await asUser('GET', '/api/v1/view/contact-list-view');
+    const controls = Object.values(
+      (body as EntityData<IUiView>).viewItems['contact-list-grid']?.controls ?? {},
+    ).map(({ attributeName, valueType, isSortable }) => [attributeName, valueType, isSortable]);
+    expect(controls).toEqual(
+      expect.arrayContaining([
+        ['name', 'string', true],
+        ['accountId', 'string', false],
+        ['isPrimary', 'boolean', true],
+      ]),
+    );
   });
 });
 
@@ -440,13 +485,11 @@ describe('contacts', () => {
   });
 
   it('never offers rows of a system table in a business view', async () => {
-    const schemas = {
-      isSystem: (type: string) => type === 'user',
-      getReferences: () => [['ownerId', 'user']] as [string, string][],
-      getEnum: () => undefined,
-      hasViewChoices: () => false,
+    const spec = load(readFileSync('openapi.yaml', 'utf8')) as {
+      components: { schemas: Record<string, { properties: Record<string, object> }> };
     };
-    const service = new ViewChoicesService(server.dataSource, schemas as unknown as EntitySchemas);
+    Object.assign(spec.components.schemas.Account!.properties.ownerId!, { 'x-references': 'user' });
+    const service = new ViewChoicesService(server.dataSource, new EntitySchemas(spec));
     const definition = {
       object: { main: 'account' },
       items: [{ id: 'form' }],

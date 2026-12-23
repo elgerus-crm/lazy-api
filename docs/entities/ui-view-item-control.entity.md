@@ -33,6 +33,19 @@ properties:
     example: email
   controlType:
     $ref: '#/components/schemas/ControlType'
+  valueType:
+    type: string
+    description: How the values are compared in a filter
+    enum:
+      - string
+      - number
+      - boolean
+      - date
+    example: string
+  isSortable:
+    type: boolean
+    description: Whether a list can be sorted by this field
+    example: true
   isVisible:
     type: boolean
     example: true
@@ -70,6 +83,8 @@ UI control metadata for a view item
 | `label` | `string` | Yes | Any | `"Customer name"` | - |
 | `attributeName` | `string` | Yes | Any | `"email"` | Id of the entity attribute that this control edits |
 | `controlType` | `ControlType` | Yes | `text`, `textarea`, `select`, `dropdown`, `checkbox`, `toggle`, `date`, `button` | `"text"` | Kind of control that edits an attribute |
+| `valueType` | `string` | No | `string`, `number`, `boolean`, `date` | `"string"` | How the values are compared in a filter |
+| `isSortable` | `boolean` | No | `true`, `false` | `true` | Whether a list can be sorted by this field |
 | `isVisible` | `boolean` | No | `true`, `false` | `true` | - |
 | `isDisabled` | `boolean` | No | `true`, `false` | `false` | - |
 | `isDirty` | `boolean` | No | `true`, `false` | `false` | - |

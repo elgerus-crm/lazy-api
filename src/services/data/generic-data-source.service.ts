@@ -8,7 +8,7 @@ import { getOwner, limitToOwners, OWNER_FIELD } from './data-access.ts';
 import type { DataAccess } from './data-access.ts';
 import { DATA_SOURCE_ADAPTER, fail, failWithProblems } from './data-source.adapter.ts';
 import { EntitySchemas } from './entity-schemas.ts';
-import { parseFilter } from './rsql-filter.ts';
+import { parseFilter, quoteValue } from './rsql-filter.ts';
 import type { Filter } from './rsql-filter.ts';
 import type {
   DataSourceError,
@@ -16,12 +16,15 @@ import type {
   EntityCheck,
   IDataSourceAdapter,
   IParsedQuery,
+  ISort,
 } from './data-source.adapter.ts';
 
 export interface IQuery {
   /** RSQL, as described for `/records` in `openapi.yaml`. */
   filter?: string;
-  /** Fields that the filter may use; all fields if left out. */
+  /** Field that sets the order, with `-` in front for the reverse order. */
+  sort?: string;
+  /** Fields that the filter and the order may use; all fields if left out. */
   fields?: ReadonlySet<string>;
   offset?: number;
   limit?: number;
@@ -62,7 +65,7 @@ export class GenericDataSourceService {
     query: IQuery = {},
   ): Promise<Result<T[], DataSourceError>> {
     if (!this.schemas.has(entityType)) return this.unknownType(entityType);
-    const parsedQuery = this.parseQuery(entityType, query);
+    const parsedQuery = await this.parseQuery(entityType, query);
     if (!parsedQuery.isOk) return parsedQuery;
     const rows = await this.adapter.find(entityType, parsedQuery.data);
     if (!rows.isOk) return rows;
@@ -82,7 +85,7 @@ export class GenericDataSourceService {
     { filter, fields }: IQuery = {},
   ): Promise<Result<number, DataSourceError>> {
     if (!this.schemas.has(entityType)) return this.unknownType(entityType);
-    const query = this.parseQuery(entityType, { filter, fields });
+    const query = await this.parseQuery(entityType, { filter, fields });
     return query.isOk ? this.adapter.count(entityType, query.data) : query;
   }
 
@@ -196,25 +199,76 @@ export class GenericDataSourceService {
         );
   }
 
-  private parseQuery(entityType: string, query: IQuery): Result<IParsedQuery, DataSourceError> {
-    const { filter, fields, offset, limit } = query;
+  private async parseQuery(
+    entityType: string,
+    query: IQuery,
+  ): Promise<Result<IParsedQuery, DataSourceError>> {
+    const { offset, limit } = query;
     if (offset !== undefined && !(Number.isInteger(offset) && offset >= 0)) {
       return fail('invalid_query', 'offset must be 0 or more');
     }
     if (limit !== undefined && !(Number.isInteger(limit) && limit >= 1)) {
       return fail('invalid_query', 'limit must be 1 or more');
     }
+    const sort = this.parseSort(entityType, query);
+    if (!sort.isOk) return sort;
+    const filter = await this.parseFilter(entityType, query);
+    if (!filter.isOk) return filter;
     const access = this.getAccess(entityType);
-    const limitAccess = (parsed?: Filter): Filter | undefined =>
-      access === 'all' ? parsed : limitToOwners(access.visible, parsed);
-    if (filter === undefined) return { isOk: true, data: { offset, limit, filter: limitAccess() } };
+    const limited = access === 'all' ? filter.data : limitToOwners(access.visible, filter.data);
+    return { isOk: true, data: { offset, limit, sort: sort.data, filter: limited } };
+  }
+
+  private parseSort(
+    entityType: string,
+    { sort, fields }: IQuery,
+  ): Result<ISort | undefined, DataSourceError> {
+    if (sort === undefined) return { isOk: true, data: undefined };
+    const isDescending = sort.startsWith('-');
+    const field = isDescending ? sort.slice(1) : sort;
+    return fields?.has(field) !== false && this.schemas.isSortable(entityType, field)
+      ? { isOk: true, data: { field, isDescending } }
+      : fail('invalid_query', `Cannot sort by ${field}`);
+  }
+
+  private async parseFilter(
+    entityType: string,
+    { filter, fields }: IQuery,
+  ): Promise<Result<Filter | undefined, DataSourceError>> {
+    if (filter === undefined) return { isOk: true, data: undefined };
     const parsed = parseFilter(filter, (path) =>
       fields === undefined || fields.has(path[0] ?? '')
         ? this.schemas.getFieldKind(entityType, path)
         : undefined,
     );
     return parsed.isOk
-      ? { isOk: true, data: { offset, limit, filter: limitAccess(parsed.data) } }
+      ? this.searchNames(entityType, parsed.data)
       : fail('invalid_query', parsed.error);
+  }
+
+  /** Users search a reference by the name that they see, and not by the id that is stored. */
+  private async searchNames(
+    entityType: string,
+    filter: Filter,
+  ): Promise<Result<Filter, DataSourceError>> {
+    if (filter.type === 'missing') return { isOk: true, data: filter };
+    if (filter.type !== 'condition') {
+      const left = await this.searchNames(entityType, filter.left);
+      if (!left.isOk) return left;
+      const right = await this.searchNames(entityType, filter.right);
+      return right.isOk
+        ? { isOk: true, data: { ...filter, left: left.data, right: right.data } }
+        : right;
+    }
+    if (filter.operator !== '=contains=' || filter.path.length > 1) {
+      return { isOk: true, data: filter };
+    }
+    const target = this.schemas.getOfferedReference(entityType, filter.path[0] ?? '');
+    if (target === undefined) return { isOk: true, data: filter };
+    const [text = ''] = filter.values;
+    const rows = await this.find(target, { filter: `name=contains=${quoteValue(String(text))}` });
+    if (!rows.isOk) return rows;
+    const values = rows.data.map(({ id }) => id);
+    return { isOk: true, data: { ...filter, operator: '=in=', values } };
   }
 }

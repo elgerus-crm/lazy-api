@@ -14,6 +14,7 @@ import { provideAppState } from '../app.state';
 import { MenuActions } from '../menu/menu.actions';
 import type { MenuItem } from '../menu/menu.service';
 import { ListActions } from './list.actions';
+import { UiViewFacade } from './ui-view.facade';
 import type { View, ViewEntity } from './view-api.service';
 
 const LIST = '/api/v1/view/contacts';
@@ -30,9 +31,23 @@ let http: HttpTestingController;
 function createView(ids: string[], viewType: 'list' | 'main', total?: number): View {
   const entity = (id: string): object => ({ id, name: NAMES[id] ?? '' });
   const controls = {
-    name: { ...entity('name'), attributeName: 'name', label: 'Name', controlType: 'text' },
+    name: {
+      ...entity('name'),
+      attributeName: 'name',
+      label: 'Name',
+      controlType: 'text',
+      valueType: 'string',
+      isSortable: true,
+    },
     account: { id: 'account', attributeName: 'account', label: 'Account', controlType: 'select' },
-    main: { id: 'main', attributeName: 'main', label: 'Main', controlType: 'toggle' },
+    main: {
+      id: 'main',
+      attributeName: 'main',
+      label: 'Main',
+      controlType: 'toggle',
+      valueType: 'boolean',
+      isSortable: true,
+    },
   };
   const form = { id: 'form', name: 'Form', itemType: 'form', slotNumber: 2, controls };
   const grid = { id: 'grid', name: 'Contacts', itemType: 'list', slotNumber: 1, controls };
@@ -642,5 +657,89 @@ describe('the header', () => {
     await answer(`${LIST}/c1`, createView(['c1'], 'main'));
     await answer(RECORDS, createView(['c1'], 'main', 1));
     expect(getElement().querySelector('ion-footer')).toBeNull();
+  });
+});
+
+describe('search, filters and order', () => {
+  const RECORDS = `${LIST}/records?offset=0&limit=50`;
+
+  async function enter(label: string, value: string): Promise<void> {
+    const field = getElement().querySelector<HTMLInputElement>(`[aria-label="${label}"]`);
+    if (field === null) throw new Error(`There is no field ${label}`);
+    field.value = value;
+    field.dispatchEvent(new Event(field.tagName === 'SELECT' ? 'change' : 'input'));
+    await harness.fixture.whenStable();
+  }
+  /** Until the page sends its request. */
+  const pause = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 350));
+
+  async function openList(): Promise<void> {
+    await open('/view/contacts');
+    await answer(RECORDS, createView(['c1', 'c2'], 'list'));
+    await answerFirst();
+  }
+
+  it('sends one request after the user has stopped typing, and keeps the open record', async () => {
+    await openList();
+    await enter('Search', 'j');
+    await enter('Search', 'jam');
+    http.expectNone(({ url }) => url.endsWith('/records'));
+    await pause();
+    const request = http.expectOne(({ url }) => url === `${LIST}/records`);
+    expect(request.request.params.get('query')).toBe('(name=contains="jam")');
+    request.flush(createView([], 'list', 0));
+    await harness.fixture.whenStable();
+    expect(getElement().textContent).toContain('No records match.');
+    expect(getUrl()).toContain('record=c1');
+    await click('Clear');
+    await pause();
+    await answer(RECORDS, createView(['c1', 'c2'], 'list'));
+    expect(getRows()).toHaveLength(2);
+  });
+
+  it('sorts by a column, in the other direction, and then not at all', async () => {
+    await openList();
+    const getOrder = (): string | null | undefined =>
+      getElement().querySelector('thead th')?.getAttribute('aria-sort');
+    for (const [order, parameter] of [
+      ['ascending', '&sort=name'],
+      ['descending', '&sort=-name'],
+      [null, ''],
+    ] as const) {
+      await click('Name');
+      expect(getOrder()).toBe(order);
+      await pause();
+      await answer(`${RECORDS}${parameter}`, createView(['c1', 'c2'], 'list'));
+    }
+    // This column has no order of its own.
+    await expect(click('Account')).rejects.toThrow('There is no button Account');
+  });
+
+  it('filters a column, and shows how many filters are used', async () => {
+    await openList();
+    await click('Filters');
+    await enter('Filter by Main', 'true');
+    await pause();
+    const request = http.expectOne(({ url }) => url === `${LIST}/records`);
+    expect(request.request.params.get('query')).toBe('main==true');
+    request.flush(createView(['c1'], 'list'));
+    await harness.fixture.whenStable();
+    expect(getLabel(getElement().querySelector('[aria-expanded]')!)).toBe('Filters (1)');
+  });
+
+  it('keeps the search of a list that the user leaves', async () => {
+    await openList();
+    await enter('Search', 'alex');
+    await pause();
+    http.expectOne(({ url }) => url === `${LIST}/records`).flush(createView(['c1'], 'list'));
+    await harness.fixture.whenStable();
+    const store = TestBed.inject(Store);
+    store.dispatch(
+      ListActions.opened({ request: { area: 'business', viewId: 'x', offset: 0, limit: 50 } }),
+    );
+    http.expectOne('/api/v1/view/x/records?offset=0&limit=50').flush(createView([], 'list'));
+    TestBed.inject(UiViewFacade).openList({ area: 'business', viewId: 'contacts' });
+    const request = http.expectOne(({ url }) => url === `${LIST}/records`);
+    expect(request.request.params.get('query')).toBe('(name=contains="alex")');
   });
 });

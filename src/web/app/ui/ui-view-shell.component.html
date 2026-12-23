@@ -87,6 +87,7 @@
                     (opened)="open(placed.item, $event)"
                     (rowSelected)="select(placed.item, $event)"
                     (pageTurned)="pageTurned.emit($event)"
+                    (criteriaChange)="criteriaChange.emit($event)"
                   />
                 } @else if (page().record; as record) {
                   <app-ui-form

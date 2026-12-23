@@ -27,6 +27,7 @@ import { UiListComponent } from './ui-list.component';
 import type {
   IControlUse,
   IItemState,
+  IListCriteria,
   IOtherRecord,
   IPagePath,
   IPageState,
@@ -70,6 +71,7 @@ export class UiViewShellComponent {
   readonly opened = output<string>();
   readonly rowSelected = output<IRowSelection>();
   readonly pageTurned = output<number>();
+  readonly criteriaChange = output<IListCriteria>();
   readonly otherOpened = output<IOtherRecord>();
   /** The user wants to go to the list to which the record belongs. */
   readonly listOpened = output();

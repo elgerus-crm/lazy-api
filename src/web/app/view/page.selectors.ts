@@ -14,7 +14,7 @@ import {
 import type { IListKey } from './list.actions';
 import type { IListState as IListFeatureState } from './list.reducer';
 import type { IViewAddress } from './view.actions';
-import type { IItemState, IListState, IPageState } from '../ui/ui.types';
+import type { IItemState, IListCriteria, IListState, IPageState } from '../ui/ui.types';
 
 /** The view that describes the page. The list and the open record both contain it. */
 export const selectLayout = createSelector(
@@ -78,22 +78,32 @@ const selectItems = createSelector(
         itemType: item.itemType,
         slotNumber: item.slotNumber,
         controls: controls.filter(({ viewItemId }) => viewItemId === item.id),
-        columns: getVisibleControls(item).map(({ label }) => label),
+        columns: getVisibleControls(item).map(
+          ({ attributeName, label, valueType, isSortable }) => ({
+            attributeName,
+            label,
+            valueType,
+            isSortable: isSortable === true,
+          }),
+        ),
         linked: linked.get(item.id),
         openView: item.openView,
       })),
 );
 
+const NO_CRITERIA: IListCriteria = { search: '', filters: {} };
+
 const selectList = createSelector(
   selectListState,
   selectRows,
   selectTotal,
-  ({ request, status }, rows, total): IListState => ({
+  ({ request, status, criteria }, rows, total): IListState => ({
     rows,
     total,
     offset: request?.offset ?? 0,
     limit: request?.limit ?? 0,
     isLoading: status === 'loading',
+    criteria: (request && criteria[toSelectionKey(request)]?.criteria) ?? NO_CRITERIA,
   }),
 );
 

@@ -2,8 +2,16 @@ import { computed, inject, Injectable } from '@angular/core';
 
 import { Store } from '@ngrx/store';
 
-import type { IControlUse, IPageState, IRowSelection, IValueChange } from '../ui/ui.types';
+import type {
+  IControlUse,
+  IListCriteria,
+  IPageState,
+  IRowSelection,
+  IValueChange,
+} from '../ui/ui.types';
 import { ListActions } from './list.actions';
+import { toQuery, toSort } from './list-query';
+import { toSelectionKey } from './list.reducer';
 import { selectListState, selectRows, selectTotal } from './list.selectors';
 import { selectLayout, selectPage, toLinkedKey } from './page.selectors';
 import { isSameView } from './view-key';
@@ -97,6 +105,14 @@ export class UiViewFacade {
     this.loadList(view, Math.max(offset, 0), PAGE_LIMIT);
   }
 
+  search({ area, viewId }: IViewKey, criteria: IListCriteria): void {
+    const columns = this.page()
+      .items.filter(({ itemType, linked }) => itemType === 'list' && linked === undefined)
+      .flatMap((item) => item.columns);
+    const stored = { criteria, query: toQuery(columns, criteria), sort: toSort(criteria) };
+    this.store.dispatch(ListActions.criteriaChanged({ list: { area, viewId }, stored }));
+  }
+
   /** Selects a record of the view, or one that is linked to the open record. */
   select({ area, viewId }: IViewKey, { recordId, linkedItemId }: IRowSelection): void {
     const address = this.address();
@@ -136,6 +152,8 @@ export class UiViewFacade {
   }
 
   private loadList({ area, viewId }: IViewKey, offset: number, limit: number): void {
-    this.store.dispatch(ListActions.opened({ request: { area, viewId, offset, limit } }));
+    const { query, sort } = this.list().criteria[toSelectionKey({ area, viewId })] ?? {};
+    const request = { area, viewId, offset, limit, query, sort };
+    this.store.dispatch(ListActions.opened({ request }));
   }
 }

@@ -136,14 +136,14 @@ export class UiViewService {
     const view = await this.openView(request);
     if (!view.isOk) return view;
     const { definition, object, dataSource } = view.data;
-    const { filter, offset = 0, limit = DEFAULT_LIMIT } = query;
+    const { filter, sort, offset = 0, limit = DEFAULT_LIMIT } = query;
     if (limit > MAXIMUM_LIMIT)
       return fail('invalid_query', `limit must be ${MAXIMUM_LIMIT} or less`);
 
     // WHY: a filter on a field that the view does not show would reveal its value.
     const fields = new Set(['id', 'name', ...getAttributeNames(definition)]);
     const [rows, total] = await Promise.all([
-      dataSource.find(object.main, { filter, offset, limit, fields }),
+      dataSource.find(object.main, { filter, sort, offset, limit, fields }),
       dataSource.count(object.main, { filter, fields }),
     ]);
     if (!rows.isOk) return rows;
@@ -353,7 +353,7 @@ export class UiViewService {
       definition,
       data && { ...data, choices: choices.data },
       this.canCreate(definition),
-      (type, path) => this.schemas.getFieldKind(type, path),
+      this.schemas,
     );
     return { isOk: true, data: view };
   }

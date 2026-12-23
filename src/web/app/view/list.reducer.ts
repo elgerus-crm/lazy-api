@@ -5,7 +5,7 @@ import { ListActions } from './list.actions';
 import { isSameView } from './view-key';
 import { getEntity } from './view-values';
 import { NEW_RECORD, ViewActions } from './view.actions';
-import type { IListKey, IListRequest } from './list.actions';
+import type { IListKey, IListRequest, IStoredCriteria } from './list.actions';
 import type { View } from './view-api.service';
 import type { IFailure } from './view-failure';
 
@@ -15,10 +15,12 @@ export interface IListState {
   view: View | null;
   status: 'idle' | 'loading' | 'ready' | 'error';
   failure: IFailure | null;
-  /** Whether the list was just opened, so that a row has to be selected. Not true for its other pages. */
+  /** Whether the list was just opened or searched, so that a row has to be selected. Not true for its other pages. */
   isFresh: boolean;
   /** Ids of the selected records by the key of their list, also for lists that the user has left. */
   selections: Readonly<Record<string, string>>;
+  /** Search, filters and order by the key of their list, also for lists that the user has left. */
+  criteria: Readonly<Record<string, IStoredCriteria>>;
 }
 
 export const initialListState: IListState = {
@@ -28,6 +30,7 @@ export const initialListState: IListState = {
   failure: null,
   isFresh: false,
   selections: {},
+  criteria: {},
 };
 
 export function toSelectionKey({ area, viewId, linked }: IListKey): string {
@@ -43,8 +46,15 @@ function select(state: IListState, list: IListKey, recordId: string): IListState
   return { ...state, selections: Object.fromEntries(others) };
 }
 
+/** Whether both ask for the same records, maybe for different pages. */
+function isSameSelection(left: IListRequest | null, right: IListRequest): boolean {
+  return isSameView(left, right) && left?.query === right.query && left?.sort === right.sort;
+}
+
 function isSameRequest(left: IListRequest | null, right: IListRequest): boolean {
-  return isSameView(left, right) && left?.offset === right.offset && left.limit === right.limit;
+  return (
+    isSameSelection(left, right) && left?.offset === right.offset && left.limit === right.limit
+  );
 }
 
 export const listReducer = createReducer(
@@ -55,7 +65,7 @@ export const listReducer = createReducer(
     view: isSameView(state.request, request) ? state.view : null,
     status: 'loading',
     failure: null,
-    isFresh: !isSameView(state.request, request) || state.view === null,
+    isFresh: !isSameSelection(state.request, request) || state.view === null,
   })),
   on(ListActions.loaded, (state, { request, view }): IListState =>
     isSameRequest(state.request, request)
@@ -72,6 +82,10 @@ export const listReducer = createReducer(
     const next: IListState = { ...state, status: 'loading' };
     return id === undefined ? next : select(next, address, id);
   }),
+  on(ListActions.criteriaChanged, (state, { list, stored }): IListState => ({
+    ...state,
+    criteria: { ...state.criteria, [toSelectionKey(list)]: stored },
+  })),
   on(ListActions.recordSelected, (state, { list, recordId }) => select(state, list, recordId)),
   // The open record is the selected one, if the same page has a list.
   on(ViewActions.opened, (state, { address: { area, viewId, entityId } }) =>

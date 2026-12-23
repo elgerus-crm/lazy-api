@@ -17,8 +17,16 @@ export type EntityChanges = Readonly<Record<string, unknown>>;
 /** Checks an entity before it is written. An error stops the write. */
 export type EntityCheck = (entity: EntityRow) => Result<void, DataSourceError>;
 
+/** Order of the rows. Rows without a value come first, and `id` decides between equal ones. */
+export interface ISort {
+  field: string;
+  isDescending: boolean;
+}
+
 export interface IParsedQuery {
   filter?: Filter;
+  /** WHY optional: without it, the order is up to the adapter, but it must stay the same. */
+  sort?: ISort;
   offset?: number;
   limit?: number;
 }

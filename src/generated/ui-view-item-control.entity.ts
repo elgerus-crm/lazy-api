@@ -13,6 +13,8 @@ export type UiViewItemControlAttributeName =
   | 'label'
   | 'attributeName'
   | 'controlType'
+  | 'valueType'
+  | 'isSortable'
   | 'isVisible'
   | 'isDisabled'
   | 'isDirty'
@@ -31,6 +33,14 @@ export interface IUiViewItemControl extends UiEntity<UiViewItemControlAttributeN
    * Kind of control that edits an attribute
    */
   controlType: ControlType;
+  /**
+   * How the values are compared in a filter
+   */
+  valueType?: 'string' | 'number' | 'boolean' | 'date';
+  /**
+   * Whether a list can be sorted by this field
+   */
+  isSortable?: boolean;
   isVisible?: boolean;
   isDisabled?: boolean;
   isDirty?: boolean;

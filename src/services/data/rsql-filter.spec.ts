@@ -88,6 +88,7 @@ describe('filter', () => {
     ['unknown==1', 'Unknown filter field unknown'],
     ['address==1', 'Unknown filter field address'],
     ['count=like=1', 'Unknown filter operator =like='],
+    ['count=contains=1', 'count is no text, so =contains= does not work'],
     ['count==many', 'count must be compared with a number'],
     ['isActive==1', 'isActive must be compared with a boolean'],
     ['createdAt>soon', 'createdAt must be compared with a date'],
