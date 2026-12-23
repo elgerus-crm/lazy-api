@@ -54,6 +54,14 @@ describe('assertMetadata', () => {
     ['view', '"account-object"', '"x"', 'view account-view: unknown business object x'],
     ['view_item', '"account-view"', '"x"', 'view item view-item-003: unknown view x'],
     ['view_item', '"slotNumber"', '"objectItem": "x", "slotNumber"', 'unknown linked item x'],
+    ['view_item', '"contact-main-view"', '"x"', 'view x does not show contact'],
+    [
+      'view_item',
+      '"contact-main-view"',
+      '"account-view"',
+      'view account-view does not show contact',
+    ],
+    ['view_item', '"objectItem": "account-contacts",', '', 'openView needs a linked item'],
     ['view_item_control', '"view-item-003"', '"x"', 'unknown view item x'],
     ['view_item_control', '"creditLimit"', '"x"', 'account has no field x'],
     [

@@ -46,6 +46,7 @@ classDiagram
         itemType: ViewItemType
         slotNumber: number
         objectItem?: string
+        openView?: string
         controls: Record<string, IUiViewItemControl>
         isLoading?: boolean
         isVisible?: boolean

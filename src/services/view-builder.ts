@@ -45,6 +45,8 @@ export interface IViewData {
   main: EntityRow[];
   /** Linked entities by the id of the item in the business object. */
   items: Record<string, EntityRow[]>;
+  /** Number of all matches for each linked item, if `items` may leave some out. */
+  itemTotals?: Record<string, number>;
   /** Options by attribute of the main entity, for fields with a fixed set of values. */
   choices?: ViewChoices;
   /** Number of all matches, if `main` is one page of a list. */
@@ -169,6 +171,7 @@ function toViewItems(definition: IViewDefinition): Record<string, EntityData<IUi
           itemType: item.itemType ?? 'form',
           slotNumber: item.slotNumber,
           ...(item.objectItem === undefined ? {} : { objectItem: item.objectItem }),
+          ...(item.openView === undefined ? {} : { openView: item.openView.id }),
         },
       ];
     }),
@@ -283,6 +286,7 @@ export function toView(
       entityObject[item.id] = {
         ...toEntity(UI_VIEW_ENTITY, item),
         uiEntityItems: rows.map((row) => toItem(row, item.item, item.id)),
+        total: data.itemTotals?.[item.id] ?? rows.length,
       };
     }
   }

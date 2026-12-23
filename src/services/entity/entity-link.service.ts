@@ -14,6 +14,16 @@ export interface ILoadedObject {
   main: EntityRow;
   /** Linked entities by the id of the item in the business object. */
   items: Record<string, EntityRow[]>;
+  /** Number of all matches by the same id; `items` has at most `LINKED_LIMIT` of them. */
+  totals: Record<string, number>;
+}
+
+/** WHY: one record with thousands of links must not slow down its page. */
+export const LINKED_LIMIT = 50;
+
+interface ILinkedRows {
+  rows: EntityRow[];
+  total: number;
 }
 
 export interface IControlAddress {
@@ -27,7 +37,15 @@ export interface IFieldReference {
   field: string;
 }
 
-type RowsResult = Result<EntityRow[], DataSourceError>;
+/** Returns undefined without keys. WHY: an empty list is not valid RSQL, and nothing could match it. */
+function toKeyFilter(field: string, keys: readonly unknown[], filter?: string): string | undefined {
+  const values = new Set(
+    keys.flat().filter((key) => typeof key === 'string' || typeof key === 'number'),
+  );
+  if (values.size === 0) return undefined;
+  const condition = `${field}=in=(${[...values].map((value) => quoteValue(String(value))).join(',')})`;
+  return filter === undefined ? condition : `(${filter});${condition}`;
+}
 
 /** Follows the links of business objects, and finds the field behind a control. */
 @injectable()
@@ -48,13 +66,15 @@ export class EntityLinkService {
     if (!main.isOk) return main;
 
     const items: Record<string, EntityRow[]> = {};
+    const totals: Record<string, number> = {};
     for (const item of object.items) {
       if (itemIds !== undefined && !itemIds.has(item.id)) continue;
-      const rows = await this.findLinked(item.link, main.data);
-      if (!rows.isOk) return rows;
-      items[item.id] = rows.data;
+      const linked = await this.findLinked(item.link, main.data);
+      if (!linked.isOk) return linked;
+      items[item.id] = linked.data.rows;
+      totals[item.id] = linked.data.total;
     }
-    return { isOk: true, data: { main: main.data, items } };
+    return { isOk: true, data: { main: main.data, items, totals } };
   }
 
   /** Returns undefined if the control is not in the view, or the view shows no entity. */
@@ -80,7 +100,7 @@ export class EntityLinkService {
   private async findLinked(
     link: EntityData<IBusinessModelObjectLink>,
     source: EntityRow,
-  ): Promise<RowsResult> {
+  ): Promise<Result<ILinkedRows, DataSourceError>> {
     const { intermediateEntity, intermediateSourceField, intermediateTargetField } = link;
     let keys = [source[link.sourceField]];
     // MetadataService rejects links that have only some of these fields.
@@ -89,27 +109,17 @@ export class EntityLinkService {
       intermediateSourceField !== undefined &&
       intermediateTargetField !== undefined
     ) {
-      const joins = await this.findByKeys(intermediateEntity, intermediateSourceField, keys);
+      const filter = toKeyFilter(intermediateSourceField, keys);
+      if (filter === undefined) return { isOk: true, data: { rows: [], total: 0 } };
+      const joins = await this.dataSource.find(intermediateEntity, { filter });
       if (!joins.isOk) return joins;
       keys = joins.data.map((join) => join[intermediateTargetField]);
     }
-    return this.findByKeys(link.target, link.targetField, keys, link.filter);
-  }
-
-  private async findByKeys(
-    entityType: string,
-    field: string,
-    keys: readonly unknown[],
-    filter?: string,
-  ): Promise<RowsResult> {
-    const values = new Set(
-      keys.flat().filter((key) => typeof key === 'string' || typeof key === 'number'),
-    );
-    // An empty list is not valid RSQL, and nothing could match it.
-    if (values.size === 0) return { isOk: true, data: [] };
-    const condition = `${field}=in=(${[...values].map((value) => quoteValue(String(value))).join(',')})`;
-    return this.dataSource.find(entityType, {
-      filter: filter === undefined ? condition : `(${filter});${condition}`,
-    });
+    const filter = toKeyFilter(link.targetField, keys, link.filter);
+    if (filter === undefined) return { isOk: true, data: { rows: [], total: 0 } };
+    const rows = await this.dataSource.find(link.target, { filter, limit: LINKED_LIMIT });
+    if (!rows.isOk) return rows;
+    const total = await this.dataSource.count(link.target, { filter });
+    return total.isOk ? { isOk: true, data: { rows: rows.data, total: total.data } } : total;
   }
 }

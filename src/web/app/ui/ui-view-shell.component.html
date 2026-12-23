@@ -15,7 +15,15 @@
             [style.--width]="placed.width + '%'"
             [style.--offset]="placed.offset + '%'"
           >
-            @if (placed.item.itemType === 'list') {
+            @if (placed.item.linked; as linked) {
+              <app-ui-list
+                [item]="placed.item"
+                [list]="linked.list"
+                [isLinked]="true"
+                [canOpen]="linked.openView !== undefined"
+                (opened)="openLinked(linked, $event)"
+              />
+            } @else if (placed.item.itemType === 'list') {
               <app-ui-list
                 [item]="placed.item"
                 [list]="page().list"

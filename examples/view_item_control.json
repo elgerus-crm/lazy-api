@@ -600,5 +600,115 @@
     "attributeName": "description",
     "controlType": "text",
     "label": "Description"
+  },
+  {
+    "id": "account-contact-list-name",
+    "name": "account-contact-list-name",
+    "viewItem": {
+      "id": "account-contact-list",
+      "name": "Contacts"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "account-contact-list-email",
+    "name": "account-contact-list-email",
+    "viewItem": {
+      "id": "account-contact-list",
+      "name": "Contacts"
+    },
+    "attributeName": "email",
+    "controlType": "text",
+    "label": "Email"
+  },
+  {
+    "id": "account-contact-list-phone",
+    "name": "account-contact-list-phone",
+    "viewItem": {
+      "id": "account-contact-list",
+      "name": "Contacts"
+    },
+    "attributeName": "phone",
+    "controlType": "text",
+    "label": "Phone"
+  },
+  {
+    "id": "account-contact-list-role",
+    "name": "account-contact-list-role",
+    "viewItem": {
+      "id": "account-contact-list",
+      "name": "Contacts"
+    },
+    "attributeName": "role",
+    "controlType": "text",
+    "label": "Role"
+  },
+  {
+    "id": "account-contact-list-isPrimary",
+    "name": "account-contact-list-isPrimary",
+    "viewItem": {
+      "id": "account-contact-list",
+      "name": "Contacts"
+    },
+    "attributeName": "isPrimary",
+    "controlType": "toggle",
+    "label": "Primary contact"
+  },
+  {
+    "id": "account-address-list-name",
+    "name": "account-address-list-name",
+    "viewItem": {
+      "id": "account-address-list",
+      "name": "Addresses"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "account-address-list-street",
+    "name": "account-address-list-street",
+    "viewItem": {
+      "id": "account-address-list",
+      "name": "Addresses"
+    },
+    "attributeName": "street",
+    "controlType": "text",
+    "label": "Street"
+  },
+  {
+    "id": "account-address-list-city",
+    "name": "account-address-list-city",
+    "viewItem": {
+      "id": "account-address-list",
+      "name": "Addresses"
+    },
+    "attributeName": "city",
+    "controlType": "text",
+    "label": "City"
+  },
+  {
+    "id": "account-address-list-postalCode",
+    "name": "account-address-list-postalCode",
+    "viewItem": {
+      "id": "account-address-list",
+      "name": "Addresses"
+    },
+    "attributeName": "postalCode",
+    "controlType": "text",
+    "label": "Postal code"
+  },
+  {
+    "id": "account-address-list-country",
+    "name": "account-address-list-country",
+    "viewItem": {
+      "id": "account-address-list",
+      "name": "Addresses"
+    },
+    "attributeName": "country",
+    "controlType": "text",
+    "label": "Country"
   }
 ]

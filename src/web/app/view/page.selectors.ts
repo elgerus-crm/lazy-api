@@ -1,6 +1,6 @@
 import { createSelector } from '@ngrx/store';
 
-import { selectListState, selectRows, selectTotal } from './list.selectors';
+import { selectListState, selectRows, selectTotal, toRows } from './list.selectors';
 import { getEntity, getVisibleControls } from './view-values';
 import { NEW_RECORD } from './view.actions';
 import {
@@ -11,7 +11,7 @@ import {
   selectViewState,
 } from './view.selectors';
 import type { IListState as IListFeatureState } from './list.reducer';
-import type { IItemState, IListState, IPageState } from '../ui/ui.types';
+import type { IItemState, ILinkedState, IListState, IPageState } from '../ui/ui.types';
 
 /** The view that describes the page. The list and the open record both contain it. */
 export const selectLayout = createSelector(
@@ -20,18 +20,41 @@ export const selectLayout = createSelector(
   (view, list) => view ?? list.view,
 );
 
-const selectItems = createSelector(selectLayout, selectControls, (layout, controls): IItemState[] =>
-  Object.values(layout?.viewItems ?? {})
-    // Linked records have no place on the page yet.
-    .filter(({ objectItem }) => objectItem === undefined)
-    .map((item) => ({
-      id: item.id,
-      name: item.name,
-      itemType: item.itemType,
-      slotNumber: item.slotNumber,
-      controls: controls.filter(({ viewItemId }) => viewItemId === item.id),
-      columns: getVisibleControls(item).map(({ label }) => label),
-    })),
+/** Linked records by the id of their view item. Only a saved record has any. */
+const selectLinked = createSelector(
+  selectView,
+  selectAddress,
+  (view, address): ReadonlyMap<string, ILinkedState> => {
+    if (view === null || address?.entityId === NEW_RECORD) return new Map();
+    return new Map(
+      Object.values(view.viewItems).flatMap((item) => {
+        if (item.objectItem === undefined) return [];
+        const entity = view.entityObject[item.objectItem];
+        const rows = toRows(entity, [item]);
+        const total = entity?.total ?? rows.length;
+        const list = { rows, total, offset: 0, limit: rows.length, isLoading: false };
+        return [[item.id, { list, openView: item.openView }] as const];
+      }),
+    );
+  },
+);
+
+const selectItems = createSelector(
+  selectLayout,
+  selectControls,
+  selectLinked,
+  (layout, controls, linked): IItemState[] =>
+    Object.values(layout?.viewItems ?? {})
+      .filter(({ id, objectItem }) => objectItem === undefined || linked.has(id))
+      .map((item) => ({
+        id: item.id,
+        name: item.name,
+        itemType: item.itemType,
+        slotNumber: item.slotNumber,
+        controls: controls.filter(({ viewItemId }) => viewItemId === item.id),
+        columns: getVisibleControls(item).map(({ label }) => label),
+        linked: linked.get(item.id),
+      })),
 );
 
 const selectList = createSelector(

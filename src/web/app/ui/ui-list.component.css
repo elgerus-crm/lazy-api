@@ -54,7 +54,15 @@ button {
   border: 0;
 }
 
+caption {
+  padding: 0.75rem 1rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: start;
+}
+
 .hidden {
+  padding: 0;
   position: absolute;
   width: 1px;
   height: 1px;

@@ -39,6 +39,40 @@
     "slotNumber": 1
   },
   {
+    "id": "account-contact-list",
+    "name": "Contacts",
+    "view": {
+      "id": "account-view",
+      "name": "Account View"
+    },
+    "uiElement": {
+      "id": "account-contact-list",
+      "name": "AccountContactList"
+    },
+    "objectItem": "account-contacts",
+    "openView": {
+      "id": "contact-main-view",
+      "name": "Contact"
+    },
+    "itemType": "list",
+    "slotNumber": 2
+  },
+  {
+    "id": "account-address-list",
+    "name": "Addresses",
+    "view": {
+      "id": "account-view",
+      "name": "Account View"
+    },
+    "uiElement": {
+      "id": "account-address-list",
+      "name": "AccountAddressList"
+    },
+    "objectItem": "account-addresses",
+    "itemType": "list",
+    "slotNumber": 3
+  },
+  {
     "id": "user-list",
     "name": "Users",
     "view": {

@@ -103,7 +103,7 @@ To add a screen, add only table rows:
 1. `business_model_object.json`: which entity the screen shows, unless a row exists.
 2. `view.json`: the view. With the `viewType` `list` it starts with a list of records; with `main` it shows one.
 3. `view_template_slot.json`: the places on the page. See "Page layout" below.
-4. `view_item.json`: the parts of the view. The `itemType` is `form` or `list`.
+4. `view_item.json`: the parts of the view. The `itemType` is `form` or `list`. For linked records, see "Entities" below.
 5. `view_item_control.json`: the fields of each part. A list shows them as columns.
 
 A field with the control `select` needs either fixed values (`enum`) or `x-references` in `openapi.yaml`. The server
@@ -179,8 +179,9 @@ and the interface `IAccount`.
 
 A link in a `BusinessModelObject` names the fields that join two entities, never record ids.
 Many-to-many links also name an intermediate entity, such as `AccountAddress`. `EntityLinkService` loads
-the linked entities. A view contains them if one of its items names the link in `objectItem`; they cannot
-be edited, and the page does not show them yet.
+the linked entities. A view contains them if one of its items names the link in `objectItem`. The page shows them
+as a list below the record, at most the first 50, and they cannot be edited there. With `openView`, a click on a row
+opens the linked record in that view, as for the contacts of an account.
 
 ### Page layout
 

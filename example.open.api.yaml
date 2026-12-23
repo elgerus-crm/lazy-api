@@ -157,6 +157,107 @@ paths:
                     viewItemMode: ENABLED
                     itemType: form
                     slotNumber: 1
+                  account-contact-list:
+                    id: account-contact-list
+                    name: Contacts
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-contact-list-name:
+                        id: account-contact-list-name
+                        name: account-contact-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                      account-contact-list-email:
+                        id: account-contact-list-email
+                        name: account-contact-list-email
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Email
+                        attributeName: email
+                        controlType: text
+                      account-contact-list-phone:
+                        id: account-contact-list-phone
+                        name: account-contact-list-phone
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Phone
+                        attributeName: phone
+                        controlType: text
+                      account-contact-list-role:
+                        id: account-contact-list-role
+                        name: account-contact-list-role
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Role
+                        attributeName: role
+                        controlType: text
+                      account-contact-list-isPrimary:
+                        id: account-contact-list-isPrimary
+                        name: account-contact-list-isPrimary
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Primary contact
+                        attributeName: isPrimary
+                        controlType: toggle
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 2
+                    objectItem: account-contacts
+                    openView: contact-main-view
+                  account-address-list:
+                    id: account-address-list
+                    name: Addresses
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-address-list-name:
+                        id: account-address-list-name
+                        name: account-address-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                      account-address-list-street:
+                        id: account-address-list-street
+                        name: account-address-list-street
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Street
+                        attributeName: street
+                        controlType: text
+                      account-address-list-city:
+                        id: account-address-list-city
+                        name: account-address-list-city
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: City
+                        attributeName: city
+                        controlType: text
+                      account-address-list-postalCode:
+                        id: account-address-list-postalCode
+                        name: account-address-list-postalCode
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Postal code
+                        attributeName: postalCode
+                        controlType: text
+                      account-address-list-country:
+                        id: account-address-list-country
+                        name: account-address-list-country
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Country
+                        attributeName: country
+                        controlType: text
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 3
+                    objectItem: account-addresses
                 entityObject:
                   account:
                     id: acc_67890
@@ -200,6 +301,188 @@ paths:
                                   - blur
                         isEditable: true
                         isInactive: false
+                  account-addresses:
+                    id: account-addresses
+                    name: Addresses
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: adr_12345
+                        name: Head office
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Head office
+                            type: string
+                            businessLogic: []
+                          - id: street
+                            name: street
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gran Via 1
+                            type: string
+                            businessLogic: []
+                          - id: city
+                            name: city
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Bilbao
+                            type: string
+                            businessLogic: []
+                          - id: postalCode
+                            name: postalCode
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '48001'
+                            type: string
+                            businessLogic: []
+                          - id: country
+                            name: country
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: ES
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: adr_12346
+                        name: Warehouse
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Warehouse
+                            type: string
+                            businessLogic: []
+                          - id: street
+                            name: street
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Rue de la Paix 5
+                            type: string
+                            businessLogic: []
+                          - id: city
+                            name: city
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Paris
+                            type: string
+                            businessLogic: []
+                          - id: postalCode
+                            name: postalCode
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '75002'
+                            type: string
+                            businessLogic: []
+                          - id: country
+                            name: country
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: FR
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 2
+                  account-contacts:
+                    id: account-contacts
+                    name: Contacts
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: con_67890
+                        name: Alex Morgan
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Alex Morgan
+                            type: string
+                            businessLogic: []
+                          - id: email
+                            name: email
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: alex@example.com
+                            type: string
+                            businessLogic: []
+                          - id: phone
+                            name: phone
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: +34 600 111 222
+                            type: string
+                            businessLogic: []
+                          - id: role
+                            name: role
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Primary contact
+                            type: string
+                            businessLogic: []
+                          - id: isPrimary
+                            name: isPrimary
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: 'true'
+                            type: boolean
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: con_67891
+                        name: Jamie Chen
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Jamie Chen
+                            type: string
+                            businessLogic: []
+                          - id: email
+                            name: email
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: jamie@example.com
+                            type: string
+                            businessLogic: []
+                          - id: phone
+                            name: phone
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: ''
+                            type: string
+                            businessLogic: []
+                          - id: role
+                            name: role
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Billing contact
+                            type: string
+                            businessLogic: []
+                          - id: isPrimary
+                            name: isPrimary
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: 'false'
+                            type: boolean
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 2
                 loading: false
                 viewType: main
                 canCreate: true
@@ -210,6 +493,22 @@ paths:
                     attributes: {}
                     slotNumber: 1
                     row: 1
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-2
+                    name: Contacts
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 2
+                    row: 2
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-3
+                    name: Addresses
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 3
+                    row: 3
                     column: 1
                     columnSpan: 12
         '401':
@@ -276,6 +575,107 @@ paths:
                     viewItemMode: ENABLED
                     itemType: form
                     slotNumber: 1
+                  account-contact-list:
+                    id: account-contact-list
+                    name: Contacts
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-contact-list-name:
+                        id: account-contact-list-name
+                        name: account-contact-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                      account-contact-list-email:
+                        id: account-contact-list-email
+                        name: account-contact-list-email
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Email
+                        attributeName: email
+                        controlType: text
+                      account-contact-list-phone:
+                        id: account-contact-list-phone
+                        name: account-contact-list-phone
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Phone
+                        attributeName: phone
+                        controlType: text
+                      account-contact-list-role:
+                        id: account-contact-list-role
+                        name: account-contact-list-role
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Role
+                        attributeName: role
+                        controlType: text
+                      account-contact-list-isPrimary:
+                        id: account-contact-list-isPrimary
+                        name: account-contact-list-isPrimary
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Primary contact
+                        attributeName: isPrimary
+                        controlType: toggle
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 2
+                    objectItem: account-contacts
+                    openView: contact-main-view
+                  account-address-list:
+                    id: account-address-list
+                    name: Addresses
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-address-list-name:
+                        id: account-address-list-name
+                        name: account-address-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                      account-address-list-street:
+                        id: account-address-list-street
+                        name: account-address-list-street
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Street
+                        attributeName: street
+                        controlType: text
+                      account-address-list-city:
+                        id: account-address-list-city
+                        name: account-address-list-city
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: City
+                        attributeName: city
+                        controlType: text
+                      account-address-list-postalCode:
+                        id: account-address-list-postalCode
+                        name: account-address-list-postalCode
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Postal code
+                        attributeName: postalCode
+                        controlType: text
+                      account-address-list-country:
+                        id: account-address-list-country
+                        name: account-address-list-country
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Country
+                        attributeName: country
+                        controlType: text
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 3
+                    objectItem: account-addresses
                 entityObject:
                   account:
                     id: acc_67890
@@ -319,6 +719,188 @@ paths:
                                   - blur
                         isEditable: true
                         isInactive: false
+                  account-addresses:
+                    id: account-addresses
+                    name: Addresses
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: adr_12345
+                        name: Head office
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Head office
+                            type: string
+                            businessLogic: []
+                          - id: street
+                            name: street
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gran Via 1
+                            type: string
+                            businessLogic: []
+                          - id: city
+                            name: city
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Bilbao
+                            type: string
+                            businessLogic: []
+                          - id: postalCode
+                            name: postalCode
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '48001'
+                            type: string
+                            businessLogic: []
+                          - id: country
+                            name: country
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: ES
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: adr_12346
+                        name: Warehouse
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Warehouse
+                            type: string
+                            businessLogic: []
+                          - id: street
+                            name: street
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Rue de la Paix 5
+                            type: string
+                            businessLogic: []
+                          - id: city
+                            name: city
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Paris
+                            type: string
+                            businessLogic: []
+                          - id: postalCode
+                            name: postalCode
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '75002'
+                            type: string
+                            businessLogic: []
+                          - id: country
+                            name: country
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: FR
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 2
+                  account-contacts:
+                    id: account-contacts
+                    name: Contacts
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: con_67890
+                        name: Alex Morgan
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Alex Morgan
+                            type: string
+                            businessLogic: []
+                          - id: email
+                            name: email
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: alex@example.com
+                            type: string
+                            businessLogic: []
+                          - id: phone
+                            name: phone
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: +34 600 111 222
+                            type: string
+                            businessLogic: []
+                          - id: role
+                            name: role
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Primary contact
+                            type: string
+                            businessLogic: []
+                          - id: isPrimary
+                            name: isPrimary
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: 'true'
+                            type: boolean
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: con_67891
+                        name: Jamie Chen
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Jamie Chen
+                            type: string
+                            businessLogic: []
+                          - id: email
+                            name: email
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: jamie@example.com
+                            type: string
+                            businessLogic: []
+                          - id: phone
+                            name: phone
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: ''
+                            type: string
+                            businessLogic: []
+                          - id: role
+                            name: role
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Billing contact
+                            type: string
+                            businessLogic: []
+                          - id: isPrimary
+                            name: isPrimary
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: 'false'
+                            type: boolean
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 2
                 loading: false
                 viewType: main
                 canCreate: true
@@ -329,6 +911,22 @@ paths:
                     attributes: {}
                     slotNumber: 1
                     row: 1
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-2
+                    name: Contacts
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 2
+                    row: 2
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-3
+                    name: Addresses
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 3
+                    row: 3
                     column: 1
                     columnSpan: 12
         '400':
@@ -410,6 +1008,107 @@ paths:
                     viewItemMode: ENABLED
                     itemType: form
                     slotNumber: 1
+                  account-contact-list:
+                    id: account-contact-list
+                    name: Contacts
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-contact-list-name:
+                        id: account-contact-list-name
+                        name: account-contact-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                      account-contact-list-email:
+                        id: account-contact-list-email
+                        name: account-contact-list-email
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Email
+                        attributeName: email
+                        controlType: text
+                      account-contact-list-phone:
+                        id: account-contact-list-phone
+                        name: account-contact-list-phone
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Phone
+                        attributeName: phone
+                        controlType: text
+                      account-contact-list-role:
+                        id: account-contact-list-role
+                        name: account-contact-list-role
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Role
+                        attributeName: role
+                        controlType: text
+                      account-contact-list-isPrimary:
+                        id: account-contact-list-isPrimary
+                        name: account-contact-list-isPrimary
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Primary contact
+                        attributeName: isPrimary
+                        controlType: toggle
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 2
+                    objectItem: account-contacts
+                    openView: contact-main-view
+                  account-address-list:
+                    id: account-address-list
+                    name: Addresses
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-address-list-name:
+                        id: account-address-list-name
+                        name: account-address-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                      account-address-list-street:
+                        id: account-address-list-street
+                        name: account-address-list-street
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Street
+                        attributeName: street
+                        controlType: text
+                      account-address-list-city:
+                        id: account-address-list-city
+                        name: account-address-list-city
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: City
+                        attributeName: city
+                        controlType: text
+                      account-address-list-postalCode:
+                        id: account-address-list-postalCode
+                        name: account-address-list-postalCode
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Postal code
+                        attributeName: postalCode
+                        controlType: text
+                      account-address-list-country:
+                        id: account-address-list-country
+                        name: account-address-list-country
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Country
+                        attributeName: country
+                        controlType: text
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 3
+                    objectItem: account-addresses
                 entityObject:
                   account:
                     id: acc_67890
@@ -453,6 +1152,188 @@ paths:
                                   - blur
                         isEditable: true
                         isInactive: false
+                  account-addresses:
+                    id: account-addresses
+                    name: Addresses
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: adr_12345
+                        name: Head office
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Head office
+                            type: string
+                            businessLogic: []
+                          - id: street
+                            name: street
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gran Via 1
+                            type: string
+                            businessLogic: []
+                          - id: city
+                            name: city
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Bilbao
+                            type: string
+                            businessLogic: []
+                          - id: postalCode
+                            name: postalCode
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '48001'
+                            type: string
+                            businessLogic: []
+                          - id: country
+                            name: country
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: ES
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: adr_12346
+                        name: Warehouse
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Warehouse
+                            type: string
+                            businessLogic: []
+                          - id: street
+                            name: street
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Rue de la Paix 5
+                            type: string
+                            businessLogic: []
+                          - id: city
+                            name: city
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Paris
+                            type: string
+                            businessLogic: []
+                          - id: postalCode
+                            name: postalCode
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '75002'
+                            type: string
+                            businessLogic: []
+                          - id: country
+                            name: country
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: FR
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 2
+                  account-contacts:
+                    id: account-contacts
+                    name: Contacts
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: con_67890
+                        name: Alex Morgan
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Alex Morgan
+                            type: string
+                            businessLogic: []
+                          - id: email
+                            name: email
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: alex@example.com
+                            type: string
+                            businessLogic: []
+                          - id: phone
+                            name: phone
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: +34 600 111 222
+                            type: string
+                            businessLogic: []
+                          - id: role
+                            name: role
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Primary contact
+                            type: string
+                            businessLogic: []
+                          - id: isPrimary
+                            name: isPrimary
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: 'true'
+                            type: boolean
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: con_67891
+                        name: Jamie Chen
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Jamie Chen
+                            type: string
+                            businessLogic: []
+                          - id: email
+                            name: email
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: jamie@example.com
+                            type: string
+                            businessLogic: []
+                          - id: phone
+                            name: phone
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: ''
+                            type: string
+                            businessLogic: []
+                          - id: role
+                            name: role
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Billing contact
+                            type: string
+                            businessLogic: []
+                          - id: isPrimary
+                            name: isPrimary
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: 'false'
+                            type: boolean
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 2
                 loading: false
                 viewType: main
                 canCreate: true
@@ -463,6 +1344,22 @@ paths:
                     attributes: {}
                     slotNumber: 1
                     row: 1
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-2
+                    name: Contacts
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 2
+                    row: 2
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-3
+                    name: Addresses
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 3
+                    row: 3
                     column: 1
                     columnSpan: 12
         '400':
@@ -526,6 +1423,107 @@ paths:
                     viewItemMode: ENABLED
                     itemType: form
                     slotNumber: 1
+                  account-contact-list:
+                    id: account-contact-list
+                    name: Contacts
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-contact-list-name:
+                        id: account-contact-list-name
+                        name: account-contact-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                      account-contact-list-email:
+                        id: account-contact-list-email
+                        name: account-contact-list-email
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Email
+                        attributeName: email
+                        controlType: text
+                      account-contact-list-phone:
+                        id: account-contact-list-phone
+                        name: account-contact-list-phone
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Phone
+                        attributeName: phone
+                        controlType: text
+                      account-contact-list-role:
+                        id: account-contact-list-role
+                        name: account-contact-list-role
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Role
+                        attributeName: role
+                        controlType: text
+                      account-contact-list-isPrimary:
+                        id: account-contact-list-isPrimary
+                        name: account-contact-list-isPrimary
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Primary contact
+                        attributeName: isPrimary
+                        controlType: toggle
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 2
+                    objectItem: account-contacts
+                    openView: contact-main-view
+                  account-address-list:
+                    id: account-address-list
+                    name: Addresses
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-address-list-name:
+                        id: account-address-list-name
+                        name: account-address-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                      account-address-list-street:
+                        id: account-address-list-street
+                        name: account-address-list-street
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Street
+                        attributeName: street
+                        controlType: text
+                      account-address-list-city:
+                        id: account-address-list-city
+                        name: account-address-list-city
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: City
+                        attributeName: city
+                        controlType: text
+                      account-address-list-postalCode:
+                        id: account-address-list-postalCode
+                        name: account-address-list-postalCode
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Postal code
+                        attributeName: postalCode
+                        controlType: text
+                      account-address-list-country:
+                        id: account-address-list-country
+                        name: account-address-list-country
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Country
+                        attributeName: country
+                        controlType: text
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 3
+                    objectItem: account-addresses
                 entityObject:
                   account:
                     id: acc_67890
@@ -569,6 +1567,188 @@ paths:
                                   - blur
                         isEditable: true
                         isInactive: false
+                  account-addresses:
+                    id: account-addresses
+                    name: Addresses
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: adr_12345
+                        name: Head office
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Head office
+                            type: string
+                            businessLogic: []
+                          - id: street
+                            name: street
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gran Via 1
+                            type: string
+                            businessLogic: []
+                          - id: city
+                            name: city
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Bilbao
+                            type: string
+                            businessLogic: []
+                          - id: postalCode
+                            name: postalCode
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '48001'
+                            type: string
+                            businessLogic: []
+                          - id: country
+                            name: country
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: ES
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: adr_12346
+                        name: Warehouse
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Warehouse
+                            type: string
+                            businessLogic: []
+                          - id: street
+                            name: street
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Rue de la Paix 5
+                            type: string
+                            businessLogic: []
+                          - id: city
+                            name: city
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Paris
+                            type: string
+                            businessLogic: []
+                          - id: postalCode
+                            name: postalCode
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '75002'
+                            type: string
+                            businessLogic: []
+                          - id: country
+                            name: country
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: FR
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 2
+                  account-contacts:
+                    id: account-contacts
+                    name: Contacts
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: con_67890
+                        name: Alex Morgan
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Alex Morgan
+                            type: string
+                            businessLogic: []
+                          - id: email
+                            name: email
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: alex@example.com
+                            type: string
+                            businessLogic: []
+                          - id: phone
+                            name: phone
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: +34 600 111 222
+                            type: string
+                            businessLogic: []
+                          - id: role
+                            name: role
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Primary contact
+                            type: string
+                            businessLogic: []
+                          - id: isPrimary
+                            name: isPrimary
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: 'true'
+                            type: boolean
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: con_67891
+                        name: Jamie Chen
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Jamie Chen
+                            type: string
+                            businessLogic: []
+                          - id: email
+                            name: email
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: jamie@example.com
+                            type: string
+                            businessLogic: []
+                          - id: phone
+                            name: phone
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: ''
+                            type: string
+                            businessLogic: []
+                          - id: role
+                            name: role
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Billing contact
+                            type: string
+                            businessLogic: []
+                          - id: isPrimary
+                            name: isPrimary
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: 'false'
+                            type: boolean
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 2
                 loading: false
                 viewType: main
                 canCreate: true
@@ -579,6 +1759,22 @@ paths:
                     attributes: {}
                     slotNumber: 1
                     row: 1
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-2
+                    name: Contacts
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 2
+                    row: 2
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-3
+                    name: Addresses
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 3
+                    row: 3
                     column: 1
                     columnSpan: 12
         '401':
@@ -652,6 +1848,107 @@ paths:
                     viewItemMode: ENABLED
                     itemType: form
                     slotNumber: 1
+                  account-contact-list:
+                    id: account-contact-list
+                    name: Contacts
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-contact-list-name:
+                        id: account-contact-list-name
+                        name: account-contact-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                      account-contact-list-email:
+                        id: account-contact-list-email
+                        name: account-contact-list-email
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Email
+                        attributeName: email
+                        controlType: text
+                      account-contact-list-phone:
+                        id: account-contact-list-phone
+                        name: account-contact-list-phone
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Phone
+                        attributeName: phone
+                        controlType: text
+                      account-contact-list-role:
+                        id: account-contact-list-role
+                        name: account-contact-list-role
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Role
+                        attributeName: role
+                        controlType: text
+                      account-contact-list-isPrimary:
+                        id: account-contact-list-isPrimary
+                        name: account-contact-list-isPrimary
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Primary contact
+                        attributeName: isPrimary
+                        controlType: toggle
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 2
+                    objectItem: account-contacts
+                    openView: contact-main-view
+                  account-address-list:
+                    id: account-address-list
+                    name: Addresses
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-address-list-name:
+                        id: account-address-list-name
+                        name: account-address-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                      account-address-list-street:
+                        id: account-address-list-street
+                        name: account-address-list-street
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Street
+                        attributeName: street
+                        controlType: text
+                      account-address-list-city:
+                        id: account-address-list-city
+                        name: account-address-list-city
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: City
+                        attributeName: city
+                        controlType: text
+                      account-address-list-postalCode:
+                        id: account-address-list-postalCode
+                        name: account-address-list-postalCode
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Postal code
+                        attributeName: postalCode
+                        controlType: text
+                      account-address-list-country:
+                        id: account-address-list-country
+                        name: account-address-list-country
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Country
+                        attributeName: country
+                        controlType: text
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 3
+                    objectItem: account-addresses
                 entityObject:
                   account:
                     id: acc_67890
@@ -695,6 +1992,188 @@ paths:
                                   - blur
                         isEditable: true
                         isInactive: false
+                  account-addresses:
+                    id: account-addresses
+                    name: Addresses
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: adr_12345
+                        name: Head office
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Head office
+                            type: string
+                            businessLogic: []
+                          - id: street
+                            name: street
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gran Via 1
+                            type: string
+                            businessLogic: []
+                          - id: city
+                            name: city
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Bilbao
+                            type: string
+                            businessLogic: []
+                          - id: postalCode
+                            name: postalCode
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '48001'
+                            type: string
+                            businessLogic: []
+                          - id: country
+                            name: country
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: ES
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: adr_12346
+                        name: Warehouse
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Warehouse
+                            type: string
+                            businessLogic: []
+                          - id: street
+                            name: street
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Rue de la Paix 5
+                            type: string
+                            businessLogic: []
+                          - id: city
+                            name: city
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Paris
+                            type: string
+                            businessLogic: []
+                          - id: postalCode
+                            name: postalCode
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '75002'
+                            type: string
+                            businessLogic: []
+                          - id: country
+                            name: country
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: FR
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 2
+                  account-contacts:
+                    id: account-contacts
+                    name: Contacts
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: con_67890
+                        name: Alex Morgan
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Alex Morgan
+                            type: string
+                            businessLogic: []
+                          - id: email
+                            name: email
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: alex@example.com
+                            type: string
+                            businessLogic: []
+                          - id: phone
+                            name: phone
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: +34 600 111 222
+                            type: string
+                            businessLogic: []
+                          - id: role
+                            name: role
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Primary contact
+                            type: string
+                            businessLogic: []
+                          - id: isPrimary
+                            name: isPrimary
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: 'true'
+                            type: boolean
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: con_67891
+                        name: Jamie Chen
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Jamie Chen
+                            type: string
+                            businessLogic: []
+                          - id: email
+                            name: email
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: jamie@example.com
+                            type: string
+                            businessLogic: []
+                          - id: phone
+                            name: phone
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: ''
+                            type: string
+                            businessLogic: []
+                          - id: role
+                            name: role
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Billing contact
+                            type: string
+                            businessLogic: []
+                          - id: isPrimary
+                            name: isPrimary
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: 'false'
+                            type: boolean
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 2
                 loading: false
                 viewType: main
                 canCreate: true
@@ -705,6 +2184,22 @@ paths:
                     attributes: {}
                     slotNumber: 1
                     row: 1
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-2
+                    name: Contacts
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 2
+                    row: 2
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-3
+                    name: Addresses
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 3
+                    row: 3
                     column: 1
                     columnSpan: 12
         '400':
@@ -794,6 +2289,107 @@ paths:
                     viewItemMode: ENABLED
                     itemType: form
                     slotNumber: 1
+                  account-contact-list:
+                    id: account-contact-list
+                    name: Contacts
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-contact-list-name:
+                        id: account-contact-list-name
+                        name: account-contact-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                      account-contact-list-email:
+                        id: account-contact-list-email
+                        name: account-contact-list-email
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Email
+                        attributeName: email
+                        controlType: text
+                      account-contact-list-phone:
+                        id: account-contact-list-phone
+                        name: account-contact-list-phone
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Phone
+                        attributeName: phone
+                        controlType: text
+                      account-contact-list-role:
+                        id: account-contact-list-role
+                        name: account-contact-list-role
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Role
+                        attributeName: role
+                        controlType: text
+                      account-contact-list-isPrimary:
+                        id: account-contact-list-isPrimary
+                        name: account-contact-list-isPrimary
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Primary contact
+                        attributeName: isPrimary
+                        controlType: toggle
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 2
+                    objectItem: account-contacts
+                    openView: contact-main-view
+                  account-address-list:
+                    id: account-address-list
+                    name: Addresses
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-address-list-name:
+                        id: account-address-list-name
+                        name: account-address-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                      account-address-list-street:
+                        id: account-address-list-street
+                        name: account-address-list-street
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Street
+                        attributeName: street
+                        controlType: text
+                      account-address-list-city:
+                        id: account-address-list-city
+                        name: account-address-list-city
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: City
+                        attributeName: city
+                        controlType: text
+                      account-address-list-postalCode:
+                        id: account-address-list-postalCode
+                        name: account-address-list-postalCode
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Postal code
+                        attributeName: postalCode
+                        controlType: text
+                      account-address-list-country:
+                        id: account-address-list-country
+                        name: account-address-list-country
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Country
+                        attributeName: country
+                        controlType: text
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 3
+                    objectItem: account-addresses
                 entityObject:
                   account:
                     id: acc_67890
@@ -837,6 +2433,188 @@ paths:
                                   - blur
                         isEditable: true
                         isInactive: false
+                  account-addresses:
+                    id: account-addresses
+                    name: Addresses
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: adr_12345
+                        name: Head office
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Head office
+                            type: string
+                            businessLogic: []
+                          - id: street
+                            name: street
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gran Via 1
+                            type: string
+                            businessLogic: []
+                          - id: city
+                            name: city
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Bilbao
+                            type: string
+                            businessLogic: []
+                          - id: postalCode
+                            name: postalCode
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '48001'
+                            type: string
+                            businessLogic: []
+                          - id: country
+                            name: country
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: ES
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: adr_12346
+                        name: Warehouse
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Warehouse
+                            type: string
+                            businessLogic: []
+                          - id: street
+                            name: street
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Rue de la Paix 5
+                            type: string
+                            businessLogic: []
+                          - id: city
+                            name: city
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Paris
+                            type: string
+                            businessLogic: []
+                          - id: postalCode
+                            name: postalCode
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '75002'
+                            type: string
+                            businessLogic: []
+                          - id: country
+                            name: country
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: FR
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 2
+                  account-contacts:
+                    id: account-contacts
+                    name: Contacts
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: con_67890
+                        name: Alex Morgan
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Alex Morgan
+                            type: string
+                            businessLogic: []
+                          - id: email
+                            name: email
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: alex@example.com
+                            type: string
+                            businessLogic: []
+                          - id: phone
+                            name: phone
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: +34 600 111 222
+                            type: string
+                            businessLogic: []
+                          - id: role
+                            name: role
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Primary contact
+                            type: string
+                            businessLogic: []
+                          - id: isPrimary
+                            name: isPrimary
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: 'true'
+                            type: boolean
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: con_67891
+                        name: Jamie Chen
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Jamie Chen
+                            type: string
+                            businessLogic: []
+                          - id: email
+                            name: email
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: jamie@example.com
+                            type: string
+                            businessLogic: []
+                          - id: phone
+                            name: phone
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: ''
+                            type: string
+                            businessLogic: []
+                          - id: role
+                            name: role
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Billing contact
+                            type: string
+                            businessLogic: []
+                          - id: isPrimary
+                            name: isPrimary
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: 'false'
+                            type: boolean
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 2
                 loading: false
                 viewType: main
                 canCreate: true
@@ -847,6 +2625,22 @@ paths:
                     attributes: {}
                     slotNumber: 1
                     row: 1
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-2
+                    name: Contacts
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 2
+                    row: 2
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-3
+                    name: Addresses
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 3
+                    row: 3
                     column: 1
                     columnSpan: 12
         '401':
@@ -911,6 +2705,107 @@ paths:
                     viewItemMode: ENABLED
                     itemType: form
                     slotNumber: 1
+                  account-contact-list:
+                    id: account-contact-list
+                    name: Contacts
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-contact-list-name:
+                        id: account-contact-list-name
+                        name: account-contact-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                      account-contact-list-email:
+                        id: account-contact-list-email
+                        name: account-contact-list-email
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Email
+                        attributeName: email
+                        controlType: text
+                      account-contact-list-phone:
+                        id: account-contact-list-phone
+                        name: account-contact-list-phone
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Phone
+                        attributeName: phone
+                        controlType: text
+                      account-contact-list-role:
+                        id: account-contact-list-role
+                        name: account-contact-list-role
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Role
+                        attributeName: role
+                        controlType: text
+                      account-contact-list-isPrimary:
+                        id: account-contact-list-isPrimary
+                        name: account-contact-list-isPrimary
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Primary contact
+                        attributeName: isPrimary
+                        controlType: toggle
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 2
+                    objectItem: account-contacts
+                    openView: contact-main-view
+                  account-address-list:
+                    id: account-address-list
+                    name: Addresses
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-address-list-name:
+                        id: account-address-list-name
+                        name: account-address-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                      account-address-list-street:
+                        id: account-address-list-street
+                        name: account-address-list-street
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Street
+                        attributeName: street
+                        controlType: text
+                      account-address-list-city:
+                        id: account-address-list-city
+                        name: account-address-list-city
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: City
+                        attributeName: city
+                        controlType: text
+                      account-address-list-postalCode:
+                        id: account-address-list-postalCode
+                        name: account-address-list-postalCode
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Postal code
+                        attributeName: postalCode
+                        controlType: text
+                      account-address-list-country:
+                        id: account-address-list-country
+                        name: account-address-list-country
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Country
+                        attributeName: country
+                        controlType: text
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 3
+                    objectItem: account-addresses
                 entityObject:
                   account:
                     id: acc_67890
@@ -954,6 +2849,188 @@ paths:
                                   - blur
                         isEditable: true
                         isInactive: false
+                  account-addresses:
+                    id: account-addresses
+                    name: Addresses
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: adr_12345
+                        name: Head office
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Head office
+                            type: string
+                            businessLogic: []
+                          - id: street
+                            name: street
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gran Via 1
+                            type: string
+                            businessLogic: []
+                          - id: city
+                            name: city
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Bilbao
+                            type: string
+                            businessLogic: []
+                          - id: postalCode
+                            name: postalCode
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '48001'
+                            type: string
+                            businessLogic: []
+                          - id: country
+                            name: country
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: ES
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: adr_12346
+                        name: Warehouse
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Warehouse
+                            type: string
+                            businessLogic: []
+                          - id: street
+                            name: street
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Rue de la Paix 5
+                            type: string
+                            businessLogic: []
+                          - id: city
+                            name: city
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Paris
+                            type: string
+                            businessLogic: []
+                          - id: postalCode
+                            name: postalCode
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '75002'
+                            type: string
+                            businessLogic: []
+                          - id: country
+                            name: country
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: FR
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 2
+                  account-contacts:
+                    id: account-contacts
+                    name: Contacts
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: con_67890
+                        name: Alex Morgan
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Alex Morgan
+                            type: string
+                            businessLogic: []
+                          - id: email
+                            name: email
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: alex@example.com
+                            type: string
+                            businessLogic: []
+                          - id: phone
+                            name: phone
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: +34 600 111 222
+                            type: string
+                            businessLogic: []
+                          - id: role
+                            name: role
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Primary contact
+                            type: string
+                            businessLogic: []
+                          - id: isPrimary
+                            name: isPrimary
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: 'true'
+                            type: boolean
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: con_67891
+                        name: Jamie Chen
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Jamie Chen
+                            type: string
+                            businessLogic: []
+                          - id: email
+                            name: email
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: jamie@example.com
+                            type: string
+                            businessLogic: []
+                          - id: phone
+                            name: phone
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: ''
+                            type: string
+                            businessLogic: []
+                          - id: role
+                            name: role
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Billing contact
+                            type: string
+                            businessLogic: []
+                          - id: isPrimary
+                            name: isPrimary
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: 'false'
+                            type: boolean
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 2
                 loading: false
                 viewType: main
                 canCreate: true
@@ -964,6 +3041,22 @@ paths:
                     attributes: {}
                     slotNumber: 1
                     row: 1
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-2
+                    name: Contacts
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 2
+                    row: 2
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-3
+                    name: Addresses
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 3
+                    row: 3
                     column: 1
                     columnSpan: 12
         '400':
@@ -1049,6 +3142,107 @@ paths:
                     viewItemMode: ENABLED
                     itemType: form
                     slotNumber: 1
+                  account-contact-list:
+                    id: account-contact-list
+                    name: Contacts
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-contact-list-name:
+                        id: account-contact-list-name
+                        name: account-contact-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                      account-contact-list-email:
+                        id: account-contact-list-email
+                        name: account-contact-list-email
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Email
+                        attributeName: email
+                        controlType: text
+                      account-contact-list-phone:
+                        id: account-contact-list-phone
+                        name: account-contact-list-phone
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Phone
+                        attributeName: phone
+                        controlType: text
+                      account-contact-list-role:
+                        id: account-contact-list-role
+                        name: account-contact-list-role
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Role
+                        attributeName: role
+                        controlType: text
+                      account-contact-list-isPrimary:
+                        id: account-contact-list-isPrimary
+                        name: account-contact-list-isPrimary
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Primary contact
+                        attributeName: isPrimary
+                        controlType: toggle
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 2
+                    objectItem: account-contacts
+                    openView: contact-main-view
+                  account-address-list:
+                    id: account-address-list
+                    name: Addresses
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-address-list-name:
+                        id: account-address-list-name
+                        name: account-address-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                      account-address-list-street:
+                        id: account-address-list-street
+                        name: account-address-list-street
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Street
+                        attributeName: street
+                        controlType: text
+                      account-address-list-city:
+                        id: account-address-list-city
+                        name: account-address-list-city
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: City
+                        attributeName: city
+                        controlType: text
+                      account-address-list-postalCode:
+                        id: account-address-list-postalCode
+                        name: account-address-list-postalCode
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Postal code
+                        attributeName: postalCode
+                        controlType: text
+                      account-address-list-country:
+                        id: account-address-list-country
+                        name: account-address-list-country
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Country
+                        attributeName: country
+                        controlType: text
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 3
+                    objectItem: account-addresses
                 entityObject:
                   account:
                     id: acc_67890
@@ -1092,6 +3286,188 @@ paths:
                                   - blur
                         isEditable: true
                         isInactive: false
+                  account-addresses:
+                    id: account-addresses
+                    name: Addresses
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: adr_12345
+                        name: Head office
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Head office
+                            type: string
+                            businessLogic: []
+                          - id: street
+                            name: street
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gran Via 1
+                            type: string
+                            businessLogic: []
+                          - id: city
+                            name: city
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Bilbao
+                            type: string
+                            businessLogic: []
+                          - id: postalCode
+                            name: postalCode
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '48001'
+                            type: string
+                            businessLogic: []
+                          - id: country
+                            name: country
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: ES
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: adr_12346
+                        name: Warehouse
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Warehouse
+                            type: string
+                            businessLogic: []
+                          - id: street
+                            name: street
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Rue de la Paix 5
+                            type: string
+                            businessLogic: []
+                          - id: city
+                            name: city
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Paris
+                            type: string
+                            businessLogic: []
+                          - id: postalCode
+                            name: postalCode
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '75002'
+                            type: string
+                            businessLogic: []
+                          - id: country
+                            name: country
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: FR
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 2
+                  account-contacts:
+                    id: account-contacts
+                    name: Contacts
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: con_67890
+                        name: Alex Morgan
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Alex Morgan
+                            type: string
+                            businessLogic: []
+                          - id: email
+                            name: email
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: alex@example.com
+                            type: string
+                            businessLogic: []
+                          - id: phone
+                            name: phone
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: +34 600 111 222
+                            type: string
+                            businessLogic: []
+                          - id: role
+                            name: role
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Primary contact
+                            type: string
+                            businessLogic: []
+                          - id: isPrimary
+                            name: isPrimary
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: 'true'
+                            type: boolean
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: con_67891
+                        name: Jamie Chen
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Jamie Chen
+                            type: string
+                            businessLogic: []
+                          - id: email
+                            name: email
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: jamie@example.com
+                            type: string
+                            businessLogic: []
+                          - id: phone
+                            name: phone
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: ''
+                            type: string
+                            businessLogic: []
+                          - id: role
+                            name: role
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Billing contact
+                            type: string
+                            businessLogic: []
+                          - id: isPrimary
+                            name: isPrimary
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: 'false'
+                            type: boolean
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 2
                 loading: false
                 viewType: main
                 canCreate: true
@@ -1102,6 +3478,22 @@ paths:
                     attributes: {}
                     slotNumber: 1
                     row: 1
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-2
+                    name: Contacts
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 2
+                    row: 2
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-3
+                    name: Addresses
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 3
+                    row: 3
                     column: 1
                     columnSpan: 12
         '400':
@@ -1167,6 +3559,107 @@ paths:
                     viewItemMode: ENABLED
                     itemType: form
                     slotNumber: 1
+                  account-contact-list:
+                    id: account-contact-list
+                    name: Contacts
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-contact-list-name:
+                        id: account-contact-list-name
+                        name: account-contact-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                      account-contact-list-email:
+                        id: account-contact-list-email
+                        name: account-contact-list-email
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Email
+                        attributeName: email
+                        controlType: text
+                      account-contact-list-phone:
+                        id: account-contact-list-phone
+                        name: account-contact-list-phone
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Phone
+                        attributeName: phone
+                        controlType: text
+                      account-contact-list-role:
+                        id: account-contact-list-role
+                        name: account-contact-list-role
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Role
+                        attributeName: role
+                        controlType: text
+                      account-contact-list-isPrimary:
+                        id: account-contact-list-isPrimary
+                        name: account-contact-list-isPrimary
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Primary contact
+                        attributeName: isPrimary
+                        controlType: toggle
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 2
+                    objectItem: account-contacts
+                    openView: contact-main-view
+                  account-address-list:
+                    id: account-address-list
+                    name: Addresses
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-address-list-name:
+                        id: account-address-list-name
+                        name: account-address-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                      account-address-list-street:
+                        id: account-address-list-street
+                        name: account-address-list-street
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Street
+                        attributeName: street
+                        controlType: text
+                      account-address-list-city:
+                        id: account-address-list-city
+                        name: account-address-list-city
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: City
+                        attributeName: city
+                        controlType: text
+                      account-address-list-postalCode:
+                        id: account-address-list-postalCode
+                        name: account-address-list-postalCode
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Postal code
+                        attributeName: postalCode
+                        controlType: text
+                      account-address-list-country:
+                        id: account-address-list-country
+                        name: account-address-list-country
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Country
+                        attributeName: country
+                        controlType: text
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 3
+                    objectItem: account-addresses
                 entityObject:
                   account:
                     id: acc_67890
@@ -1210,6 +3703,188 @@ paths:
                                   - blur
                         isEditable: true
                         isInactive: false
+                  account-addresses:
+                    id: account-addresses
+                    name: Addresses
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: adr_12345
+                        name: Head office
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Head office
+                            type: string
+                            businessLogic: []
+                          - id: street
+                            name: street
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gran Via 1
+                            type: string
+                            businessLogic: []
+                          - id: city
+                            name: city
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Bilbao
+                            type: string
+                            businessLogic: []
+                          - id: postalCode
+                            name: postalCode
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '48001'
+                            type: string
+                            businessLogic: []
+                          - id: country
+                            name: country
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: ES
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: adr_12346
+                        name: Warehouse
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Warehouse
+                            type: string
+                            businessLogic: []
+                          - id: street
+                            name: street
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Rue de la Paix 5
+                            type: string
+                            businessLogic: []
+                          - id: city
+                            name: city
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Paris
+                            type: string
+                            businessLogic: []
+                          - id: postalCode
+                            name: postalCode
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '75002'
+                            type: string
+                            businessLogic: []
+                          - id: country
+                            name: country
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: FR
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 2
+                  account-contacts:
+                    id: account-contacts
+                    name: Contacts
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: con_67890
+                        name: Alex Morgan
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Alex Morgan
+                            type: string
+                            businessLogic: []
+                          - id: email
+                            name: email
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: alex@example.com
+                            type: string
+                            businessLogic: []
+                          - id: phone
+                            name: phone
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: +34 600 111 222
+                            type: string
+                            businessLogic: []
+                          - id: role
+                            name: role
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Primary contact
+                            type: string
+                            businessLogic: []
+                          - id: isPrimary
+                            name: isPrimary
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: 'true'
+                            type: boolean
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: con_67891
+                        name: Jamie Chen
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Jamie Chen
+                            type: string
+                            businessLogic: []
+                          - id: email
+                            name: email
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: jamie@example.com
+                            type: string
+                            businessLogic: []
+                          - id: phone
+                            name: phone
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: ''
+                            type: string
+                            businessLogic: []
+                          - id: role
+                            name: role
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Billing contact
+                            type: string
+                            businessLogic: []
+                          - id: isPrimary
+                            name: isPrimary
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: 'false'
+                            type: boolean
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 2
                 loading: false
                 viewType: main
                 canCreate: true
@@ -1220,6 +3895,22 @@ paths:
                     attributes: {}
                     slotNumber: 1
                     row: 1
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-2
+                    name: Contacts
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 2
+                    row: 2
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-3
+                    name: Addresses
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 3
+                    row: 3
                     column: 1
                     columnSpan: 12
         '401':
@@ -1289,6 +3980,107 @@ paths:
                     viewItemMode: ENABLED
                     itemType: form
                     slotNumber: 1
+                  account-contact-list:
+                    id: account-contact-list
+                    name: Contacts
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-contact-list-name:
+                        id: account-contact-list-name
+                        name: account-contact-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                      account-contact-list-email:
+                        id: account-contact-list-email
+                        name: account-contact-list-email
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Email
+                        attributeName: email
+                        controlType: text
+                      account-contact-list-phone:
+                        id: account-contact-list-phone
+                        name: account-contact-list-phone
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Phone
+                        attributeName: phone
+                        controlType: text
+                      account-contact-list-role:
+                        id: account-contact-list-role
+                        name: account-contact-list-role
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Role
+                        attributeName: role
+                        controlType: text
+                      account-contact-list-isPrimary:
+                        id: account-contact-list-isPrimary
+                        name: account-contact-list-isPrimary
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Primary contact
+                        attributeName: isPrimary
+                        controlType: toggle
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 2
+                    objectItem: account-contacts
+                    openView: contact-main-view
+                  account-address-list:
+                    id: account-address-list
+                    name: Addresses
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-address-list-name:
+                        id: account-address-list-name
+                        name: account-address-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                      account-address-list-street:
+                        id: account-address-list-street
+                        name: account-address-list-street
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Street
+                        attributeName: street
+                        controlType: text
+                      account-address-list-city:
+                        id: account-address-list-city
+                        name: account-address-list-city
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: City
+                        attributeName: city
+                        controlType: text
+                      account-address-list-postalCode:
+                        id: account-address-list-postalCode
+                        name: account-address-list-postalCode
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Postal code
+                        attributeName: postalCode
+                        controlType: text
+                      account-address-list-country:
+                        id: account-address-list-country
+                        name: account-address-list-country
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Country
+                        attributeName: country
+                        controlType: text
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 3
+                    objectItem: account-addresses
                 entityObject:
                   account:
                     id: acc_67890
@@ -1332,6 +4124,188 @@ paths:
                                   - blur
                         isEditable: true
                         isInactive: false
+                  account-addresses:
+                    id: account-addresses
+                    name: Addresses
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: adr_12345
+                        name: Head office
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Head office
+                            type: string
+                            businessLogic: []
+                          - id: street
+                            name: street
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gran Via 1
+                            type: string
+                            businessLogic: []
+                          - id: city
+                            name: city
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Bilbao
+                            type: string
+                            businessLogic: []
+                          - id: postalCode
+                            name: postalCode
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '48001'
+                            type: string
+                            businessLogic: []
+                          - id: country
+                            name: country
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: ES
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: adr_12346
+                        name: Warehouse
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Warehouse
+                            type: string
+                            businessLogic: []
+                          - id: street
+                            name: street
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Rue de la Paix 5
+                            type: string
+                            businessLogic: []
+                          - id: city
+                            name: city
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Paris
+                            type: string
+                            businessLogic: []
+                          - id: postalCode
+                            name: postalCode
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '75002'
+                            type: string
+                            businessLogic: []
+                          - id: country
+                            name: country
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: FR
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 2
+                  account-contacts:
+                    id: account-contacts
+                    name: Contacts
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: con_67890
+                        name: Alex Morgan
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Alex Morgan
+                            type: string
+                            businessLogic: []
+                          - id: email
+                            name: email
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: alex@example.com
+                            type: string
+                            businessLogic: []
+                          - id: phone
+                            name: phone
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: +34 600 111 222
+                            type: string
+                            businessLogic: []
+                          - id: role
+                            name: role
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Primary contact
+                            type: string
+                            businessLogic: []
+                          - id: isPrimary
+                            name: isPrimary
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: 'true'
+                            type: boolean
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: con_67891
+                        name: Jamie Chen
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Jamie Chen
+                            type: string
+                            businessLogic: []
+                          - id: email
+                            name: email
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: jamie@example.com
+                            type: string
+                            businessLogic: []
+                          - id: phone
+                            name: phone
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: ''
+                            type: string
+                            businessLogic: []
+                          - id: role
+                            name: role
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Billing contact
+                            type: string
+                            businessLogic: []
+                          - id: isPrimary
+                            name: isPrimary
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: 'false'
+                            type: boolean
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 2
                 loading: false
                 viewType: main
                 canCreate: true
@@ -1342,6 +4316,22 @@ paths:
                     attributes: {}
                     slotNumber: 1
                     row: 1
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-2
+                    name: Contacts
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 2
+                    row: 2
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-3
+                    name: Addresses
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 3
+                    row: 3
                     column: 1
                     columnSpan: 12
         '400':
@@ -2045,6 +5035,10 @@ components:
           type: string
           description: Id of the linked item that is shown; left out for the main record
           example: account-addresses
+        openView:
+          type: string
+          description: Id of the view that opens a linked record; left out if its rows cannot be opened
+          example: contact-main-view
         controls:
           type: object
           additionalProperties:
@@ -2631,6 +5625,19 @@ components:
           type: string
           description: Id of the linked item in the business object; left out for the main item
           example: account-addresses
+        openView:
+          type: object
+          description: View that opens a linked record; left out if its rows cannot be opened
+          required:
+            - id
+            - name
+          properties:
+            id:
+              type: string
+              example: contact-main-view
+            name:
+              type: string
+              example: Contact
         itemType:
           description: A form if left out
           allOf:

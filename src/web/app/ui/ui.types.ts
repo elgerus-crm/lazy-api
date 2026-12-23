@@ -48,6 +48,20 @@ export interface IItemState {
   slotNumber: number;
   controls: readonly IControlState[];
   columns: readonly string[];
+  /** Set if the item lists records that belong to the open one. */
+  linked?: ILinkedState;
+}
+
+export interface ILinkedState {
+  list: IListState;
+  /** Id of the view that opens a row, if there is one. */
+  openView: string | undefined;
+}
+
+/** A linked record that the user wants to open. */
+export interface ILinkedRecord {
+  viewId: string;
+  recordId: string;
 }
 
 export interface IListRow {

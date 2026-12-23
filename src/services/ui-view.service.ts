@@ -327,7 +327,8 @@ export class UiViewService {
   private async readView({ definition, object }: IOpenView, entityId: string): Promise<ViewResult> {
     const loaded = await this.linkService.load(object, entityId, getShownItems(definition));
     if (!loaded.isOk) return loaded;
-    return this.build(definition, { main: [loaded.data.main], items: loaded.data.items });
+    const { main, items, totals } = loaded.data;
+    return this.build(definition, { main: [main], items, itemTotals: totals });
   }
 
   private async openView(request: IViewRequest): Promise<Result<IOpenView, DataSourceError>> {

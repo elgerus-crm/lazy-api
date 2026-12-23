@@ -277,6 +277,75 @@ describe('a view of system tables', () => {
   });
 });
 
+describe('linked records', () => {
+  const ACCOUNT = '/api/v1/view/contacts/c1';
+  const NEIGHBOURS = `${LIST}/records?offset=0&limit=200`;
+
+  /** The view of one record with two linked lists; only the rows of the first can be opened. */
+  function createLinkedView(id = 'c1', total = 2): View {
+    const view = createView([id], 'main');
+    const { form } = view.viewItems;
+    const people = createView(['c2', 'c3'], 'main').entityObject.contact;
+    const places = createView(['c2'], 'main').entityObject.contact;
+    const list = { ...form, itemType: 'list' };
+    return {
+      ...view,
+      viewItems: {
+        form,
+        people: { ...list, id: 'people', name: 'People', objectItem: 'p', openView: 'person' },
+        places: { ...list, id: 'places', name: 'Places', objectItem: 'q' },
+      },
+      entityObject: { ...view.entityObject, p: { ...people, total }, q: { ...places, total: 1 } },
+    } as unknown as View;
+  }
+
+  async function openAccount(view: View): Promise<void> {
+    await open('/view/contacts/c1');
+    await answer(ACCOUNT, view);
+    await answer(NEIGHBOURS, createView(['c1'], 'main', 1));
+  }
+
+  it('shows each list with its title, and links only where a view exists', async () => {
+    await openAccount(createLinkedView());
+    const tables = [...getElement().querySelectorAll('table')];
+    expect(tables.map((table) => table.caption?.textContent.trim())).toEqual(['People', 'Places']);
+    expect(tables.map((table) => table.querySelectorAll('tbody button').length)).toEqual([2, 0]);
+    expect(getRows().map(([name]) => name)).toEqual(['Jamie', 'Taylor', 'Jamie']);
+    // Only the record of the page can be edited.
+    expect(getElement().querySelectorAll('ion-input')).toHaveLength(1);
+    expect(getElement().textContent).not.toContain('are shown');
+  });
+
+  it('says how many records are left out', async () => {
+    await openAccount(createLinkedView('c1', 120));
+    expect(getElement().textContent).toContain('The first 2 of 120 are shown.');
+  });
+
+  it('opens a record in its own view, and asks before changes are lost', async () => {
+    const confirm = jest.spyOn(window, 'confirm').mockReturnValue(false);
+    await openAccount(createLinkedView());
+    await typeName('Other');
+    await click('Taylor');
+    expect(confirm).toHaveBeenCalledTimes(1);
+    expect(getUrl()).toBe('/view/contacts/c1');
+
+    confirm.mockReturnValue(true);
+    await click('Taylor');
+    expect(getUrl()).toBe('/view/person/c3');
+    http.expectOne('/api/v1/view/person/c3').flush({ ...createView(['c3'], 'main'), id: 'person' });
+    await harness.fixture.whenStable();
+    http.match(() => true);
+  });
+
+  it('shows no lists for a new record', async () => {
+    await open('/view/contacts/new');
+    await answer(LIST, createLinkedView(''));
+    await answer(NEIGHBOURS, createView(['c1'], 'main', 1));
+    expect(getElement().querySelector('table')).toBeNull();
+    expect(getElement().querySelectorAll('ion-input')).toHaveLength(1);
+  });
+});
+
 describe('a view of one record', () => {
   const RECORDS = `${LIST}/records?offset=0&limit=200`;
 

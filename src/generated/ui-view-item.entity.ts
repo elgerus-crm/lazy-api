@@ -13,6 +13,7 @@ export type UiViewItemAttributeName =
   | 'itemType'
   | 'slotNumber'
   | 'objectItem'
+  | 'openView'
   | 'controls'
   | 'isLoading'
   | 'isVisible'
@@ -35,6 +36,10 @@ export interface IUiViewItem extends UiEntity<UiViewItemAttributeName> {
    * Id of the linked item that is shown; left out for the main record
    */
   objectItem?: string;
+  /**
+   * Id of the view that opens a linked record; left out if its rows cannot be opened
+   */
+  openView?: string;
   controls: Record<string, IUiViewItemControl>;
   isLoading?: boolean;
   isVisible?: boolean;

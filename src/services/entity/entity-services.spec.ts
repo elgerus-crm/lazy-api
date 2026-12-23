@@ -15,7 +15,7 @@ import { EntitySchemas } from '../data/entity-schemas.ts';
 import { GenericDataSourceService } from '../data/generic-data-source.service.ts';
 import { LocalJsonAdapter } from '../data/local-json.adapter.ts';
 import { MetadataService } from '../metadata.service.ts';
-import { EntityLinkService } from './entity-link.service.ts';
+import { EntityLinkService, LINKED_LIMIT } from './entity-link.service.ts';
 import { UiEventTranslationService } from './ui-event-translation.service.ts';
 
 const schemas = EntitySchemas.fromFile('openapi.yaml');
@@ -108,6 +108,24 @@ describe('EntityLinkService.load', () => {
       addressId: 'adr_12346',
     });
     expect(await loadIds(createObject(), id)).toEqual(['adr_12346']);
+  });
+
+  it('loads only the first linked rows, but counts all', async () => {
+    const direct = createObject({
+      target: 'account_address',
+      targetField: 'accountId',
+      intermediateEntity: undefined,
+      intermediateSourceField: undefined,
+      intermediateTargetField: undefined,
+    });
+    for (let index = 0; index < LINKED_LIMIT; index += 1) {
+      const row = { id: `join-${index}`, name: 'Join', accountId: 'acc_67890', addressId: 'x' };
+      await dataSource.create('account_address', row);
+    }
+    const loaded = await links.load(direct, 'acc_67890');
+    if (!loaded.isOk) throw new Error(loaded.error.message);
+    expect(loaded.data.items['account-addresses']).toHaveLength(LINKED_LIMIT);
+    expect(loaded.data.totals).toEqual({ 'account-addresses': LINKED_LIMIT + 2 });
   });
 
   it('follows only the requested links', async () => {

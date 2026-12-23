@@ -8,7 +8,13 @@ import type { ViewItemType } from './view-item-type.type.js';
 export const VIEW_ITEM = 'view_item';
 
 export type ViewItemAttributeName =
-  EntityAttributeName | 'view' | 'uiElement' | 'objectItem' | 'itemType' | 'slotNumber';
+  | EntityAttributeName
+  | 'view'
+  | 'uiElement'
+  | 'objectItem'
+  | 'openView'
+  | 'itemType'
+  | 'slotNumber';
 
 /**
  * Table row that defines a part of a view
@@ -36,6 +42,15 @@ export interface IViewItem extends BusinessModelItemEntityMetadata<ViewItemAttri
    * Id of the linked item in the business object; left out for the main item
    */
   objectItem?: string;
+  /**
+   * View that opens a linked record; left out if its rows cannot be opened
+   */
+  openView?: {
+    /** @example "contact-main-view" */
+    id: string;
+    /** @example "Contact" */
+    name: string;
+  };
   /**
    * A form if left out
    */

@@ -45,7 +45,7 @@ export function findWrongReferences(metadata: EntityMetadata, schemas: EntitySch
     const isKnown = object === undefined || objects.some((candidate) => candidate.id === object.id);
     check(isKnown, `view ${id}`, `unknown business object ${object?.id}`);
   }
-  for (const { id, view, objectItem } of viewItems) {
+  for (const { id, view, objectItem, openView } of viewItems) {
     check(
       views.some((candidate) => candidate.id === view.id),
       `view item ${id}`,
@@ -54,6 +54,20 @@ export function findWrongReferences(metadata: EntityMetadata, schemas: EntitySch
     const isKnown =
       objectItem === undefined || findObject(view.id)?.items.some((item) => item.id === objectItem);
     check(isKnown === true, `view item ${id}`, `unknown linked item ${objectItem}`);
+    if (openView === undefined) continue;
+    const row = `view item ${id}`;
+    const object = findObject(view.id);
+    const linked = object?.items.find((item) => item.id === objectItem)?.item;
+    check(linked !== undefined, row, 'openView needs a linked item');
+    if (object === undefined || linked === undefined) continue;
+    check(
+      findObject(openView.id)?.main === linked,
+      row,
+      `view ${openView.id} does not show ${linked}`,
+    );
+    // The page opens the view in its own area.
+    const isSameArea = schemas.isSystem(object.main) === schemas.isSystem(linked);
+    check(isSameArea, row, `view ${openView.id} is in another area`);
   }
   for (const { id, viewItem, attributeName, controlType } of controls) {
     const parent = viewItems.find((candidate) => candidate.id === viewItem.id);

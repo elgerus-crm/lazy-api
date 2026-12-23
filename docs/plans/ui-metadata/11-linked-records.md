@@ -1,6 +1,6 @@
 # Phase 11: Linked records
 
-- **Status:** draft
+- **Status:** done, see `docs/plans/2026-12-23-phase-11-linked-records.md`
 
 ## Goal and prerequisites
 
@@ -21,5 +21,5 @@ Show the records that belong to the open one, such as the contacts and addresses
 
 ## Acceptance criteria
 
-- [ ] The page of an account lists its contacts and addresses.
-- [ ] Linked records cannot be changed on that page.
+- [x] The page of an account lists its contacts and addresses.
+- [x] Linked records cannot be changed on that page.

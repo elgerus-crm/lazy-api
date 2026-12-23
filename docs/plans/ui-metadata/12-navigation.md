@@ -16,6 +16,10 @@ Reach every view without typing its address. Needs phase 8; administration pages
 - System views are at `/system/view/<viewId>`; `toViewPath` builds the address from the area of a view.
 - The endpoint for the menu must therefore return the area of each view.
 
+## Learned in phase 11
+
+- A contact opens from its account in its own page. Only the back button of the browser leads back.
+
 ## Detailed design
 
 - An endpoint returns the views that the user may open, so new views appear by themselves. The rules of

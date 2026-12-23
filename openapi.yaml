@@ -1101,6 +1101,10 @@ components:
           type: string
           description: Id of the linked item that is shown; left out for the main record
           example: 'account-addresses'
+        openView:
+          type: string
+          description: Id of the view that opens a linked record; left out if its rows cannot be opened
+          example: 'contact-main-view'
         controls:
           type: object
           additionalProperties:
@@ -1703,6 +1707,19 @@ components:
           type: string
           description: Id of the linked item in the business object; left out for the main item
           example: 'account-addresses'
+        openView:
+          type: object
+          description: View that opens a linked record; left out if its rows cannot be opened
+          required:
+            - id
+            - name
+          properties:
+            id:
+              type: string
+              example: 'contact-main-view'
+            name:
+              type: string
+              example: 'Contact'
         itemType:
           description: A form if left out
           allOf:

@@ -161,26 +161,6 @@ describe('GET /api/v1/view', () => {
   });
 
   it('shows linked entities that cannot be edited', async () => {
-    await editTable('examples/view_item.json', (rows) =>
-      rows.push({
-        id: 'address-item',
-        name: 'Addresses',
-        view: { id: 'account-view', name: 'Account View' },
-        uiElement: { id: 'address-panel', name: 'AddressPanel' },
-        objectItem: 'account-addresses',
-        slotNumber: 2,
-      }),
-    );
-    await editTable('examples/view_item_control.json', (rows) =>
-      rows.push({
-        id: 'cityTextBox',
-        name: 'cityTextBox',
-        viewItem: { id: 'address-item', name: 'Addresses' },
-        attributeName: 'city',
-        controlType: 'text',
-      }),
-    );
-
     const view = (await request(ACCOUNT_PATH)).body as View;
     expect(getValues(view)).not.toHaveProperty('city');
     const addresses = view.entityObject['account-addresses']?.uiEntityItems ?? [];
@@ -188,11 +168,11 @@ describe('GET /api/v1/view', () => {
       addresses.map(({ id, isEditable, uiAttributes }) => [
         id,
         isEditable,
-        uiAttributes.map((attribute) => attribute.value),
+        uiAttributes.find((attribute) => attribute.id === 'city')?.value,
       ]),
     ).toEqual([
-      ['adr_12345', false, ['Bilbao']],
-      ['adr_12346', false, ['Paris']],
+      ['adr_12345', false, 'Bilbao'],
+      ['adr_12346', false, 'Paris'],
     ]);
     const linked = addresses.flatMap((item) => item.uiAttributes);
     expect(linked.flatMap((attribute) => attribute.businessLogic)).toEqual([]);
@@ -201,7 +181,7 @@ describe('GET /api/v1/view', () => {
     entity.uiEntityItems[0]!.uiAttributes = addresses[0]!.uiAttributes;
     expect(await request(ACCOUNT_PATH, put(entity))).toMatchObject({
       status: 400,
-      body: { message: 'Attribute city cannot be changed in view account-view' },
+      body: { message: 'Attribute street cannot be changed in view account-view' },
     });
   });
 

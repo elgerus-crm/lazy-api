@@ -1,6 +1,6 @@
 <div class="scroll">
   <table [attr.aria-busy]="list().isLoading">
-    <caption class="hidden">
+    <caption [class.hidden]="!isLinked()">
       {{
         item().name
       }}
@@ -16,13 +16,17 @@
       @for (row of rows(); track row.id) {
         <tr [class.selected]="row.id === selectedId()">
           <th scope="row">
-            <button
-              type="button"
-              [attr.aria-current]="row.id === selectedId() ? 'true' : null"
-              (click)="opened.emit(row.id)"
-            >
+            @if (canOpen()) {
+              <button
+                type="button"
+                [attr.aria-current]="row.id === selectedId() ? 'true' : null"
+                (click)="opened.emit(row.id)"
+              >
+                {{ row.first }}
+              </button>
+            } @else {
               {{ row.first }}
-            </button>
+            }
           </th>
           @for (cell of row.others; track $index) {
             <td>{{ cell }}</td>
@@ -35,7 +39,9 @@
 @if (rows().length === 0 && !list().isLoading) {
   <p>There are no records yet.</p>
 }
-@if (hasPages()) {
+@if (hasMore() && isLinked()) {
+  <p>The first {{ rows().length }} of {{ list().total }} are shown.</p>
+} @else if (hasMore()) {
   <nav aria-label="Pages of the list">
     <ion-button
       type="button"
