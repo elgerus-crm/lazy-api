@@ -346,6 +346,12 @@ describe('PUT /api/v1/view', () => {
     });
   });
 
+  it('tells the hosting that it runs, without a user', async () => {
+    const { port } = server.address() as AddressInfo;
+    const response = await fetch(`http://localhost:${port}/health`);
+    expect([response.status, await response.json()]).toEqual([200, { status: 'ok' }]);
+  });
+
   it('returns 404 for an unknown entity', async () => {
     const entity = await readEntity({});
     const result = await request('/api/v1/view/account-view/unknown', put(entity));

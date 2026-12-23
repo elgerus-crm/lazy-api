@@ -2,14 +2,14 @@ import 'reflect-metadata';
 
 import { container } from 'tsyringe';
 
-import '../src/ioc.ts';
-import { GithubClient } from '../src/auth/github-client.ts';
-import { addUser } from '../src/auth/users.ts';
-import { DATA_STORAGE } from '../src/services/data/data-storage.ts';
-import type { DataStorage } from '../src/services/data/data-storage.ts';
-import { GenericDataSourceService } from '../src/services/data/generic-data-source.service.ts';
-import { ensureSystemDefaults } from '../src/services/system-defaults.ts';
-import { readSettings } from '../src/settings.ts';
+import './ioc.ts';
+import { GithubClient } from '@api/auth/github-client.ts';
+import { addUser } from '@api/auth/users.ts';
+import { DATA_STORAGE } from '@api/service/data/data-storage.ts';
+import type { DataStorage } from '@api/service/data/data-storage.ts';
+import { GenericDataSourceService } from '@api/service/data/generic-data-source.service.ts';
+import { ensureSystemDefaults } from '@api/service/system-defaults.ts';
+import { readSettings } from './settings.ts';
 
 const [login, role] = process.argv.slice(2);
 readSettings();

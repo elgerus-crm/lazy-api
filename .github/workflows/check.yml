@@ -64,3 +64,33 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 7
+
+  hosting:
+    name: Docker and Nginx
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Create settings without real secrets
+        run: |
+          {
+            echo 'GITHUB_CLIENT_ID=check'
+            echo 'GITHUB_CLIENT_SECRET=check'
+            echo "SESSION_SECRET=$(openssl rand -hex 32)"
+            echo 'APP_URL=http://localhost:3000'
+          } > .env
+      - run: npm run docker:build
+      - run: npm run docker:up
+      - run: npm run docker:seed
+      - run: npm run docker:check
+      - name: The records are still there after a restart
+        run: |
+          npm run docker:down
+          npm run docker:up
+          npm run docker:seed | tee seed.txt
+          grep 'Nothing changed' seed.txt
+      - run: docker compose logs
+        if: failure()

@@ -12,6 +12,7 @@ editing and when saving. Saved data goes to JSON files or to MongoDB.
 
 - [Set up the sign-in](#set-up-the-sign-in)
 - [Try the example](#try-the-example)
+- [Run it with Docker](#run-it-with-docker)
 - [Generate the TypeScript model](#generate-the-typescript-model)
 - [Architecture](#architecture)
   - [Business entities](#business-entities)
@@ -66,8 +67,34 @@ The application is built again after each change; reload the page to see it. To 
 `npm run dev:web` in a second terminal and use port 4200. Sign in on port 3000 first, because GitHub sends you
 back there; the session is valid on both ports.
 
-With `NODE_ENV=production`, the server offers only the API: neither the application nor `/docs`. How to host the
-application in production is not decided yet.
+With `NODE_ENV=production`, the server offers only the API: neither the application nor `/docs`. Nginx serves the
+application, as the next section shows.
+
+## Run it with Docker
+
+`docker-compose.yml` starts the application as in production: Nginx serves the web application and passes `/api` on to
+the API, which keeps its records in MongoDB. You need Docker 25 or later with Compose, and the file `.env` from
+[Set up the sign-in](#set-up-the-sign-in).
+
+```bash
+npm run dev:stop
+npm run docker:build
+npm run docker:up
+npm run docker:seed
+npm run docker:user -- <github-username> administrator
+```
+
+Then open `http://localhost:3000`. This is the same address as in development, so the sign-in needs no other OAuth App,
+but only one of the two can run at a time.
+
+- `docker:seed` fills the empty tables, also with the example records. Without these: `npm run docker:seed -- --metadata`.
+- `docker:down` stops everything and keeps the records. `docker compose down --volumes` also deletes the records.
+- After a change to the code, run `docker:build` and `docker:up` again. After a change to the tables in `examples/`, also
+  run `npm run docker:seed -- --metadata`, which overwrites changes made in the application.
+- `npm run docker:check` tests a running application from outside, for example that `/docs` is not available.
+- Only this computer can reach the application, because it has no HTTPS yet. On a server, put a proxy with a certificate
+  in front, and set `APP_URL` to the public address; cookies are then sent only through HTTPS. MongoDB has no
+  password, but only the API can reach it.
 
 ## Generate the TypeScript model
 
@@ -246,6 +273,11 @@ To use MongoDB, set `DATA_SOURCE=mongodb` and `MONGODB_URL` in `.env`, and fill 
 
 | Command                         | What it does                                                                        |
 | ------------------------------- | ----------------------------------------------------------------------------------- |
+| `npm run build:all`                                     | Build the server and the web application                                                       |
+| `npm run docker:build`                                  | Build the images; see [Run it with Docker](#run-it-with-docker)                                 |
+| `npm run docker:up`, `docker:down`, `docker:logs`       | Start and stop Nginx, the API and MongoDB, or follow their messages                            |
+| `npm run docker:seed`, `docker:user`                    | Like `db:seed` and `user:add`, but for the application in Docker                               |
+| `npm run docker:check`                                  | Test a running application from outside                                                         |
 | `npm run db:seed`               | Copies the example rows into every empty table. Tables with rows stay as they are   |
 | `npm run db:seed -- --metadata` | Replaces the tables that describe the screens with the files in Git, and only these |
 

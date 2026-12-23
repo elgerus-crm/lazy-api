@@ -29,6 +29,7 @@ allows `^22.22.3 || ^24.15.0 || >=26.0.0`).
 | `examples/` | Default JSON rows for metadata tables and sample business entities |
 | `data/` | Runtime saved JSON rows and `data/user.json` (gitignored; never commit) |
 | `templates/` | Eta/Markdown templates used by `scripts/generate-*.ts` |
+| `deploy/` | Nginx configuration of the `web` image |
 | `scripts/` | Code generators, report scripts, hooks, and dev utilities (no `@api/*` aliases) |
 | `src/auth/` | GitHub OAuth sign-in, signed cookies, and user/admin middleware |
 | `src/controllers/` | `tsoa` controllers (`api/v1/view`, `api/v1/system/view`, `api/v1/model/{modelId}/view`, `menu`, `metadata`) |
@@ -119,6 +120,8 @@ Do not edit these directly; edit their sources and re-run the matching command:
 - `npm run test:e2e` — build the web app and test it in a real browser (`e2e/*.e2e.ts`, Playwright).
 - `npm run lint` / `npm run lint:fix` / `npm run format` — ESLint and Prettier.
 - `npm run db:seed` — fill the empty tables of MongoDB; `-- --metadata` replaces the metadata tables.
+- `npm run docker:build` / `docker:up` / `docker:down` / `docker:logs` — Nginx, API and MongoDB as in
+  production (`Dockerfile`, `docker-compose.yml`, `deploy/nginx.conf`).
 - `npm run docs:toc` — update the generated table of contents in `README.md`; commits do this too.
 - `npm run docs:repository` — mirror tracked non-ignored `*.md` files into `docs/repository/`.
 - `npm run report:business-model` / `npm run report:siebel` — regenerate model reports in `docs/`.

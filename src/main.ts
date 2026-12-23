@@ -8,6 +8,8 @@ import * as swaggerUi from 'swagger-ui-express';
 import { container } from 'tsyringe';
 import type { Express } from 'express';
 
+import { DATA_STORAGE } from '@api/service/data/data-storage.ts';
+import type { DataStorage } from '@api/service/data/data-storage.ts';
 import { EntitySchemas } from '@api/service/data/entity-schemas.ts';
 import { assertMetadata } from '@api/service/metadata-references.ts';
 import { ensureSystemDefaults } from '@api/service/system-defaults.ts';
@@ -20,7 +22,7 @@ import { AuthService } from './auth/auth.service.ts';
 import { GithubClient } from './auth/github-client.ts';
 import { hostMarkdownDocs } from './server/host-markdown-docs.ts';
 import { hostWebApp, NOT_BUILT_MESSAGE } from './server/host-web-app.ts';
-import { readSettings } from './settings.ts';
+import { readSettings, readTrustedProxies } from './settings.ts';
 
 type SwaggerDocument = Record<string, unknown>;
 
@@ -71,11 +73,21 @@ async function main(): Promise<void> {
     throw new Error(`PORT must be a non-negative integer, received "${process.env.PORT}"`);
   }
 
+  // WHY: behind Nginx, the address of the user is in a header that anyone could send without it.
+  app.set('trust proxy', readTrustedProxies(settings));
+
   // Express also calls this when the port cannot be used.
-  app.listen(port, (error?: Error) => {
+  const server = app.listen(port, (error?: Error) => {
     if (error !== undefined) throw error;
     console.log(`Server listening on http://localhost:${port}`);
   });
+  for (const signal of ['SIGINT', 'SIGTERM'] as const) {
+    process.once(signal, () => {
+      // Requests that are running get some seconds to finish.
+      setTimeout(() => process.exit(1), 5000).unref();
+      server.close(() => void container.resolve<DataStorage>(DATA_STORAGE).close());
+    });
+  }
 }
 
 await main();

@@ -12,6 +12,25 @@ security:
   - cookieAuth: []
 
 paths:
+  /health:
+    get:
+      summary: Tell the hosting that the server runs
+      description: For Docker and similar tools. In production, Nginx does not pass this address on.
+      operationId: getHealth
+      security: []
+      responses:
+        '200':
+          description: The server runs
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                properties:
+                  status:
+                    type: string
+                    example: ok
   /api/v1/auth/login:
     get:
       summary: Start the sign-in with GitHub

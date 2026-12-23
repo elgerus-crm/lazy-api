@@ -38,11 +38,15 @@ const handleError: ErrorRequestHandler = (error: unknown, _request, response, ne
  * Creates the server without starting it, so tests can run it on a free port.
  * Everything below `/api` needs a signed-in user, apart from the sign-in itself, and everything below
  * `/api/v1/system` and `/api/v1/metadata` needs an administrator.
+ * `/health` tells the hosting that the server runs; it needs no user and is not reachable from outside.
  * `addRoutes` adds routes outside `/api`. They cannot answer an unknown path below `/api`, which is
  * always a 404 as JSON.
  */
 export function createApp(auth: AuthService, addRoutes?: (app: Express) => void): Express {
   const app = express();
+  app.get('/health', (_request, response) => {
+    response.json({ status: 'ok' });
+  });
   app.use(express.json());
   app.use(createAuthRoutes(auth));
   app.use('/api', requireUser(auth));
