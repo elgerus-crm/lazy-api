@@ -8,6 +8,7 @@ x-based-on:
   - HubSpot Company
   - Odoo res.partner (company)
   - ERPNext Customer and Supplier
+  - Siebel Account (S_ORG_EXT)
 required:
   - id
   - name

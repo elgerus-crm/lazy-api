@@ -8,6 +8,7 @@ x-based-on:
   - HubSpot Contact
   - Odoo res.partner (person)
   - ERPNext Contact
+  - Siebel Contact (S_CONTACT)
 required:
   - id
   - name

@@ -8,6 +8,7 @@ x-based-on:
   - HubSpot Product
   - Odoo product.template
   - ERPNext Item
+  - Siebel Internal Product (S_PROD_INT)
 required:
   - id
   - name

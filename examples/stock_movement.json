@@ -47,7 +47,8 @@
     "quantity": 120,
     "movementDate": "2026-05-27",
     "sourceWarehouseId": "whs_1",
-    "salesOrderId": "sor_1"
+    "salesOrderId": "sor_1",
+    "shipmentId": "shp_1"
   },
   {
     "id": "stm_6",
@@ -57,7 +58,8 @@
     "quantity": 2,
     "movementDate": "2026-05-27",
     "sourceWarehouseId": "whs_1",
-    "salesOrderId": "sor_1"
+    "salesOrderId": "sor_1",
+    "shipmentId": "shp_1"
   },
   {
     "id": "stm_7",

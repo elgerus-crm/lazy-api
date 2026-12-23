@@ -5,6 +5,7 @@ x-area: Purchasing
 x-based-on:
   - Odoo purchase.order.line
   - ERPNext Purchase Order Item
+  - Siebel Order Item (S_ORDER_ITEM)
 required:
   - id
   - name

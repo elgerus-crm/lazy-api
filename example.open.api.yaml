@@ -521,6 +521,49 @@ paths:
                     slotNumber: 8
                     objectItem: account-support-cases
                     openView: support-case-main-view
+                  account-assets-list:
+                    id: account-assets-list
+                    name: Assets
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-assets-list-name:
+                        id: account-assets-list-name
+                        name: account-assets-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                      account-assets-list-serialNumber:
+                        id: account-assets-list-serialNumber
+                        name: account-assets-list-serialNumber
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Serial number
+                        attributeName: serialNumber
+                        controlType: text
+                      account-assets-list-status:
+                        id: account-assets-list-status
+                        name: account-assets-list-status
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Status
+                        attributeName: status
+                        controlType: select
+                      account-assets-list-warrantyEndDate:
+                        id: account-assets-list-warrantyEndDate
+                        name: account-assets-list-warrantyEndDate
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Warranty until
+                        attributeName: warrantyEndDate
+                        controlType: date
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 9
+                    objectItem: account-assets
+                    openView: asset-main-view
                 entityObject:
                   account:
                     id: acc_67890
@@ -1233,6 +1276,118 @@ paths:
                         isEditable: false
                         isInactive: false
                     total: 2
+                  account-assets:
+                    id: account-assets
+                    name: Assets
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: ast_1
+                        name: Gateway hall 1
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gateway hall 1
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: GTW-200-0001
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: installed
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: ast_2
+                        name: Gateway hall 2
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gateway hall 2
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: GTW-200-0002
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: installed
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: ast_3
+                        name: Sensor cold room 4
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Sensor cold room 4
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: SEN-100-0047
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: defective
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 3
                 loading: false
                 viewType: main
                 canCreate: true
@@ -1299,6 +1454,14 @@ paths:
                     attributes: {}
                     slotNumber: 8
                     row: 7
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-9
+                    name: Assets
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 9
+                    row: 8
                     column: 1
                     columnSpan: 12
         '401':
@@ -1711,6 +1874,49 @@ paths:
                     slotNumber: 8
                     objectItem: account-support-cases
                     openView: support-case-main-view
+                  account-assets-list:
+                    id: account-assets-list
+                    name: Assets
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-assets-list-name:
+                        id: account-assets-list-name
+                        name: account-assets-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                      account-assets-list-serialNumber:
+                        id: account-assets-list-serialNumber
+                        name: account-assets-list-serialNumber
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Serial number
+                        attributeName: serialNumber
+                        controlType: text
+                      account-assets-list-status:
+                        id: account-assets-list-status
+                        name: account-assets-list-status
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Status
+                        attributeName: status
+                        controlType: select
+                      account-assets-list-warrantyEndDate:
+                        id: account-assets-list-warrantyEndDate
+                        name: account-assets-list-warrantyEndDate
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Warranty until
+                        attributeName: warrantyEndDate
+                        controlType: date
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 9
+                    objectItem: account-assets
+                    openView: asset-main-view
                 entityObject:
                   account:
                     id: acc_67890
@@ -2423,6 +2629,118 @@ paths:
                         isEditable: false
                         isInactive: false
                     total: 2
+                  account-assets:
+                    id: account-assets
+                    name: Assets
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: ast_1
+                        name: Gateway hall 1
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gateway hall 1
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: GTW-200-0001
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: installed
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: ast_2
+                        name: Gateway hall 2
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gateway hall 2
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: GTW-200-0002
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: installed
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: ast_3
+                        name: Sensor cold room 4
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Sensor cold room 4
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: SEN-100-0047
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: defective
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 3
                 loading: false
                 viewType: main
                 canCreate: true
@@ -2489,6 +2807,14 @@ paths:
                     attributes: {}
                     slotNumber: 8
                     row: 7
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-9
+                    name: Assets
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 9
+                    row: 8
                     column: 1
                     columnSpan: 12
         '400':
@@ -2916,6 +3242,49 @@ paths:
                     slotNumber: 8
                     objectItem: account-support-cases
                     openView: support-case-main-view
+                  account-assets-list:
+                    id: account-assets-list
+                    name: Assets
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-assets-list-name:
+                        id: account-assets-list-name
+                        name: account-assets-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                      account-assets-list-serialNumber:
+                        id: account-assets-list-serialNumber
+                        name: account-assets-list-serialNumber
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Serial number
+                        attributeName: serialNumber
+                        controlType: text
+                      account-assets-list-status:
+                        id: account-assets-list-status
+                        name: account-assets-list-status
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Status
+                        attributeName: status
+                        controlType: select
+                      account-assets-list-warrantyEndDate:
+                        id: account-assets-list-warrantyEndDate
+                        name: account-assets-list-warrantyEndDate
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Warranty until
+                        attributeName: warrantyEndDate
+                        controlType: date
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 9
+                    objectItem: account-assets
+                    openView: asset-main-view
                 entityObject:
                   account:
                     id: acc_67890
@@ -3628,6 +3997,118 @@ paths:
                         isEditable: false
                         isInactive: false
                     total: 2
+                  account-assets:
+                    id: account-assets
+                    name: Assets
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: ast_1
+                        name: Gateway hall 1
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gateway hall 1
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: GTW-200-0001
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: installed
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: ast_2
+                        name: Gateway hall 2
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gateway hall 2
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: GTW-200-0002
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: installed
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: ast_3
+                        name: Sensor cold room 4
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Sensor cold room 4
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: SEN-100-0047
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: defective
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 3
                 loading: false
                 viewType: main
                 canCreate: true
@@ -3694,6 +4175,14 @@ paths:
                     attributes: {}
                     slotNumber: 8
                     row: 7
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-9
+                    name: Assets
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 9
+                    row: 8
                     column: 1
                     columnSpan: 12
         '400':
@@ -4103,6 +4592,49 @@ paths:
                     slotNumber: 8
                     objectItem: account-support-cases
                     openView: support-case-main-view
+                  account-assets-list:
+                    id: account-assets-list
+                    name: Assets
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-assets-list-name:
+                        id: account-assets-list-name
+                        name: account-assets-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                      account-assets-list-serialNumber:
+                        id: account-assets-list-serialNumber
+                        name: account-assets-list-serialNumber
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Serial number
+                        attributeName: serialNumber
+                        controlType: text
+                      account-assets-list-status:
+                        id: account-assets-list-status
+                        name: account-assets-list-status
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Status
+                        attributeName: status
+                        controlType: select
+                      account-assets-list-warrantyEndDate:
+                        id: account-assets-list-warrantyEndDate
+                        name: account-assets-list-warrantyEndDate
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Warranty until
+                        attributeName: warrantyEndDate
+                        controlType: date
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 9
+                    objectItem: account-assets
+                    openView: asset-main-view
                 entityObject:
                   account:
                     id: acc_67890
@@ -4815,6 +5347,118 @@ paths:
                         isEditable: false
                         isInactive: false
                     total: 2
+                  account-assets:
+                    id: account-assets
+                    name: Assets
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: ast_1
+                        name: Gateway hall 1
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gateway hall 1
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: GTW-200-0001
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: installed
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: ast_2
+                        name: Gateway hall 2
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gateway hall 2
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: GTW-200-0002
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: installed
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: ast_3
+                        name: Sensor cold room 4
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Sensor cold room 4
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: SEN-100-0047
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: defective
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 3
                 loading: false
                 viewType: main
                 canCreate: true
@@ -4881,6 +5525,14 @@ paths:
                     attributes: {}
                     slotNumber: 8
                     row: 7
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-9
+                    name: Assets
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 9
+                    row: 8
                     column: 1
                     columnSpan: 12
         '401':
@@ -5300,6 +5952,49 @@ paths:
                     slotNumber: 8
                     objectItem: account-support-cases
                     openView: support-case-main-view
+                  account-assets-list:
+                    id: account-assets-list
+                    name: Assets
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-assets-list-name:
+                        id: account-assets-list-name
+                        name: account-assets-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                      account-assets-list-serialNumber:
+                        id: account-assets-list-serialNumber
+                        name: account-assets-list-serialNumber
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Serial number
+                        attributeName: serialNumber
+                        controlType: text
+                      account-assets-list-status:
+                        id: account-assets-list-status
+                        name: account-assets-list-status
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Status
+                        attributeName: status
+                        controlType: select
+                      account-assets-list-warrantyEndDate:
+                        id: account-assets-list-warrantyEndDate
+                        name: account-assets-list-warrantyEndDate
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Warranty until
+                        attributeName: warrantyEndDate
+                        controlType: date
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 9
+                    objectItem: account-assets
+                    openView: asset-main-view
                 entityObject:
                   account:
                     id: acc_67890
@@ -6012,6 +6707,118 @@ paths:
                         isEditable: false
                         isInactive: false
                     total: 2
+                  account-assets:
+                    id: account-assets
+                    name: Assets
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: ast_1
+                        name: Gateway hall 1
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gateway hall 1
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: GTW-200-0001
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: installed
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: ast_2
+                        name: Gateway hall 2
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gateway hall 2
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: GTW-200-0002
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: installed
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: ast_3
+                        name: Sensor cold room 4
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Sensor cold room 4
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: SEN-100-0047
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: defective
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 3
                 loading: false
                 viewType: main
                 canCreate: true
@@ -6078,6 +6885,14 @@ paths:
                     attributes: {}
                     slotNumber: 8
                     row: 7
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-9
+                    name: Assets
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 9
+                    row: 8
                     column: 1
                     columnSpan: 12
         '400':
@@ -6513,6 +7328,49 @@ paths:
                     slotNumber: 8
                     objectItem: account-support-cases
                     openView: support-case-main-view
+                  account-assets-list:
+                    id: account-assets-list
+                    name: Assets
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-assets-list-name:
+                        id: account-assets-list-name
+                        name: account-assets-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                      account-assets-list-serialNumber:
+                        id: account-assets-list-serialNumber
+                        name: account-assets-list-serialNumber
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Serial number
+                        attributeName: serialNumber
+                        controlType: text
+                      account-assets-list-status:
+                        id: account-assets-list-status
+                        name: account-assets-list-status
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Status
+                        attributeName: status
+                        controlType: select
+                      account-assets-list-warrantyEndDate:
+                        id: account-assets-list-warrantyEndDate
+                        name: account-assets-list-warrantyEndDate
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Warranty until
+                        attributeName: warrantyEndDate
+                        controlType: date
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 9
+                    objectItem: account-assets
+                    openView: asset-main-view
                 entityObject:
                   account:
                     id: acc_67890
@@ -7225,6 +8083,118 @@ paths:
                         isEditable: false
                         isInactive: false
                     total: 2
+                  account-assets:
+                    id: account-assets
+                    name: Assets
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: ast_1
+                        name: Gateway hall 1
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gateway hall 1
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: GTW-200-0001
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: installed
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: ast_2
+                        name: Gateway hall 2
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gateway hall 2
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: GTW-200-0002
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: installed
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: ast_3
+                        name: Sensor cold room 4
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Sensor cold room 4
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: SEN-100-0047
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: defective
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 3
                 loading: false
                 viewType: main
                 canCreate: true
@@ -7291,6 +8261,14 @@ paths:
                     attributes: {}
                     slotNumber: 8
                     row: 7
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-9
+                    name: Assets
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 9
+                    row: 8
                     column: 1
                     columnSpan: 12
         '401':
@@ -7701,6 +8679,49 @@ paths:
                     slotNumber: 8
                     objectItem: account-support-cases
                     openView: support-case-main-view
+                  account-assets-list:
+                    id: account-assets-list
+                    name: Assets
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-assets-list-name:
+                        id: account-assets-list-name
+                        name: account-assets-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                      account-assets-list-serialNumber:
+                        id: account-assets-list-serialNumber
+                        name: account-assets-list-serialNumber
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Serial number
+                        attributeName: serialNumber
+                        controlType: text
+                      account-assets-list-status:
+                        id: account-assets-list-status
+                        name: account-assets-list-status
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Status
+                        attributeName: status
+                        controlType: select
+                      account-assets-list-warrantyEndDate:
+                        id: account-assets-list-warrantyEndDate
+                        name: account-assets-list-warrantyEndDate
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Warranty until
+                        attributeName: warrantyEndDate
+                        controlType: date
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 9
+                    objectItem: account-assets
+                    openView: asset-main-view
                 entityObject:
                   account:
                     id: acc_67890
@@ -8413,6 +9434,118 @@ paths:
                         isEditable: false
                         isInactive: false
                     total: 2
+                  account-assets:
+                    id: account-assets
+                    name: Assets
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: ast_1
+                        name: Gateway hall 1
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gateway hall 1
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: GTW-200-0001
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: installed
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: ast_2
+                        name: Gateway hall 2
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gateway hall 2
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: GTW-200-0002
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: installed
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: ast_3
+                        name: Sensor cold room 4
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Sensor cold room 4
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: SEN-100-0047
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: defective
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 3
                 loading: false
                 viewType: main
                 canCreate: true
@@ -8479,6 +9612,14 @@ paths:
                     attributes: {}
                     slotNumber: 8
                     row: 7
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-9
+                    name: Assets
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 9
+                    row: 8
                     column: 1
                     columnSpan: 12
         '400':
@@ -8910,6 +10051,49 @@ paths:
                     slotNumber: 8
                     objectItem: account-support-cases
                     openView: support-case-main-view
+                  account-assets-list:
+                    id: account-assets-list
+                    name: Assets
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-assets-list-name:
+                        id: account-assets-list-name
+                        name: account-assets-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                      account-assets-list-serialNumber:
+                        id: account-assets-list-serialNumber
+                        name: account-assets-list-serialNumber
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Serial number
+                        attributeName: serialNumber
+                        controlType: text
+                      account-assets-list-status:
+                        id: account-assets-list-status
+                        name: account-assets-list-status
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Status
+                        attributeName: status
+                        controlType: select
+                      account-assets-list-warrantyEndDate:
+                        id: account-assets-list-warrantyEndDate
+                        name: account-assets-list-warrantyEndDate
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Warranty until
+                        attributeName: warrantyEndDate
+                        controlType: date
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 9
+                    objectItem: account-assets
+                    openView: asset-main-view
                 entityObject:
                   account:
                     id: acc_67890
@@ -9622,6 +10806,118 @@ paths:
                         isEditable: false
                         isInactive: false
                     total: 2
+                  account-assets:
+                    id: account-assets
+                    name: Assets
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: ast_1
+                        name: Gateway hall 1
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gateway hall 1
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: GTW-200-0001
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: installed
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: ast_2
+                        name: Gateway hall 2
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gateway hall 2
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: GTW-200-0002
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: installed
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: ast_3
+                        name: Sensor cold room 4
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Sensor cold room 4
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: SEN-100-0047
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: defective
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 3
                 loading: false
                 viewType: main
                 canCreate: true
@@ -9688,6 +10984,14 @@ paths:
                     attributes: {}
                     slotNumber: 8
                     row: 7
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-9
+                    name: Assets
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 9
+                    row: 8
                     column: 1
                     columnSpan: 12
         '400':
@@ -10099,6 +11403,49 @@ paths:
                     slotNumber: 8
                     objectItem: account-support-cases
                     openView: support-case-main-view
+                  account-assets-list:
+                    id: account-assets-list
+                    name: Assets
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-assets-list-name:
+                        id: account-assets-list-name
+                        name: account-assets-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                      account-assets-list-serialNumber:
+                        id: account-assets-list-serialNumber
+                        name: account-assets-list-serialNumber
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Serial number
+                        attributeName: serialNumber
+                        controlType: text
+                      account-assets-list-status:
+                        id: account-assets-list-status
+                        name: account-assets-list-status
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Status
+                        attributeName: status
+                        controlType: select
+                      account-assets-list-warrantyEndDate:
+                        id: account-assets-list-warrantyEndDate
+                        name: account-assets-list-warrantyEndDate
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Warranty until
+                        attributeName: warrantyEndDate
+                        controlType: date
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 9
+                    objectItem: account-assets
+                    openView: asset-main-view
                 entityObject:
                   account:
                     id: acc_67890
@@ -10811,6 +12158,118 @@ paths:
                         isEditable: false
                         isInactive: false
                     total: 2
+                  account-assets:
+                    id: account-assets
+                    name: Assets
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: ast_1
+                        name: Gateway hall 1
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gateway hall 1
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: GTW-200-0001
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: installed
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: ast_2
+                        name: Gateway hall 2
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gateway hall 2
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: GTW-200-0002
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: installed
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: ast_3
+                        name: Sensor cold room 4
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Sensor cold room 4
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: SEN-100-0047
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: defective
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 3
                 loading: false
                 viewType: main
                 canCreate: true
@@ -10877,6 +12336,14 @@ paths:
                     attributes: {}
                     slotNumber: 8
                     row: 7
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-9
+                    name: Assets
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 9
+                    row: 8
                     column: 1
                     columnSpan: 12
         '401':
@@ -11292,6 +12759,49 @@ paths:
                     slotNumber: 8
                     objectItem: account-support-cases
                     openView: support-case-main-view
+                  account-assets-list:
+                    id: account-assets-list
+                    name: Assets
+                    entityType: ui_view_item
+                    attributes: {}
+                    controls:
+                      account-assets-list-name:
+                        id: account-assets-list-name
+                        name: account-assets-list-name
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Name
+                        attributeName: name
+                        controlType: text
+                      account-assets-list-serialNumber:
+                        id: account-assets-list-serialNumber
+                        name: account-assets-list-serialNumber
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Serial number
+                        attributeName: serialNumber
+                        controlType: text
+                      account-assets-list-status:
+                        id: account-assets-list-status
+                        name: account-assets-list-status
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Status
+                        attributeName: status
+                        controlType: select
+                      account-assets-list-warrantyEndDate:
+                        id: account-assets-list-warrantyEndDate
+                        name: account-assets-list-warrantyEndDate
+                        entityType: ui_view_item_control
+                        attributes: {}
+                        label: Warranty until
+                        attributeName: warrantyEndDate
+                        controlType: date
+                    viewItemMode: ENABLED
+                    itemType: list
+                    slotNumber: 9
+                    objectItem: account-assets
+                    openView: asset-main-view
                 entityObject:
                   account:
                     id: acc_67890
@@ -12004,6 +13514,118 @@ paths:
                         isEditable: false
                         isInactive: false
                     total: 2
+                  account-assets:
+                    id: account-assets
+                    name: Assets
+                    entityType: ui_view_entity
+                    attributes: {}
+                    uiEntityItems:
+                      - id: ast_1
+                        name: Gateway hall 1
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gateway hall 1
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: GTW-200-0001
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: installed
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: ast_2
+                        name: Gateway hall 2
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Gateway hall 2
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: GTW-200-0002
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: installed
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                      - id: ast_3
+                        name: Sensor cold room 4
+                        entityType: ui_view_entity_item
+                        attributes: {}
+                        uiAttributes:
+                          - id: name
+                            name: name
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: Sensor cold room 4
+                            type: string
+                            businessLogic: []
+                          - id: serialNumber
+                            name: serialNumber
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: SEN-100-0047
+                            type: string
+                            businessLogic: []
+                          - id: status
+                            name: status
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: defective
+                            type: string
+                            businessLogic: []
+                          - id: warrantyEndDate
+                            name: warrantyEndDate
+                            entityType: ui_view_entity_attributes
+                            attributes: {}
+                            value: '2028-05-28'
+                            type: string
+                            businessLogic: []
+                        isEditable: false
+                        isInactive: false
+                    total: 3
                 loading: false
                 viewType: main
                 canCreate: true
@@ -12070,6 +13692,14 @@ paths:
                     attributes: {}
                     slotNumber: 8
                     row: 7
+                    column: 1
+                    columnSpan: 12
+                  - id: account-view-template-9
+                    name: Assets
+                    entityType: ui_view_slot
+                    attributes: {}
+                    slotNumber: 9
+                    row: 8
                     column: 1
                     columnSpan: 12
         '400':
@@ -12269,6 +13899,7 @@ components:
         - HubSpot Company
         - Odoo res.partner (company)
         - ERPNext Customer and Supplier
+        - Siebel Account (S_ORG_EXT)
       required:
         - id
         - name
@@ -12401,6 +14032,7 @@ components:
         - HubSpot Contact
         - Odoo res.partner (person)
         - ERPNext Contact
+        - Siebel Contact (S_CONTACT)
       required:
         - id
         - name
@@ -12450,6 +14082,7 @@ components:
         - Dynamics 365 CustomerAddress
         - Odoo res.partner (address)
         - ERPNext Address
+        - Siebel Address (S_ADDR_ORG and S_ADDR_PER)
       required:
         - id
         - name
@@ -12536,6 +14169,7 @@ components:
         - HubSpot User
         - Odoo hr.employee
         - ERPNext Employee
+        - Siebel Employee (S_EMP_PER and S_CONTACT)
       required:
         - id
         - name
@@ -12606,6 +14240,7 @@ components:
         - HubSpot Marketing event
         - Odoo utm.campaign
         - ERPNext Campaign
+        - Siebel Campaign and source (S_SRC)
       required:
         - id
         - name
@@ -12702,6 +14337,7 @@ components:
         - HubSpot Lead
         - Odoo crm.lead (type lead)
         - ERPNext Lead
+        - Siebel Lead (S_LEAD)
       required:
         - id
         - name
@@ -12828,6 +14464,7 @@ components:
         - HubSpot Deal
         - Odoo crm.lead (type opportunity)
         - ERPNext Opportunity
+        - Siebel Opportunity (S_OPTY)
       required:
         - id
         - name
@@ -12961,6 +14598,7 @@ components:
         - Dynamics 365 OpportunityProduct
         - HubSpot Line item
         - ERPNext Opportunity Item
+        - Siebel Opportunity Product (S_REVN)
       required:
         - id
         - name
@@ -13037,6 +14675,7 @@ components:
         - HubSpot Quote
         - Odoo sale.order (state draft or sent)
         - ERPNext Quotation
+        - Siebel Quote (S_DOC_QUOTE)
       required:
         - id
         - name
@@ -13154,6 +14793,7 @@ components:
         - HubSpot Line item
         - Odoo sale.order.line
         - ERPNext Quotation Item
+        - Siebel Quote Item (S_QUOTE_ITEM)
       required:
         - id
         - name
@@ -13237,6 +14877,7 @@ components:
         - HubSpot Order
         - Odoo sale.order
         - ERPNext Sales Order
+        - Siebel Order (S_ORDER)
       required:
         - id
         - name
@@ -13392,6 +15033,7 @@ components:
         - HubSpot Line item
         - Odoo sale.order.line
         - ERPNext Sales Order Item
+        - Siebel Order Item (S_ORDER_ITEM)
       required:
         - id
         - name
@@ -13486,6 +15128,7 @@ components:
         - Dynamics 365 Contract
         - HubSpot Subscription
         - ERPNext Contract
+        - Siebel Agreement (S_DOC_AGREE)
       required:
         - id
         - name
@@ -13600,6 +15243,7 @@ components:
         - HubSpot Ticket
         - Odoo helpdesk.ticket
         - ERPNext Issue
+        - Siebel Service Request (S_SRV_REQ)
       required:
         - id
         - name
@@ -13648,6 +15292,16 @@ components:
           description: Contract that covers the case
           x-references: contract
           example: ctr_1
+        assetId:
+          type: string
+          description: Installed product in question
+          x-references: asset
+          example: ast_3
+        entitlementId:
+          type: string
+          description: Right to support that covers the case
+          x-references: entitlement
+          example: ent_1
         ownerId:
           type: string
           description: Employee who is responsible
@@ -13718,6 +15372,7 @@ components:
         - HubSpot Call, Meeting, Task, Email and Note
         - Odoo mail.activity
         - ERPNext ToDo and Event
+        - Siebel Activity (S_EVT_ACT)
       required:
         - id
         - name
@@ -13811,6 +15466,11 @@ components:
           description: Case that it is about
           x-references: support_case
           example: cas_1
+        assetId:
+          type: string
+          description: Installed product that it is about
+          x-references: asset
+          example: ast_3
         description:
           type: string
           description: Contents or result
@@ -13823,6 +15483,7 @@ components:
         - Dynamics 365 Product (family)
         - Odoo product.category
         - ERPNext Item Group
+        - Siebel Catalog Category (S_CTLG_CAT)
       required:
         - id
         - name
@@ -13865,6 +15526,7 @@ components:
         - HubSpot Product
         - Odoo product.template
         - ERPNext Item
+        - Siebel Internal Product (S_PROD_INT)
       required:
         - id
         - name
@@ -13993,6 +15655,7 @@ components:
         - Dynamics 365 Price list
         - Odoo product.pricelist
         - ERPNext Price List
+        - Siebel Price List (S_PRI_LST)
       required:
         - id
         - name
@@ -14056,6 +15719,7 @@ components:
         - Dynamics 365 PriceListItem
         - Odoo product.pricelist.item
         - ERPNext Item Price
+        - Siebel Price List Item (S_PRI_LST_ITEM)
       required:
         - id
         - name
@@ -14118,6 +15782,7 @@ components:
       x-based-on:
         - Odoo purchase.order
         - ERPNext Purchase Order
+        - Siebel Order of type purchase order (S_ORDER)
       required:
         - id
         - name
@@ -14250,6 +15915,7 @@ components:
       x-based-on:
         - Odoo purchase.order.line
         - ERPNext Purchase Order Item
+        - Siebel Order Item (S_ORDER_ITEM)
       required:
         - id
         - name
@@ -14342,6 +16008,7 @@ components:
       x-based-on:
         - Odoo stock.warehouse
         - ERPNext Warehouse
+        - Siebel Inventory Location (S_INVLOC)
       required:
         - id
         - name
@@ -14404,6 +16071,7 @@ components:
       x-based-on:
         - Odoo stock.quant
         - ERPNext Bin
+        - Siebel Product Inventory (S_PROD_INV)
       required:
         - id
         - name
@@ -14470,6 +16138,7 @@ components:
       x-based-on:
         - Odoo stock.move
         - ERPNext Stock Entry and Delivery Note
+        - Siebel Inventory Transaction (S_INV_TXN)
       required:
         - id
         - name
@@ -14542,6 +16211,11 @@ components:
           description: Order that arrives
           x-references: purchase_order
           example: por_1
+        shipmentId:
+          type: string
+          description: Shipment that contains the products
+          x-references: shipment
+          example: shp_1
         reason:
           type: string
           description: Why the stock was moved
@@ -14555,6 +16229,7 @@ components:
         - HubSpot Invoice
         - Odoo account.move
         - ERPNext Sales Invoice and Purchase Invoice
+        - Siebel Invoice (S_INVOICE)
       required:
         - id
         - name
@@ -14684,6 +16359,7 @@ components:
         - HubSpot Line item
         - Odoo account.move.line
         - ERPNext Sales Invoice Item
+        - Siebel Invoice Item (S_INVOICE_ITEM)
       required:
         - id
         - name
@@ -14765,6 +16441,7 @@ components:
         - HubSpot Payment
         - Odoo account.payment
         - ERPNext Payment Entry
+        - Siebel Payment (S_SRC_PAYMENT)
       required:
         - id
         - name
@@ -14856,6 +16533,7 @@ components:
         - HubSpot Project
         - Odoo project.project
         - ERPNext Project
+        - Siebel Project (S_PROJ)
       required:
         - id
         - name
@@ -14955,6 +16633,7 @@ components:
         - HubSpot Task
         - Odoo project.task
         - ERPNext Task
+        - Siebel Activity (S_EVT_ACT)
       required:
         - id
         - name
@@ -15037,6 +16716,360 @@ components:
           type: string
           description: What must be done
           example: With mounting plate
+    ContractLine:
+      type: object
+      description: Product or service in a contract
+      x-area: Sales
+      x-based-on:
+        - Salesforce ContractLineItem
+        - Dynamics 365 ContractDetail
+        - Siebel Agreement Line Item (S_AGREE_ITEM)
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - contractId
+        - productId
+        - quantity
+        - unitPrice
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          example: ctl_1
+        name:
+          type: string
+          pattern: \S
+          description: Name of the product
+          example: Monitoring subscription
+        entityType:
+          type: string
+          description: Kind of entity
+          example: contract_line
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        contractId:
+          type: string
+          description: Contract that has the line
+          x-references: contract
+          example: ctr_1
+        productId:
+          type: string
+          description: Product or service
+          x-references: product
+          example: prd_4
+        assetId:
+          type: string
+          description: Installed product that is covered
+          x-references: asset
+          example: ast_1
+        quantity:
+          type: number
+          format: double
+          minimum: 0
+          description: Quantity in one billing period
+          example: 3
+        unitPrice:
+          type: number
+          format: double
+          minimum: 0
+          description: Price of one unit without tax
+          example: 99
+        discountPercent:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 100
+          description: Discount on the price
+          example: 0
+        lineAmount:
+          type: number
+          format: double
+          minimum: 0
+          description: Quantity times price, less the discount, without tax
+          example: 297
+    Asset:
+      type: object
+      description: Product that is installed at a customer, often with a serial number
+      x-area: Service
+      x-based-on:
+        - Salesforce Asset
+        - Dynamics 365 Customer Asset
+        - Odoo stock.lot
+        - ERPNext Serial No
+        - Siebel Asset (S_ASSET)
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - accountId
+        - productId
+        - status
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          example: ast_1
+        name:
+          type: string
+          pattern: \S
+          description: Name that people see
+          example: Gateway hall 1
+        entityType:
+          type: string
+          description: Kind of entity
+          example: asset
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        accountId:
+          type: string
+          description: Customer who has the product
+          x-references: account
+          example: acc_67890
+        contactId:
+          type: string
+          description: Person who is responsible at the customer
+          x-references: contact
+          example: con_67890
+        productId:
+          type: string
+          description: Product that is installed
+          x-references: product
+          example: prd_2
+        parentAssetId:
+          type: string
+          description: Asset to which this one is connected
+          x-references: asset
+          example: ast_1
+        salesOrderId:
+          type: string
+          description: Order with which it was sold
+          x-references: sales_order
+          example: sor_1
+        addressId:
+          type: string
+          description: Where it is installed
+          x-references: address
+          example: adr_12346
+        serialNumber:
+          type: string
+          description: Number of this single piece
+          example: GTW-200-0001
+        status:
+          type: string
+          description: State of the asset
+          enum:
+            - planned
+            - installed
+            - defective
+            - returned
+            - retired
+          default: planned
+          example: installed
+        installedDate:
+          type: string
+          format: date
+          description: Day of the installation
+          example: '2026-05-29'
+        warrantyEndDate:
+          type: string
+          format: date
+          description: Last day of the warranty
+          example: '2028-05-28'
+        description:
+          type: string
+          description: Notes for the service
+          example: On the wall behind the door
+    Entitlement:
+      type: object
+      description: Right of a customer to support, with the time in which the own company must answer
+      x-area: Service
+      x-based-on:
+        - Salesforce Entitlement
+        - Dynamics 365 Entitlement
+        - Siebel Agreement Entitlement (S_ENTLMNT)
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - accountId
+        - status
+        - startDate
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          example: ent_1
+        name:
+          type: string
+          pattern: \S
+          description: Name that people see
+          example: Answer within one working day
+        entityType:
+          type: string
+          description: Kind of entity
+          example: entitlement
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        accountId:
+          type: string
+          description: Customer who has the right
+          x-references: account
+          example: acc_67890
+        contractId:
+          type: string
+          description: Contract that gives the right
+          x-references: contract
+          example: ctr_1
+        productId:
+          type: string
+          description: Product that is covered; all products if empty
+          x-references: product
+          example: prd_1
+        status:
+          type: string
+          description: State of the entitlement
+          enum:
+            - draft
+            - active
+            - expired
+            - cancelled
+          default: draft
+          example: active
+        supportType:
+          type: string
+          description: What the customer receives
+          enum:
+            - phone and email
+            - on site
+            - replacement
+          example: phone and email
+        startDate:
+          type: string
+          format: date
+          description: First day
+          example: '2026-07-01'
+        endDate:
+          type: string
+          format: date
+          description: Last day
+          example: '2027-06-30'
+        responseHours:
+          type: number
+          format: double
+          minimum: 0
+          description: Hours until the first answer
+          example: 8
+        resolutionHours:
+          type: number
+          format: double
+          minimum: 0
+          description: Hours until the solution
+          example: 40
+        includedCases:
+          type: integer
+          minimum: 0
+          description: Number of cases that are free of charge; no limit if empty
+          example: 5
+    Shipment:
+      type: object
+      description: Products that leave a warehouse together for a customer
+      x-area: Inventory
+      x-based-on:
+        - Salesforce Shipment
+        - Odoo stock.picking
+        - ERPNext Delivery Note and Shipment
+        - Siebel Shipment (S_SHIPMENT)
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - salesOrderId
+        - status
+        - plannedDate
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          example: shp_1
+        name:
+          type: string
+          pattern: \S
+          description: Number of the document
+          example: SH-2026-0001
+        entityType:
+          type: string
+          description: Kind of entity
+          example: shipment
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        salesOrderId:
+          type: string
+          description: Order that is delivered
+          x-references: sales_order
+          example: sor_1
+        warehouseId:
+          type: string
+          description: Warehouse from which the products leave
+          x-references: warehouse
+          example: whs_1
+        addressId:
+          type: string
+          description: Address of the delivery
+          x-references: address
+          example: adr_12346
+        status:
+          type: string
+          description: State of the shipment
+          enum:
+            - planned
+            - packed
+            - shipped
+            - delivered
+            - cancelled
+          default: planned
+          example: delivered
+        plannedDate:
+          type: string
+          format: date
+          description: Day on which it should leave
+          example: '2026-05-27'
+        shippedDate:
+          type: string
+          format: date
+          description: Day on which it left
+          example: '2026-05-27'
+        deliveredDate:
+          type: string
+          format: date
+          description: Day on which it arrived
+          example: '2026-05-28'
+        carrier:
+          type: string
+          description: Company that transports it
+          example: Example Express
+        trackingNumber:
+          type: string
+          description: Number with which the carrier finds it
+          example: EX-0001-7781
+        weightKg:
+          type: number
+          format: double
+          minimum: 0
+          description: Weight in kilograms
+          example: 16.2
     CurrencyCode:
       type: string
       description: Three-letter ISO 4217 code of a currency

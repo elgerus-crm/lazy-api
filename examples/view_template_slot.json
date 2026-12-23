@@ -132,6 +132,18 @@
     "columnSpan": 12
   },
   {
+    "id": "account-view-template-9",
+    "name": "Assets",
+    "template": {
+      "id": "account-view-template",
+      "name": "Account View Template"
+    },
+    "slotNumber": 9,
+    "row": 8,
+    "column": 1,
+    "columnSpan": 12
+  },
+  {
     "id": "system-user-template-1",
     "name": "List",
     "template": {
@@ -478,6 +490,18 @@
     "row": 4,
     "column": 7,
     "columnSpan": 6
+  },
+  {
+    "id": "document-template-7",
+    "name": "Linked list 3",
+    "template": {
+      "id": "document-template",
+      "name": "Document"
+    },
+    "slotNumber": 7,
+    "row": 5,
+    "column": 1,
+    "columnSpan": 12
   },
   {
     "id": "master-detail-template-1",

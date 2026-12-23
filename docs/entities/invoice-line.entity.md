@@ -7,6 +7,7 @@ x-based-on:
   - HubSpot Line item
   - Odoo account.move.line
   - ERPNext Sales Invoice Item
+  - Siebel Invoice Item (S_INVOICE_ITEM)
 required:
   - id
   - name

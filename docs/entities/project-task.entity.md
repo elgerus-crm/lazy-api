@@ -6,6 +6,7 @@ x-based-on:
   - HubSpot Task
   - Odoo project.task
   - ERPNext Task
+  - Siebel Activity (S_EVT_ACT)
 required:
   - id
   - name

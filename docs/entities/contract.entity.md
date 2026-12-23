@@ -7,6 +7,7 @@ x-based-on:
   - Dynamics 365 Contract
   - HubSpot Subscription
   - ERPNext Contract
+  - Siebel Agreement (S_DOC_AGREE)
 required:
   - id
   - name

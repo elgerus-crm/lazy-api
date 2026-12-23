@@ -8,6 +8,7 @@ x-based-on:
   - HubSpot Deal
   - Odoo crm.lead (type opportunity)
   - ERPNext Opportunity
+  - Siebel Opportunity (S_OPTY)
 required:
   - id
   - name

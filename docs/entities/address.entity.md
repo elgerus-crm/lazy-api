@@ -6,6 +6,7 @@ x-based-on:
   - Dynamics 365 CustomerAddress
   - Odoo res.partner (address)
   - ERPNext Address
+  - Siebel Address (S_ADDR_ORG and S_ADDR_PER)
 required:
   - id
   - name

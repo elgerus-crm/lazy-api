@@ -6,6 +6,7 @@ x-based-on:
   - Dynamics 365 Product (family)
   - Odoo product.category
   - ERPNext Item Group
+  - Siebel Catalog Category (S_CTLG_CAT)
 required:
   - id
   - name

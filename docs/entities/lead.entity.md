@@ -8,6 +8,7 @@ x-based-on:
   - HubSpot Lead
   - Odoo crm.lead (type lead)
   - ERPNext Lead
+  - Siebel Lead (S_LEAD)
 required:
   - id
   - name

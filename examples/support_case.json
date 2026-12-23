@@ -13,7 +13,9 @@
     "status": "in progress",
     "dueDate": "2026-12-28",
     "description": "The sensor in cold room 4 stopped on Monday",
-    "createdAt": "2026-12-21T07:50:00Z"
+    "createdAt": "2026-12-21T07:50:00Z",
+    "assetId": "ast_3",
+    "entitlementId": "ent_2"
   },
   {
     "id": "cas_2",
@@ -31,6 +33,7 @@
     "resolvedDate": "2026-09-09",
     "description": "A new colleague needs the reports",
     "resolution": "Sent the instructions by email",
-    "createdAt": "2026-09-08T12:20:00Z"
+    "createdAt": "2026-09-08T12:20:00Z",
+    "entitlementId": "ent_1"
   }
 ]

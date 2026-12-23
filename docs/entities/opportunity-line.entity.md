@@ -7,6 +7,7 @@ x-based-on:
   - Dynamics 365 OpportunityProduct
   - HubSpot Line item
   - ERPNext Opportunity Item
+  - Siebel Opportunity Product (S_REVN)
 required:
   - id
   - name

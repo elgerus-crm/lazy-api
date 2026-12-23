@@ -8,6 +8,7 @@ x-based-on:
   - HubSpot User
   - Odoo hr.employee
   - ERPNext Employee
+  - Siebel Employee (S_EMP_PER and S_CONTACT)
 required:
   - id
   - name

@@ -8,6 +8,7 @@ x-based-on:
   - HubSpot Marketing event
   - Odoo utm.campaign
   - ERPNext Campaign
+  - Siebel Campaign and source (S_SRC)
 required:
   - id
   - name

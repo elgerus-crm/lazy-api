@@ -5,6 +5,7 @@ x-area: Inventory
 x-based-on:
   - Odoo stock.quant
   - ERPNext Bin
+  - Siebel Product Inventory (S_PROD_INV)
 required:
   - id
   - name

@@ -16,6 +16,7 @@ export type StockMovementAttributeName =
   | 'targetWarehouseId'
   | 'salesOrderId'
   | 'purchaseOrderId'
+  | 'shipmentId'
   | 'reason';
 
 /**
@@ -54,6 +55,10 @@ export interface IStockMovement extends BusinessModelItemEntityMetadata<StockMov
    * Order that arrives
    */
   purchaseOrderId?: string;
+  /**
+   * Shipment that contains the products
+   */
+  shipmentId?: string;
   /**
    * Why the stock was moved
    */

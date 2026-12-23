@@ -915,5 +915,126 @@
       "name": "List with form"
     },
     "menuGroup": "Company"
+  },
+  {
+    "id": "contract-line-list-view",
+    "name": "Contract lines",
+    "description": "List of contract lines; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "contract-line-object",
+      "name": "Contract line"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Sales",
+    "isInMenu": false
+  },
+  {
+    "id": "contract-line-main-view",
+    "name": "Contract line",
+    "description": "Page of one record: contract line",
+    "viewType": "main",
+    "object": {
+      "id": "contract-line-object",
+      "name": "Contract line"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "asset-list-view",
+    "name": "Assets",
+    "description": "List of assets; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "asset-object",
+      "name": "Asset"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Service"
+  },
+  {
+    "id": "asset-main-view",
+    "name": "Asset",
+    "description": "Page of one record: asset",
+    "viewType": "main",
+    "object": {
+      "id": "asset-object",
+      "name": "Asset"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "entitlement-list-view",
+    "name": "Entitlements",
+    "description": "List of entitlements; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "entitlement-object",
+      "name": "Entitlement"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Service"
+  },
+  {
+    "id": "entitlement-main-view",
+    "name": "Entitlement",
+    "description": "Page of one record: entitlement",
+    "viewType": "main",
+    "object": {
+      "id": "entitlement-object",
+      "name": "Entitlement"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "shipment-list-view",
+    "name": "Shipments",
+    "description": "List of shipments; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "shipment-object",
+      "name": "Shipment"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Inventory"
+  },
+  {
+    "id": "shipment-main-view",
+    "name": "Shipment",
+    "description": "Page of one record: shipment",
+    "viewType": "main",
+    "object": {
+      "id": "shipment-object",
+      "name": "Shipment"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
   }
 ]

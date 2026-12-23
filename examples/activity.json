@@ -40,7 +40,8 @@
     "accountId": "acc_67890",
     "contactId": "con_67890",
     "supportCaseId": "cas_1",
-    "description": "Take a spare part from the van"
+    "description": "Take a spare part from the van",
+    "assetId": "ast_3"
   },
   {
     "id": "act_4",

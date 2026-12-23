@@ -8,6 +8,7 @@ x-based-on:
   - HubSpot Ticket
   - Odoo helpdesk.ticket
   - ERPNext Issue
+  - Siebel Service Request (S_SRV_REQ)
 required:
   - id
   - name
@@ -56,6 +57,16 @@ properties:
     description: Contract that covers the case
     x-references: contract
     example: ctr_1
+  assetId:
+    type: string
+    description: Installed product in question
+    x-references: asset
+    example: ast_3
+  entitlementId:
+    type: string
+    description: Right to support that covers the case
+    x-references: entitlement
+    example: ent_1
   ownerId:
     type: string
     description: Employee who is responsible
@@ -143,6 +154,8 @@ Question, problem or request of a customer
 | `contactId` | `string` | No | Any | `"con_67890"` | Person who asked |
 | `productId` | `string` | No | Any | `"prd_1"` | Product in question |
 | `contractId` | `string` | No | Any | `"ctr_1"` | Contract that covers the case |
+| `assetId` | `string` | No | Any | `"ast_3"` | Installed product in question |
+| `entitlementId` | `string` | No | Any | `"ent_1"` | Right to support that covers the case |
 | `ownerId` | `string` | No | Any | `"emp_3"` | Employee who is responsible |
 | `caseType` | `string` | Yes | `question`, `problem`, `request`; default `"question"` | `"problem"` | Kind of case |
 | `origin` | `string` | No | `phone`, `email`, `web`, `chat` | `"phone"` | How the customer contacted us |

@@ -21,6 +21,7 @@ export type ActivityAttributeName =
   | 'leadId'
   | 'opportunityId'
   | 'supportCaseId'
+  | 'assetId'
   | 'description';
 
 /**
@@ -75,6 +76,10 @@ export interface IActivity extends BusinessModelItemEntityMetadata<ActivityAttri
    * Case that it is about
    */
   supportCaseId?: string;
+  /**
+   * Installed product that it is about
+   */
+  assetId?: string;
   /**
    * Contents or result
    */

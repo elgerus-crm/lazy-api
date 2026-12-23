@@ -1,0 +1,43 @@
+[
+  {
+    "id": "ast_1",
+    "name": "Gateway hall 1",
+    "accountId": "acc_67890",
+    "contactId": "con_67890",
+    "productId": "prd_2",
+    "salesOrderId": "sor_1",
+    "addressId": "adr_12346",
+    "serialNumber": "GTW-200-0001",
+    "status": "installed",
+    "installedDate": "2026-05-29",
+    "warrantyEndDate": "2028-05-28"
+  },
+  {
+    "id": "ast_2",
+    "name": "Gateway hall 2",
+    "accountId": "acc_67890",
+    "contactId": "con_67890",
+    "productId": "prd_2",
+    "salesOrderId": "sor_1",
+    "addressId": "adr_12346",
+    "serialNumber": "GTW-200-0002",
+    "status": "installed",
+    "installedDate": "2026-05-29",
+    "warrantyEndDate": "2028-05-28"
+  },
+  {
+    "id": "ast_3",
+    "name": "Sensor cold room 4",
+    "accountId": "acc_67890",
+    "contactId": "con_67890",
+    "productId": "prd_1",
+    "parentAssetId": "ast_1",
+    "salesOrderId": "sor_1",
+    "addressId": "adr_12346",
+    "serialNumber": "SEN-100-0047",
+    "status": "defective",
+    "installedDate": "2026-05-29",
+    "warrantyEndDate": "2028-05-28",
+    "description": "On the wall behind the door"
+  }
+]

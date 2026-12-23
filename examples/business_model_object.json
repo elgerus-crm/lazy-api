@@ -84,6 +84,19 @@
           "target": "support_case",
           "targetField": "accountId"
         }
+      },
+      {
+        "id": "account-assets",
+        "name": "Assets",
+        "item": "asset",
+        "link": {
+          "id": "account-assets-link",
+          "name": "Account assets",
+          "source": "account",
+          "sourceField": "id",
+          "target": "asset",
+          "targetField": "accountId"
+        }
       }
     ]
   },
@@ -322,6 +335,19 @@
           "target": "stock_movement",
           "targetField": "salesOrderId"
         }
+      },
+      {
+        "id": "sales-order-shipments",
+        "name": "Shipments",
+        "item": "shipment",
+        "link": {
+          "id": "sales-order-shipments-link",
+          "name": "Sales order shipments",
+          "source": "sales_order",
+          "sourceField": "id",
+          "target": "shipment",
+          "targetField": "salesOrderId"
+        }
       }
     ]
   },
@@ -359,6 +385,32 @@
           "source": "contract",
           "sourceField": "id",
           "target": "support_case",
+          "targetField": "contractId"
+        }
+      },
+      {
+        "id": "contract-contract-lines",
+        "name": "Contract lines",
+        "item": "contract_line",
+        "link": {
+          "id": "contract-contract-lines-link",
+          "name": "Contract contract lines",
+          "source": "contract",
+          "sourceField": "id",
+          "target": "contract_line",
+          "targetField": "contractId"
+        }
+      },
+      {
+        "id": "contract-entitlements",
+        "name": "Entitlements",
+        "item": "entitlement",
+        "link": {
+          "id": "contract-entitlements-link",
+          "name": "Contract entitlements",
+          "source": "contract",
+          "sourceField": "id",
+          "target": "entitlement",
           "targetField": "contractId"
         }
       }
@@ -614,5 +666,84 @@
     "name": "Employee",
     "main": "employee",
     "items": []
+  },
+  {
+    "id": "contract-line-object",
+    "name": "Contract line",
+    "main": "contract_line",
+    "items": []
+  },
+  {
+    "id": "asset-object",
+    "name": "Asset",
+    "main": "asset",
+    "items": [
+      {
+        "id": "asset-support-cases",
+        "name": "Support cases",
+        "item": "support_case",
+        "link": {
+          "id": "asset-support-cases-link",
+          "name": "Asset support cases",
+          "source": "asset",
+          "sourceField": "id",
+          "target": "support_case",
+          "targetField": "assetId"
+        }
+      },
+      {
+        "id": "asset-activities",
+        "name": "Activities",
+        "item": "activity",
+        "link": {
+          "id": "asset-activities-link",
+          "name": "Asset activities",
+          "source": "asset",
+          "sourceField": "id",
+          "target": "activity",
+          "targetField": "assetId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "entitlement-object",
+    "name": "Entitlement",
+    "main": "entitlement",
+    "items": [
+      {
+        "id": "entitlement-support-cases",
+        "name": "Support cases",
+        "item": "support_case",
+        "link": {
+          "id": "entitlement-support-cases-link",
+          "name": "Entitlement support cases",
+          "source": "entitlement",
+          "sourceField": "id",
+          "target": "support_case",
+          "targetField": "entitlementId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "shipment-object",
+    "name": "Shipment",
+    "main": "shipment",
+    "items": [
+      {
+        "id": "shipment-stock-movements",
+        "name": "Stock movements",
+        "item": "stock_movement",
+        "link": {
+          "id": "shipment-stock-movements-link",
+          "name": "Shipment stock movements",
+          "source": "shipment",
+          "sourceField": "id",
+          "target": "stock_movement",
+          "targetField": "shipmentId"
+        }
+      }
+    ]
   }
 ]

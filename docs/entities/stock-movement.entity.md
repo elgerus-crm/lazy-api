@@ -5,6 +5,7 @@ x-area: Inventory
 x-based-on:
   - Odoo stock.move
   - ERPNext Stock Entry and Delivery Note
+  - Siebel Inventory Transaction (S_INV_TXN)
 required:
   - id
   - name
@@ -77,6 +78,11 @@ properties:
     description: Order that arrives
     x-references: purchase_order
     example: por_1
+  shipmentId:
+    type: string
+    description: Shipment that contains the products
+    x-references: shipment
+    example: shp_1
   reason:
     type: string
     description: Why the stock was moved
@@ -112,6 +118,7 @@ Change of a stock level, such as a receipt or a delivery
 | `targetWarehouseId` | `string` | No | Any | `"whs_1"` | Warehouse that the product reaches |
 | `salesOrderId` | `string` | No | Any | `"sor_1"` | Order that is delivered |
 | `purchaseOrderId` | `string` | No | Any | `"por_1"` | Order that arrives |
+| `shipmentId` | `string` | No | Any | `"shp_1"` | Shipment that contains the products |
 | `reason` | `string` | No | Any | `"First count"` | Why the stock was moved |
 
 ### Model entity fields

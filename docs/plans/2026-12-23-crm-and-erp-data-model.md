@@ -13,7 +13,9 @@ application can do with table rows only, and gives later work a realistic model.
 
 | Topic | Decision | Why |
 | --- | --- | --- |
-| Source | Compared Salesforce, Dynamics 365, HubSpot, Odoo and ERPNext, and kept what most of them share | One product alone has many special cases |
+| Source | Compared Salesforce, Dynamics 365, HubSpot, Siebel, Odoo and ERPNext, and kept what most of them share | One product alone has many special cases |
+| Siebel | Added after the first version, from Oracle's Data Model Reference. It brought four entities: asset, entitlement, contract line and shipment | Each of them also exists in at least two other products |
+| Siebel tables left out | Party, position, territory, household and the industry models | They serve access rights or single industries, not the common core |
 | Customers and suppliers | One entity, `Account`, with a type | A company can be both; Odoo does the same |
 | Employees | A business entity, separate from the users who sign in | Business pages must not show the user table, but records need an owner |
 | Lines of documents | An entity of their own for each document | They have different fields, such as delivered or received quantities |

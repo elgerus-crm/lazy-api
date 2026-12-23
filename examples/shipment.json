@@ -1,0 +1,25 @@
+[
+  {
+    "id": "shp_1",
+    "name": "SH-2026-0001",
+    "salesOrderId": "sor_1",
+    "warehouseId": "whs_1",
+    "addressId": "adr_12346",
+    "status": "delivered",
+    "plannedDate": "2026-05-27",
+    "shippedDate": "2026-05-27",
+    "deliveredDate": "2026-05-28",
+    "carrier": "Example Express",
+    "trackingNumber": "EX-0001-7781",
+    "weightKg": 16.2
+  },
+  {
+    "id": "shp_2",
+    "name": "SH-2027-0001",
+    "salesOrderId": "sor_1",
+    "warehouseId": "whs_1",
+    "addressId": "adr_12346",
+    "status": "planned",
+    "plannedDate": "2027-01-11"
+  }
+]

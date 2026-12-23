@@ -8,6 +8,7 @@ x-based-on:
   - HubSpot Quote
   - Odoo sale.order (state draft or sent)
   - ERPNext Quotation
+  - Siebel Quote (S_DOC_QUOTE)
 required:
   - id
   - name

@@ -5,6 +5,7 @@ x-area: Inventory
 x-based-on:
   - Odoo stock.warehouse
   - ERPNext Warehouse
+  - Siebel Inventory Location (S_INVLOC)
 required:
   - id
   - name

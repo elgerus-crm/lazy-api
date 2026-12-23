@@ -8,6 +8,7 @@ x-based-on:
   - HubSpot Call, Meeting, Task, Email and Note
   - Odoo mail.activity
   - ERPNext ToDo and Event
+  - Siebel Activity (S_EVT_ACT)
 required:
   - id
   - name
@@ -101,6 +102,11 @@ properties:
     description: Case that it is about
     x-references: support_case
     example: cas_1
+  assetId:
+    type: string
+    description: Installed product that it is about
+    x-references: asset
+    example: ast_3
   description:
     type: string
     description: Contents or result
@@ -140,6 +146,7 @@ Task, call, meeting, email or note about another record
 | `leadId` | `string` | No | Any | `"led_2"` | Lead that it is about |
 | `opportunityId` | `string` | No | Any | `"opp_1"` | Opportunity that it is about |
 | `supportCaseId` | `string` | No | Any | `"cas_1"` | Case that it is about |
+| `assetId` | `string` | No | Any | `"ast_3"` | Installed product that it is about |
 | `description` | `string` | No | Any | `"Asked for installation in May"` | Contents or result |
 
 ### Model entity fields

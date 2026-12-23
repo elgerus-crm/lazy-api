@@ -6,6 +6,7 @@ x-based-on:
   - HubSpot Project
   - Odoo project.project
   - ERPNext Project
+  - Siebel Project (S_PROJ)
 required:
   - id
   - name

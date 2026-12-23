@@ -8,6 +8,7 @@ x-based-on:
   - HubSpot Line item
   - Odoo sale.order.line
   - ERPNext Sales Order Item
+  - Siebel Order Item (S_ORDER_ITEM)
 required:
   - id
   - name

@@ -13,6 +13,8 @@ export type SupportCaseAttributeName =
   | 'contactId'
   | 'productId'
   | 'contractId'
+  | 'assetId'
+  | 'entitlementId'
   | 'ownerId'
   | 'caseType'
   | 'origin'
@@ -44,6 +46,14 @@ export interface ISupportCase extends BusinessModelItemEntityMetadata<SupportCas
    * Contract that covers the case
    */
   contractId?: string;
+  /**
+   * Installed product in question
+   */
+  assetId?: string;
+  /**
+   * Right to support that covers the case
+   */
+  entitlementId?: string;
   /**
    * Employee who is responsible
    */

@@ -7,6 +7,7 @@ x-based-on:
   - HubSpot Invoice
   - Odoo account.move
   - ERPNext Sales Invoice and Purchase Invoice
+  - Siebel Invoice (S_INVOICE)
 required:
   - id
   - name

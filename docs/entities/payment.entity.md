@@ -6,6 +6,7 @@ x-based-on:
   - HubSpot Payment
   - Odoo account.payment
   - ERPNext Payment Entry
+  - Siebel Payment (S_SRC_PAYMENT)
 required:
   - id
   - name

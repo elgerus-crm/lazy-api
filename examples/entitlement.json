@@ -1,0 +1,26 @@
+[
+  {
+    "id": "ent_1",
+    "name": "Answer within one working day",
+    "accountId": "acc_67890",
+    "contractId": "ctr_1",
+    "status": "active",
+    "supportType": "phone and email",
+    "startDate": "2026-07-01",
+    "endDate": "2027-06-30",
+    "responseHours": 8,
+    "resolutionHours": 40
+  },
+  {
+    "id": "ent_2",
+    "name": "Free replacement of sensors",
+    "accountId": "acc_67890",
+    "contractId": "ctr_1",
+    "productId": "prd_1",
+    "status": "active",
+    "supportType": "replacement",
+    "startDate": "2026-07-01",
+    "endDate": "2027-06-30",
+    "includedCases": 5
+  }
+]

@@ -7,6 +7,7 @@ x-based-on:
   - Dynamics 365 PriceListItem
   - Odoo product.pricelist.item
   - ERPNext Item Price
+  - Siebel Price List Item (S_PRI_LST_ITEM)
 required:
   - id
   - name

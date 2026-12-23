@@ -83,12 +83,29 @@ const AREAS = [
 /** Fields that every entity has, so counting them says nothing. */
 const COMMON_FIELDS: ReadonlySet<string> = new Set(['id', 'name', 'entityType', 'attributes']);
 
+/** The text explains differences that the names of the counterparts do not show. */
+const SIEBEL = `The names in brackets in the column "Based on" are the Siebel tables. Siebel differs from this model in
+these points:
+
+| Topic | Siebel | This model |
+| --- | --- | --- |
+| People and companies | Accounts, contacts, employees and positions are all parties, with the shared table \`S_PARTY\` | An entity for each; there is no shared one |
+| Orders | Sales, service and purchase orders and returns are in \`S_ORDER\`, with a type | Sales and purchase orders are two entities; there are no service orders or returns |
+| Employees | An employee is a contact with more fields | An entity of its own |
+| Lines of an opportunity | Revenue records in \`S_REVN\` | Lines, as in the other documents |
+| Project tasks | Activities | An entity of its own, with hours and progress |
+| Accounts of an asset | Several accounts, contacts and employees | One account and one contact |
+
+Not included: positions, territories, households, access groups, revenue forecasts, warranty claims, work orders and the
+industry models, such as insurance or vehicles.`;
+
 const SOURCES = `The column "Based on" names the nearest counterpart in each product. It is a guide for people who know that product, not
 a complete mapping of fields.
 
 - Dynamics 365, in the Microsoft Common Data Model:
   [sales](https://learn.microsoft.com/en-us/common-data-model/schema/core/applicationcommon/foundationcommon/crmcommon/sales/overview)
   and [customers and service](https://learn.microsoft.com/en-us/common-data-model/schema/core/applicationcommon/foundationcommon/crmcommon/overview)
+- Siebel: [Data Model Reference](https://docs.oracle.com/cd/F26413_61/books/DMR/index.html) by Oracle, January 2020
 - HubSpot: [CRM objects](https://developers.hubspot.com/docs/api-reference/latest/crm/understanding-the-crm.md)
 - ERPNext: [concepts](https://docs.frappe.io/erpnext/concepts-and-terms) and
   [source code](https://github.com/frappe/erpnext/tree/develop/erpnext)
@@ -216,13 +233,14 @@ This report is generated from \`openapi.yaml\` and the tables in \`examples/\`. 
 ## Resume
 
 The model has **${entities.length} entities** in ${areas.length} areas, with ${referenceCount} references between them. It combines
-what Salesforce, Dynamics 365, HubSpot, Odoo and ERPNext have in common.
+what Salesforce, Dynamics 365, HubSpot, Siebel, Odoo and ERPNext have in common.
 
 - **Selling:** a campaign brings a lead. A good lead becomes an account, a contact and an opportunity. The opportunity
   leads to a quote, the quote to a sales order, and the order to deliveries, invoices and payments.
 - **Buying:** a purchase order goes to a supplier. Its goods arrive as stock movements, and the supplier sends an
   invoice.
-- **After the sale:** contracts, support cases, activities and projects belong to the same account.
+- **After the sale:** the installed products are assets. Contracts, entitlements, support cases, activities and
+  projects belong to the same account.
 - **Accounts** are customers, prospects, suppliers and partners. The field \`accountType\` tells them apart.
 - **Documents** (opportunity, quote, sales order, purchase order and invoice) have lines, each with a product.
 - **Employees** own records. They are not the users who sign in.
@@ -255,6 +273,10 @@ ${toTable(['Entity', 'Views', 'Templates'], pages)}
 ## Page templates
 
 ${toTable(['Template', 'Views', 'Slots'], templateRows)}
+
+## Siebel
+
+${SIEBEL}
 
 ## Sources
 

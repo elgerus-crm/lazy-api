@@ -438,6 +438,55 @@
         "slotNumber": 8,
         "objectItem": "account-support-cases",
         "openView": "support-case-main-view"
+      },
+      "account-assets-list": {
+        "id": "account-assets-list",
+        "name": "Assets",
+        "entityType": "ui_view_item",
+        "attributes": {},
+        "controls": {
+          "account-assets-list-name": {
+            "id": "account-assets-list-name",
+            "name": "account-assets-list-name",
+            "entityType": "ui_view_item_control",
+            "attributes": {},
+            "label": "Name",
+            "attributeName": "name",
+            "controlType": "text"
+          },
+          "account-assets-list-serialNumber": {
+            "id": "account-assets-list-serialNumber",
+            "name": "account-assets-list-serialNumber",
+            "entityType": "ui_view_item_control",
+            "attributes": {},
+            "label": "Serial number",
+            "attributeName": "serialNumber",
+            "controlType": "text"
+          },
+          "account-assets-list-status": {
+            "id": "account-assets-list-status",
+            "name": "account-assets-list-status",
+            "entityType": "ui_view_item_control",
+            "attributes": {},
+            "label": "Status",
+            "attributeName": "status",
+            "controlType": "select"
+          },
+          "account-assets-list-warrantyEndDate": {
+            "id": "account-assets-list-warrantyEndDate",
+            "name": "account-assets-list-warrantyEndDate",
+            "entityType": "ui_view_item_control",
+            "attributes": {},
+            "label": "Warranty until",
+            "attributeName": "warrantyEndDate",
+            "controlType": "date"
+          }
+        },
+        "viewItemMode": "ENABLED",
+        "itemType": "list",
+        "slotNumber": 9,
+        "objectItem": "account-assets",
+        "openView": "asset-main-view"
       }
     },
     "entityObject": {
@@ -1368,6 +1417,153 @@
           }
         ],
         "total": 2
+      },
+      "account-assets": {
+        "id": "account-assets",
+        "name": "Assets",
+        "entityType": "ui_view_entity",
+        "attributes": {},
+        "uiEntityItems": [
+          {
+            "id": "ast_1",
+            "name": "Gateway hall 1",
+            "entityType": "ui_view_entity_item",
+            "attributes": {},
+            "uiAttributes": [
+              {
+                "id": "name",
+                "name": "name",
+                "entityType": "ui_view_entity_attributes",
+                "attributes": {},
+                "value": "Gateway hall 1",
+                "type": "string",
+                "businessLogic": []
+              },
+              {
+                "id": "serialNumber",
+                "name": "serialNumber",
+                "entityType": "ui_view_entity_attributes",
+                "attributes": {},
+                "value": "GTW-200-0001",
+                "type": "string",
+                "businessLogic": []
+              },
+              {
+                "id": "status",
+                "name": "status",
+                "entityType": "ui_view_entity_attributes",
+                "attributes": {},
+                "value": "installed",
+                "type": "string",
+                "businessLogic": []
+              },
+              {
+                "id": "warrantyEndDate",
+                "name": "warrantyEndDate",
+                "entityType": "ui_view_entity_attributes",
+                "attributes": {},
+                "value": "2028-05-28",
+                "type": "string",
+                "businessLogic": []
+              }
+            ],
+            "isEditable": false,
+            "isInactive": false
+          },
+          {
+            "id": "ast_2",
+            "name": "Gateway hall 2",
+            "entityType": "ui_view_entity_item",
+            "attributes": {},
+            "uiAttributes": [
+              {
+                "id": "name",
+                "name": "name",
+                "entityType": "ui_view_entity_attributes",
+                "attributes": {},
+                "value": "Gateway hall 2",
+                "type": "string",
+                "businessLogic": []
+              },
+              {
+                "id": "serialNumber",
+                "name": "serialNumber",
+                "entityType": "ui_view_entity_attributes",
+                "attributes": {},
+                "value": "GTW-200-0002",
+                "type": "string",
+                "businessLogic": []
+              },
+              {
+                "id": "status",
+                "name": "status",
+                "entityType": "ui_view_entity_attributes",
+                "attributes": {},
+                "value": "installed",
+                "type": "string",
+                "businessLogic": []
+              },
+              {
+                "id": "warrantyEndDate",
+                "name": "warrantyEndDate",
+                "entityType": "ui_view_entity_attributes",
+                "attributes": {},
+                "value": "2028-05-28",
+                "type": "string",
+                "businessLogic": []
+              }
+            ],
+            "isEditable": false,
+            "isInactive": false
+          },
+          {
+            "id": "ast_3",
+            "name": "Sensor cold room 4",
+            "entityType": "ui_view_entity_item",
+            "attributes": {},
+            "uiAttributes": [
+              {
+                "id": "name",
+                "name": "name",
+                "entityType": "ui_view_entity_attributes",
+                "attributes": {},
+                "value": "Sensor cold room 4",
+                "type": "string",
+                "businessLogic": []
+              },
+              {
+                "id": "serialNumber",
+                "name": "serialNumber",
+                "entityType": "ui_view_entity_attributes",
+                "attributes": {},
+                "value": "SEN-100-0047",
+                "type": "string",
+                "businessLogic": []
+              },
+              {
+                "id": "status",
+                "name": "status",
+                "entityType": "ui_view_entity_attributes",
+                "attributes": {},
+                "value": "defective",
+                "type": "string",
+                "businessLogic": []
+              },
+              {
+                "id": "warrantyEndDate",
+                "name": "warrantyEndDate",
+                "entityType": "ui_view_entity_attributes",
+                "attributes": {},
+                "value": "2028-05-28",
+                "type": "string",
+                "businessLogic": []
+              }
+            ],
+            "isEditable": false,
+            "isInactive": false
+          }
+        ],
+        "total": 3
       }
     },
     "loading": false,
@@ -1451,6 +1647,16 @@
         "attributes": {},
         "slotNumber": 8,
         "row": 7,
+        "column": 1,
+        "columnSpan": 12
+      },
+      {
+        "id": "account-view-template-9",
+        "name": "Assets",
+        "entityType": "ui_view_slot",
+        "attributes": {},
+        "slotNumber": 9,
+        "row": 8,
         "column": 1,
         "columnSpan": 12
       }

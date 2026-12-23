@@ -7,6 +7,7 @@ x-based-on:
   - Dynamics 365 Price list
   - Odoo product.pricelist
   - ERPNext Price List
+  - Siebel Price List (S_PRI_LST)
 required:
   - id
   - name

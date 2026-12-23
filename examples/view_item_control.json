@@ -3492,6 +3492,17 @@
     "label": "Product"
   },
   {
+    "id": "support-case-main-assetId",
+    "name": "support-case-main-assetId",
+    "viewItem": {
+      "id": "support-case-main",
+      "name": "Support case"
+    },
+    "attributeName": "assetId",
+    "controlType": "select",
+    "label": "Asset"
+  },
+  {
     "id": "support-case-main-contractId",
     "name": "support-case-main-contractId",
     "viewItem": {
@@ -3501,6 +3512,17 @@
     "attributeName": "contractId",
     "controlType": "select",
     "label": "Contract"
+  },
+  {
+    "id": "support-case-main-entitlementId",
+    "name": "support-case-main-entitlementId",
+    "viewItem": {
+      "id": "support-case-main",
+      "name": "Support case"
+    },
+    "attributeName": "entitlementId",
+    "controlType": "select",
+    "label": "Entitlement"
   },
   {
     "id": "support-case-main-ownerId",
@@ -3860,6 +3882,17 @@
     "attributeName": "supportCaseId",
     "controlType": "select",
     "label": "Support case"
+  },
+  {
+    "id": "activity-values-assetId",
+    "name": "activity-values-assetId",
+    "viewItem": {
+      "id": "activity-values",
+      "name": "State and values"
+    },
+    "attributeName": "assetId",
+    "controlType": "select",
+    "label": "Asset"
   },
   {
     "id": "activity-texts-description",
@@ -5583,6 +5616,17 @@
     "label": "Purchase order"
   },
   {
+    "id": "stock-movement-values-shipmentId",
+    "name": "stock-movement-values-shipmentId",
+    "viewItem": {
+      "id": "stock-movement-values",
+      "name": "State and values"
+    },
+    "attributeName": "shipmentId",
+    "controlType": "select",
+    "label": "Shipment"
+  },
+  {
     "id": "invoice-list-name",
     "name": "invoice-list-name",
     "viewItem": {
@@ -7127,5 +7171,1078 @@
     "attributeName": "dueDate",
     "controlType": "date",
     "label": "Due date"
+  },
+  {
+    "id": "contract-line-list-name",
+    "name": "contract-line-list-name",
+    "viewItem": {
+      "id": "contract-line-list",
+      "name": "Contract lines"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "contract-line-list-contractId",
+    "name": "contract-line-list-contractId",
+    "viewItem": {
+      "id": "contract-line-list",
+      "name": "Contract lines"
+    },
+    "attributeName": "contractId",
+    "controlType": "select",
+    "label": "Contract"
+  },
+  {
+    "id": "contract-line-list-productId",
+    "name": "contract-line-list-productId",
+    "viewItem": {
+      "id": "contract-line-list",
+      "name": "Contract lines"
+    },
+    "attributeName": "productId",
+    "controlType": "select",
+    "label": "Product"
+  },
+  {
+    "id": "contract-line-list-quantity",
+    "name": "contract-line-list-quantity",
+    "viewItem": {
+      "id": "contract-line-list",
+      "name": "Contract lines"
+    },
+    "attributeName": "quantity",
+    "controlType": "text",
+    "label": "Quantity"
+  },
+  {
+    "id": "contract-line-list-lineAmount",
+    "name": "contract-line-list-lineAmount",
+    "viewItem": {
+      "id": "contract-line-list",
+      "name": "Contract lines"
+    },
+    "attributeName": "lineAmount",
+    "controlType": "text",
+    "label": "Amount"
+  },
+  {
+    "id": "contract-line-main-name",
+    "name": "contract-line-main-name",
+    "viewItem": {
+      "id": "contract-line-main",
+      "name": "Contract line"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "contract-line-main-contractId",
+    "name": "contract-line-main-contractId",
+    "viewItem": {
+      "id": "contract-line-main",
+      "name": "Contract line"
+    },
+    "attributeName": "contractId",
+    "controlType": "select",
+    "label": "Contract",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "contract-line-main-productId",
+    "name": "contract-line-main-productId",
+    "viewItem": {
+      "id": "contract-line-main",
+      "name": "Contract line"
+    },
+    "attributeName": "productId",
+    "controlType": "select",
+    "label": "Product",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "contract-line-main-assetId",
+    "name": "contract-line-main-assetId",
+    "viewItem": {
+      "id": "contract-line-main",
+      "name": "Contract line"
+    },
+    "attributeName": "assetId",
+    "controlType": "select",
+    "label": "Asset"
+  },
+  {
+    "id": "contract-line-values-quantity",
+    "name": "contract-line-values-quantity",
+    "viewItem": {
+      "id": "contract-line-values",
+      "name": "State and values"
+    },
+    "attributeName": "quantity",
+    "controlType": "text",
+    "label": "Quantity",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "contract-line-values-unitPrice",
+    "name": "contract-line-values-unitPrice",
+    "viewItem": {
+      "id": "contract-line-values",
+      "name": "State and values"
+    },
+    "attributeName": "unitPrice",
+    "controlType": "text",
+    "label": "Unit price",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "contract-line-values-discountPercent",
+    "name": "contract-line-values-discountPercent",
+    "viewItem": {
+      "id": "contract-line-values",
+      "name": "State and values"
+    },
+    "attributeName": "discountPercent",
+    "controlType": "text",
+    "label": "Discount %"
+  },
+  {
+    "id": "contract-line-values-lineAmount",
+    "name": "contract-line-values-lineAmount",
+    "viewItem": {
+      "id": "contract-line-values",
+      "name": "State and values"
+    },
+    "attributeName": "lineAmount",
+    "controlType": "text",
+    "label": "Amount"
+  },
+  {
+    "id": "asset-list-name",
+    "name": "asset-list-name",
+    "viewItem": {
+      "id": "asset-list",
+      "name": "Assets"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "asset-list-accountId",
+    "name": "asset-list-accountId",
+    "viewItem": {
+      "id": "asset-list",
+      "name": "Assets"
+    },
+    "attributeName": "accountId",
+    "controlType": "select",
+    "label": "Account"
+  },
+  {
+    "id": "asset-list-productId",
+    "name": "asset-list-productId",
+    "viewItem": {
+      "id": "asset-list",
+      "name": "Assets"
+    },
+    "attributeName": "productId",
+    "controlType": "select",
+    "label": "Product"
+  },
+  {
+    "id": "asset-list-serialNumber",
+    "name": "asset-list-serialNumber",
+    "viewItem": {
+      "id": "asset-list",
+      "name": "Assets"
+    },
+    "attributeName": "serialNumber",
+    "controlType": "text",
+    "label": "Serial number"
+  },
+  {
+    "id": "asset-list-status",
+    "name": "asset-list-status",
+    "viewItem": {
+      "id": "asset-list",
+      "name": "Assets"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "asset-list-warrantyEndDate",
+    "name": "asset-list-warrantyEndDate",
+    "viewItem": {
+      "id": "asset-list",
+      "name": "Assets"
+    },
+    "attributeName": "warrantyEndDate",
+    "controlType": "date",
+    "label": "Warranty until"
+  },
+  {
+    "id": "asset-main-name",
+    "name": "asset-main-name",
+    "viewItem": {
+      "id": "asset-main",
+      "name": "Asset"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "asset-main-accountId",
+    "name": "asset-main-accountId",
+    "viewItem": {
+      "id": "asset-main",
+      "name": "Asset"
+    },
+    "attributeName": "accountId",
+    "controlType": "select",
+    "label": "Account",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "asset-main-contactId",
+    "name": "asset-main-contactId",
+    "viewItem": {
+      "id": "asset-main",
+      "name": "Asset"
+    },
+    "attributeName": "contactId",
+    "controlType": "select",
+    "label": "Contact"
+  },
+  {
+    "id": "asset-main-productId",
+    "name": "asset-main-productId",
+    "viewItem": {
+      "id": "asset-main",
+      "name": "Asset"
+    },
+    "attributeName": "productId",
+    "controlType": "select",
+    "label": "Product",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "asset-main-serialNumber",
+    "name": "asset-main-serialNumber",
+    "viewItem": {
+      "id": "asset-main",
+      "name": "Asset"
+    },
+    "attributeName": "serialNumber",
+    "controlType": "text",
+    "label": "Serial number"
+  },
+  {
+    "id": "asset-main-parentAssetId",
+    "name": "asset-main-parentAssetId",
+    "viewItem": {
+      "id": "asset-main",
+      "name": "Asset"
+    },
+    "attributeName": "parentAssetId",
+    "controlType": "select",
+    "label": "Parent asset"
+  },
+  {
+    "id": "asset-values-status",
+    "name": "asset-values-status",
+    "viewItem": {
+      "id": "asset-values",
+      "name": "State and values"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "asset-values-installedDate",
+    "name": "asset-values-installedDate",
+    "viewItem": {
+      "id": "asset-values",
+      "name": "State and values"
+    },
+    "attributeName": "installedDate",
+    "controlType": "date",
+    "label": "Installed"
+  },
+  {
+    "id": "asset-values-warrantyEndDate",
+    "name": "asset-values-warrantyEndDate",
+    "viewItem": {
+      "id": "asset-values",
+      "name": "State and values"
+    },
+    "attributeName": "warrantyEndDate",
+    "controlType": "date",
+    "label": "Warranty until"
+  },
+  {
+    "id": "asset-values-salesOrderId",
+    "name": "asset-values-salesOrderId",
+    "viewItem": {
+      "id": "asset-values",
+      "name": "State and values"
+    },
+    "attributeName": "salesOrderId",
+    "controlType": "select",
+    "label": "Sales order"
+  },
+  {
+    "id": "asset-values-addressId",
+    "name": "asset-values-addressId",
+    "viewItem": {
+      "id": "asset-values",
+      "name": "State and values"
+    },
+    "attributeName": "addressId",
+    "controlType": "select",
+    "label": "Address"
+  },
+  {
+    "id": "asset-texts-description",
+    "name": "asset-texts-description",
+    "viewItem": {
+      "id": "asset-texts",
+      "name": "More information"
+    },
+    "attributeName": "description",
+    "controlType": "textarea",
+    "label": "Description"
+  },
+  {
+    "id": "entitlement-list-name",
+    "name": "entitlement-list-name",
+    "viewItem": {
+      "id": "entitlement-list",
+      "name": "Entitlements"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "entitlement-list-accountId",
+    "name": "entitlement-list-accountId",
+    "viewItem": {
+      "id": "entitlement-list",
+      "name": "Entitlements"
+    },
+    "attributeName": "accountId",
+    "controlType": "select",
+    "label": "Account"
+  },
+  {
+    "id": "entitlement-list-contractId",
+    "name": "entitlement-list-contractId",
+    "viewItem": {
+      "id": "entitlement-list",
+      "name": "Entitlements"
+    },
+    "attributeName": "contractId",
+    "controlType": "select",
+    "label": "Contract"
+  },
+  {
+    "id": "entitlement-list-status",
+    "name": "entitlement-list-status",
+    "viewItem": {
+      "id": "entitlement-list",
+      "name": "Entitlements"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "entitlement-list-supportType",
+    "name": "entitlement-list-supportType",
+    "viewItem": {
+      "id": "entitlement-list",
+      "name": "Entitlements"
+    },
+    "attributeName": "supportType",
+    "controlType": "select",
+    "label": "Support"
+  },
+  {
+    "id": "entitlement-list-endDate",
+    "name": "entitlement-list-endDate",
+    "viewItem": {
+      "id": "entitlement-list",
+      "name": "Entitlements"
+    },
+    "attributeName": "endDate",
+    "controlType": "date",
+    "label": "End date"
+  },
+  {
+    "id": "entitlement-main-name",
+    "name": "entitlement-main-name",
+    "viewItem": {
+      "id": "entitlement-main",
+      "name": "Entitlement"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "entitlement-main-accountId",
+    "name": "entitlement-main-accountId",
+    "viewItem": {
+      "id": "entitlement-main",
+      "name": "Entitlement"
+    },
+    "attributeName": "accountId",
+    "controlType": "select",
+    "label": "Account",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "entitlement-main-contractId",
+    "name": "entitlement-main-contractId",
+    "viewItem": {
+      "id": "entitlement-main",
+      "name": "Entitlement"
+    },
+    "attributeName": "contractId",
+    "controlType": "select",
+    "label": "Contract"
+  },
+  {
+    "id": "entitlement-main-productId",
+    "name": "entitlement-main-productId",
+    "viewItem": {
+      "id": "entitlement-main",
+      "name": "Entitlement"
+    },
+    "attributeName": "productId",
+    "controlType": "select",
+    "label": "Product"
+  },
+  {
+    "id": "entitlement-main-supportType",
+    "name": "entitlement-main-supportType",
+    "viewItem": {
+      "id": "entitlement-main",
+      "name": "Entitlement"
+    },
+    "attributeName": "supportType",
+    "controlType": "select",
+    "label": "Support"
+  },
+  {
+    "id": "entitlement-values-status",
+    "name": "entitlement-values-status",
+    "viewItem": {
+      "id": "entitlement-values",
+      "name": "State and values"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "entitlement-values-startDate",
+    "name": "entitlement-values-startDate",
+    "viewItem": {
+      "id": "entitlement-values",
+      "name": "State and values"
+    },
+    "attributeName": "startDate",
+    "controlType": "date",
+    "label": "Start date",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "entitlement-values-endDate",
+    "name": "entitlement-values-endDate",
+    "viewItem": {
+      "id": "entitlement-values",
+      "name": "State and values"
+    },
+    "attributeName": "endDate",
+    "controlType": "date",
+    "label": "End date"
+  },
+  {
+    "id": "entitlement-values-responseHours",
+    "name": "entitlement-values-responseHours",
+    "viewItem": {
+      "id": "entitlement-values",
+      "name": "State and values"
+    },
+    "attributeName": "responseHours",
+    "controlType": "text",
+    "label": "Response (hours)"
+  },
+  {
+    "id": "entitlement-values-resolutionHours",
+    "name": "entitlement-values-resolutionHours",
+    "viewItem": {
+      "id": "entitlement-values",
+      "name": "State and values"
+    },
+    "attributeName": "resolutionHours",
+    "controlType": "text",
+    "label": "Resolution (hours)"
+  },
+  {
+    "id": "entitlement-values-includedCases",
+    "name": "entitlement-values-includedCases",
+    "viewItem": {
+      "id": "entitlement-values",
+      "name": "State and values"
+    },
+    "attributeName": "includedCases",
+    "controlType": "text",
+    "label": "Included cases"
+  },
+  {
+    "id": "shipment-list-name",
+    "name": "shipment-list-name",
+    "viewItem": {
+      "id": "shipment-list",
+      "name": "Shipments"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "shipment-list-salesOrderId",
+    "name": "shipment-list-salesOrderId",
+    "viewItem": {
+      "id": "shipment-list",
+      "name": "Shipments"
+    },
+    "attributeName": "salesOrderId",
+    "controlType": "select",
+    "label": "Sales order"
+  },
+  {
+    "id": "shipment-list-status",
+    "name": "shipment-list-status",
+    "viewItem": {
+      "id": "shipment-list",
+      "name": "Shipments"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "shipment-list-plannedDate",
+    "name": "shipment-list-plannedDate",
+    "viewItem": {
+      "id": "shipment-list",
+      "name": "Shipments"
+    },
+    "attributeName": "plannedDate",
+    "controlType": "date",
+    "label": "Planned"
+  },
+  {
+    "id": "shipment-list-deliveredDate",
+    "name": "shipment-list-deliveredDate",
+    "viewItem": {
+      "id": "shipment-list",
+      "name": "Shipments"
+    },
+    "attributeName": "deliveredDate",
+    "controlType": "date",
+    "label": "Delivered"
+  },
+  {
+    "id": "shipment-main-name",
+    "name": "shipment-main-name",
+    "viewItem": {
+      "id": "shipment-main",
+      "name": "Shipment"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "shipment-main-salesOrderId",
+    "name": "shipment-main-salesOrderId",
+    "viewItem": {
+      "id": "shipment-main",
+      "name": "Shipment"
+    },
+    "attributeName": "salesOrderId",
+    "controlType": "select",
+    "label": "Sales order",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "shipment-main-warehouseId",
+    "name": "shipment-main-warehouseId",
+    "viewItem": {
+      "id": "shipment-main",
+      "name": "Shipment"
+    },
+    "attributeName": "warehouseId",
+    "controlType": "select",
+    "label": "Warehouse"
+  },
+  {
+    "id": "shipment-main-addressId",
+    "name": "shipment-main-addressId",
+    "viewItem": {
+      "id": "shipment-main",
+      "name": "Shipment"
+    },
+    "attributeName": "addressId",
+    "controlType": "select",
+    "label": "Address"
+  },
+  {
+    "id": "shipment-main-carrier",
+    "name": "shipment-main-carrier",
+    "viewItem": {
+      "id": "shipment-main",
+      "name": "Shipment"
+    },
+    "attributeName": "carrier",
+    "controlType": "text",
+    "label": "Carrier"
+  },
+  {
+    "id": "shipment-main-trackingNumber",
+    "name": "shipment-main-trackingNumber",
+    "viewItem": {
+      "id": "shipment-main",
+      "name": "Shipment"
+    },
+    "attributeName": "trackingNumber",
+    "controlType": "text",
+    "label": "Tracking number"
+  },
+  {
+    "id": "shipment-values-status",
+    "name": "shipment-values-status",
+    "viewItem": {
+      "id": "shipment-values",
+      "name": "State and values"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "shipment-values-plannedDate",
+    "name": "shipment-values-plannedDate",
+    "viewItem": {
+      "id": "shipment-values",
+      "name": "State and values"
+    },
+    "attributeName": "plannedDate",
+    "controlType": "date",
+    "label": "Planned",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "shipment-values-shippedDate",
+    "name": "shipment-values-shippedDate",
+    "viewItem": {
+      "id": "shipment-values",
+      "name": "State and values"
+    },
+    "attributeName": "shippedDate",
+    "controlType": "date",
+    "label": "Shipped"
+  },
+  {
+    "id": "shipment-values-deliveredDate",
+    "name": "shipment-values-deliveredDate",
+    "viewItem": {
+      "id": "shipment-values",
+      "name": "State and values"
+    },
+    "attributeName": "deliveredDate",
+    "controlType": "date",
+    "label": "Delivered"
+  },
+  {
+    "id": "shipment-values-weightKg",
+    "name": "shipment-values-weightKg",
+    "viewItem": {
+      "id": "shipment-values",
+      "name": "State and values"
+    },
+    "attributeName": "weightKg",
+    "controlType": "text",
+    "label": "Weight (kg)"
+  },
+  {
+    "id": "asset-support-cases-list-name",
+    "name": "asset-support-cases-list-name",
+    "viewItem": {
+      "id": "asset-support-cases-list",
+      "name": "Support cases"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "asset-support-cases-list-priority",
+    "name": "asset-support-cases-list-priority",
+    "viewItem": {
+      "id": "asset-support-cases-list",
+      "name": "Support cases"
+    },
+    "attributeName": "priority",
+    "controlType": "select",
+    "label": "Priority"
+  },
+  {
+    "id": "asset-support-cases-list-status",
+    "name": "asset-support-cases-list-status",
+    "viewItem": {
+      "id": "asset-support-cases-list",
+      "name": "Support cases"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "asset-support-cases-list-dueDate",
+    "name": "asset-support-cases-list-dueDate",
+    "viewItem": {
+      "id": "asset-support-cases-list",
+      "name": "Support cases"
+    },
+    "attributeName": "dueDate",
+    "controlType": "date",
+    "label": "Due date"
+  },
+  {
+    "id": "asset-activities-list-name",
+    "name": "asset-activities-list-name",
+    "viewItem": {
+      "id": "asset-activities-list",
+      "name": "Activities"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "asset-activities-list-activityType",
+    "name": "asset-activities-list-activityType",
+    "viewItem": {
+      "id": "asset-activities-list",
+      "name": "Activities"
+    },
+    "attributeName": "activityType",
+    "controlType": "select",
+    "label": "Type"
+  },
+  {
+    "id": "asset-activities-list-status",
+    "name": "asset-activities-list-status",
+    "viewItem": {
+      "id": "asset-activities-list",
+      "name": "Activities"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "asset-activities-list-dueDate",
+    "name": "asset-activities-list-dueDate",
+    "viewItem": {
+      "id": "asset-activities-list",
+      "name": "Activities"
+    },
+    "attributeName": "dueDate",
+    "controlType": "date",
+    "label": "Due date"
+  },
+  {
+    "id": "entitlement-support-cases-list-name",
+    "name": "entitlement-support-cases-list-name",
+    "viewItem": {
+      "id": "entitlement-support-cases-list",
+      "name": "Support cases"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "entitlement-support-cases-list-priority",
+    "name": "entitlement-support-cases-list-priority",
+    "viewItem": {
+      "id": "entitlement-support-cases-list",
+      "name": "Support cases"
+    },
+    "attributeName": "priority",
+    "controlType": "select",
+    "label": "Priority"
+  },
+  {
+    "id": "entitlement-support-cases-list-status",
+    "name": "entitlement-support-cases-list-status",
+    "viewItem": {
+      "id": "entitlement-support-cases-list",
+      "name": "Support cases"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "entitlement-support-cases-list-dueDate",
+    "name": "entitlement-support-cases-list-dueDate",
+    "viewItem": {
+      "id": "entitlement-support-cases-list",
+      "name": "Support cases"
+    },
+    "attributeName": "dueDate",
+    "controlType": "date",
+    "label": "Due date"
+  },
+  {
+    "id": "shipment-stock-movements-list-name",
+    "name": "shipment-stock-movements-list-name",
+    "viewItem": {
+      "id": "shipment-stock-movements-list",
+      "name": "Stock movements"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "shipment-stock-movements-list-movementType",
+    "name": "shipment-stock-movements-list-movementType",
+    "viewItem": {
+      "id": "shipment-stock-movements-list",
+      "name": "Stock movements"
+    },
+    "attributeName": "movementType",
+    "controlType": "select",
+    "label": "Type"
+  },
+  {
+    "id": "shipment-stock-movements-list-quantity",
+    "name": "shipment-stock-movements-list-quantity",
+    "viewItem": {
+      "id": "shipment-stock-movements-list",
+      "name": "Stock movements"
+    },
+    "attributeName": "quantity",
+    "controlType": "text",
+    "label": "Quantity"
+  },
+  {
+    "id": "shipment-stock-movements-list-movementDate",
+    "name": "shipment-stock-movements-list-movementDate",
+    "viewItem": {
+      "id": "shipment-stock-movements-list",
+      "name": "Stock movements"
+    },
+    "attributeName": "movementDate",
+    "controlType": "date",
+    "label": "Movement date"
+  },
+  {
+    "id": "contract-contract-lines-list-name",
+    "name": "contract-contract-lines-list-name",
+    "viewItem": {
+      "id": "contract-contract-lines-list",
+      "name": "Contract lines"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "contract-contract-lines-list-quantity",
+    "name": "contract-contract-lines-list-quantity",
+    "viewItem": {
+      "id": "contract-contract-lines-list",
+      "name": "Contract lines"
+    },
+    "attributeName": "quantity",
+    "controlType": "text",
+    "label": "Quantity"
+  },
+  {
+    "id": "contract-contract-lines-list-unitPrice",
+    "name": "contract-contract-lines-list-unitPrice",
+    "viewItem": {
+      "id": "contract-contract-lines-list",
+      "name": "Contract lines"
+    },
+    "attributeName": "unitPrice",
+    "controlType": "text",
+    "label": "Unit price"
+  },
+  {
+    "id": "contract-contract-lines-list-lineAmount",
+    "name": "contract-contract-lines-list-lineAmount",
+    "viewItem": {
+      "id": "contract-contract-lines-list",
+      "name": "Contract lines"
+    },
+    "attributeName": "lineAmount",
+    "controlType": "text",
+    "label": "Amount"
+  },
+  {
+    "id": "contract-entitlements-list-name",
+    "name": "contract-entitlements-list-name",
+    "viewItem": {
+      "id": "contract-entitlements-list",
+      "name": "Entitlements"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "contract-entitlements-list-supportType",
+    "name": "contract-entitlements-list-supportType",
+    "viewItem": {
+      "id": "contract-entitlements-list",
+      "name": "Entitlements"
+    },
+    "attributeName": "supportType",
+    "controlType": "select",
+    "label": "Support"
+  },
+  {
+    "id": "contract-entitlements-list-status",
+    "name": "contract-entitlements-list-status",
+    "viewItem": {
+      "id": "contract-entitlements-list",
+      "name": "Entitlements"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "contract-entitlements-list-endDate",
+    "name": "contract-entitlements-list-endDate",
+    "viewItem": {
+      "id": "contract-entitlements-list",
+      "name": "Entitlements"
+    },
+    "attributeName": "endDate",
+    "controlType": "date",
+    "label": "End date"
+  },
+  {
+    "id": "sales-order-shipments-list-name",
+    "name": "sales-order-shipments-list-name",
+    "viewItem": {
+      "id": "sales-order-shipments-list",
+      "name": "Shipments"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "sales-order-shipments-list-status",
+    "name": "sales-order-shipments-list-status",
+    "viewItem": {
+      "id": "sales-order-shipments-list",
+      "name": "Shipments"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "sales-order-shipments-list-plannedDate",
+    "name": "sales-order-shipments-list-plannedDate",
+    "viewItem": {
+      "id": "sales-order-shipments-list",
+      "name": "Shipments"
+    },
+    "attributeName": "plannedDate",
+    "controlType": "date",
+    "label": "Planned"
+  },
+  {
+    "id": "sales-order-shipments-list-deliveredDate",
+    "name": "sales-order-shipments-list-deliveredDate",
+    "viewItem": {
+      "id": "sales-order-shipments-list",
+      "name": "Shipments"
+    },
+    "attributeName": "deliveredDate",
+    "controlType": "date",
+    "label": "Delivered"
+  },
+  {
+    "id": "account-assets-list-name",
+    "name": "account-assets-list-name",
+    "viewItem": {
+      "id": "account-assets-list",
+      "name": "Assets"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name"
+  },
+  {
+    "id": "account-assets-list-serialNumber",
+    "name": "account-assets-list-serialNumber",
+    "viewItem": {
+      "id": "account-assets-list",
+      "name": "Assets"
+    },
+    "attributeName": "serialNumber",
+    "controlType": "text",
+    "label": "Serial number"
+  },
+  {
+    "id": "account-assets-list-status",
+    "name": "account-assets-list-status",
+    "viewItem": {
+      "id": "account-assets-list",
+      "name": "Assets"
+    },
+    "attributeName": "status",
+    "controlType": "select",
+    "label": "Status"
+  },
+  {
+    "id": "account-assets-list-warrantyEndDate",
+    "name": "account-assets-list-warrantyEndDate",
+    "viewItem": {
+      "id": "account-assets-list",
+      "name": "Assets"
+    },
+    "attributeName": "warrantyEndDate",
+    "controlType": "date",
+    "label": "Warranty until"
   }
 ]

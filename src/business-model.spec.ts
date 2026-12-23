@@ -75,6 +75,13 @@ describe('example rows', () => {
     }
   });
 
+  it('add up in each contract', () => {
+    for (const contract of rowsOf('contract')) {
+      const lines = rowsOf('contract_line').filter(({ contractId }) => contractId === contract.id);
+      expect(contract.amount).toBeCloseTo(sum(lines, 'lineAmount'), 2);
+    }
+  });
+
   it('have payments that match the invoices', () => {
     for (const invoice of rowsOf('invoice')) {
       const payments = rowsOf('payment').filter(({ invoiceId }) => invoiceId === invoice.id);

@@ -1044,7 +1044,7 @@
       "name": "Invoice"
     },
     "itemType": "list",
-    "slotNumber": 4
+    "slotNumber": 6
   },
   {
     "id": "contract-support-cases-list",
@@ -1063,7 +1063,7 @@
       "name": "Support case"
     },
     "itemType": "list",
-    "slotNumber": 5
+    "slotNumber": 7
   },
   {
     "id": "support-case-list",
@@ -2203,5 +2203,355 @@
     },
     "itemType": "list",
     "slotNumber": 8
+  },
+  {
+    "id": "contract-line-list",
+    "name": "Contract lines",
+    "view": {
+      "id": "contract-line-list-view",
+      "name": "Contract lines"
+    },
+    "uiElement": {
+      "id": "contract-line-list",
+      "name": "Contract lines"
+    },
+    "openView": {
+      "id": "contract-line-main-view",
+      "name": "Contract line"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "contract-line-main",
+    "name": "Contract line",
+    "view": {
+      "id": "contract-line-main-view",
+      "name": "Contract line"
+    },
+    "uiElement": {
+      "id": "contract-line-main",
+      "name": "Contract line"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "contract-line-values",
+    "name": "State and values",
+    "view": {
+      "id": "contract-line-main-view",
+      "name": "Contract line"
+    },
+    "uiElement": {
+      "id": "contract-line-values",
+      "name": "State and values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "asset-list",
+    "name": "Assets",
+    "view": {
+      "id": "asset-list-view",
+      "name": "Assets"
+    },
+    "uiElement": {
+      "id": "asset-list",
+      "name": "Assets"
+    },
+    "openView": {
+      "id": "asset-main-view",
+      "name": "Asset"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "asset-main",
+    "name": "Asset",
+    "view": {
+      "id": "asset-main-view",
+      "name": "Asset"
+    },
+    "uiElement": {
+      "id": "asset-main",
+      "name": "Asset"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "asset-values",
+    "name": "State and values",
+    "view": {
+      "id": "asset-main-view",
+      "name": "Asset"
+    },
+    "uiElement": {
+      "id": "asset-values",
+      "name": "State and values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "asset-texts",
+    "name": "More information",
+    "view": {
+      "id": "asset-main-view",
+      "name": "Asset"
+    },
+    "uiElement": {
+      "id": "asset-texts",
+      "name": "More information"
+    },
+    "itemType": "form",
+    "slotNumber": 3
+  },
+  {
+    "id": "entitlement-list",
+    "name": "Entitlements",
+    "view": {
+      "id": "entitlement-list-view",
+      "name": "Entitlements"
+    },
+    "uiElement": {
+      "id": "entitlement-list",
+      "name": "Entitlements"
+    },
+    "openView": {
+      "id": "entitlement-main-view",
+      "name": "Entitlement"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "entitlement-main",
+    "name": "Entitlement",
+    "view": {
+      "id": "entitlement-main-view",
+      "name": "Entitlement"
+    },
+    "uiElement": {
+      "id": "entitlement-main",
+      "name": "Entitlement"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "entitlement-values",
+    "name": "State and values",
+    "view": {
+      "id": "entitlement-main-view",
+      "name": "Entitlement"
+    },
+    "uiElement": {
+      "id": "entitlement-values",
+      "name": "State and values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "shipment-list",
+    "name": "Shipments",
+    "view": {
+      "id": "shipment-list-view",
+      "name": "Shipments"
+    },
+    "uiElement": {
+      "id": "shipment-list",
+      "name": "Shipments"
+    },
+    "openView": {
+      "id": "shipment-main-view",
+      "name": "Shipment"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "shipment-main",
+    "name": "Shipment",
+    "view": {
+      "id": "shipment-main-view",
+      "name": "Shipment"
+    },
+    "uiElement": {
+      "id": "shipment-main",
+      "name": "Shipment"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "shipment-values",
+    "name": "State and values",
+    "view": {
+      "id": "shipment-main-view",
+      "name": "Shipment"
+    },
+    "uiElement": {
+      "id": "shipment-values",
+      "name": "State and values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "asset-support-cases-list",
+    "name": "Support cases",
+    "view": {
+      "id": "asset-main-view",
+      "name": "Asset"
+    },
+    "uiElement": {
+      "id": "asset-support-cases-list",
+      "name": "Support cases"
+    },
+    "objectItem": "asset-support-cases",
+    "openView": {
+      "id": "support-case-main-view",
+      "name": "Support case"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "asset-activities-list",
+    "name": "Activities",
+    "view": {
+      "id": "asset-main-view",
+      "name": "Asset"
+    },
+    "uiElement": {
+      "id": "asset-activities-list",
+      "name": "Activities"
+    },
+    "objectItem": "asset-activities",
+    "openView": {
+      "id": "activity-main-view",
+      "name": "Activity"
+    },
+    "itemType": "list",
+    "slotNumber": 5
+  },
+  {
+    "id": "entitlement-support-cases-list",
+    "name": "Support cases",
+    "view": {
+      "id": "entitlement-main-view",
+      "name": "Entitlement"
+    },
+    "uiElement": {
+      "id": "entitlement-support-cases-list",
+      "name": "Support cases"
+    },
+    "objectItem": "entitlement-support-cases",
+    "openView": {
+      "id": "support-case-main-view",
+      "name": "Support case"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "shipment-stock-movements-list",
+    "name": "Stock movements",
+    "view": {
+      "id": "shipment-main-view",
+      "name": "Shipment"
+    },
+    "uiElement": {
+      "id": "shipment-stock-movements-list",
+      "name": "Stock movements"
+    },
+    "objectItem": "shipment-stock-movements",
+    "openView": {
+      "id": "stock-movement-main-view",
+      "name": "Stock movement"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "contract-contract-lines-list",
+    "name": "Contract lines",
+    "view": {
+      "id": "contract-main-view",
+      "name": "Contract"
+    },
+    "uiElement": {
+      "id": "contract-contract-lines-list",
+      "name": "Contract lines"
+    },
+    "objectItem": "contract-contract-lines",
+    "openView": {
+      "id": "contract-line-main-view",
+      "name": "Contract line"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "contract-entitlements-list",
+    "name": "Entitlements",
+    "view": {
+      "id": "contract-main-view",
+      "name": "Contract"
+    },
+    "uiElement": {
+      "id": "contract-entitlements-list",
+      "name": "Entitlements"
+    },
+    "objectItem": "contract-entitlements",
+    "openView": {
+      "id": "entitlement-main-view",
+      "name": "Entitlement"
+    },
+    "itemType": "list",
+    "slotNumber": 5
+  },
+  {
+    "id": "sales-order-shipments-list",
+    "name": "Shipments",
+    "view": {
+      "id": "sales-order-main-view",
+      "name": "Sales order"
+    },
+    "uiElement": {
+      "id": "sales-order-shipments-list",
+      "name": "Shipments"
+    },
+    "objectItem": "sales-order-shipments",
+    "openView": {
+      "id": "shipment-main-view",
+      "name": "Shipment"
+    },
+    "itemType": "list",
+    "slotNumber": 7
+  },
+  {
+    "id": "account-assets-list",
+    "name": "Assets",
+    "view": {
+      "id": "account-view",
+      "name": "Account"
+    },
+    "uiElement": {
+      "id": "account-assets-list",
+      "name": "Assets"
+    },
+    "objectItem": "account-assets",
+    "openView": {
+      "id": "asset-main-view",
+      "name": "Asset"
+    },
+    "itemType": "list",
+    "slotNumber": 9
   }
 ]
