@@ -22,6 +22,7 @@ import { UiControlDirective } from './ui-control.directive';
       >{{ state().label }}</ion-toggle
     >
   `,
+  styleUrl: './control.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ToggleControl extends UiControlDirective {

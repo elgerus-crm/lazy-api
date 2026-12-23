@@ -22,6 +22,7 @@ import { UiControlDirective } from './ui-control.directive';
       >{{ state().label }}</ion-checkbox
     >
   `,
+  styleUrl: './control.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CheckboxControl extends UiControlDirective {

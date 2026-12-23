@@ -1,0 +1,15 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+/* WHY `:host`: Ionic sets the height for stacked labels with two classes. */
+:host ion-input,
+:host ion-textarea,
+:host ion-select {
+  --border-radius: var(--app-control-radius);
+  --padding-start: 0.75rem;
+  --padding-end: 0.75rem;
+  min-height: var(--app-control-height);
+  font-size: 0.9375rem;
+}

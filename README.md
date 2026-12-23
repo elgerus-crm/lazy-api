@@ -318,6 +318,10 @@ A list always has one selected row: at first the first one, then the one that th
 column opens the record. If the list has no `openView`, the form is on the same page and shows the selected record. The
 arrow keys move between the rows, and Enter selects one.
 
+The layout is compact. The "Compact layout" switch in the user menu changes to a roomier one, and the browser remembers
+the choice. Both layouts are sets of CSS variables in `src/web/styles.css`; components use the variables for their
+spacing. On touch screens, rows and fields stay large enough for a finger.
+
 The components in `src/web/app/ui` draw all this. They only receive data and report events; a lint rule prevents them
 from using the store or HTTP. `ViewPage` connects them to the store.
 
@@ -337,8 +341,8 @@ already left. If the server cannot be reached, it shows nothing, because saving 
 
 ### State of the web application
 
-The open view and the signed-in user are in one NgRx store, which `src/web/app/app.state.ts` sets up. Components
-use only `UiViewFacade` and `SessionFacade`, never the store itself. Effects send the requests. The store holds
+The open view, the signed-in user, the menu and the layout are in one NgRx store, which `src/web/app/app.state.ts` sets
+up. Components use only facades such as `UiViewFacade` and `SessionFacade`, never the store itself. Effects send the requests. The store holds
 plain data: during development, NgRx reports class instances and direct changes as errors. For each list, it holds the id
 of the selected record (`selections`); selectors calculate `isSelected` for each row from it.
 

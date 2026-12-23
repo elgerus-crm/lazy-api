@@ -26,6 +26,7 @@ import { UiControlDirective } from './ui-control.directive';
       (ionChange)="use('change')"
     />
   `,
+  styleUrl: './control.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TextControl extends UiControlDirective {}

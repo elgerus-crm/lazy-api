@@ -32,6 +32,7 @@ import { UiControlDirective } from './ui-control.directive';
       }
     </ion-select>
   `,
+  styleUrl: './control.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SelectControl extends UiControlDirective {}

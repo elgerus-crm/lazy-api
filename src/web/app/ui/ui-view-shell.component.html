@@ -59,7 +59,7 @@
   </div>
 </ion-header>
 
-<ion-content class="ion-padding">
+<ion-content>
   <form #form novalidate (submit)="$event.preventDefault(); saved.emit()">
     @for (row of layout().rows; track $index) {
       <div class="row">

@@ -9,9 +9,11 @@ ion-content {
 
 ion-list {
   background: transparent;
+  padding-block: var(--app-menu-group-padding);
 }
 
 ion-list-header {
+  min-height: var(--app-menu-title-height);
   color: var(--app-muted);
   font-size: 0.6875rem;
   letter-spacing: 0.06em;
@@ -21,6 +23,7 @@ ion-list-header {
 ion-item {
   --background: transparent;
   --border-radius: var(--app-control-radius);
+  --min-height: var(--app-menu-row-height);
   margin-inline: 0.5rem;
   transition: background 120ms ease;
 }
@@ -42,7 +45,7 @@ ion-item:hover {
   gap: 0.625rem;
   width: calc(100% - 1rem);
   margin: 0.75rem 0.5rem 0;
-  padding: 0.75rem 1rem;
+  padding: var(--app-menu-tree-padding) 1rem;
   border: 1px solid var(--app-border);
   border-radius: var(--app-control-radius);
   background: var(--app-panel-raised);

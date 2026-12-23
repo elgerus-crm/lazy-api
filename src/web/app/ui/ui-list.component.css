@@ -9,7 +9,7 @@ table {
 
 th,
 td {
-  padding: 0.8125rem 1rem;
+  padding: var(--app-cell-padding);
   text-align: start;
   border-bottom: 1px solid var(--app-border);
 }
@@ -56,7 +56,7 @@ button {
 }
 
 caption {
-  padding: 0.75rem 1rem;
+  padding: var(--app-caption-padding);
   font-size: 1.125rem;
   font-weight: 600;
   text-align: start;
@@ -76,5 +76,5 @@ nav {
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  padding: 0.75rem;
+  padding: var(--app-pager-padding);
 }

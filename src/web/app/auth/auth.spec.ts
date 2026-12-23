@@ -129,6 +129,19 @@ describe('UserMenuComponent', () => {
     }
   });
 
+  it('switches between the compact and the roomy layout', async () => {
+    const fixture = await createMenu(USER);
+    getButtons(fixture)[0]?.click();
+    await fixture.whenStable();
+    const layoutSwitch = (fixture.nativeElement as HTMLElement).querySelector('ion-toggle');
+    expect(layoutSwitch?.checked).toBe(true);
+    layoutSwitch?.dispatchEvent(new CustomEvent('ionChange', { detail: { checked: false } }));
+    await fixture.whenStable();
+    expect(layoutSwitch?.checked).toBe(false);
+    expect(document.documentElement.dataset['density']).toBe('roomy');
+    localStorage.clear();
+  });
+
   it('says when signing out fails, and shows nothing without a user', async () => {
     const fixture = await createMenu(USER);
     getButtons(fixture)[0]?.click();

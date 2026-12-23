@@ -8,6 +8,9 @@ import {
   viewChild,
 } from '@angular/core';
 
+import { IonToggle } from '@ionic/angular';
+
+import { LayoutFacade } from '../layout/layout.facade';
 import { SessionFacade } from './session.facade';
 
 /** At most two letters that stand for a name: of the first and last word, or of the only one. */
@@ -19,9 +22,10 @@ export function toInitials(name: string): string {
   return letters.join('').toUpperCase();
 }
 
-/** Name of the signed-in user, which opens a panel with the button to sign out. */
+/** Name of the signed-in user, which opens a panel with the layout switch and the button to sign out. */
 @Component({
   selector: 'app-user-menu',
+  imports: [IonToggle],
   template: `
     @if (session.user(); as user) {
       <button
@@ -39,6 +43,12 @@ export function toInitials(name: string): string {
       @if (isOpen()) {
         <div class="panel" id="user-panel">
           <p>{{ user.name }}</p>
+          <ion-toggle
+            justify="space-between"
+            [checked]="layout.isCompact()"
+            (ionChange)="layout.setCompact($event.detail.checked)"
+            >Compact layout</ion-toggle
+          >
           <button type="button" class="sign-out" (click)="session.signOut()">
             {{ session.hasSignOutFailed() ? 'Sign out failed. Try again' : 'Sign out' }}
           </button>
@@ -112,6 +122,11 @@ export function toInitials(name: string): string {
       overflow-wrap: anywhere;
     }
 
+    ion-toggle {
+      width: auto;
+      padding: 0.375rem 0.625rem;
+    }
+
     .sign-out {
       width: 100%;
       padding: 0.625rem;
@@ -134,6 +149,7 @@ export function toInitials(name: string): string {
 })
 export class UserMenuComponent {
   protected readonly session = inject(SessionFacade);
+  protected readonly layout = inject(LayoutFacade);
   protected readonly isOpen = signal(false);
   protected readonly initials = computed(() => toInitials(this.session.user()?.name ?? ''));
 

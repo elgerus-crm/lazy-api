@@ -22,6 +22,7 @@ import { UiControlDirective } from './ui-control.directive';
       </ion-text>
     }
   `,
+  styleUrl: './control.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ButtonControl extends UiControlDirective {}
