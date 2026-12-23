@@ -1,3 +1,8 @@
 {
-  "recommendations": ["reepolee.eta-templates", "esbenp.prettier-vscode", "dbaeumer.vscode-eslint"]
+  "recommendations": [
+    "angular.ng-template",
+    "reepolee.eta-templates",
+    "esbenp.prettier-vscode",
+    "dbaeumer.vscode-eslint"
+  ]
 }
