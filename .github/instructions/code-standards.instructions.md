@@ -1,6 +1,11 @@
+---
+applyTo: '**/*.{ts,html,css}'
+---
+
 # Repository Coding Standards
 
-This document defines the mandatory coding standards, naming conventions, and architectural patterns for all workspaces (`apps/api`, `src/web`, `model/*`, `packages/*`, and `tests/`).
+Detailed conventions for `src/`, `src/web/`, and `scripts/`. For repository overview, generated
+files, invariants, and commands, see [AGENTS.md](../../AGENTS.md).
 
 ---
 
@@ -8,28 +13,41 @@ This document defines the mandatory coding standards, naming conventions, and ar
 
 ### Files & Directories
 
-- **All Filenames:** Strictly `kebab-case` across all workspaces.
-  - Backend: `view.controller.ts`, `view.service.ts`, `mongo-view.repository.ts`, `static-json.repository.ts`
-  - Frontend: `view-profile.component.ts`, `view-renderer.component.ts`, `view.reducer.ts`
-  - Shared Models: `view.dto.ts`, `sdui-schema.metadata.ts`, `viewnpm.entity.ts`
-  - Unit Tests: Co-located as `<filename>.spec.ts`
-  - E2E Tests: Located in `tests/` as `<feature>.e2e.spec.ts`
+- **Filenames:** Use `kebab-case` (existing dot-separated names such as `ui.label.service.ts` and
+  `business.model.item.metadata.ts` may remain as-is).
+  - Backend: `ui-view.controller.ts`, `ui-view.service.ts`, `local-json.adapter.ts`
+  - Frontend: `view.page.ts`, `ui-control.component.ts`, `view.reducer.ts`, `ui-view.facade.ts`
+  - Unit tests: co-located next to the source as `<filename>.spec.ts`
+- **Generated files:** Never rename or edit files under `src/generated/`, `docs/entities/`, or
+  `src/routes/routes.ts`. Edit their source (`openapi.yaml`, `models/*/openapi.yaml`, `templates/`,
+  or `src/controllers/*.ts`) and regenerate.
 
 ### Code Symbols
 
-- **Interfaces:** `PascalCase` prefixed with `I` (e.g., `IUserDto`, `IDataRepository`, `ISduiNodeMetadata`, `IResult`).
-- **Types, Classes & Enums:** `PascalCase` without prefix (e.g., `UserEntity`, `MongoRepository`, `Result`, `ComponentType`).
-- **Variables, Properties & Functions:** `camelCase` (e.g., `fetchUserById`, `isLoading`, `userList`).
-- **Constants:** `UPPER_SNAKE_CASE` for module-level primitive constants and configuration keys (e.g., `MAX_RETRY_ATTEMPTS`, `DEFAULT_PAGE_SIZE`).
+- **Interfaces:** `PascalCase` prefixed with `I` (for example `IDataSourceAdapter`, `IAppError`,
+  `IProblem`, `IAccount`).
+- **Types, Classes & Enums:** `PascalCase` without prefix (for example `Result`,
+  `LocalJsonAdapter`, `UiViewService`).
+- **Variables, Properties & Functions:** `camelCase`.
+- **Constants:** `UPPER_SNAKE_CASE` for module-level primitive constants and DI symbols (for
+  example `DATA_SOURCE_ADAPTER`, `DATA_FOLDERS`, `MAX_SLUG_LENGTH`).
 
 ---
 
 ## 2. TypeScript & Type Safety
 
-- **Strict Typing:** `any` is strictly forbidden. Use `unknown` paired with **Zod** schemas or type guards for dynamic payloads.
-- **Explicit Return Types:** Every function, class method, and arrow function assigned to a variable must declare an explicit return type (e.g., `Promise<Result<IUserDto, IAppError>>`, `void`, `Signal<boolean>`).
-- **Type-Only Imports:** Always use `import type` when importing interfaces, types, or type-only symbols so bundlers and Node 22 ESM cleanly erase types at runtime.
-- **Immutability by Default:** Prefer `const` over `let`. Never use `var`.
+- **Strict typing:** `any` is forbidden (`@typescript-eslint/no-explicit-any`). Use `unknown` with
+  Zod schemas or type guards for untrusted payloads.
+- **Explicit return types:** Declare explicit return types on functions and class methods
+  (`@typescript-eslint/explicit-function-return-type`, expressions allowed).
+- **Type-only imports:** Always use `import type` for type-only symbols (`verbatimModuleSyntax` and
+  `@typescript-eslint/consistent-type-imports`).
+- **Runtime-erasable syntax:** Keep server/scripts code compatible with `erasableSyntaxOnly` and
+  `noUncheckedIndexedAccess` (no parameter properties or runtime `enum` declarations in `src/`
+  outside `src/web/`).
+- **Immutability by default:** Prefer `const` over `let`; never use `var`.
+- **JSON vs class instances:** Generated interfaces extend base classes with methods. Use
+  `EntityData<T>` for stored or transferred JSON data.
 
 ---
 
@@ -37,94 +55,145 @@ This document defines the mandatory coding standards, naming conventions, and ar
 
 ### ESM & Path Aliases
 
-- **Node 22 ESM:** All workspaces use `"type": "module"`. Include explicit `.js` extensions on relative imports in `apps/api` and `model/*` where required by Node ESM resolution.
-- **Import aliases:** In `src`, import from other folders with `@api/model/metadata/`, `@api/service/` or `@api/model/entity/` (`src/generated`), including the `.ts` extension. Use `./` within the same folder. Files in `scripts/` cannot use the aliases.
-- **Workspace Aliases:** Never use deep relative paths (`../../../model/...`) across workspace boundaries. Always use configured TypeScript path aliases:
-  - `@model/api`
-  - `@model/entity`
-  - `@model/metadata`
+- The package uses `"type": "module"`.
+- **Server (`src/`, excluding `src/web/`):** Include explicit `.ts` extensions on relative imports
+  and `@api/*` alias imports (`rewriteRelativeImportExtensions: true`). Use `./` within the same
+  folder.
+- **Web (`src/web/`):** Uses bundler resolution. Local relative imports omit extensions (for example
+  `./controls/text.control`), while `@api/model/metadata/*.ts` and `@api/model/entity/*.ts`
+  imports include `.ts`.
+- **Scripts (`scripts/`):** Run directly in Node.js; use relative imports with `.ts` extensions.
+  `scripts/` cannot use `@api/*` aliases.
+- **Configured aliases** (`tsconfig.json` and `jest.config.js`):
+  - `@api/model/metadata/*` -> `src/model/metadata/*`
+  - `@api/service/*` (and legacy `@api/services/*`) -> `src/services/*`
+  - `@api/model/entity/*` -> `src/generated/*`
+  - `@api/auth/*` -> `src/auth/*`
+  - `@api/rules/*` -> `src/rules/*`
+  - `@api/routes/*` -> `src/routes/*`
+  - `src/web/` may import only `@api/model/metadata/*.ts` and `@api/model/entity/*.ts` (types only)
+    and must never import server code.
 
 ### Import Grouping Order
 
-Group imports in the following strict order, separated by a single blank line:
+Group imports in this order, separated by a blank line:
 
-1. **Node.js / Framework Built-ins** (`node:fs/promises`, `@angular/core`, etc.)
-2. **Third-Party External Packages** (`express`, `mongoose`, `zod`, `@ngrx/store`)
-3. **Shared Workspace Packages** (`@model/api`, `@model/entity`, `@model/metadata`)
-4. **Internal Relative Imports** (`./user.service.js`, `../components/card.component`)
+1. **Node.js / framework built-ins** (`node:fs/promises`, `@angular/core`, etc.)
+2. **Third-party packages** (`express`, `zod`, `@ionic/angular`, `@ngrx/store`, `tsyringe`)
+3. **Repository aliases** (`@api/model/metadata/*`, `@api/model/entity/*`, `@api/service/*`, etc.)
+4. **Relative imports** (`./...`, `../...`)
 
-_Within each group, place value imports first, followed by `import type` statements._
+Within each group, place value imports first, followed by `import type` statements.
 
 ```typescript
-import { readFile } from "node:fs/promises";
+import { readFile } from 'node:fs/promises';
 
-import { z } from "zod";
+import { z } from 'zod';
 
-import type { IUserDto } from "@model/api";
-import type { IUserEntity } from "@model/entity";
+import type { IProblem } from '@api/model/metadata/general/problem.ts';
+import type { IAppError, Result } from '@api/model/metadata/general/result.ts';
 
-import { BaseRepository } from "./base.repository.js";
-import type { IDataRepository } from "./data-repository.interface.js";
+import { fail } from './data-source.adapter.ts';
+import type { DataSourceError } from './data-source.adapter.ts';
 ```
 
 ---
 
 ## 4. Error Handling & Result Pattern
 
-### Discriminated Union `Result<T, E>`
-
-Do not throw exceptions for expected domain, validation, or persistence failures. Services and repositories must return a standardized `Result<T, E>` type defined in `@model/api`:
+Do not throw exceptions for expected domain, validation, or storage failures. Return `Result<T, E>`
+from `@api/model/metadata/general/result.ts`:
 
 ```typescript
-export interface IAppError {
-  code: string;
+export interface IAppError<Code extends string = string> {
+  code: Code;
   message: string;
   details?: unknown;
 }
 
-export type Result<T, E = IAppError> =
-  | { isOk: true; data: T }
-  | { isOk: false; error: E };
+export type Result<T, E = IAppError> = { isOk: true; data: T } | { isOk: false; error: E };
 ```
 
-### Usage Rules
-
-- **Repositories & Services:** Catch low-level database, filesystem, or Zod validation errors internally and return `{ isOk: false, error: { code, message, details } }`.
-- **Controllers (`apps/api`):** Unwrap `result.isOk`:
-  - If `true`, respond with the appropriate HTTP status (`200`, `201`) and `result.data`.
-  - If `false`, map `result.error.code` to the corresponding HTTP error status (`400`, `404`, `422`, `500`) and return the standardized error payload.
-- **Unexpected Crashes:** Reserve `throw` and Express global error-handling middleware strictly for unhandled programmer bugs or fatal infrastructure failures.
-- **Async/Await:** Always use `async` / `await`. Never use raw `.then()` / `.catch()` chains or leave floating promises unhandled.
-
----
-
-## 5. Function Design & Control Flow
-
-- **Guard Clauses:** Use early returns to handle invalid states and error results first. Avoid deeply nested `if / else` blocks.
-- **Single Responsibility:** Keep functions focused on one clear task. Extract complex transformations or predicates into named helper functions.
-- **Zod at Boundaries:** Validate all untrusted inputs (HTTP requests, query parameters, JSON files) using `schema.safeParse(input)` at system boundaries before passing typed data inward.
+- **Adapters & services:** Catch expected I/O, query, or validation errors and return
+  `{ isOk: false, error }` (for example `DataSourceError` with `problems?: readonly IProblem[]` in
+  `IDataSourceAdapter`).
+- **Controllers (`src/controllers/`):** Unwrap `result.isOk` and map failure codes to appropriate
+  HTTP status responses. Never swallow errors.
+- **Unexpected failures:** Reserve thrown errors for startup invariants (`assertMetadata`),
+  programmer bugs, and Express's error handler in `src/app.ts`.
+- **Async/await:** Prefer `async` / `await` over raw `.then()` / `.catch()` chains and never leave
+  floating promises unhandled (`@typescript-eslint/no-floating-promises`).
 
 ---
 
-## 6. Angular & NgRx Conventions (`src/web`)
+## 5. Backend Architecture (`src/`)
 
-- **Standalone & OnPush:** Every component must be `standalone: true` and set `changeDetection: ChangeDetectionStrategy.OnPush`.
-- **Signal Inputs & Outputs:** Use `input()`, `input.required()`, and `output()` instead of `@Input()` and `@Output()` decorators.
-- **Template Control Flow:** Exclusively use `@if`, `@for` (always with a unique `track` expression), and `@switch`. Do not use `*ngIf`, `*ngFor`, or `*ngSwitch`.
-- **Dependency Injection:** Constructor injection and `inject()` are both permitted; keep injected dependencies `private readonly`.
-- **RxJS & Signals:** Shared state is in the classic NgRx store. Components read it as signals from a facade, never from the store itself. State that only one component needs is a signal in that component. Where RxJS streams are used, prefer the `async` pipe or `toSignal()` over manual `.subscribe()` calls.
-- **SDUI Purity:** Presentational SDUI components must have zero service or store dependencies—communicate strictly through `input()` and `output()`.
+- **Layered flow:** `tsoa` controllers (`src/controllers/`) -> services (`src/services/`) ->
+  `GenericDataSourceService` -> `IDataSourceAdapter` (`LocalJsonAdapter` registered in
+  `src/ioc.ts`).
+- **DI registration:** Register services, factories, and adapters in `src/ioc.ts` (`tsyringe`).
+  Keep controllers and services dependent on `IDataSourceAdapter` / `GenericDataSourceService`,
+  never on file I/O directly.
+- **Schema validation:** Validate data against `openapi.yaml` (and `models/*/openapi.yaml`) via
+  `EntitySchemas`, and validate untrusted HTTP payloads / env config with Zod at boundaries.
+- **Auth & system isolation:** `createApp` (`src/app.ts`) requires a signed-in user for `/api`
+  (except sign-in routes) and `administrator` for `/api/v1/system`. Never expose `x-system: true`
+  tables or system select choices in normal business views.
+- **Business rules:** Put pure rule functions in `src/rules/`, register them in `src/rules/rules.ts`,
+  and wire events via `examples/entity_event.json`. Keep `src/rules/` free of server-only imports.
+- **Guard clauses & single responsibility:** Use early returns to handle invalid states and errors
+  first. Keep CLI entry points in `scripts/` thin and move testable logic into importable modules.
 
 ---
 
-## 7. Comments & Formatting
+## 6. Angular, Ionic & NgRx Conventions (`src/web/`)
 
-- **Minimalist Comments:** Write self-documenting code with clear variable and function names. Do not leave commented-out code in files.
-- **TSDoc:** Exported classes, interfaces and services have a TSDoc comment that explains their purpose. Do not repeat what the name or type already says, and do not document obvious methods.
-- **When to Comment:** Add brief inline comments _only_ to explain non-obvious business constraints, regex patterns, or external API workarounds (`// WHY: ...`).
-- **Prettier Baseline:**
+- **Standalone & `OnPush`:** Components are standalone (default in Angular 22) and set
+  `changeDetection: ChangeDetectionStrategy.OnPush`.
+- **Signal inputs & outputs:** Use `input()`, `input.required()`, and `output()` instead of
+  `@Input()` and `@Output()` decorators.
+- **Template control flow:** Use `@if`, `@for` (with a unique `track`), and `@switch` rather than
+  `*ngIf`, `*ngFor`, or `*ngSwitch`.
+- **UI library:** Use **Ionic 9** (`@ionic/angular`) components; there is no Stencil.js library in
+  this repository.
+- **Dependency injection:** Prefer `inject()` or constructor injection with `private readonly`
+  fields.
+- **NgRx store & facades:** Keep shared state in the classic NgRx 22 store
+  (`src/web/app/app.state.ts`) using plain serializable data (strict immutability and
+  serializability runtime checks are enabled). Components read state as signals through facades
+  (`UiViewFacade`, `SessionFacade`, `MenuFacade`), never the store directly. Component-local state
+  uses signals.
+- **Pure UI components (`src/web/app/ui/`):** Communicate strictly via `input()` and `output()`.
+  ESLint forbids `@ngrx/*`, `@angular/common/http`, `@angular/router`, `view/`, and `auth/` imports
+  in non-spec files there.
+
+---
+
+## 7. Testing
+
+- **Jest 30 unit tests:** Co-locate `*.spec.ts` files next to the source.
+  - Server and scripts: `npm test` (`jest.config.js`).
+  - Angular app: `npm run test:web` (`jest.web.config.js`).
+- **Storage contracts:** Any new `IDataSourceAdapter` must pass the contract suite in
+  `src/services/data/testing/data-source.contract.ts`.
+- **Pure UI tests:** Assert rendered output for given `input()` signals and emitted `output()`
+  events.
+- **Full verification:** Run `npm run check` (`format:check`, `lint`, `typecheck`, `typecheck:web`,
+  `test`, `test:web`) before finishing changes.
+
+---
+
+## 8. Comments & Formatting
+
+- **Minimalist comments:** Write self-documenting code and remove commented-out code.
+- **TSDoc:** Document exported classes, interfaces, and services briefly by purpose without
+  repeating names or types.
+- **Inline comments:** Use only for non-obvious constraints, invariants, or workarounds
+  (`// WHY: ...`).
+- **Prettier (`.prettierrc.json`):**
   - Single quotes (`'`)
   - Trailing commas (`all`)
   - 2-space indentation
   - Semicolons required (`;`)
-  - Print width: `100` characters
+  - Print width: `100`
+  - Line endings: `lf`

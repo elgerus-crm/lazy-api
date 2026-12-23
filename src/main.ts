@@ -44,8 +44,8 @@ const DOCS_ROOT = path.resolve(import.meta.dirname, '..', 'docs');
 function addDevelopmentPages(document: SwaggerDocument): (app: Express) => void {
   return (app) => {
     redirectRootToDocs(app);
-    hostMarkdownDocs(app, DOCS_ROOT);
     app.use('/docs/swagger', swaggerUi.serve, swaggerUi.setup(document));
+    hostMarkdownDocs(app, DOCS_ROOT);
     if (!hostWebApp(app, WEB_ROOT)) console.warn(NOT_BUILT_MESSAGE);
   };
 }

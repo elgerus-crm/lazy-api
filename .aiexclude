@@ -1,0 +1,15 @@
+# Secrets and local runtime state
+.env
+data/
+
+# Dependencies, build outputs, and tool caches
+node_modules/
+dist/
+dist-web/
+.angular/
+coverage/
+
+# Large or duplicated generated artifacts
+docs/repository/
+example.open.api.yaml
+docs/api.html

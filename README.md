@@ -5,6 +5,34 @@ turns `openapi.yaml` into TypeScript classes, an Express server that reads and s
 a view, and an Angular page that draws that view. Users sign in with GitHub. Business rules are checked while
 editing and when saving. Saved data goes to a JSON file. A database is planned, not built.
 
+<!-- toc -->
+<!-- Generated from the headings; run `npm run docs:toc`. -->
+
+## Table of contents
+
+- [Set up the sign-in](#set-up-the-sign-in)
+- [Try the example](#try-the-example)
+- [Generate the TypeScript model](#generate-the-typescript-model)
+- [Architecture](#architecture)
+  - [Business entities](#business-entities)
+  - [Other data models](#other-data-models)
+  - [Tables and rules](#tables-and-rules)
+  - [Sign-in](#sign-in)
+  - [System tables](#system-tables)
+  - [Storage](#storage)
+  - [Entities](#entities)
+  - [Page layout](#page-layout)
+  - [Menu](#menu)
+  - [Events](#events)
+  - [State of the web application](#state-of-the-web-application)
+  - [API](#api)
+- [Scripts](#scripts)
+- [Import aliases](#import-aliases)
+- [Formatting and commits](#formatting-and-commits)
+- [Plan summaries](#plan-summaries)
+
+<!-- /toc -->
+
 ## Set up the sign-in
 
 The server starts only when these settings exist. You need them once per computer.
@@ -279,13 +307,14 @@ plain data: during development, NgRx reports class instances and direct changes 
 | `npm run build`                                         | Compile the server to `dist`                                                                    |
 | `npm run build:web`                                     | Build the web application in `dist-web`                                                         |
 | `npm run docs:html`                                     | Build the API documentation in `docs/api.html`                                                  |
+| `npm run docs:toc`                                      | Update the table of contents of this README; each commit of it does this too                    |
 | `npm run docs:repository`                               | Copy the Markdown files of the repository to `docs/repository/`                                 |
 | `npm run build:api`                                     | Generate, document and build                                                                    |
 
 In development, `/docs` opens this README. It is a copy: `npm run docs:repository` copies the Markdown files of the
 repository to `docs/repository/`, and `npm run dev` does that at its start. Git ignores the copies, so change only the
 originals.
-`/docs/swagger` opens Swagger UI. The other files in `docs` have the same path in the browser, for example
+`/docs/swagger` opens Swagger UI. A folder, such as `/docs/repository/`, shows a list of its files. The other files in `docs` have the same path in the browser, for example
 `/docs/entities/contact.entity.md` and `/docs/business-model-report.md`.
 
 ## Import aliases
