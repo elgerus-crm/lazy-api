@@ -25,6 +25,8 @@ ends with something that can be checked.
 | `EntityMetadata` | Described in `openapi.yaml`, listed in `EXCLUDED_ENTITIES`, class written by hand |
 | "Everything is a table" | Tables hold configuration. Rules are functions in the business service layer; a table row says which rule runs and when |
 | Sign-in | With GitHub, for people on a list in the application. See `docs/plans/2026-12-23-sign-in-with-github.md` |
+| State in the browser | Classic NgRx store, as in the brief. The standards are updated |
+| Rules while editing | Run on the server through the events endpoint, because a rule can need fields that the page does not have |
 | Location of plans | `docs/plans/ui-metadata/` |
 | README | May be corrected, not only extended |
 | Order | A thin example from end to end is the first build phase |
@@ -53,13 +55,13 @@ ends with something that can be checked.
 | Base classes | `src/model/metadata/model/business.model.item.metadata.ts`, `ui.entity.ts` | Abstract; `UiEntity` adds UI events and UI logic |
 | Business object | `BusinessModelObject` in `openapi.yaml`, `examples/business_model_object.json` | Loads linked items; the example links accounts to addresses |
 | Metadata tables | `src/services/metadata.service.ts`, `examples/*.json` | Read through the data source and combined in `EntityMetadata` |
-| Rules and events | `src/rules`, `src/services/entity`, `examples/entity_event.json` | Run when saving. UI events have an endpoint; the page does not use it yet |
+| Rules and events | `src/rules`, `src/services/entity`, `examples/entity_event.json` | Run when saving, and while editing if the table lists a UI event |
 | Table check | `src/services/metadata-references.ts` | Stops the server at start-up if a table refers to something unknown |
 | Server | `src/main.ts`, `src/app.ts`, `src/ioc.ts`, `tsoa.json` | Express 5, tsoa routes, tsyringe |
 | View endpoints | `src/controllers`, `src/services/ui-view.service.ts`, `src/services/view-builder.ts` | List, create, read, change and run events; separate areas for normal and system tables |
 | System tables | `src/services/system-defaults.ts`, `x-system` in `openapi.yaml` | Users, roles, organizations, positions, responsibilities and views; no pages yet |
 | Sample data | `examples/*.json` | Metadata tables, accounts, and one API response (`ui-view.json`) |
-| Frontend | `src/web` | One page that draws text fields from a view |
+| Frontend | `src/web` | One page that draws text fields from a view. Its state is in an NgRx store |
 | Storage | `src/services/data` | One service for all entities, with checks from `openapi.yaml`, filters, and an adapter for JSON files. No database adapter |
 | Sign-in | `src/auth`, `src/web/app/auth` | GitHub accounts on the list in `data/user.json`; protects every endpoint |
 
@@ -69,14 +71,9 @@ Phase 2 solved the failing checks, the missing examples, the Node.js version and
 Still open:
 
 1. **Two aliases for one folder.** `@api/service` and `@api/services` both mean `src/services`.
-2. **Standards disagree with the brief.** `.github/copilot-instructions.md` asks for NgRx SignalStore,
-   and the brief for the classic NgRx store. It also describes folders that do not exist, such as
-   `apps/api` and `model`; the API is in `src`.
+2. **Standards describe other folders.** `.github/copilot-instructions.md` mentions `apps/api` and `model`,
+   which do not exist; the API is in `src`.
 
 ## Open decisions
 
-Questions 1, 3 and 4 are answered: see "Generated interfaces", "Angular application" and "Sign-in" above.
-
-| # | Question | Proposal | Needed by |
-| --- | --- | --- | --- |
-| 2 | Classic NgRx store or SignalStore? | Classic store, as in the brief, and update the standards | Phase 7 |
+None. The four questions of the audit are answered in the table of decisions.

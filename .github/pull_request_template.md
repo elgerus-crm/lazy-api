@@ -44,7 +44,7 @@ Closes #
 ### Frontend (`src/web`)
 
 - [ ] **Modern Angular:** Uses standalone components, `@if`/`@for` (with `track`)/`@switch`, and signal `input()`/`output()`.
-- [ ] **State Management:** Feature/app state uses `NgRx SignalStore` (`signalStore`, `withState`, `withComputed`, `withMethods`).
+- [ ] **State Management:** Feature/app state is in the classic NgRx store (actions, reducers, selectors, effects), and components use it only through a facade.
 - [ ] **Stencil Integration:** Stencil components are consumed via `@stencil/angular-output-target` wrappers (no raw DOM queries or `CUSTOM_ELEMENTS_SCHEMA` workarounds).
 - [ ] **SDUI Purity:** SDUI leaf/renderer components are pure presentational components using only `input()` and `output()` (no injected HTTP services or global stores).
 

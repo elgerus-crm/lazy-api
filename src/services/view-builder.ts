@@ -1,11 +1,14 @@
 import { UI_VIEW_ENTITY_ATTRIBUTES } from '@api/model/entity/ui-view-entity-attributes.entity.ts';
+import { UI_VIEW_ENTITY_BUSINESS_LOGIC } from '@api/model/entity/ui-view-entity-business-logic.entity.ts';
 import { UI_VIEW_ENTITY_ITEM } from '@api/model/entity/ui-view-entity-item.entity.ts';
 import { UI_VIEW_ENTITY } from '@api/model/entity/ui-view-entity.entity.ts';
 import { UI_VIEW_ITEM_CONTROL } from '@api/model/entity/ui-view-item-control.entity.ts';
 import { UI_VIEW_ITEM } from '@api/model/entity/ui-view-item.entity.ts';
 import { UI_VIEW } from '@api/model/entity/ui-view.entity.ts';
 import type { IBusinessModelObject } from '@api/model/entity/business-model-object.entity.ts';
+import type { IEntityEvent } from '@api/model/entity/entity-event.entity.ts';
 import type { IUiViewEntityAttributes } from '@api/model/entity/ui-view-entity-attributes.entity.ts';
+import type { IUiViewEntityBusinessLogic } from '@api/model/entity/ui-view-entity-business-logic.entity.ts';
 import type { IUiViewEntityItem } from '@api/model/entity/ui-view-entity-item.entity.ts';
 import type { IUiViewEntity } from '@api/model/entity/ui-view-entity.entity.ts';
 import type { IUiViewItem } from '@api/model/entity/ui-view-item.entity.ts';
@@ -26,6 +29,8 @@ export interface IViewDefinition {
   object: EntityData<IBusinessModelObject> | undefined;
   items: EntityData<IViewItem>[];
   controls: EntityData<IViewItemControl>[];
+  /** Rules for the main entity that run on UI events. */
+  events: EntityData<IEntityEvent>[];
 }
 
 export interface IViewData {
@@ -42,17 +47,21 @@ export function findDefinition(
   metadata: EntityMetadata,
   viewId: string,
 ): IViewDefinition | undefined {
-  const { objects, views, viewItems, controls } = metadata;
+  const { objects, views, viewItems, controls, events } = metadata;
   const view = views.find((candidate) => candidate.id === viewId);
   if (view === undefined) return undefined;
   const items = viewItems.filter((item) => item.view.id === viewId);
   const itemIds = new Set(items.map((item) => item.id));
+  const object = objects.find((candidate) => candidate.id === view.object?.id);
   return {
     id: view.id,
     name: view.name,
-    object: objects.find((object) => object.id === view.object?.id),
+    object,
     items,
     controls: controls.filter((control) => itemIds.has(control.viewItem.id)),
+    events: events.filter(
+      ({ targetEntity, uiEvents }) => targetEntity === object?.main && uiEvents.length > 0,
+    ),
   };
 }
 
@@ -117,10 +126,24 @@ function toViewItems(definition: IViewDefinition): Record<string, EntityData<IUi
   );
 }
 
+function toBusinessLogic(
+  { events }: IViewDefinition,
+  attributeName: string,
+): EntityData<IUiViewEntityBusinessLogic>[] {
+  return events
+    .filter(({ targetField }) => targetField === undefined || targetField === attributeName)
+    .map((row) => ({
+      ...toEntity(UI_VIEW_ENTITY_BUSINESS_LOGIC, row),
+      events: [row.event],
+      uiEvents: row.uiEvents,
+    }));
+}
+
 function toAttribute(
   name: string,
   row: EntityRow,
   kind: FieldKind | undefined,
+  businessLogic: EntityData<IUiViewEntityBusinessLogic>[],
 ): EntityData<IUiViewEntityAttributes> {
   const value = row[name];
   const hasText = ['string', 'number', 'boolean'].includes(typeof value);
@@ -128,7 +151,7 @@ function toAttribute(
     ...toEntity(UI_VIEW_ENTITY_ATTRIBUTES, { id: name, name }),
     value: hasText ? String(value) : '',
     type: kind === 'number' || kind === 'boolean' ? kind : 'string',
-    businessLogic: [],
+    businessLogic,
   };
 }
 
@@ -145,7 +168,13 @@ export function toView(
   ): EntityData<IUiViewEntityItem> => ({
     ...toEntity(UI_VIEW_ENTITY_ITEM, row),
     uiAttributes: [...getAttributeNames(definition, objectItem)].map((name) =>
-      toAttribute(name, row, getFieldKind(entityType, [name])),
+      toAttribute(
+        name,
+        row,
+        getFieldKind(entityType, [name]),
+        // Linked entities cannot be edited, so they need no rules.
+        objectItem === undefined ? toBusinessLogic(definition, name) : [],
+      ),
     ),
     // Only the main entity can be saved.
     isEditable: objectItem === undefined,

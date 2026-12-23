@@ -1,19 +1,20 @@
 ---
 type: object
-description: UI attribute business logic
+description: A rule for an attribute, and the UI events that run it
 required:
   - id
   - name
   - entityType
   - attributes
   - events
+  - uiEvents
 properties:
   id:
     type: string
-    example: key
+    example: account-credit-limit
   name:
     type: string
-    example: val
+    example: Check credit limit
   entityType:
     type: string
     description: Kind of entity
@@ -24,8 +25,14 @@ properties:
     additionalProperties: true
   events:
     type: array
+    description: Business events that the UI events stand for
     items:
       $ref: '#/components/schemas/EntityEventType'
+  uiEvents:
+    type: array
+    description: A page sends only these UI events to the events endpoint
+    items:
+      $ref: '#/components/schemas/UiEventType'
 ---
 
 <!-- Generated from openapi.yaml by `npm run generate`. Do not edit. -->
@@ -37,7 +44,7 @@ properties:
 
 ## Overview
 
-UI attribute business logic
+A rule for an attribute, and the UI events that run it
 
 ## Properties
 
@@ -45,11 +52,12 @@ UI attribute business logic
 
 | Property | Type | Required | Possible values | Example | Description |
 | --- | --- | --- | --- | --- | --- |
-| `id` | `string` | Yes | Any | `"key"` | - |
-| `name` | `string` | Yes | Any | `"val"` | - |
+| `id` | `string` | Yes | Any | `"account-credit-limit"` | - |
+| `name` | `string` | Yes | Any | `"Check credit limit"` | - |
 | `entityType` | `string` | Yes | Any | `"ui_view_entity_business_logic"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
-| `events` | array of `EntityEventType` | Yes | Any | - | - |
+| `events` | array of `EntityEventType` | Yes | Any | - | Business events that the UI events stand for |
+| `uiEvents` | array of `UiEventType` | Yes | Any | - | A page sends only these UI events to the events endpoint |
 
 ### Model entity fields
 

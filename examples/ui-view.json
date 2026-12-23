@@ -82,7 +82,16 @@
                 "attributes": {},
                 "value": "15000.5",
                 "type": "number",
-                "businessLogic": []
+                "businessLogic": [
+                  {
+                    "id": "account-credit-limit",
+                    "name": "Check credit limit",
+                    "entityType": "ui_view_entity_business_logic",
+                    "attributes": {},
+                    "events": ["validate"],
+                    "uiEvents": ["blur"]
+                  }
+                ]
               }
             ],
             "isEditable": true,

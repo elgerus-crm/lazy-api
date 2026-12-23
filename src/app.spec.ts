@@ -133,6 +133,32 @@ describe('GET /api/v1/view', () => {
     expect(body).toMatchObject({ code: 404 });
   });
 
+  it('lists the rules of each field that run on a UI event', async () => {
+    await editTable('examples/entity_event.json', (rows) => {
+      const rule = { targetEntity: 'account', event: 'save', rule: 'creditNeedsActiveAccount' };
+      rows.push({ ...rule, id: 'all', name: 'All', uiEvents: ['focus'], order: 30 });
+      rows.push({ ...rule, id: 'saving', name: 'Only saving', uiEvents: [], order: 40 });
+    });
+    const view = (await request(ACCOUNT_PATH)).body as View;
+    const attributes = view.entityObject.account?.uiEntityItems[0]?.uiAttributes ?? [];
+    expect(
+      attributes.map(({ id, businessLogic }) => [
+        id,
+        businessLogic.map((logic) => [logic.id, logic.events, logic.uiEvents]),
+      ]),
+    ).toEqual([
+      ['name', [['all', ['save'], ['focus']]]],
+      ['email', [['all', ['save'], ['focus']]]],
+      [
+        'creditLimit',
+        [
+          ['account-credit-limit', ['validate'], ['blur']],
+          ['all', ['save'], ['focus']],
+        ],
+      ],
+    ]);
+  });
+
   it('shows linked entities that cannot be edited', async () => {
     await editTable('examples/view_item.json', (rows) =>
       rows.push({
@@ -167,6 +193,8 @@ describe('GET /api/v1/view', () => {
       ['adr_12345', false, ['Bilbao']],
       ['adr_12346', false, ['Paris']],
     ]);
+    const linked = addresses.flatMap((item) => item.uiAttributes);
+    expect(linked.flatMap((attribute) => attribute.businessLogic)).toEqual([]);
 
     const entity = await readEntity({});
     entity.uiEntityItems[0]!.uiAttributes = addresses[0]!.uiAttributes;

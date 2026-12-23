@@ -1,21 +1,18 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { Router } from '@angular/router';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 
 import { IonButton, IonText } from '@ionic/angular';
-import { catchError, EMPTY, firstValueFrom } from 'rxjs';
 
-import { SessionService } from './session.service';
+import { SessionFacade } from './session.facade';
 
 /** Name of the signed-in user and the button to sign out. */
 @Component({
   selector: 'app-user-menu',
   imports: [IonButton, IonText],
   template: `
-    @if (user(); as user) {
+    @if (session.user(); as user) {
       <ion-text>{{ user.name }}</ion-text>
-      <ion-button fill="clear" (click)="signOut()">
-        {{ hasFailed() ? 'Sign out failed. Try again' : 'Sign out' }}
+      <ion-button fill="clear" (click)="session.signOut()">
+        {{ session.hasSignOutFailed() ? 'Sign out failed. Try again' : 'Sign out' }}
       </ion-button>
     }
   `,
@@ -23,19 +20,9 @@ import { SessionService } from './session.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UserMenuComponent {
-  private readonly session = inject(SessionService);
-  private readonly router = inject(Router);
+  protected readonly session = inject(SessionFacade);
 
-  // Without a user the menu stays empty; the interceptor opens the sign-in page if necessary.
-  protected readonly user = toSignal(this.session.getUser().pipe(catchError(() => EMPTY)));
-  protected readonly hasFailed = signal(false);
-
-  protected async signOut(): Promise<void> {
-    try {
-      await firstValueFrom(this.session.signOut(), { defaultValue: undefined });
-      await this.router.navigate(['/sign-in']);
-    } catch {
-      this.hasFailed.set(true);
-    }
+  constructor() {
+    this.session.load();
   }
 }

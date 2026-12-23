@@ -1,11 +1,11 @@
 # Phase 7: NgRx store and reactive view services
 
-- **Status:** draft
+- **Status:** done, see `docs/plans/2026-12-23-phase-7-ngrx-store-in-the-web-application.md`
 
 ## Goal and prerequisites
 
-Keep the open view in one client store and react to every change in it. Needs phase 6 and an answer to
-open question 2. This design assumes the classic NgRx store.
+Keep the open view in one client store and react to every change in it. Needs phase 6. Uses the
+classic NgRx store.
 
 ## References
 
@@ -53,51 +53,45 @@ open question 2. This design assumes the classic NgRx store.
 
 ## Detailed design
 
-**The store holds plain data, not class instances.** NgRx expects state that can be serialised, and
-classes such as `BusinessModelUiViewEntity` have methods and a private service. State therefore uses
-`EntityData<...>` of the generated interfaces (see phase 2), and services create the classes when they need their behaviour.
+**The store holds plain data, not class instances.** NgRx checks this during development and in tests. State uses
+`EntityData<...>` of the generated interfaces, and HTTP errors become an `IFailure` with plain messages.
 
-```ts
-export interface IViewState {
-  view: EntityData<IUiView> | null;
-  status: 'idle' | 'loading' | 'saving' | 'error';
-  errors: IRuleResult[];
-}
+**State of the view:** the address, the view as loaded, the edited values, the status, the fields that the user
+has left, the answers to checks, and the last failure. Everything else is calculated by selectors.
 
-export const ViewActions = createActionGroup({
-  source: 'View',
-  events: {
-    Open: props<{ viewId: string; entityId?: string }>(),
-    Opened: props<{ view: EntityData<IUiView> }>(),
-    'Control Event': props<{ viewItemId: string; controlId: string; event: UiEventType; value?: unknown }>(),
-    'Rules Checked': props<{ errors: IRuleResult[] }>(),
-    Save: emptyProps(),
-    Saved: props<{ view: EntityData<IUiView> }>(),
-    Failed: props<{ message: string }>(),
-  },
-});
-```
+**Flow:** the page calls `UiViewFacade`, which dispatches an action. The reducer changes the state, effects send
+requests, and the page reads the result as signals.
 
-**Flow:** a component emits an event, the page dispatches `Control Event`, the reducer updates the value,
-an effect runs the rules, and selectors send the new view to the components.
+| Situation | Behaviour |
+| --- | --- |
+| Opening another view, or leaving the page | Cancels loading, but never saving. Answers for another page are ignored |
+| Second click on "Save" while saving | Ignored |
+| UI event of a control | Sent only if `businessLogic` of the attribute lists it |
+| Values changed before the answer to a check arrives | The answer is ignored |
+| Leaving a field after a change, while a check has messages | That check runs again, because a rule can compare two fields |
+| Message for a field that the user has not left | Hidden until then; after saving, all are shown |
+| Message without a field, or for a field that is not visible | Shown below the form |
+| A check fails | Nothing is shown; saving checks everything again |
 
-- `UiViewService` in the web application opens, saves and selects a view.
-- `UiViewItemService` finds the rules for a control event.
-- Neither has the same job as the server's `UiViewService`; name them `UiViewFacade` and
-  `UiViewItemFacade` to avoid confusion.
-- `mouseOver` and `keyChange` are only sent to the store when the event table has a row for them.
-  Otherwise every mouse movement would update the store.
-- Opening another view cancels the previous request.
+**Rules run on the server,** not in the browser as first planned. A rule can need fields that the page does not
+receive, such as `status` for `creditNeedsActiveAccount`.
+
+**Error text of Ionic:** it needs the classes `ion-invalid` and `ion-touched`. Ionic replaces them after each blur
+with copies of `ng-invalid` and `ng-touched`, so the page sets all four.
 
 ## Files to create or modify
 
-- `src/web/app/view/`: `view.actions.ts`, `view.reducer.ts`, `view.selectors.ts`,
-  `view.effects.ts`, `ui-view.facade.ts`, `ui-view-item.facade.ts`, with specs
-- `.github/copilot-instructions.md` and the code standards, if the classic store is confirmed
+- `src/web/app/app.state.ts`
+- `src/web/app/view/`: `view.actions.ts`, `view.reducer.ts`, `view.selectors.ts`, `view.effects.ts`,
+  `view-failure.ts`, `ui-view.facade.ts`
+- `src/web/app/auth/`: `session.actions.ts`, `session.reducer.ts`, `session.effects.ts`, `session.facade.ts`
+- `openapi.yaml` and `src/services/view-builder.ts` for `businessLogic`
+- `.github/copilot-instructions.md`, the code standards and the pull request template
 
 ## Acceptance criteria
 
-- [ ] The example of phase 2 uses the store.
-- [ ] A broken rule shows its message without a request to the server.
-- [ ] NgRx's serialisation checks are on and report nothing.
-- [ ] A failed save keeps what the user typed.
+- [x] The example of phase 2 uses the store.
+- [x] A broken rule shows its message before saving.
+- [x] No request is sent for fields without a rule.
+- [x] NgRx's serialisation checks are on and report nothing.
+- [x] A failed save keeps what the user typed.

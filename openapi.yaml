@@ -1177,20 +1177,21 @@ components:
 
     UiViewEntityBusinessLogic:
       type: object
-      description: UI attribute business logic
+      description: A rule for an attribute, and the UI events that run it
       required:
         - id
         - name
         - entityType
         - attributes
         - events
+        - uiEvents
       properties:
         id:
           type: string
-          example: 'key'
+          example: 'account-credit-limit'
         name:
           type: string
-          example: 'val'
+          example: 'Check credit limit'
         entityType:
           type: string
           description: Kind of entity
@@ -1201,8 +1202,14 @@ components:
           additionalProperties: true
         events:
           type: array
+          description: Business events that the UI events stand for
           items:
             $ref: '#/components/schemas/EntityEventType'
+        uiEvents:
+          type: array
+          description: A page sends only these UI events to the events endpoint
+          items:
+            $ref: '#/components/schemas/UiEventType'
 
     UiViewItemControl:
       type: object

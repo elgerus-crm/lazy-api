@@ -5,7 +5,7 @@
 This is a TypeScript monorepo running on **Node.js 22 (ESM)** managed with **npm workspaces**.
 
 - **Backend (`apps/api`):** Node.js 22, Express, Mongoose, Zod, Repository Strategy Pattern (Static JSON & MongoDB, extensible to SQL).
-- **Frontend (`src/web`):** Latest Angular (Standalone Components, Signals, modern control flow `@if`/`@for`/`@switch`), **NgRx SignalStore**, and **Stencil.js** UI library via `@stencil/angular-output-target`.
+- **Frontend (`src/web`):** Latest Angular (Standalone Components, Signals, modern control flow `@if`/`@for`/`@switch`), the classic **NgRx store**, and **Stencil.js** UI library via `@stencil/angular-output-target`.
 - **Shared Models (`model/`):** Shared TypeScript contracts, metadata schemas, and domain entities.
 - **Testing:** **Jest** for unit tests, **Playwright** for integration/E2E tests.
 - **Code Quality:** ESLint + Prettier with strict TypeScript rules.
@@ -78,7 +78,8 @@ Respect the workspace boundaries and import paths strictly:
   - **Standalone components** (`standalone: true` default; do not generate `NgModule`s).
   - Built-in control flow (`@if`, `@for` with `track`, `@switch`) instead of `*ngIf` / `*ngFor`.
   - `input()` and `output()` signal functions instead of `@Input()` / `@Output()` decorators.
-- Use **NgRx SignalStore** (`signalStore`, `withState`, `withComputed`, `withMethods`) for feature and application state management. Avoid legacy NgRx Actions/Reducers/Effects boilerplate unless explicitly requested.
+- Use the classic **NgRx store** (`createActionGroup`, `createReducer`, `createSelector`, `createEffect`) for feature and application state. Do not use NgRx SignalStore.
+- Components use a facade, such as `UiViewFacade`, and never the store itself. State and actions hold only plain data; turn HTTP errors into messages first.
 
 ### Stencil.js UI Library Integration
 
@@ -90,7 +91,7 @@ Respect the workspace boundaries and import paths strictly:
 - Angular components that render UI schemas returned by the API must be **pure presentational components**:
   - Communicate **only via `input()` and `output()`**.
   - Do **not** inject HTTP services, repositories, or global stores directly into SDUI leaf/renderer components.
-  - Smart container components fetch SDUI payloads via `NgRx SignalStore`, pass immutable schema slices down via `input()`, and handle user interactions emitted via `output()`.
+  - Smart container components fetch SDUI payloads via a facade of the NgRx store, pass immutable schema slices down via `input()`, and handle user interactions emitted via `output()`.
 - Map incoming JSON UI component descriptors (typed in `model/api` and `model/metadata`) deterministically to their corresponding Angular/Stencil wrapper components.
 
 ---

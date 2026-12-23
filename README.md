@@ -2,8 +2,8 @@
 
 A Node.js and TypeScript API whose screens are described by data. Today it has a generator that
 turns `openapi.yaml` into TypeScript classes, an Express server that reads and saves an account through
-a view, and an Angular page that draws that view. Users sign in with GitHub. Business rules are checked when
-saving. Saved data goes to a JSON file. A database is planned, not built.
+a view, and an Angular page that draws that view. Users sign in with GitHub. Business rules are checked while
+editing and when saving. Saved data goes to a JSON file. A database is planned, not built.
 
 ## Set up the sign-in
 
@@ -84,10 +84,11 @@ exist. If not, it lists every wrong row and stops.
 To add a rule:
 
 1. Write a function that receives an entity and returns messages, for example in
-   `src/rules/account.rules.ts`. Rules must not use server code, because the browser will run them too.
+   `src/rules/account.rules.ts`. Rules must not use server code, so that the browser can run them later.
 2. For the first rule of an entity, register the entity in `src/rules/rules.ts`.
 3. Add rows to `examples/entity_event.json`. With a `targetField`, the rule runs only if that field
-   changed. A rule that compares two fields therefore needs a row for each.
+   changed. A rule that compares two fields therefore needs a row for each. With `uiEvents`, such as `blur`,
+   the page also runs the rule while someone edits.
 
 Rules with the event `validate` or `save` run before an entity is written. A broken rule stops the save.
 
@@ -167,8 +168,17 @@ item is placed in the slot with its number. This arrives in phase 8.
 ### Events
 
 Controls emit UI events such as `focus` or `change`. A table translates them into business events:
-`validate`, `change`, `submit` and `save`. `UiEventTranslationService` does this on the server. The
-page uses it from phase 7.
+`validate`, `change`, `submit` and `save`. `UiEventTranslationService` does this on the server.
+
+The view lists the rules of each field in `businessLogic`. The page sends a UI event to the server only if one of
+them needs it, together with the unsaved values. It shows the messages below the fields that the user has
+already left. If the server cannot be reached, it shows nothing, because saving checks everything again.
+
+### State of the web application
+
+The open view and the signed-in user are in one NgRx store, which `src/web/app/app.state.ts` sets up. Components
+use only `UiViewFacade` and `SessionFacade`, never the store itself. Effects send the requests. The store holds
+plain data: during development, NgRx reports class instances and direct changes as errors.
 
 ### API
 

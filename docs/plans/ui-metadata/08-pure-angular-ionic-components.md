@@ -37,6 +37,17 @@ Draw any view from its metadata. Needs phase 7.
   `x-references`; use this to offer a choice, for example through the `choices` of an attribute.
 - Views of system tables use `/api/v1/system/view`, so `ViewApiService` must know the area of a view.
 
+## Learned in phase 7
+
+- `selectControls` returns each control with its view item, value and message. Pass this to
+  `UiControlComponent`; the page connects its outputs to `UiViewFacade.change` and `use`.
+- The page sends `focus`, `blur`, `change` and `keyChange`. Buttons need `click`, and `mouseOver` is missing too.
+- Every control that shows an error text needs the four classes in `invalidClasses` of `ViewPage`.
+- The store holds one view at a time. Going back to a page loads it again.
+- The state has one value per attribute name, so it cannot hold the rows of a list or of linked items yet.
+- New records are not checked while editing: the events endpoint needs a saved one.
+- In tests, Ionic's error text also has `role="alert"`. Search for `p[role=alert]` to find the message of the page.
+
 ## Detailed design
 
 Every component uses `OnPush`, receives data through `input()` and reports events through `output()`.

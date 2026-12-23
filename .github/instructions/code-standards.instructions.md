@@ -10,7 +10,7 @@ This document defines the mandatory coding standards, naming conventions, and ar
 
 - **All Filenames:** Strictly `kebab-case` across all workspaces.
   - Backend: `view.controller.ts`, `view.service.ts`, `mongo-view.repository.ts`, `static-json.repository.ts`
-  - Frontend: `view-profile.component.ts`, `view-renderer.component.ts`, `view.store.ts`
+  - Frontend: `view-profile.component.ts`, `view-renderer.component.ts`, `view.reducer.ts`
   - Shared Models: `view.dto.ts`, `sdui-schema.metadata.ts`, `viewnpm.entity.ts`
   - Unit Tests: Co-located as `<filename>.spec.ts`
   - E2E Tests: Located in `tests/` as `<feature>.e2e.spec.ts`
@@ -49,7 +49,7 @@ This document defines the mandatory coding standards, naming conventions, and ar
 Group imports in the following strict order, separated by a single blank line:
 
 1. **Node.js / Framework Built-ins** (`node:fs/promises`, `@angular/core`, etc.)
-2. **Third-Party External Packages** (`express`, `mongoose`, `zod`, `@ngrx/signals`)
+2. **Third-Party External Packages** (`express`, `mongoose`, `zod`, `@ngrx/store`)
 3. **Shared Workspace Packages** (`@model/api`, `@model/entity`, `@model/metadata`)
 4. **Internal Relative Imports** (`./user.service.js`, `../components/card.component`)
 
@@ -106,13 +106,13 @@ export type Result<T, E = IAppError> =
 
 ---
 
-## 6. Angular & SignalStore Conventions (`src/web`)
+## 6. Angular & NgRx Conventions (`src/web`)
 
 - **Standalone & OnPush:** Every component must be `standalone: true` and set `changeDetection: ChangeDetectionStrategy.OnPush`.
 - **Signal Inputs & Outputs:** Use `input()`, `input.required()`, and `output()` instead of `@Input()` and `@Output()` decorators.
 - **Template Control Flow:** Exclusively use `@if`, `@for` (always with a unique `track` expression), and `@switch`. Do not use `*ngIf`, `*ngFor`, or `*ngSwitch`.
 - **Dependency Injection:** Constructor injection and `inject()` are both permitted; keep injected dependencies `private readonly`.
-- **RxJS & Signals:** Prefer Signals and `NgRx SignalStore` (`signalStore`, `withState`, `withComputed`, `withMethods`) for state. Where RxJS streams are used, prefer the `async` pipe or `toSignal()` over manual `.subscribe()` calls.
+- **RxJS & Signals:** Shared state is in the classic NgRx store. Components read it as signals from a facade, never from the store itself. State that only one component needs is a signal in that component. Where RxJS streams are used, prefer the `async` pipe or `toSignal()` over manual `.subscribe()` calls.
 - **SDUI Purity:** Presentational SDUI components must have zero service or store dependencies—communicate strictly through `input()` and `output()`.
 
 ---

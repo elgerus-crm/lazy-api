@@ -6,6 +6,7 @@ import { Router } from '@angular/router';
 import { provideIonicAngular } from '@ionic/angular';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 
+import { provideAppState } from '../app.state';
 import { signInInterceptor } from './sign-in.interceptor';
 import { SignInPage } from './sign-in.page';
 import { UserMenuComponent } from './user-menu.component';
@@ -21,6 +22,7 @@ beforeEach(() => {
       provideIonicAngular(),
       provideHttpClient(withInterceptors([signInInterceptor])),
       provideHttpClientTesting(),
+      provideAppState(),
     ],
   });
   http = TestBed.inject(HttpTestingController);
