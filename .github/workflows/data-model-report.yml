@@ -36,7 +36,8 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          # WHY not another version: its npm may not accept the lock file.
+          node-version-file: .nvmrc
           cache: npm
 
       - name: Install dependencies
