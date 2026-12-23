@@ -6,10 +6,12 @@ import '../src/ioc.ts';
 import { GithubClient } from '../src/auth/github-client.ts';
 import { addUser } from '../src/auth/users.ts';
 import { GenericDataSourceService } from '../src/services/data/generic-data-source.service.ts';
+import { ensureSystemDefaults } from '../src/services/system-defaults.ts';
 
 const [login, role] = process.argv.slice(2);
 try {
   const dataSource = container.resolve(GenericDataSourceService);
+  await ensureSystemDefaults(dataSource);
   const user = await addUser(new GithubClient(), dataSource, login, role);
   console.log(`${user.login} (${user.name}) can now sign in as ${user.role}`);
 } catch (error) {

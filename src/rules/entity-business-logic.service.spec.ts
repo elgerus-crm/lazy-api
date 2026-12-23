@@ -1,10 +1,8 @@
 import { describe, expect, it } from '@jest/globals';
 
+import { describeProblems } from '@api/model/metadata/general/problem.ts';
 import type { EntityRow } from '@api/model/metadata/general/entity-row.ts';
-import {
-  describeRuleResults,
-  EntityBusinessLogicService,
-} from './entity-business-logic.service.ts';
+import { EntityBusinessLogicService } from './entity-business-logic.service.ts';
 import type { EventRow } from './entity-business-logic.service.ts';
 import { getRule } from './rules.ts';
 
@@ -78,9 +76,9 @@ describe('EntityBusinessLogicService', () => {
   });
 });
 
-describe('describeRuleResults', () => {
+describe('describeProblems', () => {
   it('names the fields', () => {
-    expect(describeRuleResults([...BROKEN, { message: 'is locked' }])).toBe(
+    expect(describeProblems([...BROKEN, { message: 'is locked' }])).toBe(
       'creditLimit: only an active account can have credit; is locked',
     );
   });

@@ -19,6 +19,7 @@ classDiagram
     class IUiViewEntity {
         <<interface>>
         uiEntityItems: IUiViewEntityItem[]
+        total?: number
         loading?: boolean
     }
 

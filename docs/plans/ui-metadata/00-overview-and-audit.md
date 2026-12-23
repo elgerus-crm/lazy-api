@@ -47,17 +47,18 @@ ends with something that can be checked.
 
 | Area | Reference | State |
 | --- | --- | --- |
-| API description | `openapi.yaml`, `redocly.yaml` | Valid. Has account and view endpoints |
+| API description | `openapi.yaml`, `redocly.yaml` | Valid. A test compares its paths with the server |
 | Generator | `scripts/entity-generator.ts`, `templates/entity.ejs` | `Ui...` classes extend `UiEntity`, all others `BusinessModelItemEntityMetadata`. Each has its own `entityType` |
 | Base model | `src/model/metadata/model/entity.entity.metadata.ts` | `BaseEntity` is an interface; `EntityEntityMetadata` is the root class |
 | Base classes | `src/model/metadata/model/business.model.item.metadata.ts`, `ui.entity.ts` | Abstract; `UiEntity` adds UI events and UI logic |
 | Business object | `BusinessModelObject` in `openapi.yaml`, `examples/business_model_object.json` | Loads linked items; the example links accounts to addresses |
 | Metadata tables | `src/services/metadata.service.ts`, `examples/*.json` | Read through the data source and combined in `EntityMetadata` |
-| Rules and events | `src/rules`, `src/services/entity`, `examples/entity_event.json` | Run when saving. Translating UI events works, but has no endpoint yet |
+| Rules and events | `src/rules`, `src/services/entity`, `examples/entity_event.json` | Run when saving. UI events have an endpoint; the page does not use it yet |
 | Table check | `src/services/metadata-references.ts` | Stops the server at start-up if a table refers to something unknown |
 | Server | `src/main.ts`, `src/app.ts`, `src/ioc.ts`, `tsoa.json` | Express 5, tsoa routes, tsyringe |
-| View endpoint | `src/controllers/ui-view.controller.ts`, `src/services/ui-view.service.ts` | Reads and saves an account through `account-view` |
-| Sample data | `examples/*.json` | Metadata tables, accounts, and one API response (`ui-view.json`). No admin tables |
+| View endpoints | `src/controllers`, `src/services/ui-view.service.ts`, `src/services/view-builder.ts` | List, create, read, change and run events; separate areas for normal and system tables |
+| System tables | `src/services/system-defaults.ts`, `x-system` in `openapi.yaml` | Users, roles, organizations, positions, responsibilities and views; no pages yet |
+| Sample data | `examples/*.json` | Metadata tables, accounts, and one API response (`ui-view.json`) |
 | Frontend | `src/web` | One page that draws text fields from a view |
 | Storage | `src/services/data` | One service for all entities, with checks from `openapi.yaml`, filters, and an adapter for JSON files. No database adapter |
 | Sign-in | `src/auth`, `src/web/app/auth` | GitHub accounts on the list in `data/user.json`; protects every endpoint |

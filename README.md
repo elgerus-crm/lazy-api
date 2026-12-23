@@ -98,10 +98,30 @@ front of all endpoints, so a new endpoint is protected without further work. The
 `response.locals.user`.
 
 - Only people in `data/user.json` can sign in. `npm run user:add -- <github-username>` adds someone or changes
-  their role; the role is `user` unless you add `administrator`. No endpoint uses the role before phase 6.
+  only their role; the role is `user` unless you add `administrator`. Do not run it while an administrator
+  is changing users in the application, because one of the changes could be lost.
 - To block someone, remove their row from `data/user.json`. This works immediately.
 - A session ends after 8 hours. Changing `SESSION_SECRET` ends all sessions.
 - Users are recognised by their GitHub number, so a changed username does not matter.
+
+### System tables
+
+Tables with settings are marked with `x-system: true` in `openapi.yaml`: users, roles, organizations,
+positions, responsibilities, and all metadata tables. Only administrators can read and change them, through
+`/api/v1/system/view`. The normal views never show them. Mark new tables of this kind in the same way.
+
+| View | Fields |
+| --- | --- |
+| `system-user-view` | Name, role, organization, position and responsibility |
+| `system-role-view`, `system-organization-view`, `system-position-view`, `system-responsibility-view` | Name and description |
+| `system-view-view` | Name and description of a view |
+
+- When the server starts, it creates the roles `user` and `administrator`, and a default organization, position
+  and responsibility, unless they exist. Every new user belongs to them. You can rename them.
+- Only the role with the id `administrator` gives rights. Organizations, positions and responsibilities are
+  stored, but have no effect yet.
+- A field marked with `x-references` must contain the id of a row in the named table.
+- Nobody can change their own role.
 
 ### Storage
 
@@ -112,8 +132,7 @@ against `openapi.yaml`, which the server therefore needs when it runs.
   After that, changes to the example file have no effect until you delete the file in `data/`.
 - `update` takes only the changed fields, so simultaneous changes of different fields are all kept. If
   two users change the same field, the last save wins. This works within one server process.
-- `find` accepts the filters described for `/api/v1/accounts` in `openapi.yaml`. No endpoint offers them
-  yet; that is phase 6.
+- `find` accepts the filters described for `/records` in `openapi.yaml`.
 - To use a database, write an `IDataSourceAdapter`, register it in `src/ioc.ts` and run the tests in
   `src/services/data/testing/data-source.contract.ts` against it.
 
@@ -127,9 +146,10 @@ against `openapi.yaml`, which the server therefore needs when it runs.
 | `UiEntity` | By hand | Exists | Adds UI events and UI logic; base of every `Ui...` entity |
 | `Account`, `UiView`, `UiViewItem`... | Generated | Exists | One per object schema in `openapi.yaml`, each with its own `entityType` |
 | `View`, `ViewItem`, `ViewItemControl`, `ViewTemplateSlot` | Generated | Exists | Rows of the view tables |
+| `User`, `Role`, `Organization`, `Position`, `Responsibility` | Generated | Exists | Rows of the system tables |
 | `EntityEvent` | Generated | Exists | Row of the event table: which rule runs when |
 | `BusinessModelObject` | Generated | Exists | Groups a main item with its linked items |
-| `EntityMetadata` | By hand | Exists | All metadata tables; response of `/api/v1/metadata` from phase 6; described in `openapi.yaml` but not generated |
+| `EntityMetadata` | By hand | Exists | All metadata tables; response of `/api/v1/metadata`; described in `openapi.yaml` but not generated |
 
 Generated entities are listed by schema name: `Account` becomes the class `BusinessModelAccountEntity`
 and the interface `IAccount`.
@@ -147,17 +167,20 @@ item is placed in the slot with its number. This arrives in phase 8.
 ### Events
 
 Controls emit UI events such as `focus` or `change`. A table translates them into business events:
-`validate`, `change`, `submit` and `save`. `UiEventTranslationService` does this on the server; its endpoint
-arrives in phase 6, and the page uses it from phase 7.
+`validate`, `change`, `submit` and `save`. `UiEventTranslationService` does this on the server. The
+page uses it from phase 7.
 
 ### API
 
 | Path | State | Purpose |
 | --- | --- | --- |
 | `/api/v1/auth` | Exists | Sign in with GitHub, sign out, and the current user |
-| `/api/v1/metadata` | Phase 6 | Metadata tables |
-| `/api/v1/view` | Exists for one example account; the general version comes in phase 6 | Read and save data through a view |
-| `/api/v1/system/view` | Phase 6 | The same for system tables; administrators only |
+| `/api/v1/metadata` | Exists | Metadata tables |
+| `/api/v1/view/{viewId}` | Exists | Empty view; `POST` creates a record |
+| `/api/v1/view/{viewId}/records` | Exists | List of records, with filter and paging |
+| `/api/v1/view/{viewId}/{entityId}` | Exists | Read and change one record |
+| `/api/v1/view/{viewId}/{entityId}/events` | Exists | Run the rules of a UI event without saving |
+| `/api/v1/system/view/...` | Exists | The same for system tables; administrators only |
 
 ## Scripts
 
@@ -166,6 +189,7 @@ arrives in phase 6, and the page uses it from phase 7.
 | `npm run dev` | Start the server and open the API documentation at `/docs` |
 | `npm run dev:web` | Start the web application on port 4200; it needs the API on port 3000 |
 | `npm run user:add -- <github-username> [administrator]` | Let someone sign in, or change their role |
+| `npm run prepare:web-app` | Add the Account/Contact entity set and example data, then regenerate the model |
 | `npm start` | Run the compiled server; run `npm run build` first |
 | `npm run generate` | Validate `openapi.yaml`, generate the model and its documentation, and type-check it |
 | `npm run lint:api` | Validate `openapi.yaml`; the rules are in `redocly.yaml` |
@@ -195,6 +219,7 @@ import { UiLabelsService } from '@api/service/ui.label.service.ts';
 | `@api/model/entity/` | `src/generated/` |
 | `@api/routes/` | `src/routes/` |
 | `@api/rules/` | `src/rules/` |
+| `@api/auth/` | `src/auth/` |
 
 The web application can use only the first and third of these, to import types. They are defined again in
 `src/web/tsconfig.json` and `jest.web.config.js`. It must not import server code.

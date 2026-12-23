@@ -29,5 +29,83 @@
       "id": "account-view-template",
       "name": "Account View Template"
     }
+  },
+  {
+    "id": "system-user-view",
+    "name": "User",
+    "description": "Manages the user table; for administrators",
+    "object": {
+      "id": "user-object",
+      "name": "User"
+    },
+    "viewUiTemplate": {
+      "id": "system-user-template",
+      "name": "User"
+    }
+  },
+  {
+    "id": "system-role-view",
+    "name": "Role",
+    "description": "Manages the role table; for administrators",
+    "object": {
+      "id": "role-object",
+      "name": "Role"
+    },
+    "viewUiTemplate": {
+      "id": "system-role-template",
+      "name": "Role"
+    }
+  },
+  {
+    "id": "system-organization-view",
+    "name": "Organization",
+    "description": "Manages the organization table; for administrators",
+    "object": {
+      "id": "organization-object",
+      "name": "Organization"
+    },
+    "viewUiTemplate": {
+      "id": "system-organization-template",
+      "name": "Organization"
+    }
+  },
+  {
+    "id": "system-position-view",
+    "name": "Position",
+    "description": "Manages the position table; for administrators",
+    "object": {
+      "id": "position-object",
+      "name": "Position"
+    },
+    "viewUiTemplate": {
+      "id": "system-position-template",
+      "name": "Position"
+    }
+  },
+  {
+    "id": "system-responsibility-view",
+    "name": "Responsibility",
+    "description": "Manages the responsibility table; for administrators",
+    "object": {
+      "id": "responsibility-object",
+      "name": "Responsibility"
+    },
+    "viewUiTemplate": {
+      "id": "system-responsibility-template",
+      "name": "Responsibility"
+    }
+  },
+  {
+    "id": "system-view-view",
+    "name": "View",
+    "description": "Manages the view table; for administrators",
+    "object": {
+      "id": "view-object",
+      "name": "View"
+    },
+    "viewUiTemplate": {
+      "id": "system-view-template",
+      "name": "View"
+    }
   }
 ]

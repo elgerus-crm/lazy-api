@@ -1,8 +1,10 @@
 import { Router } from 'express';
 import type { CookieOptions, Request, RequestHandler } from 'express';
 
+import { ADMINISTRATOR_ROLE } from '@api/services/system-defaults.ts';
 import { SESSION_TIME_MS, SIGN_IN_TIME_MS } from './auth.service.ts';
 import type { AuthService } from './auth.service.ts';
+import type { User } from './users.ts';
 
 export const SESSION_COOKIE = 'session';
 export const SIGN_IN_COOKIE = 'sign-in';
@@ -82,3 +84,13 @@ export function requireUser(auth: AuthService): RequestHandler {
     next();
   };
 }
+
+/** Stops everyone but administrators. Use it after `requireUser`. */
+export const requireAdministrator: RequestHandler = (_request, response, next) => {
+  const user = response.locals.user as User;
+  if (user.role !== ADMINISTRATOR_ROLE) {
+    response.status(403).json({ code: 403, message: 'Only administrators may do this' });
+    return;
+  }
+  next();
+};

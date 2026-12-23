@@ -21,5 +21,41 @@
         }
       }
     ]
+  },
+  {
+    "id": "user-object",
+    "name": "User",
+    "main": "user",
+    "items": []
+  },
+  {
+    "id": "role-object",
+    "name": "Role",
+    "main": "role",
+    "items": []
+  },
+  {
+    "id": "organization-object",
+    "name": "Organization",
+    "main": "organization",
+    "items": []
+  },
+  {
+    "id": "position-object",
+    "name": "Position",
+    "main": "position",
+    "items": []
+  },
+  {
+    "id": "responsibility-object",
+    "name": "Responsibility",
+    "main": "responsibility",
+    "items": []
+  },
+  {
+    "id": "view-object",
+    "name": "View",
+    "main": "view",
+    "items": []
   }
 ]

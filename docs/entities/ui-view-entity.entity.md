@@ -26,6 +26,10 @@ properties:
     type: array
     items:
       $ref: '#/components/schemas/UiViewEntityItem'
+  total:
+    type: integer
+    minimum: 0
+    description: Number of all matching records; only in lists
   loading:
     type: boolean
     example: false
@@ -53,6 +57,7 @@ UI view entity data
 | `entityType` | `string` | Yes | Any | `"ui_view_entity"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
 | `uiEntityItems` | array of [UiViewEntityItem](ui-view-entity-item.entity.md) | Yes | Any | - | - |
+| `total` | `integer` | No | 0 or more | - | Number of all matching records; only in lists |
 | `loading` | `boolean` | No | `true`, `false` | `false` | - |
 
 ### Model entity fields

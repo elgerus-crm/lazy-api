@@ -270,7 +270,11 @@ describe('PUT /api/v1/view', () => {
     const entity = await readEntity({ creditLimit: '500' }, PENDING_PATH);
     expect(await request(PENDING_PATH, put(entity))).toEqual({
       status: 400,
-      body: { code: 400, message: 'creditLimit: only an active account can have credit' },
+      body: {
+        code: 400,
+        message: 'creditLimit: only an active account can have credit',
+        errors: [{ field: 'creditLimit', message: 'only an active account can have credit' }],
+      },
     });
     expect(getValues((await request(PENDING_PATH)).body)).toMatchObject({ creditLimit: '' });
   });

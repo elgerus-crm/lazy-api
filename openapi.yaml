@@ -92,114 +92,19 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-  /api/v1/accounts:
+  /api/v1/metadata:
     get:
-      summary: List accounts using RSQL / FIQL
-      description: |
-        Retrieves accounts filtered by an RSQL / FIQL query string.
-
-        **Supported RSQL / FIQL Operators:**
-        * `==` (Equal to)
-        * `!=` (Not equal to)
-        * `=gt=` or `>` (Greater than)
-        * `=ge=` or `>=` (Greater than or equal to)
-        * `=lt=` or `<` (Less than)
-        * `=le=` or `<=` (Less than or equal to)
-        * `=in=` (In list, e.g., `status=in=(active,pending)`)
-        * `=out=` (Not in list)
-        * `;` (Logical AND)
-        * `,` (Logical OR)
-
-        **Filterable Fields:** `id`, `name`, `email`, `status`, `isActive`, `createdAt`, `employeeCount`, `creditLimit`, `tags`, `address.city`, `address.country`.
-      operationId: listAccounts
-      parameters:
-        - name: query
-          in: query
-          required: false
-          description: RSQL / FIQL filter expression
-          schema:
-            type: string
-            minLength: 1
-          examples:
-            activeLargeAccounts:
-              summary: Active accounts with over 100 employees
-              value: 'status==active;employeeCount=gt=100'
-            spanishCities:
-              summary: Accounts in Bilbao or Madrid
-              value: 'address.country==ES;(address.city==Bilbao,address.city==Madrid)'
-            creditAndTags:
-              summary: Enterprise accounts with minimum credit limit
-              value: 'tags==enterprise;creditLimit=ge=10000'
+      summary: Get all metadata tables
+      operationId: getMetadata
       responses:
         '401':
           $ref: '#/components/responses/NotSignedIn'
         '200':
-          description: Accounts retrieved successfully
+          description: The metadata tables
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Accounts'
-        '400':
-          description: Invalid RSQL / FIQL query syntax or unknown field
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Error'
-    post:
-      summary: Create an account
-      description: Creates or updates a list of accounts. The server assigns the ID and creation date.
-      operationId: createAccount
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/Accounts'
-      responses:
-        '401':
-          $ref: '#/components/responses/NotSignedIn'
-        '201':
-          description: Account created successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Accounts'
-        '400':
-          description: Invalid account data
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Error'
-  /api/v1/account/{accountId}:
-    get:
-      summary: Get all entities for an account
-      description: Retrieves a list of entities associated with a specific account.
-      operationId: getEntitiesByAccount
-      parameters:
-        - name: accountId
-          in: path
-          required: true
-          description: Unique identifier of the account
-          schema:
-            type: string
-            example: 'acc_67890'
-      responses:
-        '401':
-          $ref: '#/components/responses/NotSignedIn'
-        '200':
-          description: List of entities retrieved successfully
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Account'
-        '404':
-          description: Account not found or no entities available
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Error'
+                $ref: '#/components/schemas/EntityMetadata'
   /api/v1/view/{viewId}:
     get:
       summary: Get view without entity ID
@@ -221,7 +126,65 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+    post:
+      summary: Create a record through a view
+      description: The server sets the id and the creation date.
+      operationId: createViewEntity
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+      requestBody:
+        $ref: '#/components/requestBodies/NewRecord'
+      responses:
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '201':
+          description: The view with the new record
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UiView'
+  /api/v1/view/{viewId}/records:
+    get:
+      summary: List the records of a view
+      description: |
+        The entity of the view has one item for each record, and `total` counts all matches.
 
+        **Filter operators (RSQL / FIQL):**
+        * `==` (Equal to)
+        * `!=` (Not equal to)
+        * `=gt=` or `>` (Greater than)
+        * `=ge=` or `>=` (Greater than or equal to)
+        * `=lt=` or `<` (Less than)
+        * `=le=` or `<=` (Less than or equal to)
+        * `=in=` (In list, e.g., `name=in=(Acme,Example)`)
+        * `=out=` (Not in list)
+        * `;` (Logical AND)
+        * `,` (Logical OR)
+
+        **Filterable fields:** `id`, `name`, and every field that has a control in the view.
+      operationId: listViewRecords
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/FilterParam'
+        - $ref: '#/components/parameters/OffsetParam'
+        - $ref: '#/components/parameters/LimitParam'
+      responses:
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '200':
+          description: The view with its records
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UiView'
   /api/v1/view/{viewId}/{entityId}:
     get:
       summary: Get view for a specific entity
@@ -280,6 +243,178 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+  /api/v1/view/{viewId}/{entityId}/events:
+    post:
+      summary: Run the rules of a UI event
+      description: Checks the record together with the changes in the request. Nothing is saved.
+      operationId: runViewEvent
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+      requestBody:
+        $ref: '#/components/requestBodies/UiEvent'
+      responses:
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '200':
+          $ref: '#/components/responses/EventResult'
+  /api/v1/system/view/{viewId}:
+    get:
+      summary: Get a system view without entity ID
+      operationId: getSystemView
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+      responses:
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '403':
+          $ref: '#/components/responses/NotAllowed'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '200':
+          description: The view
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UiView'
+    post:
+      summary: Create a record through a system view
+      description: The server creates an id if none is given.
+      operationId: createSystemViewEntity
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+      requestBody:
+        $ref: '#/components/requestBodies/NewRecord'
+      responses:
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '403':
+          $ref: '#/components/responses/NotAllowed'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '201':
+          description: The view with the new record
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UiView'
+  /api/v1/system/view/{viewId}/records:
+    get:
+      summary: List the records of a system view
+      description: |
+        The entity of the view has one item for each record, and `total` counts all matches.
+
+        **Filter operators (RSQL / FIQL):**
+        * `==` (Equal to)
+        * `!=` (Not equal to)
+        * `=gt=` or `>` (Greater than)
+        * `=ge=` or `>=` (Greater than or equal to)
+        * `=lt=` or `<` (Less than)
+        * `=le=` or `<=` (Less than or equal to)
+        * `=in=` (In list, e.g., `name=in=(Acme,Example)`)
+        * `=out=` (Not in list)
+        * `;` (Logical AND)
+        * `,` (Logical OR)
+
+        **Filterable fields:** `id`, `name`, and every field that has a control in the view.
+      operationId: listSystemViewRecords
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/FilterParam'
+        - $ref: '#/components/parameters/OffsetParam'
+        - $ref: '#/components/parameters/LimitParam'
+      responses:
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '403':
+          $ref: '#/components/responses/NotAllowed'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '200':
+          description: The view with its records
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UiView'
+  /api/v1/system/view/{viewId}/{entityId}:
+    get:
+      summary: Get a system view for a specific entity
+      operationId: getSystemViewByEntity
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+      responses:
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '403':
+          $ref: '#/components/responses/NotAllowed'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '200':
+          description: The view
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UiView'
+    put:
+      summary: Save an entity through a system view
+      description: Works like the normal view. The values of references must exist, and nobody can change their own role.
+      operationId: saveSystemViewEntity
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UiViewEntity'
+      responses:
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '403':
+          $ref: '#/components/responses/NotAllowed'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '200':
+          description: The view with the saved entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UiView'
+  /api/v1/system/view/{viewId}/{entityId}/events:
+    post:
+      summary: Run the rules of a UI event in a system view
+      description: Checks the record together with the changes in the request. Nothing is saved.
+      operationId: runSystemViewEvent
+      parameters:
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+      requestBody:
+        $ref: '#/components/requestBodies/UiEvent'
+      responses:
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '403':
+          $ref: '#/components/responses/NotAllowed'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '200':
+          $ref: '#/components/responses/EventResult'
 components:
   securitySchemes:
     cookieAuth:
@@ -294,7 +429,135 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/Error'
+    NotAllowed:
+      description: Only administrators may do this
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    InvalidRequest:
+      description: Invalid data or filter, or a broken rule
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    NotFound:
+      description: View or entity not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Conflict:
+      description: The id exists already
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    EventResult:
+      description: What the rules found; an empty list if everything is fine
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - errors
+            properties:
+              errors:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Error/properties/errors/items'
+  requestBodies:
+    NewRecord:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - uiEntityItems
+            properties:
+              id:
+                type: string
+                description: Only for system views
+              uiEntityItems:
+                type: array
+                items:
+                  type: object
+                  required:
+                    - uiAttributes
+                  properties:
+                    uiAttributes:
+                      $ref: '#/components/requestBodies/UiEvent/content/application~1json/schema/properties/attributes'
+    UiEvent:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - viewItemId
+              - controlId
+              - event
+              - attributes
+            properties:
+              viewItemId:
+                type: string
+                example: 'view-item-003'
+              controlId:
+                type: string
+                example: 'accountCreditLimitTextBox'
+              event:
+                $ref: '#/components/schemas/UiEventType'
+              attributes:
+                type: array
+                description: Values that the user entered
+                items:
+                  type: object
+                  required:
+                    - id
+                    - value
+                  properties:
+                    id:
+                      type: string
+                      example: 'creditLimit'
+                    value:
+                      type: string
+                      example: '500'
   parameters:
+    FilterParam:
+      name: query
+      in: query
+      required: false
+      description: RSQL / FIQL filter expression
+      schema:
+        type: string
+        minLength: 1
+      examples:
+        byName:
+          summary: Records with one of two names
+          value: 'name=in=("Acme Corporation","Example Studio")'
+        byCredit:
+          summary: Accounts with a minimum credit limit
+          value: 'creditLimit=ge=10000'
+    OffsetParam:
+      name: offset
+      in: query
+      required: false
+      description: Number of records to skip
+      schema:
+        type: integer
+        minimum: 0
+        default: 0
+    LimitParam:
+      name: limit
+      in: query
+      required: false
+      description: Number of records to return
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 200
+        default: 50
     ViewIdParam:
       name: viewId
       in: path
@@ -350,6 +613,7 @@ components:
           $ref: '#/components/schemas/AccountStatus'
         isActive:
           type: boolean
+          default: false
           description: Whether the account can currently be used
           example: true
         createdAt:
@@ -385,12 +649,6 @@ components:
         address:
           $ref: '#/components/schemas/Address'
 
-    Accounts:
-      type: array
-      description: List of accounts
-      items:
-        $ref: '#/components/schemas/Account'
-
     AccountStatus:
       type: string
       description: Lifecycle state of the account
@@ -399,6 +657,7 @@ components:
         - active
         - suspended
         - closed
+      default: pending
       example: active
 
     Address:
@@ -479,6 +738,7 @@ components:
 
     User:
       type: object
+      x-system: true
       description: Person who may sign in
       required:
         - id
@@ -487,6 +747,9 @@ components:
         - attributes
         - login
         - role
+        - organizationId
+        - positionId
+        - responsibilityId
       properties:
         id:
           type: string
@@ -509,15 +772,145 @@ components:
           description: GitHub username when the user was added
           example: 'octocat'
         role:
-          $ref: '#/components/schemas/UserRole'
+          type: string
+          x-references: role
+          description: Id of the role. Only `administrator` may manage the system tables
+          default: 'user'
+          example: 'user'
+        organizationId:
+          type: string
+          x-references: organization
+          description: Id of the organization
+          default: 'default-organization'
+          example: 'default-organization'
+        positionId:
+          type: string
+          x-references: position
+          description: Id of the position
+          default: 'default-position'
+          example: 'default-position'
+        responsibilityId:
+          type: string
+          x-references: responsibility
+          description: Id of the responsibility
+          default: 'default-responsibility'
+          example: 'default-responsibility'
 
-    UserRole:
-      type: string
-      description: Only administrators may manage the system tables
-      enum:
-        - user
-        - administrator
-      example: user
+    Role:
+      type: object
+      x-system: true
+      description: What a user may do. Only the role `administrator` gives rights
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+      properties:
+        id:
+          type: string
+          example: 'administrator'
+        name:
+          type: string
+          pattern: '\S'
+          example: 'Administrator'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'role'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        description:
+          type: string
+          description: What it is for
+
+    Organization:
+      type: object
+      x-system: true
+      description: Organization that users belong to
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+      properties:
+        id:
+          type: string
+          example: 'default-organization'
+        name:
+          type: string
+          pattern: '\S'
+          example: 'Default organization'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'organization'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        description:
+          type: string
+          description: What it is for
+
+    Position:
+      type: object
+      x-system: true
+      description: Position that a user has
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+      properties:
+        id:
+          type: string
+          example: 'default-position'
+        name:
+          type: string
+          pattern: '\S'
+          example: 'Default position'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'position'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        description:
+          type: string
+          description: What it is for
+
+    Responsibility:
+      type: object
+      x-system: true
+      description: Responsibility that a user has
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+      properties:
+        id:
+          type: string
+          example: 'default-responsibility'
+        name:
+          type: string
+          pattern: '\S'
+          example: 'Default responsibility'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'responsibility'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        description:
+          type: string
+          description: What it is for
 
     UiView:
       type: object
@@ -630,6 +1023,10 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/UiViewEntityItem'
+        total:
+          type: integer
+          minimum: 0
+          description: Number of all matching records; only in lists
         loading:
           type: boolean
           example: false
@@ -864,6 +1261,7 @@ components:
 
     BusinessModelObject:
       type: object
+      x-system: true
       description: A main entity together with its linked entities
       required:
         - id
@@ -991,6 +1389,7 @@ components:
 
     View:
       type: object
+      x-system: true
       description: Table row that defines a view
       required:
         - id
@@ -1046,6 +1445,7 @@ components:
 
     ViewTemplateSlot:
       type: object
+      x-system: true
       description: Table row that places a numbered slot in a page template
       required:
         - id
@@ -1108,6 +1508,7 @@ components:
 
     ViewItem:
       type: object
+      x-system: true
       description: Table row that defines a part of a view
       required:
         - id
@@ -1170,6 +1571,7 @@ components:
 
     ViewItemControl:
       type: object
+      x-system: true
       description: Table row that defines a control of a view item
       required:
         - id
@@ -1222,6 +1624,7 @@ components:
 
     EntityEvent:
       type: object
+      x-system: true
       description: Table row that says when a rule runs
       required:
         - id
@@ -1357,3 +1760,18 @@ components:
         message:
           type: string
           example: 'Entity not found'
+        errors:
+          type: array
+          description: Each problem in the data; left out for other errors
+          items:
+            type: object
+            required:
+              - message
+            properties:
+              field:
+                type: string
+                description: Field to correct; left out if the whole entity is wrong
+                example: 'creditLimit'
+              message:
+                type: string
+                example: 'only an active account can have credit'

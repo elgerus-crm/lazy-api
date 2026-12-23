@@ -37,5 +37,83 @@
       "name": "AccountDetailsPanel"
     },
     "slotNumber": 1
+  },
+  {
+    "id": "user-details",
+    "name": "UserDetails",
+    "view": {
+      "id": "system-user-view",
+      "name": "User"
+    },
+    "uiElement": {
+      "id": "user-panel",
+      "name": "UserDetailsPanel"
+    },
+    "slotNumber": 1
+  },
+  {
+    "id": "role-details",
+    "name": "RoleDetails",
+    "view": {
+      "id": "system-role-view",
+      "name": "Role"
+    },
+    "uiElement": {
+      "id": "role-panel",
+      "name": "RoleDetailsPanel"
+    },
+    "slotNumber": 1
+  },
+  {
+    "id": "organization-details",
+    "name": "OrganizationDetails",
+    "view": {
+      "id": "system-organization-view",
+      "name": "Organization"
+    },
+    "uiElement": {
+      "id": "organization-panel",
+      "name": "OrganizationDetailsPanel"
+    },
+    "slotNumber": 1
+  },
+  {
+    "id": "position-details",
+    "name": "PositionDetails",
+    "view": {
+      "id": "system-position-view",
+      "name": "Position"
+    },
+    "uiElement": {
+      "id": "position-panel",
+      "name": "PositionDetailsPanel"
+    },
+    "slotNumber": 1
+  },
+  {
+    "id": "responsibility-details",
+    "name": "ResponsibilityDetails",
+    "view": {
+      "id": "system-responsibility-view",
+      "name": "Responsibility"
+    },
+    "uiElement": {
+      "id": "responsibility-panel",
+      "name": "ResponsibilityDetailsPanel"
+    },
+    "slotNumber": 1
+  },
+  {
+    "id": "view-details",
+    "name": "ViewDetails",
+    "view": {
+      "id": "system-view-view",
+      "name": "View"
+    },
+    "uiElement": {
+      "id": "view-panel",
+      "name": "ViewDetailsPanel"
+    },
+    "slotNumber": 1
   }
 ]

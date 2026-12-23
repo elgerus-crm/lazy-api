@@ -8,11 +8,8 @@ import type { IBusinessModelObject } from '@api/model/entity/business-model-obje
 import type { EntityData } from '@api/model/metadata/general/entity.data.ts';
 import type { EntityRow } from '@api/model/metadata/general/entity-row.ts';
 import type { EntityMetadata } from '@api/model/metadata/model/entity.metadata.ts';
-import {
-  describeRuleResults,
-  EntityBusinessLogicService,
-} from '@api/rules/entity-business-logic.service.ts';
-import { fail } from '../data/data-source.adapter.ts';
+import { EntityBusinessLogicService } from '@api/rules/entity-business-logic.service.ts';
+import { failWithProblems } from '../data/data-source.adapter.ts';
 import type { EntityCheck } from '../data/data-source.adapter.ts';
 import { EntitySchemas } from '../data/entity-schemas.ts';
 import { GenericDataSourceService } from '../data/generic-data-source.service.ts';
@@ -189,9 +186,7 @@ describe('rules while saving', () => {
       (fields: string[]): EntityCheck =>
       (row) => {
         const broken = logic.event(row, 'validate', fields);
-        return broken.length === 0
-          ? { isOk: true, data: undefined }
-          : fail('invalid_data', describeRuleResults(broken));
+        return broken.length === 0 ? { isOk: true, data: undefined } : failWithProblems(broken);
       };
     await dataSource.update('account', 'acc_67890', { creditLimit: 0 });
 

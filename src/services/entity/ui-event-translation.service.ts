@@ -3,7 +3,7 @@ import { inject, injectable } from 'tsyringe';
 import type { UiEventType } from '@api/model/entity/ui-event-type.type.ts';
 import type { EntityRow } from '@api/model/metadata/general/entity-row.ts';
 import type { Result } from '@api/model/metadata/general/result.ts';
-import type { IRuleResult } from '@api/rules/business-rule.ts';
+import type { IProblem } from '@api/model/metadata/general/problem.ts';
 import { runRules } from '@api/rules/entity-business-logic.service.ts';
 import { fail } from '../data/data-source.adapter.ts';
 import type { DataSourceError } from '../data/data-source.adapter.ts';
@@ -30,7 +30,7 @@ export class UiEventTranslationService {
     address: IControlAddress,
     uiEvent: UiEventType,
     entity: EntityRow,
-  ): Promise<Result<IRuleResult[], DataSourceError>> {
+  ): Promise<Result<IProblem[], DataSourceError>> {
     const metadata = await this.metadataService.load();
     if (!metadata.isOk) return metadata;
     const reference = this.linkService.resolveField(metadata.data, address);

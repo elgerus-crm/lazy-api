@@ -29,6 +29,14 @@ Draw any view from its metadata. Needs phase 7.
   Change both before a view with an `objectItem` is added to the examples.
 - The "Credit limit" control is a text field. `controlType` has no value for numbers yet.
 
+## Learned in phase 6
+
+- A list is a `UiView` whose main entity has several `uiEntityItems` and a `total`. The page does not draw lists
+  yet, and `getValues` in `view-values.ts` would mix the rows.
+- Role, organization, position and responsibility are text fields that need an id. Their targets are marked with
+  `x-references`; use this to offer a choice, for example through the `choices` of an attribute.
+- Views of system tables use `/api/v1/system/view`, so `ViewApiService` must know the area of a view.
+
 ## Detailed design
 
 Every component uses `OnPush`, receives data through `input()` and reports events through `output()`.

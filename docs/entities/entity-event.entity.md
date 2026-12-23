@@ -1,5 +1,6 @@
 ---
 type: object
+x-system: true
 description: Table row that says when a rule runs
 required:
   - id

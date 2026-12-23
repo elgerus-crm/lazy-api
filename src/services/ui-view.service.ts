@@ -1,296 +1,325 @@
+import { randomUUID } from 'node:crypto';
+
 import { inject, injectable } from 'tsyringe';
 import { z } from 'zod';
 
-import { UI_VIEW_ENTITY_ATTRIBUTES } from '@api/model/entity/ui-view-entity-attributes.entity.ts';
-import { UI_VIEW_ENTITY_ITEM } from '@api/model/entity/ui-view-entity-item.entity.ts';
-import { UI_VIEW_ENTITY } from '@api/model/entity/ui-view-entity.entity.ts';
-import { UI_VIEW_ITEM_CONTROL } from '@api/model/entity/ui-view-item-control.entity.ts';
-import { UI_VIEW_ITEM } from '@api/model/entity/ui-view-item.entity.ts';
-import { UI_VIEW } from '@api/model/entity/ui-view.entity.ts';
-import {
-  describeRuleResults,
-  EntityBusinessLogicService,
-} from '@api/rules/entity-business-logic.service.ts';
-import { describeIssues } from './data/describe-issues.ts';
-import { fail as failData } from './data/data-source.adapter.ts';
-import { EntitySchemas } from './data/entity-schemas.ts';
-import { GenericDataSourceService } from './data/generic-data-source.service.ts';
-import { EntityLinkService } from './entity/entity-link.service.ts';
-import { MetadataService } from './metadata.service.ts';
-import type { IBusinessModelObject } from '@api/model/entity/business-model-object.entity.ts';
-import type { IUiViewEntityAttributes } from '@api/model/entity/ui-view-entity-attributes.entity.ts';
-import type { IUiViewEntityItem } from '@api/model/entity/ui-view-entity-item.entity.ts';
-import type { IUiViewEntity } from '@api/model/entity/ui-view-entity.entity.ts';
-import type { IUiViewItem } from '@api/model/entity/ui-view-item.entity.ts';
+import { USER } from '@api/model/entity/user.entity.ts';
 import type { IUiView } from '@api/model/entity/ui-view.entity.ts';
-import type { IViewItemControl } from '@api/model/entity/view-item-control.entity.ts';
-import type { IViewItem } from '@api/model/entity/view-item.entity.ts';
-import type { BaseEntity } from '@api/model/metadata/model/entity.entity.metadata.ts';
+import type { UiEventType } from '@api/model/entity/ui-event-type.type.ts';
 import type { EntityRow } from '@api/model/metadata/general/entity-row.ts';
 import type { EntityData } from '@api/model/metadata/general/entity.data.ts';
-import type { IAppError, Result } from '@api/model/metadata/general/result.ts';
-import type { EventRow } from '@api/rules/entity-business-logic.service.ts';
+import type { IProblem } from '@api/model/metadata/general/problem.ts';
+import type { Result } from '@api/model/metadata/general/result.ts';
+import type { EntityMetadata } from '@api/model/metadata/model/entity.metadata.ts';
+import { EntityBusinessLogicService } from '@api/rules/entity-business-logic.service.ts';
+import { fail, failWithProblems } from './data/data-source.adapter.ts';
+import { EntitySchemas } from './data/entity-schemas.ts';
+import { GenericDataSourceService } from './data/generic-data-source.service.ts';
+import { toProblems } from './data/to-problems.ts';
+import { EntityLinkService } from './entity/entity-link.service.ts';
+import { UiEventTranslationService } from './entity/ui-event-translation.service.ts';
+import { findWrongReferences, replaceRow } from './metadata-references.ts';
+import { MetadataService } from './metadata.service.ts';
+import {
+  findDefinition,
+  fromText,
+  getAttributeNames,
+  getShownItems,
+  toView,
+} from './view-builder.ts';
+import type { IViewData, IViewDefinition } from './view-builder.ts';
 import type { DataSourceError } from './data/data-source.adapter.ts';
-import type { FieldKind } from './data/rsql-filter.ts';
-import type { ILoadedObject } from './entity/entity-link.service.ts';
+import type { IQuery } from './data/generic-data-source.service.ts';
 
-export type ViewError = IAppError<'not_found' | 'invalid_data' | 'storage_error'>;
+/** Which views a request may use: those of business data, or those of system tables. */
+export type ViewArea = 'business' | 'system';
 
-const SavedEntitySchema = z.object({
-  id: z.string(),
-  uiEntityItems: z.array(
-    z.object({ uiAttributes: z.array(z.object({ id: z.string(), value: z.string() })) }),
-  ),
+export interface IViewRequest {
+  area: ViewArea;
+  viewId: string;
+  /** Id of the signed-in user. */
+  userId: string;
+}
+
+type ViewResult = Result<EntityData<IUiView>, DataSourceError>;
+
+/** A view that shows an entity, with everything that is needed to change it. */
+interface IOpenView {
+  request: IViewRequest;
+  metadata: EntityMetadata;
+  definition: IViewDefinition;
+  object: NonNullable<IViewDefinition['object']>;
+}
+
+const DEFAULT_LIMIT = 50;
+const MAXIMUM_LIMIT = 200;
+
+const AttributesSchema = z.array(z.object({ id: z.string(), value: z.string() }));
+const ItemsSchema = z.array(z.object({ uiAttributes: AttributesSchema }));
+const SavedEntitySchema = z.object({ id: z.string(), uiEntityItems: ItemsSchema });
+const NewEntitySchema = z.object({
+  // WHY: `/records` is a path of its own, so no entity can have this id.
+  id: z
+    .string()
+    .regex(/^(?!records$)[\w-]+$/, 'may contain only letters, digits, - and _')
+    .optional(),
+  uiEntityItems: ItemsSchema,
+});
+const UI_EVENTS = ['click', 'focus', 'blur', 'mouseOver', 'keyChange', 'change'] as const;
+const EventSchema = z.object({
+  viewItemId: z.string(),
+  controlId: z.string(),
+  event: z.enum(UI_EVENTS satisfies readonly UiEventType[]),
+  attributes: AttributesSchema,
 });
 
-interface IViewDefinition {
-  id: string;
-  name: string;
-  /** Business object that the view shows. */
-  object: EntityData<IBusinessModelObject> | undefined;
-  items: EntityData<IViewItem>[];
-  controls: EntityData<IViewItemControl>[];
-  events: EventRow[];
-}
-
-type GetFieldKind = (entityType: string, path: readonly string[]) => FieldKind | undefined;
-
-function fail(code: ViewError['code'], message: string): { isOk: false; error: ViewError } {
-  return { isOk: false, error: { code, message } };
-}
-
-/** Unknown types and broken files are mistakes of the server, not of the client. */
-function toViewError({ code, message }: DataSourceError): { isOk: false; error: ViewError } {
-  return fail(code === 'not_found' || code === 'invalid_data' ? code : 'storage_error', message);
-}
-
-function toEntity(
-  entityType: string,
-  { id, name }: BaseEntity,
-): BaseEntity & { entityType: string; attributes: object } {
-  return { id, name, entityType, attributes: {} };
-}
-
-function toViewItems(definition: IViewDefinition): Record<string, EntityData<IUiViewItem>> {
-  return Object.fromEntries(
-    definition.items.map((item) => {
-      const controls = definition.controls
-        .filter((control) => control.viewItem.id === item.id)
-        .map(({ id, name, attributeName, controlType, label, requiredLevel }) => ({
-          ...toEntity(UI_VIEW_ITEM_CONTROL, { id, name }),
-          label: label ?? attributeName,
-          attributeName,
-          controlType,
-          ...(requiredLevel === undefined ? {} : { requiredLevel }),
-        }));
-      return [
-        item.id,
-        {
-          ...toEntity(UI_VIEW_ITEM, item),
-          controls: Object.fromEntries(controls.map((control) => [control.id, control])),
-          viewItemMode: 'ENABLED',
-        },
-      ];
-    }),
-  );
-}
-
-/** The page sends every value as text. Text that does not fit stays as it is, so the check reports it. */
-function fromText(text: string, kind: FieldKind | undefined): unknown {
-  if (kind === undefined || kind === 'string') return text;
-  // An empty control removes the value.
-  if (text.trim() === '') return undefined;
-  if (kind === 'number') return Number.isFinite(Number(text)) ? Number(text) : text;
-  if (kind === 'boolean' && (text === 'true' || text === 'false')) return text === 'true';
-  return text;
-}
-
-function toAttribute(
-  name: string,
-  row: EntityRow,
-  kind: FieldKind | undefined,
-): EntityData<IUiViewEntityAttributes> {
-  const value = row[name];
-  const hasText = ['string', 'number', 'boolean'].includes(typeof value);
-  return {
-    ...toEntity(UI_VIEW_ENTITY_ATTRIBUTES, { id: name, name }),
-    value: hasText ? String(value) : '',
-    type: kind === 'number' || kind === 'boolean' ? kind : 'string',
-    businessLogic: [],
-  };
-}
-
-/** Controls of the main entity, or of one linked item. */
-function getAttributeNames(
-  { items, controls }: IViewDefinition,
-  objectItem?: string,
-): ReadonlySet<string> {
-  const itemIds = new Set(
-    items.filter((item) => item.objectItem === objectItem).map((item) => item.id),
-  );
-  return new Set(
-    controls
-      .filter((control) => itemIds.has(control.viewItem.id))
-      .map((control) => control.attributeName),
-  );
-}
-
-function toView(
-  definition: IViewDefinition,
-  loaded: ILoadedObject | undefined,
-  getFieldKind: GetFieldKind,
-): EntityData<IUiView> {
-  const { object } = definition;
-  const toItem = (
-    row: EntityRow,
-    entityType: string,
-    objectItem?: string,
-  ): EntityData<IUiViewEntityItem> => ({
-    ...toEntity(UI_VIEW_ENTITY_ITEM, row),
-    uiAttributes: [...getAttributeNames(definition, objectItem)].map((name) =>
-      toAttribute(name, row, getFieldKind(entityType, [name])),
-    ),
-    // Only the main entity can be saved.
-    isEditable: objectItem === undefined,
-    isInactive: false,
-  });
-
-  const entityObject: Record<string, EntityData<IUiViewEntity>> = {};
-  if (loaded !== undefined && object !== undefined) {
-    entityObject[object.main] = {
-      ...toEntity(UI_VIEW_ENTITY, loaded.main),
-      uiEntityItems: [toItem(loaded.main, object.main)],
-    };
-    for (const item of object.items) {
-      const rows = loaded.items[item.id];
-      if (rows === undefined) continue;
-      entityObject[item.id] = {
-        ...toEntity(UI_VIEW_ENTITY, item),
-        uiEntityItems: rows.map((row) => toItem(row, item.item, item.id)),
-      };
-    }
-  }
-  return {
-    ...toEntity(UI_VIEW, definition),
-    viewItems: toViewItems(definition),
-    entityObject,
-    loading: false,
-  };
-}
-
-/** Builds views from the metadata tables and saves the entity they show. */
+/** Builds views from the metadata tables, and changes the entity that they show. */
 @injectable()
 export class UiViewService {
   private readonly dataSource: GenericDataSourceService;
   private readonly metadataService: MetadataService;
   private readonly linkService: EntityLinkService;
+  private readonly eventService: UiEventTranslationService;
   private readonly schemas: EntitySchemas;
 
   constructor(
     @inject(GenericDataSourceService) dataSource: GenericDataSourceService,
     @inject(MetadataService) metadataService: MetadataService,
     @inject(EntityLinkService) linkService: EntityLinkService,
+    @inject(UiEventTranslationService) eventService: UiEventTranslationService,
     @inject(EntitySchemas) schemas: EntitySchemas,
   ) {
     this.dataSource = dataSource;
     this.metadataService = metadataService;
     this.linkService = linkService;
+    this.eventService = eventService;
     this.schemas = schemas;
   }
 
-  public async getView(
-    viewId: string,
-    entityId?: string,
-  ): Promise<Result<EntityData<IUiView>, ViewError>> {
-    const definition = await this.readDefinition(viewId);
-    if (!definition.isOk) return definition;
-    return entityId === undefined
-      ? { isOk: true, data: this.toView(definition.data) }
-      : this.readView(definition.data, entityId);
+  /** The view without an entity, which a page needs to create one. */
+  public async getEmptyView(request: IViewRequest): Promise<ViewResult> {
+    const found = await this.findView(request);
+    return found.isOk ? this.build(found.data.definition) : found;
+  }
+
+  public async getView(request: IViewRequest, entityId: string): Promise<ViewResult> {
+    const view = await this.openView(request);
+    return view.isOk ? this.readView(view.data, entityId) : view;
+  }
+
+  /** The main entity of the view gets one item for each match. */
+  public async list(request: IViewRequest, query: IQuery): Promise<ViewResult> {
+    const view = await this.openView(request);
+    if (!view.isOk) return view;
+    const { definition, object } = view.data;
+    const { filter, offset = 0, limit = DEFAULT_LIMIT } = query;
+    if (limit > MAXIMUM_LIMIT)
+      return fail('invalid_query', `limit must be ${MAXIMUM_LIMIT} or less`);
+
+    // WHY: a filter on a field that the view does not show would reveal its value.
+    const fields = new Set(['id', 'name', ...getAttributeNames(definition)]);
+    const [rows, total] = await Promise.all([
+      this.dataSource.find(object.main, { filter, offset, limit, fields }),
+      this.dataSource.count(object.main, { filter, fields }),
+    ]);
+    if (!rows.isOk) return rows;
+    if (!total.isOk) return total;
+    return this.build(definition, { main: rows.data, items: {}, total: total.data });
+  }
+
+  /** The server sets the id, but system tables may name their own. */
+  public async create(request: IViewRequest, body: unknown): Promise<ViewResult> {
+    const view = await this.openView(request);
+    if (!view.isOk) return view;
+    const { main } = view.data.object;
+    const parsed = NewEntitySchema.safeParse(body);
+    if (!parsed.success) return failWithProblems(toProblems(parsed.error));
+    const { id = `${main}_${randomUUID()}`, uiEntityItems } = parsed.data;
+    if (parsed.data.id !== undefined && request.area !== 'system') {
+      return failWithProblems([{ field: 'id', message: 'is set by the server' }]);
+    }
+    const values = this.toValues(
+      view.data,
+      uiEntityItems.flatMap((item) => item.uiAttributes),
+    );
+    if (!values.isOk) return values;
+
+    const row = this.schemas.parse(main, {
+      ...values.data,
+      id,
+      ...(this.schemas.hasField(main, 'createdAt') ? { createdAt: new Date().toISOString() } : {}),
+    });
+    if (!row.isOk) return failWithProblems(row.error);
+    const problems = [
+      ...(await this.findMissingRows(main, row.data)),
+      ...this.checkRow(view.data, row.data),
+    ];
+    if (problems.length > 0) return failWithProblems(problems);
+    const created = await this.dataSource.create(main, row.data);
+    return created.isOk ? this.readView(view.data, id) : created;
   }
 
   /** Changes only the given attributes, which must have a control in the view, and checks the rules. */
-  public async save(
-    viewId: string,
-    entityId: string,
-    entity: unknown,
-  ): Promise<Result<EntityData<IUiView>, ViewError>> {
-    const definition = await this.readDefinition(viewId);
-    if (!definition.isOk) return definition;
-    const { object, events } = definition.data;
-    if (object === undefined) return fail('not_found', `View ${viewId} shows no entity`);
-    const current = await this.dataSource.get(object.main, entityId);
-    if (!current.isOk) return toViewError(current.error);
+  public async save(request: IViewRequest, entityId: string, body: unknown): Promise<ViewResult> {
+    const view = await this.openView(request);
+    if (!view.isOk) return view;
+    const { main } = view.data.object;
+    const current = await this.dataSource.get(main, entityId);
+    if (!current.isOk) return current;
 
-    const parsed = SavedEntitySchema.safeParse(entity);
-    if (!parsed.success) return fail('invalid_data', describeIssues(parsed.error));
+    const parsed = SavedEntitySchema.safeParse(body);
+    if (!parsed.success) return failWithProblems(toProblems(parsed.error));
     if (parsed.data.id !== entityId) {
       return fail(
         'invalid_data',
         `The body has id ${parsed.data.id}, but the path has ${entityId}`,
       );
     }
+    const changes = this.toValues(
+      view.data,
+      parsed.data.uiEntityItems.flatMap((item) => item.uiAttributes),
+    );
+    if (!changes.isOk) return changes;
+    const { role } = changes.data;
+    if (
+      main === USER &&
+      entityId === request.userId &&
+      role !== undefined &&
+      role !== current.data.role
+    ) {
+      return failWithProblems([{ field: 'role', message: 'you cannot change your own role' }]);
+    }
+    const missing = await this.findMissingRows(main, changes.data);
+    if (missing.length > 0) return failWithProblems(missing);
 
-    const attributes = parsed.data.uiEntityItems.flatMap((item) => item.uiAttributes);
-    const editable = getAttributeNames(definition.data);
+    const saved = await this.dataSource.update(main, entityId, changes.data, (row) => {
+      const problems = this.checkRow(view.data, row, Object.keys(changes.data));
+      return problems.length === 0 ? { isOk: true, data: undefined } : failWithProblems(problems);
+    });
+    return saved.isOk ? this.readView(view.data, entityId) : saved;
+  }
+
+  /** Runs the rules of a UI event on the entity with the values that the user entered. Saves nothing. */
+  public async runEvent(
+    request: IViewRequest,
+    entityId: string,
+    body: unknown,
+  ): Promise<Result<IProblem[], DataSourceError>> {
+    const view = await this.openView(request);
+    if (!view.isOk) return view;
+    const { main } = view.data.object;
+    const current = await this.dataSource.get(main, entityId);
+    if (!current.isOk) return current;
+    const parsed = EventSchema.safeParse(body);
+    if (!parsed.success) return failWithProblems(toProblems(parsed.error));
+    const { viewItemId, controlId, event, attributes } = parsed.data;
+    const changes = this.toValues(view.data, attributes);
+    if (!changes.isOk) return changes;
+
+    const row = this.schemas.parse(main, { ...current.data, ...changes.data });
+    // The user is still typing, so wrong values are a normal result and not an error.
+    if (!row.isOk) return { isOk: true, data: row.error };
+    return this.eventService.handle(
+      { viewId: request.viewId, viewItemId, controlId },
+      event,
+      row.data,
+    );
+  }
+
+  /** Rules, and for metadata tables also their references. With `fields`, only rules of these fields. */
+  private checkRow({ metadata }: IOpenView, row: EntityRow, fields?: string[]): IProblem[] {
+    const logic = new EntityBusinessLogicService(metadata.events);
+    // WHY: a wrong reference would stop the next start of the server.
+    const changed = replaceRow(metadata, row);
+    const wrong = changed === undefined ? [] : findWrongReferences(changed, this.schemas);
+    return [
+      ...logic.event(row, 'validate', fields),
+      ...logic.event(row, 'save', fields),
+      ...wrong.map((message) => ({ message })),
+    ];
+  }
+
+  /** Values such as `organizationId` must be the id of a row in another table. */
+  private async findMissingRows(
+    entityType: string,
+    values: Readonly<Record<string, unknown>>,
+  ): Promise<IProblem[]> {
+    const problems: IProblem[] = [];
+    for (const [field, target] of this.schemas.getReferences(entityType)) {
+      const id = values[field];
+      if (typeof id !== 'string') continue;
+      const row = await this.dataSource.get(target, id);
+      if (row.isOk) continue;
+      if (row.error.code !== 'not_found') throw new Error(row.error.message);
+      problems.push({ field, message: `there is no ${target} ${id}` });
+    }
+    return problems;
+  }
+
+  private toValues(
+    { definition, object }: IOpenView,
+    attributes: z.infer<typeof AttributesSchema>,
+  ): Result<Record<string, unknown>, DataSourceError> {
+    const editable = getAttributeNames(definition);
     const unknown = attributes.find((attribute) => !editable.has(attribute.id));
     if (unknown !== undefined) {
-      return fail('invalid_data', `Attribute ${unknown.id} cannot be changed in view ${viewId}`);
+      return fail(
+        'invalid_data',
+        `Attribute ${unknown.id} cannot be changed in view ${definition.id}`,
+      );
     }
-
-    const changes = Object.fromEntries(
-      attributes.map(({ id, value }) => [
-        id,
-        fromText(value, this.schemas.getFieldKind(object.main, [id])),
-      ]),
-    );
-    const logic = new EntityBusinessLogicService(events);
-    const fields = Object.keys(changes);
-    const saved = await this.dataSource.update(object.main, entityId, changes, (row) => {
-      const broken = [...logic.event(row, 'validate', fields), ...logic.event(row, 'save', fields)];
-      return broken.length === 0
-        ? { isOk: true, data: undefined }
-        : failData('invalid_data', describeRuleResults(broken));
-    });
-    return saved.isOk ? this.readView(definition.data, entityId) : toViewError(saved.error);
+    const values = attributes.map(({ id, value }) => [
+      id,
+      fromText(value, this.schemas.getFieldKind(object.main, [id])),
+    ]);
+    return { isOk: true, data: Object.fromEntries(values) as Record<string, unknown> };
   }
 
-  private toView(definition: IViewDefinition, loaded?: ILoadedObject): EntityData<IUiView> {
-    return toView(definition, loaded, (type, path) => this.schemas.getFieldKind(type, path));
+  private build(definition: IViewDefinition, data?: IViewData): ViewResult {
+    const view = toView(definition, data, (type, path) => this.schemas.getFieldKind(type, path));
+    return { isOk: true, data: view };
   }
 
-  private async readView(
-    definition: IViewDefinition,
-    entityId: string,
-  ): Promise<Result<EntityData<IUiView>, ViewError>> {
-    const { id, object, items } = definition;
-    if (object === undefined) return fail('not_found', `View ${id} shows no entity`);
-    const shown = new Set(items.flatMap((item) => item.objectItem ?? []));
-    const loaded = await this.linkService.load(object, entityId, shown);
-    return loaded.isOk
-      ? { isOk: true, data: this.toView(definition, loaded.data) }
-      : toViewError(loaded.error);
+  private async readView({ definition, object }: IOpenView, entityId: string): Promise<ViewResult> {
+    const loaded = await this.linkService.load(object, entityId, getShownItems(definition));
+    if (!loaded.isOk) return loaded;
+    return this.build(definition, { main: [loaded.data.main], items: loaded.data.items });
   }
 
-  private async readDefinition(viewId: string): Promise<Result<IViewDefinition, ViewError>> {
+  private async openView(request: IViewRequest): Promise<Result<IOpenView, DataSourceError>> {
+    const found = await this.findView(request);
+    if (!found.isOk) return found;
+    const { definition, metadata } = found.data;
+    const { object } = definition;
+    return object === undefined
+      ? fail('not_found', `View ${request.viewId} shows no entity`)
+      : { isOk: true, data: { request, metadata, definition, object } };
+  }
+
+  private async findView({
+    area,
+    viewId,
+  }: IViewRequest): Promise<
+    Result<{ definition: IViewDefinition; metadata: EntityMetadata }, DataSourceError>
+  > {
     const metadata = await this.metadataService.load();
-    if (!metadata.isOk) return fail('storage_error', metadata.error.message);
-    const { objects, views, viewItems, controls, events } = metadata.data;
+    if (!metadata.isOk) return metadata;
+    const definition = findDefinition(metadata.data, viewId);
+    // WHY: views of another area count as unknown, so nobody learns that they exist.
+    return definition === undefined || !this.isInArea(definition, area)
+      ? fail('not_found', `View ${viewId} not found`)
+      : { isOk: true, data: { definition, metadata: metadata.data } };
+  }
 
-    const view = views.find((candidate) => candidate.id === viewId);
-    if (view === undefined) return fail('not_found', `View ${viewId} not found`);
-    const items = viewItems.filter((item) => item.view.id === viewId);
-    const itemIds = new Set(items.map((item) => item.id));
-    return {
-      isOk: true,
-      data: {
-        id: view.id,
-        name: view.name,
-        object: objects.find((object) => object.id === view.object?.id),
-        items,
-        controls: controls.filter((control) => itemIds.has(control.viewItem.id)),
-        events,
-      },
-    };
+  /** A business view must not show a system table, also not as a linked item. */
+  private isInArea(definition: IViewDefinition, area: ViewArea): boolean {
+    const { object } = definition;
+    const isSystem = object !== undefined && this.schemas.isSystem(object.main);
+    if (area === 'system') return isSystem;
+    const shown = getShownItems(definition);
+    return (
+      !isSystem &&
+      !object?.items.some(({ id, item }) => shown.has(id) && this.schemas.isSystem(item))
+    );
   }
 }

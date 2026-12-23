@@ -1,5 +1,6 @@
 ---
 type: object
+x-system: true
 description: Table row that defines a control of a view item
 required:
   - id

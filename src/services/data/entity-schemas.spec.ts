@@ -3,6 +3,7 @@ import path from 'node:path';
 
 import { describe, expect, it } from '@jest/globals';
 
+import { describeProblems } from '@api/model/metadata/general/problem.ts';
 import { EntitySchemas } from './entity-schemas.ts';
 
 const schemas = EntitySchemas.fromFile('openapi.yaml');
@@ -52,7 +53,7 @@ describe('EntitySchemas', () => {
   });
 
   it.each([
-    ['a missing field', { email: undefined }, 'email: '],
+    ['a missing field', { email: undefined }, 'email: is required'],
     ['a wrong format', { email: 'x' }, 'email: Invalid email address'],
     ['a blank name', { name: '  ' }, 'name: must not be blank'],
     ['a value outside a list', { status: 'new' }, 'status: '],
@@ -65,7 +66,7 @@ describe('EntitySchemas', () => {
     ['another entity type', { entityType: 'address' }, 'entityType: '],
   ])('rejects %s', (_case, change, message) => {
     const result = schemas.parse('account', { ...ACCOUNT, ...change });
-    expect(result.isOk || result.error).toContain(message);
+    expect(result.isOk || describeProblems(result.error)).toContain(message);
   });
 
   it('accepts null only where the description allows it', () => {
@@ -80,7 +81,7 @@ describe('EntitySchemas', () => {
     });
     expect(schemas.parseField('account', 'email', 'x')).toEqual({
       isOk: false,
-      error: 'email: Invalid email address',
+      error: [{ field: 'email', message: 'Invalid email address' }],
     });
     for (const field of ['unknown', 'constructor']) {
       expect(schemas.parseField('account', field, 'x').isOk).toBe(false);

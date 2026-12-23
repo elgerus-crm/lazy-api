@@ -52,6 +52,14 @@ export class LocalJsonAdapter implements IDataSourceAdapter {
     return { isOk: true, data: matches.slice(offset, end) };
   }
 
+  async count(
+    entityType: string,
+    { filter }: IParsedQuery,
+  ): Promise<Result<number, DataSourceError>> {
+    const rows = await this.find(entityType, { filter });
+    return rows.isOk ? { isOk: true, data: rows.data.length } : rows;
+  }
+
   async get(entityType: string, id: string): Promise<RowResult> {
     const rows = await this.readRows(entityType);
     if (!rows.isOk) return rows;

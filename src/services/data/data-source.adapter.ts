@@ -1,10 +1,15 @@
+import { describeProblems } from '@api/model/metadata/general/problem.ts';
+import type { IProblem } from '@api/model/metadata/general/problem.ts';
 import type { IAppError, Result } from '@api/model/metadata/general/result.ts';
 import type { EntityRow } from '@api/model/metadata/general/entity-row.ts';
 import type { Filter } from './rsql-filter.ts';
 
 export type DataSourceError = IAppError<
   'not_found' | 'conflict' | 'invalid_query' | 'invalid_data' | 'unknown_type' | 'storage_error'
->;
+> & {
+  /** Each problem in the data, if the code is `invalid_data`. */
+  problems?: readonly IProblem[];
+};
 
 /** New values by field name. Fields that are not mentioned stay as they are. */
 export type EntityChanges = Readonly<Record<string, unknown>>;
@@ -24,6 +29,8 @@ export interface IParsedQuery {
  */
 export interface IDataSourceAdapter {
   find(entityType: string, query: IParsedQuery): Promise<Result<EntityRow[], DataSourceError>>;
+  /** Counts the matches; it ignores offset and limit. */
+  count(entityType: string, query: IParsedQuery): Promise<Result<number, DataSourceError>>;
   get(entityType: string, id: string): Promise<Result<EntityRow, DataSourceError>>;
   /** Returns `conflict` if the id exists. */
   create(entityType: string, row: EntityRow): Promise<Result<EntityRow, DataSourceError>>;
@@ -52,4 +59,12 @@ export function fail(
     isOk: false,
     error: details === undefined ? { code, message } : { code, message, details },
   };
+}
+
+export function failWithProblems(problems: readonly IProblem[]): {
+  isOk: false;
+  error: DataSourceError;
+} {
+  const error = { code: 'invalid_data', message: describeProblems(problems), problems } as const;
+  return { isOk: false, error };
 }

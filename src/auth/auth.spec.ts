@@ -11,6 +11,7 @@ import { load } from 'js-yaml';
 import { EntitySchemas } from '@api/services/data/entity-schemas.ts';
 import { GenericDataSourceService } from '@api/services/data/generic-data-source.service.ts';
 import { LocalJsonAdapter } from '@api/services/data/local-json.adapter.ts';
+import { ensureSystemDefaults } from '@api/services/system-defaults.ts';
 import { createApp } from '../app.ts';
 import { SESSION_TIME_MS, SIGN_IN_TIME_MS } from './auth.service.ts';
 import type { AuthService } from './auth.service.ts';
@@ -199,20 +200,23 @@ describe('session', () => {
 });
 
 describe('addUser', () => {
-  it('adds a user, and changes the role later', async () => {
+  beforeEach(() => ensureSystemDefaults(dataSource));
+
+  it('adds a user, and later changes only the role', async () => {
     await writeFile(path.join(folder, 'user.json'), '[]');
     expect(await addUser(github, dataSource, 'octocat')).toMatchObject(USER_ROW);
+    await dataSource.update('user', USER_ROW.id, { organizationId: 'sales' });
     await addUser(github, dataSource, 'octocat', 'administrator');
     expect(await dataSource.find('user')).toMatchObject({
       isOk: true,
-      data: [{ ...USER_ROW, role: 'administrator' }],
+      data: [{ ...USER_ROW, role: 'administrator', organizationId: 'sales' }],
     });
   });
 
   it.each([
     [undefined, undefined, 'Usage'],
     ['../user', undefined, 'Usage'],
-    ['octocat', 'admin', 'Unknown role admin'],
+    ['octocat', 'admin', 'There is no role admin'],
     ['nobody', undefined, 'no account nobody'],
   ])('rejects %s %s', async (login, role, message) => {
     await expect(addUser(github, dataSource, login, role)).rejects.toThrow(message);

@@ -53,5 +53,180 @@
     "attributeName": "creditLimit",
     "controlType": "text",
     "label": "Credit limit"
+  },
+  {
+    "id": "userNameTextBox",
+    "name": "userNameTextBox",
+    "viewItem": {
+      "id": "user-details",
+      "name": "UserDetails"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "userRoleTextBox",
+    "name": "userRoleTextBox",
+    "viewItem": {
+      "id": "user-details",
+      "name": "UserDetails"
+    },
+    "attributeName": "role",
+    "controlType": "text",
+    "label": "Role",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "userOrganizationIdTextBox",
+    "name": "userOrganizationIdTextBox",
+    "viewItem": {
+      "id": "user-details",
+      "name": "UserDetails"
+    },
+    "attributeName": "organizationId",
+    "controlType": "text",
+    "label": "Organization",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "userPositionIdTextBox",
+    "name": "userPositionIdTextBox",
+    "viewItem": {
+      "id": "user-details",
+      "name": "UserDetails"
+    },
+    "attributeName": "positionId",
+    "controlType": "text",
+    "label": "Position",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "userResponsibilityIdTextBox",
+    "name": "userResponsibilityIdTextBox",
+    "viewItem": {
+      "id": "user-details",
+      "name": "UserDetails"
+    },
+    "attributeName": "responsibilityId",
+    "controlType": "text",
+    "label": "Responsibility",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "roleNameTextBox",
+    "name": "roleNameTextBox",
+    "viewItem": {
+      "id": "role-details",
+      "name": "RoleDetails"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "roleDescriptionTextBox",
+    "name": "roleDescriptionTextBox",
+    "viewItem": {
+      "id": "role-details",
+      "name": "RoleDetails"
+    },
+    "attributeName": "description",
+    "controlType": "text",
+    "label": "Description"
+  },
+  {
+    "id": "organizationNameTextBox",
+    "name": "organizationNameTextBox",
+    "viewItem": {
+      "id": "organization-details",
+      "name": "OrganizationDetails"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "organizationDescriptionTextBox",
+    "name": "organizationDescriptionTextBox",
+    "viewItem": {
+      "id": "organization-details",
+      "name": "OrganizationDetails"
+    },
+    "attributeName": "description",
+    "controlType": "text",
+    "label": "Description"
+  },
+  {
+    "id": "positionNameTextBox",
+    "name": "positionNameTextBox",
+    "viewItem": {
+      "id": "position-details",
+      "name": "PositionDetails"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "positionDescriptionTextBox",
+    "name": "positionDescriptionTextBox",
+    "viewItem": {
+      "id": "position-details",
+      "name": "PositionDetails"
+    },
+    "attributeName": "description",
+    "controlType": "text",
+    "label": "Description"
+  },
+  {
+    "id": "responsibilityNameTextBox",
+    "name": "responsibilityNameTextBox",
+    "viewItem": {
+      "id": "responsibility-details",
+      "name": "ResponsibilityDetails"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "responsibilityDescriptionTextBox",
+    "name": "responsibilityDescriptionTextBox",
+    "viewItem": {
+      "id": "responsibility-details",
+      "name": "ResponsibilityDetails"
+    },
+    "attributeName": "description",
+    "controlType": "text",
+    "label": "Description"
+  },
+  {
+    "id": "viewNameTextBox",
+    "name": "viewNameTextBox",
+    "viewItem": {
+      "id": "view-details",
+      "name": "ViewDetails"
+    },
+    "attributeName": "name",
+    "controlType": "text",
+    "label": "Name",
+    "requiredLevel": "REQUIRED"
+  },
+  {
+    "id": "viewDescriptionTextBox",
+    "name": "viewDescriptionTextBox",
+    "viewItem": {
+      "id": "view-details",
+      "name": "ViewDetails"
+    },
+    "attributeName": "description",
+    "controlType": "text",
+    "label": "Description"
   }
 ]

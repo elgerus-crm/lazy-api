@@ -11,6 +11,7 @@ import type { Express } from 'express';
 
 import { EntitySchemas } from '@api/services/data/entity-schemas.ts';
 import { assertMetadata } from '@api/services/metadata-references.ts';
+import { ensureSystemDefaults } from '@api/services/system-defaults.ts';
 import { MetadataService } from '@api/services/metadata.service.ts';
 import { GenericDataSourceService } from '@api/services/data/generic-data-source.service.ts';
 import { createApp } from './app.ts';
@@ -55,6 +56,7 @@ async function main(): Promise<void> {
     new GithubClient(),
     container.resolve(GenericDataSourceService),
   );
+  await ensureSystemDefaults(container.resolve(GenericDataSourceService));
   await assertMetadata(container.resolve(MetadataService), container.resolve(EntitySchemas));
   const app =
     process.env.NODE_ENV === 'production'

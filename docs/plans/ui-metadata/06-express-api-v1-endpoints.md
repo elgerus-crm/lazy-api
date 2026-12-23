@@ -1,6 +1,7 @@
 # Phase 6: API endpoints
 
-- **Status:** draft
+- **Status:** done. Decisions made while building are in
+  `docs/plans/2026-12-23-phase-6-api-endpoints-and-system-administration.md`
 
 ## Goal and prerequisites
 
@@ -23,8 +24,6 @@ sign-in with GitHub, which both exist.
 
 - `MetadataService.load()` already returns the response of `GET /api/v1/metadata`.
 - `View` is generated now, so only the other system entities are missing.
-- Remove the `no-unused-components` line from `redocly.yaml` when the metadata endpoint uses
-  `EntityMetadata`.
 
 ## Learned in phase 4
 
@@ -66,7 +65,7 @@ sign-in with GitHub, which both exist.
 | `GET /api/v1/view/{viewId}/{entityId}` | A view with data |
 | `GET /api/v1/view/{viewId}/records` | Records of a view, with filter and paging |
 | `POST /api/v1/view/{viewId}` | Create a record |
-| `PUT /api/v1/view/{viewId}/{entityId}` | Create or update a record |
+| `PUT /api/v1/view/{viewId}/{entityId}` | Change a record |
 | `POST /api/v1/view/{viewId}/{entityId}/events` | Run a UI event |
 | `/api/v1/system/view/...` | The same operations for system tables |
 
@@ -88,13 +87,14 @@ Passwords and other secrets are never part of the `User` schema.
 ## Files to create or modify
 
 - `openapi.yaml`, `redocly.yaml`, `tsoa.json`, `src/ioc.ts`
-- `src/controllers/metadata.controller.ts`, `ui-view.controller.ts`, `system-view.controller.ts`
-- `src/services/ui-view.service.ts`, `src/auth/auth.routes.ts`
+- `src/controllers/metadata.controller.ts`, `ui-view.controller.ts`, `system-view.controller.ts`, and their
+  base classes `api-controller.ts` and `view-controller.ts`
+- `src/services/ui-view.service.ts`, `view-builder.ts`, `system-defaults.ts`, `src/auth/auth.routes.ts`
 - Sample system tables in `examples/`
 
 ## Acceptance criteria
 
-- [ ] Every path in `openapi.yaml` has a route, and the other way round.
-- [ ] System endpoints return 401 when not signed in and 403 to normal users.
-- [ ] System entities cannot be reached through `/api/v1/view`.
-- [ ] Errors use the `Error` schema.
+- [x] Every path in `openapi.yaml` has a route, and the other way round.
+- [x] System endpoints return 401 when not signed in and 403 to normal users.
+- [x] System entities cannot be reached through `/api/v1/view`.
+- [x] Errors use the `Error` schema.

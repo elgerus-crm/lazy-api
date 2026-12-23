@@ -6,6 +6,10 @@ import { fetchMiddlewares } from '@tsoa/runtime';
 import { ExpressTemplateService } from '@tsoa/runtime/express';
 // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
 import { UiViewController } from './../controllers/ui-view.controller.js';
+// WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+import { SystemViewController } from './../controllers/system-view.controller.js';
+// WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+import { MetadataController } from './../controllers/metadata.controller.js';
 import { iocContainer } from './../ioc.js';
 import type { IocContainer, IocContainerFactory } from '@tsoa/runtime';
 import type { Request as ExRequest, Response as ExResponse, RequestHandler, Router } from 'express';
@@ -27,6 +31,7 @@ export function RegisterRoutes(app: Router) {
   // ###########################################################################################################
 
   const argsUiViewController_getView: Record<string, TsoaRoute.ParameterSchema> = {
+    request: { in: 'request', name: 'request', required: true, dataType: 'object' },
     viewId: { in: 'path', name: 'viewId', required: true, dataType: 'string' },
   };
   app.get(
@@ -70,7 +75,110 @@ export function RegisterRoutes(app: Router) {
     },
   );
   // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+  const argsUiViewController_createViewEntity: Record<string, TsoaRoute.ParameterSchema> = {
+    request: { in: 'request', name: 'request', required: true, dataType: 'object' },
+    viewId: { in: 'path', name: 'viewId', required: true, dataType: 'string' },
+    entity: { in: 'body', name: 'entity', required: true, dataType: 'any' },
+  };
+  app.post(
+    '/api/v1/view/:viewId',
+    ...fetchMiddlewares<RequestHandler>(UiViewController),
+    ...fetchMiddlewares<RequestHandler>(UiViewController.prototype.createViewEntity),
+
+    async function UiViewController_createViewEntity(
+      request: ExRequest,
+      response: ExResponse,
+      next: any,
+    ) {
+      // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+
+      let validatedArgs: any[] = [];
+      try {
+        validatedArgs = templateService.getValidatedArgs({
+          args: argsUiViewController_createViewEntity,
+          request,
+          response,
+          next,
+        });
+
+        const container: IocContainer =
+          typeof iocContainer === 'function'
+            ? (iocContainer as IocContainerFactory)(request)
+            : iocContainer;
+
+        const controller: any = await container.get<UiViewController>(UiViewController);
+        if (typeof controller['setStatus'] === 'function') {
+          controller.setStatus(undefined);
+        }
+
+        await templateService.apiHandler({
+          methodName: 'createViewEntity',
+          controller,
+          response,
+          next,
+          validatedArgs,
+          successStatus: undefined,
+        });
+      } catch (err) {
+        return next(err);
+      }
+    },
+  );
+  // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+  const argsUiViewController_listViewRecords: Record<string, TsoaRoute.ParameterSchema> = {
+    request: { in: 'request', name: 'request', required: true, dataType: 'object' },
+    viewId: { in: 'path', name: 'viewId', required: true, dataType: 'string' },
+    query: { in: 'query', name: 'query', dataType: 'string' },
+    offset: { in: 'query', name: 'offset', dataType: 'double' },
+    limit: { in: 'query', name: 'limit', dataType: 'double' },
+  };
+  app.get(
+    '/api/v1/view/:viewId/records',
+    ...fetchMiddlewares<RequestHandler>(UiViewController),
+    ...fetchMiddlewares<RequestHandler>(UiViewController.prototype.listViewRecords),
+
+    async function UiViewController_listViewRecords(
+      request: ExRequest,
+      response: ExResponse,
+      next: any,
+    ) {
+      // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+
+      let validatedArgs: any[] = [];
+      try {
+        validatedArgs = templateService.getValidatedArgs({
+          args: argsUiViewController_listViewRecords,
+          request,
+          response,
+          next,
+        });
+
+        const container: IocContainer =
+          typeof iocContainer === 'function'
+            ? (iocContainer as IocContainerFactory)(request)
+            : iocContainer;
+
+        const controller: any = await container.get<UiViewController>(UiViewController);
+        if (typeof controller['setStatus'] === 'function') {
+          controller.setStatus(undefined);
+        }
+
+        await templateService.apiHandler({
+          methodName: 'listViewRecords',
+          controller,
+          response,
+          next,
+          validatedArgs,
+          successStatus: undefined,
+        });
+      } catch (err) {
+        return next(err);
+      }
+    },
+  );
+  // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
   const argsUiViewController_getViewByEntity: Record<string, TsoaRoute.ParameterSchema> = {
+    request: { in: 'request', name: 'request', required: true, dataType: 'object' },
     viewId: { in: 'path', name: 'viewId', required: true, dataType: 'string' },
     entityId: { in: 'path', name: 'entityId', required: true, dataType: 'string' },
   };
@@ -120,6 +228,7 @@ export function RegisterRoutes(app: Router) {
   );
   // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
   const argsUiViewController_saveViewEntity: Record<string, TsoaRoute.ParameterSchema> = {
+    request: { in: 'request', name: 'request', required: true, dataType: 'object' },
     viewId: { in: 'path', name: 'viewId', required: true, dataType: 'string' },
     entityId: { in: 'path', name: 'entityId', required: true, dataType: 'string' },
     entity: { in: 'body', name: 'entity', required: true, dataType: 'any' },
@@ -157,6 +266,409 @@ export function RegisterRoutes(app: Router) {
 
         await templateService.apiHandler({
           methodName: 'saveViewEntity',
+          controller,
+          response,
+          next,
+          validatedArgs,
+          successStatus: undefined,
+        });
+      } catch (err) {
+        return next(err);
+      }
+    },
+  );
+  // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+  const argsUiViewController_runViewEvent: Record<string, TsoaRoute.ParameterSchema> = {
+    request: { in: 'request', name: 'request', required: true, dataType: 'object' },
+    viewId: { in: 'path', name: 'viewId', required: true, dataType: 'string' },
+    entityId: { in: 'path', name: 'entityId', required: true, dataType: 'string' },
+    event: { in: 'body', name: 'event', required: true, dataType: 'any' },
+  };
+  app.post(
+    '/api/v1/view/:viewId/:entityId/events',
+    ...fetchMiddlewares<RequestHandler>(UiViewController),
+    ...fetchMiddlewares<RequestHandler>(UiViewController.prototype.runViewEvent),
+
+    async function UiViewController_runViewEvent(
+      request: ExRequest,
+      response: ExResponse,
+      next: any,
+    ) {
+      // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+
+      let validatedArgs: any[] = [];
+      try {
+        validatedArgs = templateService.getValidatedArgs({
+          args: argsUiViewController_runViewEvent,
+          request,
+          response,
+          next,
+        });
+
+        const container: IocContainer =
+          typeof iocContainer === 'function'
+            ? (iocContainer as IocContainerFactory)(request)
+            : iocContainer;
+
+        const controller: any = await container.get<UiViewController>(UiViewController);
+        if (typeof controller['setStatus'] === 'function') {
+          controller.setStatus(undefined);
+        }
+
+        await templateService.apiHandler({
+          methodName: 'runViewEvent',
+          controller,
+          response,
+          next,
+          validatedArgs,
+          successStatus: undefined,
+        });
+      } catch (err) {
+        return next(err);
+      }
+    },
+  );
+  // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+  const argsSystemViewController_getSystemView: Record<string, TsoaRoute.ParameterSchema> = {
+    request: { in: 'request', name: 'request', required: true, dataType: 'object' },
+    viewId: { in: 'path', name: 'viewId', required: true, dataType: 'string' },
+  };
+  app.get(
+    '/api/v1/system/view/:viewId',
+    ...fetchMiddlewares<RequestHandler>(SystemViewController),
+    ...fetchMiddlewares<RequestHandler>(SystemViewController.prototype.getSystemView),
+
+    async function SystemViewController_getSystemView(
+      request: ExRequest,
+      response: ExResponse,
+      next: any,
+    ) {
+      // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+
+      let validatedArgs: any[] = [];
+      try {
+        validatedArgs = templateService.getValidatedArgs({
+          args: argsSystemViewController_getSystemView,
+          request,
+          response,
+          next,
+        });
+
+        const container: IocContainer =
+          typeof iocContainer === 'function'
+            ? (iocContainer as IocContainerFactory)(request)
+            : iocContainer;
+
+        const controller: any = await container.get<SystemViewController>(SystemViewController);
+        if (typeof controller['setStatus'] === 'function') {
+          controller.setStatus(undefined);
+        }
+
+        await templateService.apiHandler({
+          methodName: 'getSystemView',
+          controller,
+          response,
+          next,
+          validatedArgs,
+          successStatus: undefined,
+        });
+      } catch (err) {
+        return next(err);
+      }
+    },
+  );
+  // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+  const argsSystemViewController_createSystemViewEntity: Record<string, TsoaRoute.ParameterSchema> =
+    {
+      request: { in: 'request', name: 'request', required: true, dataType: 'object' },
+      viewId: { in: 'path', name: 'viewId', required: true, dataType: 'string' },
+      entity: { in: 'body', name: 'entity', required: true, dataType: 'any' },
+    };
+  app.post(
+    '/api/v1/system/view/:viewId',
+    ...fetchMiddlewares<RequestHandler>(SystemViewController),
+    ...fetchMiddlewares<RequestHandler>(SystemViewController.prototype.createSystemViewEntity),
+
+    async function SystemViewController_createSystemViewEntity(
+      request: ExRequest,
+      response: ExResponse,
+      next: any,
+    ) {
+      // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+
+      let validatedArgs: any[] = [];
+      try {
+        validatedArgs = templateService.getValidatedArgs({
+          args: argsSystemViewController_createSystemViewEntity,
+          request,
+          response,
+          next,
+        });
+
+        const container: IocContainer =
+          typeof iocContainer === 'function'
+            ? (iocContainer as IocContainerFactory)(request)
+            : iocContainer;
+
+        const controller: any = await container.get<SystemViewController>(SystemViewController);
+        if (typeof controller['setStatus'] === 'function') {
+          controller.setStatus(undefined);
+        }
+
+        await templateService.apiHandler({
+          methodName: 'createSystemViewEntity',
+          controller,
+          response,
+          next,
+          validatedArgs,
+          successStatus: undefined,
+        });
+      } catch (err) {
+        return next(err);
+      }
+    },
+  );
+  // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+  const argsSystemViewController_listSystemViewRecords: Record<string, TsoaRoute.ParameterSchema> =
+    {
+      request: { in: 'request', name: 'request', required: true, dataType: 'object' },
+      viewId: { in: 'path', name: 'viewId', required: true, dataType: 'string' },
+      query: { in: 'query', name: 'query', dataType: 'string' },
+      offset: { in: 'query', name: 'offset', dataType: 'double' },
+      limit: { in: 'query', name: 'limit', dataType: 'double' },
+    };
+  app.get(
+    '/api/v1/system/view/:viewId/records',
+    ...fetchMiddlewares<RequestHandler>(SystemViewController),
+    ...fetchMiddlewares<RequestHandler>(SystemViewController.prototype.listSystemViewRecords),
+
+    async function SystemViewController_listSystemViewRecords(
+      request: ExRequest,
+      response: ExResponse,
+      next: any,
+    ) {
+      // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+
+      let validatedArgs: any[] = [];
+      try {
+        validatedArgs = templateService.getValidatedArgs({
+          args: argsSystemViewController_listSystemViewRecords,
+          request,
+          response,
+          next,
+        });
+
+        const container: IocContainer =
+          typeof iocContainer === 'function'
+            ? (iocContainer as IocContainerFactory)(request)
+            : iocContainer;
+
+        const controller: any = await container.get<SystemViewController>(SystemViewController);
+        if (typeof controller['setStatus'] === 'function') {
+          controller.setStatus(undefined);
+        }
+
+        await templateService.apiHandler({
+          methodName: 'listSystemViewRecords',
+          controller,
+          response,
+          next,
+          validatedArgs,
+          successStatus: undefined,
+        });
+      } catch (err) {
+        return next(err);
+      }
+    },
+  );
+  // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+  const argsSystemViewController_getSystemViewByEntity: Record<string, TsoaRoute.ParameterSchema> =
+    {
+      request: { in: 'request', name: 'request', required: true, dataType: 'object' },
+      viewId: { in: 'path', name: 'viewId', required: true, dataType: 'string' },
+      entityId: { in: 'path', name: 'entityId', required: true, dataType: 'string' },
+    };
+  app.get(
+    '/api/v1/system/view/:viewId/:entityId',
+    ...fetchMiddlewares<RequestHandler>(SystemViewController),
+    ...fetchMiddlewares<RequestHandler>(SystemViewController.prototype.getSystemViewByEntity),
+
+    async function SystemViewController_getSystemViewByEntity(
+      request: ExRequest,
+      response: ExResponse,
+      next: any,
+    ) {
+      // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+
+      let validatedArgs: any[] = [];
+      try {
+        validatedArgs = templateService.getValidatedArgs({
+          args: argsSystemViewController_getSystemViewByEntity,
+          request,
+          response,
+          next,
+        });
+
+        const container: IocContainer =
+          typeof iocContainer === 'function'
+            ? (iocContainer as IocContainerFactory)(request)
+            : iocContainer;
+
+        const controller: any = await container.get<SystemViewController>(SystemViewController);
+        if (typeof controller['setStatus'] === 'function') {
+          controller.setStatus(undefined);
+        }
+
+        await templateService.apiHandler({
+          methodName: 'getSystemViewByEntity',
+          controller,
+          response,
+          next,
+          validatedArgs,
+          successStatus: undefined,
+        });
+      } catch (err) {
+        return next(err);
+      }
+    },
+  );
+  // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+  const argsSystemViewController_saveSystemViewEntity: Record<string, TsoaRoute.ParameterSchema> = {
+    request: { in: 'request', name: 'request', required: true, dataType: 'object' },
+    viewId: { in: 'path', name: 'viewId', required: true, dataType: 'string' },
+    entityId: { in: 'path', name: 'entityId', required: true, dataType: 'string' },
+    entity: { in: 'body', name: 'entity', required: true, dataType: 'any' },
+  };
+  app.put(
+    '/api/v1/system/view/:viewId/:entityId',
+    ...fetchMiddlewares<RequestHandler>(SystemViewController),
+    ...fetchMiddlewares<RequestHandler>(SystemViewController.prototype.saveSystemViewEntity),
+
+    async function SystemViewController_saveSystemViewEntity(
+      request: ExRequest,
+      response: ExResponse,
+      next: any,
+    ) {
+      // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+
+      let validatedArgs: any[] = [];
+      try {
+        validatedArgs = templateService.getValidatedArgs({
+          args: argsSystemViewController_saveSystemViewEntity,
+          request,
+          response,
+          next,
+        });
+
+        const container: IocContainer =
+          typeof iocContainer === 'function'
+            ? (iocContainer as IocContainerFactory)(request)
+            : iocContainer;
+
+        const controller: any = await container.get<SystemViewController>(SystemViewController);
+        if (typeof controller['setStatus'] === 'function') {
+          controller.setStatus(undefined);
+        }
+
+        await templateService.apiHandler({
+          methodName: 'saveSystemViewEntity',
+          controller,
+          response,
+          next,
+          validatedArgs,
+          successStatus: undefined,
+        });
+      } catch (err) {
+        return next(err);
+      }
+    },
+  );
+  // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+  const argsSystemViewController_runSystemViewEvent: Record<string, TsoaRoute.ParameterSchema> = {
+    request: { in: 'request', name: 'request', required: true, dataType: 'object' },
+    viewId: { in: 'path', name: 'viewId', required: true, dataType: 'string' },
+    entityId: { in: 'path', name: 'entityId', required: true, dataType: 'string' },
+    event: { in: 'body', name: 'event', required: true, dataType: 'any' },
+  };
+  app.post(
+    '/api/v1/system/view/:viewId/:entityId/events',
+    ...fetchMiddlewares<RequestHandler>(SystemViewController),
+    ...fetchMiddlewares<RequestHandler>(SystemViewController.prototype.runSystemViewEvent),
+
+    async function SystemViewController_runSystemViewEvent(
+      request: ExRequest,
+      response: ExResponse,
+      next: any,
+    ) {
+      // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+
+      let validatedArgs: any[] = [];
+      try {
+        validatedArgs = templateService.getValidatedArgs({
+          args: argsSystemViewController_runSystemViewEvent,
+          request,
+          response,
+          next,
+        });
+
+        const container: IocContainer =
+          typeof iocContainer === 'function'
+            ? (iocContainer as IocContainerFactory)(request)
+            : iocContainer;
+
+        const controller: any = await container.get<SystemViewController>(SystemViewController);
+        if (typeof controller['setStatus'] === 'function') {
+          controller.setStatus(undefined);
+        }
+
+        await templateService.apiHandler({
+          methodName: 'runSystemViewEvent',
+          controller,
+          response,
+          next,
+          validatedArgs,
+          successStatus: undefined,
+        });
+      } catch (err) {
+        return next(err);
+      }
+    },
+  );
+  // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+  const argsMetadataController_getMetadata: Record<string, TsoaRoute.ParameterSchema> = {};
+  app.get(
+    '/api/v1/metadata',
+    ...fetchMiddlewares<RequestHandler>(MetadataController),
+    ...fetchMiddlewares<RequestHandler>(MetadataController.prototype.getMetadata),
+
+    async function MetadataController_getMetadata(
+      request: ExRequest,
+      response: ExResponse,
+      next: any,
+    ) {
+      // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+
+      let validatedArgs: any[] = [];
+      try {
+        validatedArgs = templateService.getValidatedArgs({
+          args: argsMetadataController_getMetadata,
+          request,
+          response,
+          next,
+        });
+
+        const container: IocContainer =
+          typeof iocContainer === 'function'
+            ? (iocContainer as IocContainerFactory)(request)
+            : iocContainer;
+
+        const controller: any = await container.get<MetadataController>(MetadataController);
+        if (typeof controller['setStatus'] === 'function') {
+          controller.setStatus(undefined);
+        }
+
+        await templateService.apiHandler({
+          methodName: 'getMetadata',
           controller,
           response,
           next,

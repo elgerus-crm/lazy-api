@@ -1,5 +1,6 @@
 ---
 type: object
+x-system: true
 description: Table row that places a numbered slot in a page template
 required:
   - id

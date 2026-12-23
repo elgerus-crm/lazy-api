@@ -1,5 +1,6 @@
 ---
 type: object
+x-system: true
 description: A main entity together with its linked entities
 required:
   - id

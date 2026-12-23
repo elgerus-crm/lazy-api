@@ -38,6 +38,7 @@ properties:
     $ref: '#/components/schemas/AccountStatus'
   isActive:
     type: boolean
+    default: false
     description: Whether the account can currently be used
     example: true
   createdAt:
@@ -96,8 +97,8 @@ Customer account that owns entities
 | `entityType` | `string` | Yes | Any | `"account"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
 | `email` | `string` (email) | Yes | Valid email | `"contact@example.com"` | Primary contact email address |
-| `status` | `AccountStatus` | Yes | `pending`, `active`, `suspended`, `closed` | `"active"` | Lifecycle state of the account |
-| `isActive` | `boolean` | Yes | `true`, `false` | `true` | Whether the account can currently be used |
+| `status` | `AccountStatus` | Yes | `pending`, `active`, `suspended`, `closed`; default `"pending"` | `"active"` | Lifecycle state of the account |
+| `isActive` | `boolean` | Yes | `true`, `false`; default `false` | `true` | Whether the account can currently be used |
 | `createdAt` | `string` (date-time) | Yes | Valid date-time | `"2026-01-15T09:30:00Z"` | Creation date and time, assigned by the server |
 | `phone` | `string` | No | can be `null` | `"+34 600 000 000"` | Contact phone number, or null if removed |
 | `employeeCount` | `integer` | No | 0 or more | `250` | Number of employees |

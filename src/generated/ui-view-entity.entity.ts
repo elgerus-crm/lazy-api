@@ -7,13 +7,17 @@ import type { IUiViewEntityItem } from './ui-view-entity-item.entity.js';
 /** Value of `entityType` in every UiViewEntity. */
 export const UI_VIEW_ENTITY = 'ui_view_entity';
 
-export type UiViewEntityAttributeName = EntityAttributeName | 'uiEntityItems' | 'loading';
+export type UiViewEntityAttributeName = EntityAttributeName | 'uiEntityItems' | 'total' | 'loading';
 
 /**
  * UI view entity data
  */
 export interface IUiViewEntity extends UiEntity<UiViewEntityAttributeName> {
   uiEntityItems: IUiViewEntityItem[];
+  /**
+   * Number of all matching records; only in lists
+   */
+  total?: number;
   loading?: boolean;
 }
 

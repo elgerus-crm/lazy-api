@@ -1,9 +1,10 @@
 import { inject, injectable } from 'tsyringe';
 
 import type { EntityRow } from '@api/model/metadata/general/entity-row.ts';
+import { describeProblems } from '@api/model/metadata/general/problem.ts';
 import type { Result } from '@api/model/metadata/general/result.ts';
 import type { BaseEntity } from '@api/model/metadata/model/entity.entity.metadata.ts';
-import { DATA_SOURCE_ADAPTER, fail } from './data-source.adapter.ts';
+import { DATA_SOURCE_ADAPTER, fail, failWithProblems } from './data-source.adapter.ts';
 import { EntitySchemas } from './entity-schemas.ts';
 import { parseFilter } from './rsql-filter.ts';
 import type {
@@ -15,8 +16,10 @@ import type {
 } from './data-source.adapter.ts';
 
 export interface IQuery {
-  /** RSQL, as described for `/api/v1/accounts` in `openapi.yaml`. */
+  /** RSQL, as described for `/records` in `openapi.yaml`. */
   filter?: string;
+  /** Fields that the filter may use; all fields if left out. */
+  fields?: ReadonlySet<string>;
   offset?: number;
   limit?: number;
 }
@@ -59,6 +62,16 @@ export class GenericDataSourceService {
     return { isOk: true, data: entities };
   }
 
+  /** Counts all matches of the filter. */
+  async count(
+    entityType: string,
+    { filter, fields }: IQuery = {},
+  ): Promise<Result<number, DataSourceError>> {
+    if (!this.schemas.has(entityType)) return this.unknownType(entityType);
+    const query = this.parseQuery(entityType, { filter, fields });
+    return query.isOk ? this.adapter.count(entityType, query.data) : query;
+  }
+
   async get<T extends BaseEntity = EntityRow>(
     entityType: string,
     id: string,
@@ -92,9 +105,10 @@ export class GenericDataSourceService {
     if (!this.schemas.has(entityType)) return this.unknownType(entityType);
     const checked: Record<string, unknown> = {};
     for (const [field, value] of Object.entries(changes)) {
-      if (FIXED_FIELDS.includes(field)) return fail('invalid_data', `${field}: cannot be changed`);
+      if (FIXED_FIELDS.includes(field))
+        return failWithProblems([{ field, message: 'cannot be changed' }]);
       const result = this.schemas.parseField(entityType, field, value);
-      if (!result.isOk) return fail('invalid_data', result.error);
+      if (!result.isOk) return failWithProblems(result.error);
       checked[field] = result.data;
     }
     const updated = await this.adapter.update(entityType, id, checked, (row) => {
@@ -123,7 +137,7 @@ export class GenericDataSourceService {
   private checkNew(entityType: string, entity: unknown): Result<EntityRow, DataSourceError> {
     if (!this.schemas.has(entityType)) return this.unknownType(entityType);
     const row = this.schemas.parse(entityType, entity);
-    return row.isOk ? row : fail('invalid_data', row.error);
+    return row.isOk ? row : failWithProblems(row.error);
   }
 
   /** WHY: people edit the JSON files by hand, so stored rows can be wrong too. */
@@ -134,11 +148,14 @@ export class GenericDataSourceService {
     const entity = this.schemas.parse(entityType, row);
     return entity.isOk
       ? { isOk: true, data: entity.data as BaseEntity as T }
-      : fail('storage_error', `Stored ${entityType} ${row.id} is invalid: ${entity.error}`);
+      : fail(
+          'storage_error',
+          `Stored ${entityType} ${row.id} is invalid: ${describeProblems(entity.error)}`,
+        );
   }
 
   private parseQuery(entityType: string, query: IQuery): Result<IParsedQuery, DataSourceError> {
-    const { filter, offset, limit } = query;
+    const { filter, fields, offset, limit } = query;
     if (offset !== undefined && !(Number.isInteger(offset) && offset >= 0)) {
       return fail('invalid_query', 'offset must be 0 or more');
     }
@@ -146,7 +163,11 @@ export class GenericDataSourceService {
       return fail('invalid_query', 'limit must be 1 or more');
     }
     if (filter === undefined) return { isOk: true, data: { offset, limit } };
-    const parsed = parseFilter(filter, (path) => this.schemas.getFieldKind(entityType, path));
+    const parsed = parseFilter(filter, (path) =>
+      fields === undefined || fields.has(path[0] ?? '')
+        ? this.schemas.getFieldKind(entityType, path)
+        : undefined,
+    );
     return parsed.isOk
       ? { isOk: true, data: { offset, limit, filter: parsed.data } }
       : fail('invalid_query', parsed.error);

@@ -2,13 +2,14 @@ import type { EntityEventType } from '@api/model/entity/entity-event-type.type.t
 import type { IEntityEvent } from '@api/model/entity/entity-event.entity.ts';
 import type { EntityData } from '@api/model/metadata/general/entity.data.ts';
 import type { EntityRow } from '@api/model/metadata/general/entity-row.ts';
-import type { IEntityBusinessLogicService, IRuleResult } from './business-rule.ts';
+import type { IProblem } from '@api/model/metadata/general/problem.ts';
+import type { IEntityBusinessLogicService } from './business-rule.ts';
 import { getRule } from './rules.ts';
 
 export type EventRow = EntityData<IEntityEvent>;
 
 /** Runs the rules of the given rows in the order of the table, each rule once. */
-export function runRules(rows: readonly EventRow[], entity: EntityRow): IRuleResult[] {
+export function runRules(rows: readonly EventRow[], entity: EntityRow): IProblem[] {
   const names = rows
     .filter((row) => row.targetEntity === entity.entityType)
     .toSorted((left, right) => left.order - right.order)
@@ -22,13 +23,6 @@ export function runRules(rows: readonly EventRow[], entity: EntityRow): IRuleRes
   });
 }
 
-/** One line that clients can show, in the same form as the errors of wrong data. */
-export function describeRuleResults(results: readonly IRuleResult[]): string {
-  return results
-    .map(({ field, message }) => (field === undefined ? message : `${field}: ${message}`))
-    .join('; ');
-}
-
 /** Finds the rules of a business event in the event table and runs them. */
 export class EntityBusinessLogicService implements IEntityBusinessLogicService {
   private readonly events: readonly EventRow[];
@@ -37,7 +31,7 @@ export class EntityBusinessLogicService implements IEntityBusinessLogicService {
     this.events = events;
   }
 
-  event(entity: EntityRow, type: EntityEventType, fields?: readonly string[]): IRuleResult[] {
+  event(entity: EntityRow, type: EntityEventType, fields?: readonly string[]): IProblem[] {
     const rows = this.events.filter(
       ({ event, targetField }) =>
         event === type &&

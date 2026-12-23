@@ -1,5 +1,6 @@
 ---
 type: object
+x-system: true
 description: Table row that defines a part of a view
 required:
   - id

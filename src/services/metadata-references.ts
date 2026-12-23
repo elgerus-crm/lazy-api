@@ -1,4 +1,11 @@
-import type { EntityMetadata } from '@api/model/metadata/model/entity.metadata.ts';
+import { BUSINESS_MODEL_OBJECT } from '@api/model/entity/business-model-object.entity.ts';
+import { ENTITY_EVENT } from '@api/model/entity/entity-event.entity.ts';
+import { VIEW_ITEM_CONTROL } from '@api/model/entity/view-item-control.entity.ts';
+import { VIEW_ITEM } from '@api/model/entity/view-item.entity.ts';
+import { VIEW_TEMPLATE_SLOT } from '@api/model/entity/view-template-slot.entity.ts';
+import { VIEW } from '@api/model/entity/view.entity.ts';
+import type { EntityRow } from '@api/model/metadata/general/entity-row.ts';
+import { EntityMetadata } from '@api/model/metadata/model/entity.metadata.ts';
 import { getRule } from '@api/rules/rules.ts';
 import type { EntitySchemas } from './data/entity-schemas.ts';
 import type { MetadataService } from './metadata.service.ts';
@@ -67,6 +74,24 @@ export function findWrongReferences(metadata: EntityMetadata, schemas: EntitySch
     check(getRule(targetEntity, rule) !== undefined, row, `unknown rule ${rule}`);
   }
   return problems;
+}
+
+const TABLES = {
+  [BUSINESS_MODEL_OBJECT]: 'objects',
+  [VIEW]: 'views',
+  [VIEW_TEMPLATE_SLOT]: 'templateSlots',
+  [VIEW_ITEM]: 'viewItems',
+  [VIEW_ITEM_CONTROL]: 'controls',
+  [ENTITY_EVENT]: 'events',
+} as const;
+
+/** The tables with one row added or replaced, or undefined if the row is not in a metadata table. */
+export function replaceRow(metadata: EntityMetadata, row: EntityRow): EntityMetadata | undefined {
+  const entityType = String(row.entityType);
+  if (!Object.hasOwn(TABLES, entityType)) return undefined;
+  const table = TABLES[entityType as keyof typeof TABLES];
+  const rows = [...metadata[table].filter(({ id }) => id !== row.id), row];
+  return new EntityMetadata({ ...metadata, [table]: rows });
 }
 
 /** Throws if the tables cannot be read or refer to something unknown. Call it before the server starts. */

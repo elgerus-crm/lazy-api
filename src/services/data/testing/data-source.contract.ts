@@ -107,6 +107,20 @@ export function describeDataSource(
       expect(result.isOk && result.data.map((row) => row.id)).toEqual(['3']);
     });
 
+    it('counts all matches', async () => {
+      for (const id of ['1', '2', '3']) await adapter.create(TYPE, createRow(id));
+      const filter = {
+        type: 'condition',
+        path: ['id'],
+        kind: 'string',
+        operator: '!=',
+        values: ['2'],
+      } as const;
+      expect(await adapter.count(TYPE, {})).toEqual({ isOk: true, data: 3 });
+      const query = { filter: { ...filter, path: ['id'], values: ['2'] }, limit: 1 };
+      expect(await adapter.count(TYPE, query)).toEqual({ isOk: true, data: 2 });
+    });
+
     it('keeps all of 20 simultaneous updates', async () => {
       await adapter.create(TYPE, createRow('1'));
       await adapter.create(TYPE, createRow('2'));

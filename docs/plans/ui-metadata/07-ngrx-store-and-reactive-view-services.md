@@ -42,6 +42,15 @@ open question 2. This design assumes the classic NgRx store.
   page, so the store must keep the edited values.
 - `UserMenuComponent` loads the user itself. Move this to the store as well.
 
+## Learned in phase 6
+
+- `POST /api/v1/view/{viewId}/{entityId}/events` runs the rules on the server with the unsaved values. It solves the
+  missing `status` from phase 5. It needs a saved record, so a new one is checked only when it is created.
+- It also reports wrong values, in every field that was sent. Show only those that the user has already left.
+- Errors have a list `errors` with `field` and `message`. The type is `IProblem` in
+  `src/model/metadata/general/problem.ts`, which replaces the `IRuleResult` in the design below.
+- `signInInterceptor` handles 401 only. A 403 needs its own message.
+
 ## Detailed design
 
 **The store holds plain data, not class instances.** NgRx expects state that can be serialised, and

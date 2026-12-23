@@ -5,8 +5,9 @@ import { z } from 'zod';
 
 import { toSnakeCase } from '@api/model/metadata/general/entity-type.ts';
 import type { EntityRow } from '@api/model/metadata/general/entity-row.ts';
+import type { IProblem } from '@api/model/metadata/general/problem.ts';
 import type { Result } from '@api/model/metadata/general/result.ts';
-import { describeIssues } from './describe-issues.ts';
+import { toProblems } from './to-problems.ts';
 import type { FieldKind } from './rsql-filter.ts';
 
 const SpecSchema = z.object({
@@ -76,32 +77,44 @@ export class EntitySchemas {
   }
 
   hasField(entityType: string, field: string): boolean {
-    return (
-      getProperty(this.definitions[this.names.get(entityType) ?? ''] ?? {}, field) !== undefined
-    );
+    return getProperty(this.getDefinition(entityType) ?? {}, field) !== undefined;
+  }
+
+  /** Only administrators may reach system tables, marked with `x-system` in `openapi.yaml`. */
+  isSystem(entityType: string): boolean {
+    return this.getDefinition(entityType)?.['x-system'] === true;
+  }
+
+  /** Fields that hold the id of a row in another table, marked with `x-references`. */
+  getReferences(entityType: string): [field: string, target: string][] {
+    const properties = this.getDefinition(entityType)?.properties;
+    return Object.entries(isRecord(properties) ? properties : {}).flatMap(([field, property]) => {
+      const target = isRecord(property) ? property['x-references'] : undefined;
+      return typeof target === 'string' ? [[field, target]] : [];
+    });
   }
 
   /** Checks a complete entity and adds `entityType` and `attributes` where they are missing. */
-  parse(entityType: string, value: unknown): Result<EntityRow, string> {
+  parse(entityType: string, value: unknown): Result<EntityRow, IProblem[]> {
     const checked = this.getCheck(entityType).safeParse(value);
-    if (!checked.success) return { isOk: false, error: describeIssues(checked.error) };
+    if (!checked.success) return { isOk: false, error: toProblems(checked.error) };
     return { isOk: true, data: RowSchema.parse(checked.data) };
   }
 
-  parseField(entityType: string, field: string, value: unknown): Result<unknown, string> {
+  parseField(entityType: string, field: string, value: unknown): Result<unknown, IProblem[]> {
     const { shape } = this.getCheck(entityType);
     if (!Object.hasOwn(shape, field)) {
-      return { isOk: false, error: `${field}: is not a field of ${entityType}` };
+      return { isOk: false, error: [{ field, message: `is not a field of ${entityType}` }] };
     }
     const checked = z.object({ [field]: shape[field] as z.ZodType }).safeParse({ [field]: value });
     return checked.success
       ? { isOk: true, data: checked.data[field] }
-      : { isOk: false, error: describeIssues(checked.error) };
+      : { isOk: false, error: toProblems(checked.error) };
   }
 
   /** Returns undefined if the path is unknown or does not lead to a single value. */
   getFieldKind(entityType: string, path: readonly string[]): FieldKind | undefined {
-    let schema = this.resolve(this.definitions[this.names.get(entityType) ?? '']);
+    let schema = this.resolve(this.getDefinition(entityType));
     for (const name of path) {
       schema = schema && this.resolve(getProperty(schema, name));
     }
@@ -124,6 +137,10 @@ export class EntitySchemas {
       return this.resolve(this.definitions[schema.$ref.slice(ZOD_REFERENCE.length)]);
     }
     return schema?.type === 'array' && isRecord(schema.items) ? this.resolve(schema.items) : schema;
+  }
+
+  private getDefinition(entityType: string): JsonSchema | undefined {
+    return this.definitions[this.names.get(entityType) ?? ''];
   }
 
   private getCheck(entityType: string): z.ZodObject {

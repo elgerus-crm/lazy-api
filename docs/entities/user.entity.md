@@ -1,5 +1,6 @@
 ---
 type: object
+x-system: true
 description: Person who may sign in
 required:
   - id
@@ -8,6 +9,9 @@ required:
   - attributes
   - login
   - role
+  - organizationId
+  - positionId
+  - responsibilityId
 properties:
   id:
     type: string
@@ -30,7 +34,29 @@ properties:
     description: GitHub username when the user was added
     example: octocat
   role:
-    $ref: '#/components/schemas/UserRole'
+    type: string
+    x-references: role
+    description: Id of the role. Only `administrator` may manage the system tables
+    default: user
+    example: user
+  organizationId:
+    type: string
+    x-references: organization
+    description: Id of the organization
+    default: default-organization
+    example: default-organization
+  positionId:
+    type: string
+    x-references: position
+    description: Id of the position
+    default: default-position
+    example: default-position
+  responsibilityId:
+    type: string
+    x-references: responsibility
+    description: Id of the responsibility
+    default: default-responsibility
+    example: default-responsibility
 ---
 
 <!-- Generated from openapi.yaml by `npm run generate`. Do not edit. -->
@@ -55,7 +81,10 @@ Person who may sign in
 | `entityType` | `string` | Yes | Any | `"user"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
 | `login` | `string` | Yes | Any | `"octocat"` | GitHub username when the user was added |
-| `role` | `UserRole` | Yes | `user`, `administrator` | `"user"` | Only administrators may manage the system tables |
+| `role` | `string` | Yes | default `"user"` | `"user"` | Id of the role. Only `administrator` may manage the system tables |
+| `organizationId` | `string` | Yes | default `"default-organization"` | `"default-organization"` | Id of the organization |
+| `positionId` | `string` | Yes | default `"default-position"` | `"default-position"` | Id of the position |
+| `responsibilityId` | `string` | Yes | default `"default-responsibility"` | `"default-responsibility"` | Id of the responsibility |
 
 ### Model entity fields
 
