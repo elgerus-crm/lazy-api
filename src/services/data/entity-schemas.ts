@@ -22,6 +22,16 @@ const API_REFERENCE = '#/components/schemas/';
 // WHY: Zod resolves references only within `definitions`.
 const ZOD_REFERENCE = '#/definitions/';
 
+/** The tables that describe the views of a model. */
+const METADATA_TABLES: ReadonlySet<string> = new Set([
+  'business_model_object',
+  'view',
+  'view_template_slot',
+  'view_item',
+  'view_item_control',
+  'entity_event',
+]);
+
 /** The server sets these fields when it creates an entity. */
 const SERVER_FIELDS: ReadonlySet<string> = new Set(['id', 'createdAt']);
 
@@ -52,8 +62,18 @@ export class EntitySchemas {
   private readonly names = new Map<string, string>();
   private readonly checks = new Map<string, z.ZodObject>();
 
-  constructor(spec: unknown) {
-    this.definitions = withReferences(SpecSchema.parse(spec).components.schemas);
+  /**
+   * `base` is the specification of the application, for a model with a specification of its own. The
+   * model gets only the metadata tables from it, so it cannot reach other entities.
+   */
+  constructor(spec: unknown, base?: unknown) {
+    const { schemas } = SpecSchema.parse(spec).components;
+    const shared = base === undefined ? {} : SpecSchema.parse(base).components.schemas;
+    const repeated = Object.keys(schemas).filter((name) => Object.hasOwn(shared, name));
+    if (repeated.length > 0) {
+      throw new Error(`Schemas with the name of a schema of the application: ${repeated.join()}`);
+    }
+    this.definitions = withReferences({ ...shared, ...schemas });
     for (const [name, schema] of Object.entries(this.definitions)) {
       const typeProperty = getProperty(schema, 'entityType');
       const attributes = getProperty(schema, 'attributes');
@@ -63,13 +83,15 @@ export class EntitySchemas {
       // Table files do not repeat these values, also not in nested entities.
       Object.assign(typeProperty, { enum: [entityType], default: entityType });
       Object.assign(attributes, { default: {} });
-      if (isStored(name)) this.names.set(entityType, name);
+      const isKnown = Object.hasOwn(schemas, name) || METADATA_TABLES.has(entityType);
+      if (isStored(name) && isKnown) this.names.set(entityType, name);
     }
   }
 
-  static fromFile(filePath: string): EntitySchemas {
+  static fromFile(filePath: string, basePath?: string): EntitySchemas {
+    const read = (file: string): unknown => load(readFileSync(file, 'utf8'));
     try {
-      return new EntitySchemas(load(readFileSync(filePath, 'utf8')));
+      return new EntitySchemas(read(filePath), basePath === undefined ? undefined : read(basePath));
     } catch (error) {
       throw new Error(`Cannot read the entities from ${filePath}`, { cause: error });
     }

@@ -5,6 +5,7 @@ import { IonContent, NavController } from '@ionic/angular';
 
 import { getViewCommands } from '../view/view-path';
 import { MenuFacade } from './menu.facade';
+import { toViewKey } from './menu.service';
 
 /** Opens the first view of the menu. It is visible only if that is not possible. */
 @Component({
@@ -36,7 +37,7 @@ export class StartPage {
       const [first] = this.menu.items();
       if (first === undefined) return;
       this.navigation.setDirection('root', false);
-      const commands = getViewCommands({ area: first.area, viewId: first.id });
+      const commands = getViewCommands(toViewKey(first));
       void this.router.navigate(commands, { replaceUrl: true });
     });
   }

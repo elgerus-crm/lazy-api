@@ -4,9 +4,11 @@ import {
   computed,
   effect,
   inject,
+  signal,
   untracked,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { NgTemplateOutlet } from '@angular/common';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter, map } from 'rxjs';
 
@@ -23,6 +25,7 @@ import {
 import { SessionFacade } from '../auth/session.facade';
 import { getViewCommands } from '../view/view-path';
 import { MenuFacade } from './menu.facade';
+import { toViewKey } from './menu.service';
 import type { MenuItem } from './menu.service';
 
 interface IMenuEntry {
@@ -30,6 +33,19 @@ interface IMenuEntry {
   name: string;
   commands: string[];
   isCurrent: boolean;
+}
+
+interface IMenuGroup {
+  title: string;
+  entries: IMenuEntry[];
+}
+
+/** The views of another data model, which the user can fold. */
+interface IMenuTree {
+  id: string;
+  name: string;
+  groups: IMenuGroup[];
+  isOpen: boolean;
 }
 
 /** Links to all views that the user can open. */
@@ -43,6 +59,7 @@ interface IMenuEntry {
     IonListHeader,
     IonMenuToggle,
     IonRouterLink,
+    NgTemplateOutlet,
     RouterLink,
   ],
   templateUrl: './menu.component.html',
@@ -61,15 +78,28 @@ export class MenuComponent {
     { initialValue: '' },
   );
 
-  /** One group for each title, in the order in which the titles first appear. */
-  protected readonly groups = computed(() => {
-    const groups = new Map<string, IMenuEntry[]>();
-    for (const item of this.menu.items()) {
-      const title = item.group ?? (item.area === 'system' ? 'Administration' : '');
-      groups.set(title, [...(groups.get(title) ?? []), this.toEntry(item)]);
-    }
-    return [...groups].map(([title, entries]) => ({ title, entries }));
+  /** What the user opened or closed. Otherwise, only the tree of the current page is open. */
+  private readonly toggled = signal<ReadonlyMap<string, boolean>>(new Map());
+
+  protected readonly groups = computed(() =>
+    this.toGroups(
+      this.menu.items().filter(({ area, model }) => area === 'business' && model === undefined),
+    ),
+  );
+  protected readonly trees = computed((): IMenuTree[] => {
+    const models = new Map(
+      this.menu.items().flatMap(({ model }) => (model ? [[model.id, model.name] as const] : [])),
+    );
+    return [...models].map(([id, name]) => {
+      const groups = this.toGroups(this.menu.items().filter(({ model }) => model?.id === id));
+      // WHY: records are pages of the model too, but the menu has no entry for them.
+      const isCurrent = this.path().startsWith(`/model/${id}/`);
+      return { id, name, groups, isOpen: this.toggled().get(id) ?? isCurrent };
+    });
   });
+  protected readonly systemGroups = computed(() =>
+    this.toGroups(this.menu.items().filter(({ area }) => area === 'system')),
+  );
 
   constructor() {
     // Without a session, the request would only fail.
@@ -78,8 +108,23 @@ export class MenuComponent {
     });
   }
 
-  private toEntry({ id, name, area }: MenuItem): IMenuEntry {
-    const commands = getViewCommands({ area, viewId: id });
+  protected toggle({ id, isOpen }: IMenuTree): void {
+    this.toggled.update((toggled) => new Map(toggled).set(id, !isOpen));
+  }
+
+  /** One group for each title, in the order in which the titles first appear. */
+  private toGroups(items: readonly MenuItem[]): IMenuGroup[] {
+    const groups = new Map<string, IMenuEntry[]>();
+    for (const item of items) {
+      const title = item.group ?? (item.area === 'system' ? 'Administration' : '');
+      groups.set(title, [...(groups.get(title) ?? []), this.toEntry(item)]);
+    }
+    return [...groups].map(([title, entries]) => ({ title, entries }));
+  }
+
+  private toEntry(item: MenuItem): IMenuEntry {
+    const { id, name } = item;
+    const commands = getViewCommands(toViewKey(item));
     const address = this.router.serializeUrl(this.router.createUrlTree(commands));
     const path = this.path();
     const isCurrent = path === address || path.startsWith(`${address}/`);

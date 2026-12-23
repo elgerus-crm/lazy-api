@@ -1,0 +1,4211 @@
+openapi: 3.0.3
+info:
+  title: Siebel data model
+  version: 1.0.0
+  description: |
+    The core tables of Oracle Siebel CRM, separate from the model of the application in `openapi.yaml`.
+    `x-table` and `x-column` hold the names in Siebel. `x-unconfirmed` marks a column whose name does not appear
+    in the pages of Oracle's documentation that were checked.
+servers:
+  - url: /
+security: []
+paths: {}
+components:
+  schemas:
+    SiebelParty:
+      type: object
+      description: Base of all people and groups; other party tables extend it
+      x-table: S_PARTY
+      x-area: Parties
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - partyType
+        - partyUid
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-ORG0'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see
+          x-column: NAME
+          x-unconfirmed: true
+          example: 'Own Company'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_party'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        partyType:
+          type: string
+          description: Kind of party
+          x-column: PARTY_TYPE_CD
+          enum:
+            - Person
+            - Organization
+            - Position
+            - Household
+            - AccessGroup
+            - UserList
+          default: Organization
+          example: 'Organization'
+        partyUid:
+          type: string
+          pattern: '\S'
+          description: Unique number of the party
+          x-column: PARTY_UID
+          example: 'P-101'
+        parentPartyId:
+          type: string
+          description: Party to which this one belongs
+          x-column: PAR_PARTY_ID
+          x-unconfirmed: true
+          x-references: siebel_party
+          example: '1-ORG1'
+        isRootParty:
+          type: boolean
+          default: false
+          description: Whether it is the top of a hierarchy
+          x-column: ROOT_PARTY_FLG
+          x-unconfirmed: true
+          example: true
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelOrgExt:
+      type: object
+      description: 'Accounts, divisions and organizations: every group that can be sold to, or that belongs to the own company'
+      x-table: S_ORG_EXT
+      x-area: Parties
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - parRowId
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-ORG0'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see
+          x-column: NAME
+          example: 'Own Company'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_org_ext'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        parRowId:
+          type: string
+          description: Party that this row extends
+          x-column: PAR_ROW_ID
+          x-references: siebel_party
+          example: '1-ORG0'
+        location:
+          type: string
+          description: Site, which tells accounts with the same name apart
+          x-column: LOC
+          example: 'Bilbao'
+        accountNumber:
+          type: string
+          description: Number of the account
+          x-column: OU_NUM
+          x-unconfirmed: true
+          example: 'A-1001'
+        accountType:
+          type: string
+          description: Kind of account
+          x-column: OU_TYPE_CD
+          x-unconfirmed: true
+          enum:
+            - Customer
+            - Prospect
+            - Supplier
+            - Partner
+            - Division
+          example: 'Division'
+        status:
+          type: string
+          description: State of the account
+          x-column: CUST_STAT_CD
+          x-unconfirmed: true
+          enum:
+            - Active
+            - Candidate
+            - Inactive
+          default: Active
+          example: 'Active'
+        parentAccountId:
+          type: string
+          description: Account to which this one belongs
+          x-column: PAR_OU_ID
+          x-unconfirmed: true
+          x-references: siebel_org_ext
+          example: '1-ORG1'
+        primaryContactId:
+          type: string
+          description: Main contact
+          x-column: PR_CON_ID
+          x-references: siebel_contact
+          example: '1-CON1'
+        primaryPositionId:
+          type: string
+          description: Main position of the account team
+          x-column: PR_POSTN_ID
+          x-references: siebel_postn
+          example: '1-POS2'
+        primaryAddressId:
+          type: string
+          description: Main address
+          x-column: PR_ADDR_ID
+          x-unconfirmed: true
+          x-references: siebel_addr_per
+          example: '1-ADR0'
+        businessUnitId:
+          type: string
+          description: Business unit that owns the account
+          x-column: BU_ID
+          x-references: siebel_bu
+          example: '1-ORG0'
+        mainPhone:
+          type: string
+          description: Main phone number
+          x-column: MAIN_PH_NUM
+          x-unconfirmed: true
+          example: '+351 600 000 001'
+        website:
+          type: string
+          description: Address of the website
+          x-column: URL
+          x-unconfirmed: true
+          example: 'https://example.org'
+        currency:
+          type: string
+          description: Usual currency
+          x-column: BASE_CURCY_CD
+          x-unconfirmed: true
+          enum:
+            - EUR
+            - USD
+            - GBP
+            - CHF
+          default: EUR
+          example: 'EUR'
+        isInternal:
+          type: boolean
+          default: false
+          description: Whether it belongs to the own company
+          x-column: INT_ORG_FLG
+          x-unconfirmed: true
+          example: true
+        isPartner:
+          type: boolean
+          default: false
+          description: Whether it is a partner
+          x-column: PRTNR_FLG
+          x-unconfirmed: true
+          example: false
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelContact:
+      type: object
+      description: 'People: contacts at accounts, and also employees'
+      x-table: S_CONTACT
+      x-area: Parties
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - parRowId
+        - firstName
+        - lastName
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-CON1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see; the table in Siebel has no such column
+          example: 'Robin Mendes'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_contact'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        parRowId:
+          type: string
+          description: Party that this row extends
+          x-column: PAR_ROW_ID
+          x-references: siebel_party
+          example: '1-CON1'
+        firstName:
+          type: string
+          pattern: '\S'
+          description: First name
+          x-column: FST_NAME
+          x-unconfirmed: true
+          example: 'Robin'
+        lastName:
+          type: string
+          pattern: '\S'
+          description: Last name
+          x-column: LAST_NAME
+          x-unconfirmed: true
+          example: 'Mendes'
+        accountId:
+          type: string
+          description: Main account of the person
+          x-column: PR_DEPT_OU_ID
+          x-unconfirmed: true
+          x-references: siebel_org_ext
+          example: '1-ORG1'
+        primaryPositionId:
+          type: string
+          description: Main position that an employee holds
+          x-column: PR_HELD_POSTN_ID
+          x-references: siebel_postn
+          example: '1-POS1'
+        jobTitle:
+          type: string
+          description: Title of the job
+          x-column: JOB_TITLE
+          x-unconfirmed: true
+          example: 'Head of maintenance'
+        email:
+          type: string
+          description: Email address
+          x-column: EMAIL_ADDR
+          x-unconfirmed: true
+          example: 'robin@example.com'
+        workPhone:
+          type: string
+          description: Business phone number
+          x-column: WORK_PH_NUM
+          x-unconfirmed: true
+          example: '+351 600 000 011'
+        mobilePhone:
+          type: string
+          description: Mobile phone number
+          x-column: CELL_PH_NUM
+          x-unconfirmed: true
+          example: '+351 600 000 012'
+        isEmployee:
+          type: boolean
+          default: false
+          description: Whether the person works for the own company
+          x-column: EMP_FLG
+          x-unconfirmed: true
+          example: false
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelEmpPer:
+      type: object
+      description: Values of a person that only employees have
+      x-table: S_EMP_PER
+      x-area: Parties
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - parRowId
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-EMP1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see; the table in Siebel has no such column
+          example: 'Sasha Iturbe'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_emp_per'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        parRowId:
+          type: string
+          description: Party that this row extends
+          x-column: PAR_ROW_ID
+          x-unconfirmed: true
+          x-references: siebel_party
+          example: '1-EMP1'
+        employmentStatus:
+          type: string
+          description: State of the employment
+          x-column: EMPLMNT_STAT_CD
+          x-unconfirmed: true
+          enum:
+            - Active
+            - On leave
+            - Terminated
+          default: Active
+          example: 'Active'
+        hireDate:
+          type: string
+          format: date
+          description: First day at the company
+          x-column: HIRE_DT
+          x-unconfirmed: true
+          example: '2019-03-01'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelUser:
+      type: object
+      description: Login of a person in Siebel. Example data only; it does not give access to this application
+      x-table: S_USER
+      x-area: Parties
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - parRowId
+        - login
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-EMP1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see; the table in Siebel has no such column
+          example: 'Sasha Iturbe'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_user'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        parRowId:
+          type: string
+          description: Party that this row extends
+          x-column: PAR_ROW_ID
+          x-references: siebel_party
+          example: '1-EMP1'
+        login:
+          type: string
+          pattern: '\S'
+          description: Name for signing in to Siebel
+          x-column: LOGIN
+          x-unconfirmed: true
+          example: 'SITURBE'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelPostn:
+      type: object
+      description: Job in a division. Records belong to positions, so they stay when an employee leaves
+      x-table: S_POSTN
+      x-area: Parties
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - parRowId
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-POS1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see
+          x-column: NAME
+          x-unconfirmed: true
+          example: 'Sales manager Iberia'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_postn'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        parRowId:
+          type: string
+          description: Party that this row extends
+          x-column: PAR_ROW_ID
+          x-references: siebel_party
+          example: '1-POS1'
+        positionType:
+          type: string
+          description: Kind of position
+          x-column: POSTN_TYPE_CD
+          x-unconfirmed: true
+          enum:
+            - Sales Manager
+            - Sales Representative
+            - Service Engineer
+            - Buyer
+          example: 'Sales Manager'
+        parentPositionId:
+          type: string
+          description: Position to which this one reports
+          x-column: PAR_POSTN_ID
+          x-unconfirmed: true
+          x-references: siebel_postn
+          example: '1-POS1'
+        divisionId:
+          type: string
+          description: Division that has the position
+          x-column: OU_ID
+          x-references: siebel_org_ext
+          example: '1-ORG0'
+        primaryEmployeeId:
+          type: string
+          description: Employee who mainly holds it
+          x-column: PR_EMP_ID
+          x-references: siebel_contact
+          example: '1-EMP1'
+        businessUnitId:
+          type: string
+          description: Business unit of the position
+          x-column: BU_ID
+          x-references: siebel_bu
+          example: '1-ORG0'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelBu:
+      type: object
+      description: Organization whose people see only their own data
+      x-table: S_BU
+      x-area: Parties
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - parRowId
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-ORG0'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see
+          x-column: NAME
+          example: 'Own Company'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_bu'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        parRowId:
+          type: string
+          description: Party that this row extends
+          x-column: PAR_ROW_ID
+          x-references: siebel_party
+          example: '1-ORG0'
+        description:
+          type: string
+          description: What the unit does
+          x-column: DESC_TEXT
+          x-unconfirmed: true
+          example: 'The whole company; there is only one unit'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelOrgGroup:
+      type: object
+      description: People who live together or buy together
+      x-table: S_ORG_GROUP
+      x-area: Parties
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - parRowId
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-HH1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see
+          x-column: NAME
+          x-unconfirmed: true
+          example: 'Mendes household'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_org_group'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        parRowId:
+          type: string
+          description: Party that this row extends
+          x-column: PAR_ROW_ID
+          x-references: siebel_party
+          example: '1-HH1'
+        householdType:
+          type: string
+          description: Kind of household
+          x-column: ORG_GROUP_TYPE_CD
+          x-unconfirmed: true
+          enum:
+            - Family
+            - Single
+            - Other
+          example: 'Family'
+        primaryContactId:
+          type: string
+          description: Main person
+          x-column: PR_CON_ID
+          x-unconfirmed: true
+          x-references: siebel_contact
+          example: '1-CON1'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelPartyPer:
+      type: object
+      description: Joins parties and their people where access rights matter, such as an account and its contacts
+      x-table: S_PARTY_PER
+      x-area: Parties
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - partyId
+        - personId
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-PP1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see; the table in Siebel has no such column
+          example: 'Pacific Cooling: Robin Mendes'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_party_per'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        partyId:
+          type: string
+          description: Party that has the member
+          x-column: PARTY_ID
+          x-unconfirmed: true
+          x-references: siebel_party
+          example: '1-ORG1'
+        personId:
+          type: string
+          description: Party of the person
+          x-column: PERSON_ID
+          x-unconfirmed: true
+          x-references: siebel_party
+          example: '1-CON1'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelPartyRel:
+      type: object
+      description: Any other relationship between two parties
+      x-table: S_PARTY_REL
+      x-area: Parties
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - partyId
+        - relatedPartyId
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-PR1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see; the table in Siebel has no such column
+          example: 'Valve Factory supplies Own Company'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_party_rel'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        partyId:
+          type: string
+          description: First party
+          x-column: PARTY_ID
+          x-unconfirmed: true
+          x-references: siebel_party
+          example: '1-ORG0'
+        relatedPartyId:
+          type: string
+          description: Second party
+          x-column: REL_PARTY_ID
+          x-unconfirmed: true
+          x-references: siebel_party
+          example: '1-ORG3'
+        relationType:
+          type: string
+          description: What the second party is to the first
+          x-column: REL_TYPE_CD
+          x-unconfirmed: true
+          enum:
+            - Supplier
+            - Partner
+            - Subsidiary
+            - Household member
+          example: 'Supplier'
+        startDate:
+          type: string
+          format: date
+          description: First day
+          x-column: START_DT
+          x-unconfirmed: true
+          example: '2025-01-01'
+        endDate:
+          type: string
+          format: date
+          description: Last day
+          x-column: END_DT
+          x-unconfirmed: true
+          example: '2027-12-31'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelAddrPer:
+      type: object
+      description: Addresses of people and, in the industry applications, of accounts
+      x-table: S_ADDR_PER
+      x-area: Parties
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - street
+        - city
+        - country
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-ADR0'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see
+          x-column: ADDR_NAME
+          x-unconfirmed: true
+          example: 'Main warehouse'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_addr_per'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        partyId:
+          type: string
+          description: Party that has the address
+          x-column: PER_ID
+          x-unconfirmed: true
+          x-references: siebel_party
+          example: '1-ORG0'
+        street:
+          type: string
+          pattern: '\S'
+          description: Street and number
+          x-column: ADDR
+          x-unconfirmed: true
+          example: 'Calle del Puerto 8'
+        city:
+          type: string
+          pattern: '\S'
+          description: City
+          x-column: CITY
+          x-unconfirmed: true
+          example: 'Bilbao'
+        postalCode:
+          type: string
+          description: Postal code
+          x-column: ZIPCODE
+          x-unconfirmed: true
+          example: '48003'
+        state:
+          type: string
+          description: State or province
+          x-column: STATE
+          x-unconfirmed: true
+          example: 'Bizkaia'
+        country:
+          type: string
+          pattern: '\S'
+          description: Country
+          x-column: COUNTRY
+          x-unconfirmed: true
+          example: 'Spain'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelSrc:
+      type: object
+      description: Campaigns, events and other origins of leads and opportunities
+      x-table: S_SRC
+      x-area: Marketing and sales
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - sourceType
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-SRC1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see
+          x-column: NAME
+          example: 'Cooling 2026'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_src'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        sourceNumber:
+          type: string
+          description: Number of the source
+          x-column: SRC_NUM
+          x-unconfirmed: true
+          example: 'C-2026-1'
+        sourceType:
+          type: string
+          description: Kind of source
+          x-column: SRC_CD
+          x-unconfirmed: true
+          enum:
+            - Campaign
+            - Event
+            - Website
+            - Referral
+          default: Campaign
+          example: 'Campaign'
+        status:
+          type: string
+          description: State of the source
+          x-column: STATUS_CD
+          x-unconfirmed: true
+          enum:
+            - Planned
+            - Active
+            - Completed
+          default: Planned
+          example: 'Completed'
+        parentSourceId:
+          type: string
+          description: Larger campaign to which it belongs
+          x-column: PAR_SRC_ID
+          x-unconfirmed: true
+          x-references: siebel_src
+          example: '1-SRC1'
+        startDate:
+          type: string
+          format: date
+          description: First day
+          x-column: PROG_START_DT
+          x-unconfirmed: true
+          example: '2026-01-12'
+        endDate:
+          type: string
+          format: date
+          description: Last day
+          x-column: PROG_END_DT
+          x-unconfirmed: true
+          example: '2026-03-27'
+        budgetAmount:
+          type: number
+          format: double
+          minimum: 0
+          description: Planned cost
+          x-column: BUDGET_AMT
+          x-unconfirmed: true
+          example: 6000
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelCampCon:
+      type: object
+      description: Person whom a campaign addresses
+      x-table: S_CAMP_CON
+      x-area: Marketing and sales
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - sourceId
+        - contactId
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-CC1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see; the table in Siebel has no such column
+          example: 'Robin Mendes at the fair'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_camp_con'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        sourceId:
+          type: string
+          description: Campaign
+          x-column: SRC_ID
+          x-unconfirmed: true
+          x-references: siebel_src
+          example: '1-SRC2'
+        contactId:
+          type: string
+          description: Person
+          x-column: CON_PER_ID
+          x-unconfirmed: true
+          x-references: siebel_contact
+          example: '1-CON1'
+        outcome:
+          type: string
+          description: Result of the contact
+          x-column: OUTCOME_CD
+          x-unconfirmed: true
+          enum:
+            - Interested
+            - Not interested
+            - No answer
+          example: 'Interested'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelLead:
+      type: object
+      description: Interest of a new or existing customer, which can become an opportunity
+      x-table: S_LEAD
+      x-area: Marketing and sales
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-LED1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see
+          x-column: NAME
+          x-unconfirmed: true
+          example: 'New valves for the cold store'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_lead'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        leadNumber:
+          type: string
+          description: Number of the lead
+          x-column: LEAD_NUM
+          x-unconfirmed: true
+          example: 'L-3001'
+        status:
+          type: string
+          description: State of the lead
+          x-column: STATUS_CD
+          x-unconfirmed: true
+          enum:
+            - New
+            - Qualified
+            - Converted
+            - Rejected
+            - Retired
+          default: New
+          example: 'Converted'
+        quality:
+          type: string
+          description: How promising it is
+          x-column: QUALITY_CD
+          x-unconfirmed: true
+          enum:
+            - Excellent
+            - High
+            - Fair
+            - Poor
+          example: 'High'
+        accountId:
+          type: string
+          description: Account
+          x-column: ACCNT_ID
+          x-unconfirmed: true
+          x-references: siebel_org_ext
+          example: '1-ORG1'
+        contactId:
+          type: string
+          description: Person who is interested
+          x-column: CON_ID
+          x-unconfirmed: true
+          x-references: siebel_contact
+          example: '1-CON1'
+        sourceId:
+          type: string
+          description: Origin of the lead
+          x-column: SRC_ID
+          x-unconfirmed: true
+          x-references: siebel_src
+          example: '1-SRC2'
+        opportunityId:
+          type: string
+          description: Opportunity that it became
+          x-column: OPTY_ID
+          x-unconfirmed: true
+          x-references: siebel_opty
+          example: '1-OPT1'
+        description:
+          type: string
+          description: What the person needs
+          x-column: DESC_TEXT
+          x-unconfirmed: true
+          example: 'Wants valves that report leaks'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelOpty:
+      type: object
+      description: Possible sale to an account
+      x-table: S_OPTY
+      x-area: Marketing and sales
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - accountId
+        - closeDate
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-OPT1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see
+          x-column: NAME
+          x-unconfirmed: true
+          example: 'Smart valves Lisbon'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_opty'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        accountId:
+          type: string
+          description: Account that may buy
+          x-column: PR_DEPT_OU_ID
+          x-unconfirmed: true
+          x-references: siebel_org_ext
+          example: '1-ORG1'
+        contactId:
+          type: string
+          description: Main contact
+          x-column: PR_CON_ID
+          x-references: siebel_contact
+          example: '1-CON1'
+        positionId:
+          type: string
+          description: Main position of the sales team
+          x-column: PR_POSTN_ID
+          x-unconfirmed: true
+          x-references: siebel_postn
+          example: '1-POS2'
+        stageId:
+          type: string
+          description: Current step of the sales method
+          x-column: CURR_STG_ID
+          x-unconfirmed: true
+          x-references: siebel_stg
+          example: '1-STG3'
+        sourceId:
+          type: string
+          description: Main origin
+          x-column: PR_SRC_ID
+          x-unconfirmed: true
+          x-references: siebel_src
+          example: '1-SRC2'
+        parentOpportunityId:
+          type: string
+          description: Larger opportunity to which it belongs
+          x-column: PAR_OPTY_ID
+          x-unconfirmed: true
+          x-references: siebel_opty
+          example: '1-OPT1'
+        businessUnitId:
+          type: string
+          description: Business unit that owns it
+          x-column: BU_ID
+          x-unconfirmed: true
+          x-references: siebel_bu
+          example: '1-ORG0'
+        status:
+          type: string
+          description: Result
+          x-column: STATUS_CD
+          x-unconfirmed: true
+          enum:
+            - Pending
+            - Won
+            - Lost
+          default: Pending
+          example: 'Won'
+        winProbability:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 100
+          description: Chance of winning in percent
+          x-column: SUM_WIN_PROB
+          x-unconfirmed: true
+          example: 100
+        revenueAmount:
+          type: number
+          format: double
+          minimum: 0
+          description: Expected revenue
+          x-column: SUM_REVN_AMT
+          x-unconfirmed: true
+          example: 4900
+        closeDate:
+          type: string
+          format: date
+          description: Day on which the decision is expected
+          x-column: SUM_EFFECTIVE_DT
+          x-unconfirmed: true
+          example: '2026-04-15'
+        description:
+          type: string
+          description: Needs and next steps
+          x-column: DESC_TEXT
+          x-unconfirmed: true
+          example: 'Twenty valves with installation'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelRevn:
+      type: object
+      description: Expected revenue of an opportunity for a product, also the base of forecasts
+      x-table: S_REVN
+      x-area: Marketing and sales
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - opportunityId
+        - productId
+        - quantity
+        - price
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-REV1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see; the table in Siebel has no such column
+          example: 'Smart valve'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_revn'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        opportunityId:
+          type: string
+          description: Opportunity
+          x-column: OPTY_ID
+          x-unconfirmed: true
+          x-references: siebel_opty
+          example: '1-OPT1'
+        productId:
+          type: string
+          description: Product
+          x-column: PROD_ID
+          x-unconfirmed: true
+          x-references: siebel_prod_int
+          example: '1-PRD1'
+        quantity:
+          type: number
+          format: double
+          minimum: 0
+          description: Expected quantity
+          x-column: QTY
+          x-unconfirmed: true
+          example: 20
+        price:
+          type: number
+          format: double
+          minimum: 0
+          description: Expected price of one unit
+          x-column: PRICE
+          x-unconfirmed: true
+          example: 220
+        revenueAmount:
+          type: number
+          format: double
+          minimum: 0
+          description: Quantity times price
+          x-column: REVN_AMT
+          x-unconfirmed: true
+          example: 4400
+        effectiveDate:
+          type: string
+          format: date
+          description: Day on which the revenue is expected
+          x-column: EFFECTIVE_DT
+          x-unconfirmed: true
+          example: '2026-04-15'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelStg:
+      type: object
+      description: Step of a sales method
+      x-table: S_STG
+      x-area: Marketing and sales
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - sequence
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-STG1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see
+          x-column: NAME
+          x-unconfirmed: true
+          example: 'Qualification'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_stg'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        sequence:
+          type: integer
+          minimum: 0
+          description: Position in the sales method
+          x-column: STG_ORDER
+          x-unconfirmed: true
+          example: 1
+        winProbability:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 100
+          description: Usual chance of winning in percent
+          x-column: WIN_PROB
+          x-unconfirmed: true
+          example: 20
+        description:
+          type: string
+          description: What must be done
+          x-column: DESC_TEXT
+          x-unconfirmed: true
+          example: 'Find out needs and budget'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelAsgnGrp:
+      type: object
+      description: Rules that decide who is responsible for new records
+      x-table: S_ASGN_GRP
+      x-area: Marketing and sales
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-TER1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see
+          x-column: NAME
+          x-unconfirmed: true
+          example: 'Portugal'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_asgn_grp'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        startDate:
+          type: string
+          format: date
+          description: First day
+          x-column: EFF_START_DT
+          x-unconfirmed: true
+          example: '2026-01-01'
+        endDate:
+          type: string
+          format: date
+          description: Last day
+          x-column: EFF_END_DT
+          x-unconfirmed: true
+          example: '2027-12-31'
+        description:
+          type: string
+          description: Which records belong to it
+          x-column: DESC_TEXT
+          x-unconfirmed: true
+          example: 'All accounts with an address in Portugal'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelDocQuote:
+      type: object
+      description: Offer with a guaranteed price
+      x-table: S_DOC_QUOTE
+      x-area: Quotes, orders and agreements
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - quoteNumber
+        - accountId
+        - validFrom
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-QUO1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see
+          x-column: NAME
+          x-unconfirmed: true
+          example: 'Smart valves Lisbon'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_doc_quote'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        quoteNumber:
+          type: string
+          pattern: '\S'
+          description: Number of the quote
+          x-column: QUOTE_NUM
+          x-unconfirmed: true
+          example: 'Q-4001'
+        revision:
+          type: integer
+          minimum: 0
+          default: 1
+          description: Version of the quote
+          x-column: REV_NUM
+          x-unconfirmed: true
+          example: 1
+        accountId:
+          type: string
+          description: Account that receives it
+          x-column: TARGET_OU_ID
+          x-unconfirmed: true
+          x-references: siebel_org_ext
+          example: '1-ORG1'
+        contactId:
+          type: string
+          description: Person who receives it
+          x-column: CON_PER_ID
+          x-unconfirmed: true
+          x-references: siebel_contact
+          example: '1-CON1'
+        opportunityId:
+          type: string
+          description: Opportunity to which it belongs
+          x-column: OPTY_ID
+          x-unconfirmed: true
+          x-references: siebel_opty
+          example: '1-OPT1'
+        priceListId:
+          type: string
+          description: Prices that were used
+          x-column: PRI_LST_ID
+          x-unconfirmed: true
+          x-references: siebel_pri_lst
+          example: '1-PL1'
+        paymentTermId:
+          type: string
+          description: When to pay
+          x-column: PAYMENT_TERM_ID
+          x-unconfirmed: true
+          x-references: siebel_payment_term
+          example: '1-PT1'
+        status:
+          type: string
+          description: State of the quote
+          x-column: STAT_CD
+          x-unconfirmed: true
+          enum:
+            - In Progress
+            - Approved
+            - Accepted
+            - Rejected
+            - Expired
+          default: In Progress
+          example: 'Accepted'
+        validFrom:
+          type: string
+          format: date
+          description: First day
+          x-column: EFF_START_DT
+          x-unconfirmed: true
+          example: '2026-04-01'
+        validUntil:
+          type: string
+          format: date
+          description: Last day
+          x-column: EFF_END_DT
+          x-unconfirmed: true
+          example: '2026-04-30'
+        currency:
+          type: string
+          description: Currency of all amounts
+          x-column: CURCY_CD
+          x-unconfirmed: true
+          enum:
+            - EUR
+            - USD
+            - GBP
+            - CHF
+          default: EUR
+          example: 'EUR'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelQuoteItem:
+      type: object
+      description: Product in a quote
+      x-table: S_QUOTE_ITEM
+      x-area: Quotes, orders and agreements
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - quoteId
+        - productId
+        - lineNumber
+        - quantity
+        - netPrice
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-QI1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see; the table in Siebel has no such column
+          example: 'Smart valve'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_quote_item'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        quoteId:
+          type: string
+          description: Quote that has the item
+          x-column: SD_ID
+          x-unconfirmed: true
+          x-references: siebel_doc_quote
+          example: '1-QUO1'
+        productId:
+          type: string
+          description: Product
+          x-column: PROD_ID
+          x-unconfirmed: true
+          x-references: siebel_prod_int
+          example: '1-PRD1'
+        lineNumber:
+          type: integer
+          minimum: 0
+          description: Position in the quote
+          x-column: LN_NUM
+          x-unconfirmed: true
+          example: 1
+        quantity:
+          type: number
+          format: double
+          minimum: 0
+          description: Requested quantity
+          x-column: QTY_REQ
+          x-unconfirmed: true
+          example: 20
+        listPrice:
+          type: number
+          format: double
+          minimum: 0
+          description: Price of one unit in the price list
+          x-column: BASE_UNIT_PRI
+          x-unconfirmed: true
+          example: 220
+        netPrice:
+          type: number
+          format: double
+          minimum: 0
+          description: Price of one unit after discounts
+          x-column: NET_PRI
+          x-unconfirmed: true
+          example: 220
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelOrder:
+      type: object
+      description: Sales orders, service orders, purchase orders and returns; the type tells them apart
+      x-table: S_ORDER
+      x-area: Quotes, orders and agreements
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - orderNumber
+        - orderTypeId
+        - accountId
+        - orderDate
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-ORD1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see; the table in Siebel has no such column
+          example: 'Smart valves Lisbon'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_order'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        orderNumber:
+          type: string
+          pattern: '\S'
+          description: Number of the order
+          x-column: ORDER_NUM
+          x-unconfirmed: true
+          example: 'O-5001'
+        revision:
+          type: integer
+          minimum: 0
+          default: 1
+          description: Version of the order
+          x-column: REV_NUM
+          x-unconfirmed: true
+          example: 1
+        orderTypeId:
+          type: string
+          description: Kind of order
+          x-column: ORDER_TYPE_ID
+          x-unconfirmed: true
+          x-references: siebel_order_type
+          example: '1-OT1'
+        accountId:
+          type: string
+          description: Customer, or supplier of a purchase order
+          x-column: ACCNT_ID
+          x-unconfirmed: true
+          x-references: siebel_org_ext
+          example: '1-ORG1'
+        contactId:
+          type: string
+          description: Person who ordered
+          x-column: CONTACT_ID
+          x-unconfirmed: true
+          x-references: siebel_contact
+          example: '1-CON1'
+        quoteId:
+          type: string
+          description: Quote that was accepted
+          x-column: QUOTE_ID
+          x-unconfirmed: true
+          x-references: siebel_doc_quote
+          example: '1-QUO1'
+        opportunityId:
+          type: string
+          description: Opportunity that was won
+          x-column: OPTY_ID
+          x-unconfirmed: true
+          x-references: siebel_opty
+          example: '1-OPT1'
+        serviceRequestId:
+          type: string
+          description: Service request that needs it
+          x-column: SR_ID
+          x-unconfirmed: true
+          x-references: siebel_srv_req
+          example: '1-SR1'
+        billingAddressId:
+          type: string
+          description: Address for the invoice
+          x-column: BL_ADDR_ID
+          x-references: siebel_addr_per
+          example: '1-ADR1'
+        shippingAddressId:
+          type: string
+          description: Address for the delivery
+          x-column: SHIP_ADDR_ID
+          x-unconfirmed: true
+          x-references: siebel_addr_per
+          example: '1-ADR1'
+        paymentTermId:
+          type: string
+          description: When to pay
+          x-column: PAYMENT_TERM_ID
+          x-unconfirmed: true
+          x-references: siebel_payment_term
+          example: '1-PT1'
+        status:
+          type: string
+          description: State of the order
+          x-column: STATUS_CD
+          x-unconfirmed: true
+          enum:
+            - Pending
+            - Open
+            - Shipped
+            - Closed
+            - Cancelled
+          default: Pending
+          example: 'Closed'
+        orderDate:
+          type: string
+          format: date
+          description: Date of the order
+          x-column: ORDER_DT
+          x-unconfirmed: true
+          example: '2026-04-15'
+        requestedShipDate:
+          type: string
+          format: date
+          description: Day on which it should leave
+          x-column: REQ_SHIP_DT
+          x-unconfirmed: true
+          example: '2026-05-11'
+        currency:
+          type: string
+          description: Currency of all amounts
+          x-column: CURCY_CD
+          x-unconfirmed: true
+          enum:
+            - EUR
+            - USD
+            - GBP
+            - CHF
+          default: EUR
+          example: 'EUR'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelOrderItem:
+      type: object
+      description: Product in an order
+      x-table: S_ORDER_ITEM
+      x-area: Quotes, orders and agreements
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - orderId
+        - productId
+        - lineNumber
+        - quantity
+        - netPrice
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-OI1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see; the table in Siebel has no such column
+          example: 'Smart valve'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_order_item'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        orderId:
+          type: string
+          description: Order that has the item
+          x-column: ORDER_ID
+          x-unconfirmed: true
+          x-references: siebel_order
+          example: '1-ORD1'
+        productId:
+          type: string
+          description: Product
+          x-column: PROD_ID
+          x-unconfirmed: true
+          x-references: siebel_prod_int
+          example: '1-PRD1'
+        assetId:
+          type: string
+          description: Asset that is serviced or returned
+          x-column: ASSET_ID
+          x-unconfirmed: true
+          x-references: siebel_asset
+          example: '1-AST2'
+        lineNumber:
+          type: integer
+          minimum: 0
+          description: Position in the order
+          x-column: LN_NUM
+          x-unconfirmed: true
+          example: 1
+        quantity:
+          type: number
+          format: double
+          minimum: 0
+          description: Requested quantity
+          x-column: QTY_REQ
+          x-unconfirmed: true
+          example: 20
+        shippedQuantity:
+          type: number
+          format: double
+          minimum: 0
+          description: Quantity that has left
+          x-column: QTY_SHIPPED
+          x-unconfirmed: true
+          example: 20
+        netPrice:
+          type: number
+          format: double
+          minimum: 0
+          description: Price of one unit after discounts
+          x-column: NET_PRI
+          x-unconfirmed: true
+          example: 220
+        status:
+          type: string
+          description: State of the item
+          x-column: STATUS_CD
+          x-unconfirmed: true
+          enum:
+            - Open
+            - Shipped
+            - Closed
+          default: Open
+          example: 'Closed'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelOrderType:
+      type: object
+      description: Kind of order, such as a purchase order
+      x-table: S_ORDER_TYPE
+      x-area: Quotes, orders and agreements
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - category
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-OT1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see
+          x-column: NAME
+          x-unconfirmed: true
+          example: 'Sales Order'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_order_type'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        category:
+          type: string
+          description: Group to which the type belongs
+          x-column: ORDER_CAT_CD
+          x-unconfirmed: true
+          enum:
+            - Sales Order
+            - Service Order
+            - Purchase Order
+            - Return Order
+          example: 'Sales Order'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelDocAgree:
+      type: object
+      description: Contract with an account, such as a service agreement
+      x-table: S_DOC_AGREE
+      x-area: Quotes, orders and agreements
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - agreementNumber
+        - agreementType
+        - accountId
+        - validFrom
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-AGR1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see
+          x-column: NAME
+          x-unconfirmed: true
+          example: 'Service for the valves in Lisbon'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_doc_agree'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        agreementNumber:
+          type: string
+          pattern: '\S'
+          description: Number of the agreement
+          x-column: AGREE_NUM
+          x-unconfirmed: true
+          example: 'AG-6001'
+        agreementType:
+          type: string
+          description: Kind of agreement
+          x-column: AGREE_CD
+          x-unconfirmed: true
+          enum:
+            - Service Agreement
+            - Sales Agreement
+            - Subscription
+          default: Service Agreement
+          example: 'Service Agreement'
+        accountId:
+          type: string
+          description: Account
+          x-column: TARGET_OU_ID
+          x-unconfirmed: true
+          x-references: siebel_org_ext
+          example: '1-ORG1'
+        contactId:
+          type: string
+          description: Person who signed
+          x-column: CON_PER_ID
+          x-unconfirmed: true
+          x-references: siebel_contact
+          example: '1-CON1'
+        paymentTermId:
+          type: string
+          description: When to pay
+          x-column: PAYMENT_TERM_ID
+          x-unconfirmed: true
+          x-references: siebel_payment_term
+          example: '1-PT2'
+        status:
+          type: string
+          description: State of the agreement
+          x-column: STAT_CD
+          x-unconfirmed: true
+          enum:
+            - In Progress
+            - Current
+            - Expired
+            - Cancelled
+          default: In Progress
+          example: 'Current'
+        validFrom:
+          type: string
+          format: date
+          description: First day
+          x-column: EFF_START_DT
+          x-unconfirmed: true
+          example: '2026-06-01'
+        validUntil:
+          type: string
+          format: date
+          description: Last day
+          x-column: EFF_END_DT
+          x-unconfirmed: true
+          example: '2027-05-31'
+        currency:
+          type: string
+          description: Currency of all amounts
+          x-column: CURCY_CD
+          x-unconfirmed: true
+          enum:
+            - EUR
+            - USD
+            - GBP
+            - CHF
+          default: EUR
+          example: 'EUR'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelAgreeItem:
+      type: object
+      description: Product or service that an agreement covers
+      x-table: S_AGREE_ITEM
+      x-area: Quotes, orders and agreements
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - agreementId
+        - productId
+        - lineNumber
+        - quantity
+        - netPrice
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-AI1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see; the table in Siebel has no such column
+          example: 'Monitoring month'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_agree_item'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        agreementId:
+          type: string
+          description: Agreement that has the item
+          x-column: DOC_AGREE_ID
+          x-unconfirmed: true
+          x-references: siebel_doc_agree
+          example: '1-AGR1'
+        productId:
+          type: string
+          description: Product or service
+          x-column: PROD_ID
+          x-unconfirmed: true
+          x-references: siebel_prod_int
+          example: '1-PRD3'
+        lineNumber:
+          type: integer
+          minimum: 0
+          description: Position in the agreement
+          x-column: LN_NUM
+          x-unconfirmed: true
+          example: 1
+        quantity:
+          type: number
+          format: double
+          minimum: 0
+          description: Agreed quantity
+          x-column: QTY_REQ
+          x-unconfirmed: true
+          example: 12
+        netPrice:
+          type: number
+          format: double
+          minimum: 0
+          description: Price of one unit after discounts
+          x-column: NET_PRI
+          x-unconfirmed: true
+          example: 35
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelPaymentTerm:
+      type: object
+      description: When an amount must be paid
+      x-table: S_PAYMENT_TERM
+      x-area: Quotes, orders and agreements
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - numberOfDays
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-PT1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see
+          x-column: NAME
+          x-unconfirmed: true
+          example: '30 days'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_payment_term'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        numberOfDays:
+          type: integer
+          minimum: 0
+          description: Days until the payment
+          x-column: NUM_DAYS
+          x-unconfirmed: true
+          example: 30
+        description:
+          type: string
+          description: Text for documents
+          x-column: DESC_TEXT
+          x-unconfirmed: true
+          example: 'Payable within 30 days'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelSrvReq:
+      type: object
+      description: Question or problem of a customer, handled through activities
+      x-table: S_SRV_REQ
+      x-area: Service
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - requestNumber
+        - accountId
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-SR1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see
+          x-column: SR_TITLE
+          x-unconfirmed: true
+          example: 'Valve reports a leak'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_srv_req'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        requestNumber:
+          type: string
+          pattern: '\S'
+          description: Number of the request
+          x-column: SR_NUM
+          x-unconfirmed: true
+          example: 'SR-8001'
+        accountId:
+          type: string
+          description: Customer
+          x-column: CST_OU_ID
+          x-unconfirmed: true
+          x-references: siebel_org_ext
+          example: '1-ORG1'
+        contactId:
+          type: string
+          description: Person who reported it
+          x-column: CST_CON_ID
+          x-unconfirmed: true
+          x-references: siebel_contact
+          example: '1-CON1'
+        assetId:
+          type: string
+          description: Installed product in question
+          x-column: ASSET_ID
+          x-unconfirmed: true
+          x-references: siebel_asset
+          example: '1-AST2'
+        productId:
+          type: string
+          description: Product in question
+          x-column: PROD_ID
+          x-unconfirmed: true
+          x-references: siebel_prod_int
+          example: '1-PRD1'
+        agreementId:
+          type: string
+          description: Agreement that covers it
+          x-column: AGREEMENT_ID
+          x-unconfirmed: true
+          x-references: siebel_doc_agree
+          example: '1-AGR1'
+        entitlementId:
+          type: string
+          description: Right to support that was used
+          x-column: ENTL_ID
+          x-unconfirmed: true
+          x-references: siebel_entlmnt
+          example: '1-ENT1'
+        ownerId:
+          type: string
+          description: Employee who is responsible
+          x-column: OWNER_EMP_ID
+          x-unconfirmed: true
+          x-references: siebel_contact
+          example: '1-EMP3'
+        area:
+          type: string
+          description: Topic
+          x-column: SR_AREA
+          x-unconfirmed: true
+          enum:
+            - Installation
+            - Repair
+            - Usage
+            - Billing
+          example: 'Repair'
+        severity:
+          type: string
+          description: Effect on the customer
+          x-column: SR_SEV_CD
+          x-unconfirmed: true
+          enum:
+            - '1-Critical'
+            - '2-High'
+            - '3-Medium'
+            - '4-Low'
+          default: '3-Medium'
+          example: '2-High'
+        priority:
+          type: string
+          description: How urgent it is
+          x-column: SR_PRIO_CD
+          x-unconfirmed: true
+          enum:
+            - '1-ASAP'
+            - '2-High'
+            - '3-Medium'
+            - '4-Low'
+          default: '3-Medium'
+          example: '1-ASAP'
+        status:
+          type: string
+          description: State of the request
+          x-column: SR_STAT_ID
+          x-unconfirmed: true
+          enum:
+            - Open
+            - Pending
+            - Closed
+            - Cancelled
+          default: Open
+          example: 'Open'
+        subStatus:
+          type: string
+          description: Detail of the state
+          x-column: SR_SUB_STAT_ID
+          x-unconfirmed: true
+          enum:
+            - Unassigned
+            - Assigned
+            - Waiting on customer
+            - Resolved
+          default: Unassigned
+          example: 'Assigned'
+        closedDate:
+          type: string
+          format: date
+          description: Day on which it was closed
+          x-column: ACT_CLOSE_DT
+          x-unconfirmed: true
+          example: '2026-06-10'
+        description:
+          type: string
+          description: What happened
+          x-column: DESC_TEXT
+          x-unconfirmed: true
+          example: 'The valve reports a leak, but the pipe is dry'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelEvtAct:
+      type: object
+      description: Tasks, calls, meetings and visits, for every other record
+      x-table: S_EVT_ACT
+      x-area: Service
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - activityType
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-ACT1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see
+          x-column: NAME
+          x-unconfirmed: true
+          example: 'Call about the quote'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_evt_act'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        activityType:
+          type: string
+          description: Kind of activity
+          x-column: TODO_CD
+          x-unconfirmed: true
+          enum:
+            - Call - Outbound
+            - Call - Inbound
+            - Meeting
+            - Field Visit
+            - To Do
+          default: To Do
+          example: 'Call - Outbound'
+        status:
+          type: string
+          description: State of the activity
+          x-column: EVT_STAT_CD
+          x-unconfirmed: true
+          enum:
+            - Not Started
+            - In Progress
+            - Done
+            - Cancelled
+          default: Not Started
+          example: 'Done'
+        priority:
+          type: string
+          description: How urgent it is
+          x-column: EVT_PRIORITY_CD
+          x-unconfirmed: true
+          enum:
+            - '1-ASAP'
+            - '2-High'
+            - '3-Medium'
+            - '4-Low'
+          default: '3-Medium'
+          example: '3-Medium'
+        plannedDate:
+          type: string
+          format: date
+          description: Planned day
+          x-column: TODO_PLAN_START_DT
+          x-unconfirmed: true
+          example: '2026-04-08'
+        completedDate:
+          type: string
+          format: date
+          description: Day on which it was done
+          x-column: TODO_ACTL_END_DT
+          x-unconfirmed: true
+          example: '2026-04-08'
+        ownerId:
+          type: string
+          description: Employee who is responsible
+          x-column: OWNER_PER_ID
+          x-unconfirmed: true
+          x-references: siebel_contact
+          example: '1-EMP2'
+        accountId:
+          type: string
+          description: Account
+          x-column: TARGET_OU_ID
+          x-unconfirmed: true
+          x-references: siebel_org_ext
+          example: '1-ORG1'
+        contactId:
+          type: string
+          description: Person who takes part
+          x-column: TARGET_PER_ID
+          x-unconfirmed: true
+          x-references: siebel_contact
+          example: '1-CON1'
+        opportunityId:
+          type: string
+          description: Opportunity
+          x-column: OPTY_ID
+          x-unconfirmed: true
+          x-references: siebel_opty
+          example: '1-OPT1'
+        leadId:
+          type: string
+          description: Lead
+          x-column: LEAD_ID
+          x-unconfirmed: true
+          x-references: siebel_lead
+          example: '1-LED2'
+        serviceRequestId:
+          type: string
+          description: Service request
+          x-column: SRA_SR_ID
+          x-unconfirmed: true
+          x-references: siebel_srv_req
+          example: '1-SR1'
+        assetId:
+          type: string
+          description: Asset
+          x-column: ASSET_ID
+          x-unconfirmed: true
+          x-references: siebel_asset
+          example: '1-AST1'
+        projectId:
+          type: string
+          description: Project
+          x-column: PROJ_ID
+          x-unconfirmed: true
+          x-references: siebel_proj
+          example: '1-PRJ1'
+        description:
+          type: string
+          description: Contents or result
+          x-column: COMMENTS_LONG
+          x-unconfirmed: true
+          example: 'Installation in May is fine'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelAsset:
+      type: object
+      description: Single product that a customer has, often with a serial number
+      x-table: S_ASSET
+      x-area: Service
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - assetNumber
+        - productId
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-AST1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see; the table in Siebel has no such column
+          example: 'Valve group hall A'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_asset'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        assetNumber:
+          type: string
+          pattern: '\S'
+          description: Number of the asset
+          x-column: ASSET_NUM
+          x-unconfirmed: true
+          example: 'AS-7001'
+        serialNumber:
+          type: string
+          description: Number of this single piece
+          x-column: SERIAL_NUM
+          x-unconfirmed: true
+          example: 'VLV-20-0001'
+        productId:
+          type: string
+          description: Product
+          x-column: PROD_ID
+          x-unconfirmed: true
+          x-references: siebel_prod_int
+          example: '1-PRD1'
+        accountId:
+          type: string
+          description: Account that has it
+          x-column: OWNER_ACCNT_ID
+          x-unconfirmed: true
+          x-references: siebel_org_ext
+          example: '1-ORG1'
+        contactId:
+          type: string
+          description: Person who has it
+          x-column: OWNER_CON_ID
+          x-unconfirmed: true
+          x-references: siebel_contact
+          example: '1-CON1'
+        parentAssetId:
+          type: string
+          description: Asset of which it is a part
+          x-column: PAR_ASSET_ID
+          x-unconfirmed: true
+          x-references: siebel_asset
+          example: '1-AST1'
+        rootAssetId:
+          type: string
+          description: Top of the hierarchy of assets
+          x-column: ROOT_ASSET_ID
+          x-unconfirmed: true
+          x-references: siebel_asset
+          example: '1-AST1'
+        warrantyId:
+          type: string
+          description: Warranty
+          x-column: WRNTY_CVRG_ID
+          x-unconfirmed: true
+          x-references: siebel_wrnty_cvrg
+          example: '1-WAR1'
+        status:
+          type: string
+          description: State of the asset
+          x-column: STATUS_CD
+          x-unconfirmed: true
+          enum:
+            - Active
+            - Inactive
+            - Defective
+          default: Active
+          example: 'Active'
+        installedDate:
+          type: string
+          format: date
+          description: Day of the installation
+          x-column: INSTALL_DT
+          x-unconfirmed: true
+          example: '2026-05-14'
+        quantity:
+          type: number
+          format: double
+          minimum: 0
+          description: Quantity, if it has no serial number
+          x-column: QTY
+          x-unconfirmed: true
+          example: 1
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelEntlmnt:
+      type: object
+      description: Right to support that an agreement gives
+      x-table: S_ENTLMNT
+      x-area: Service
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - agreementId
+        - startDate
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-ENT1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see
+          x-column: NAME
+          x-unconfirmed: true
+          example: 'Replacement on site'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_entlmnt'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        agreementId:
+          type: string
+          description: Agreement that gives the right
+          x-column: AGREE_ID
+          x-unconfirmed: true
+          x-references: siebel_doc_agree
+          example: '1-AGR1'
+        accountId:
+          type: string
+          description: Customer who has the right
+          x-column: ACCNT_ID
+          x-unconfirmed: true
+          x-references: siebel_org_ext
+          example: '1-ORG1'
+        serviceType:
+          type: string
+          description: Kind of support
+          x-column: ENTL_TYPE_CD
+          x-unconfirmed: true
+          enum:
+            - Phone
+            - Email
+            - On site
+            - Replacement
+          example: 'On site'
+        startDate:
+          type: string
+          format: date
+          description: First day
+          x-column: EFF_START_DT
+          x-unconfirmed: true
+          example: '2026-06-01'
+        endDate:
+          type: string
+          format: date
+          description: Last day
+          x-column: EFF_END_DT
+          x-unconfirmed: true
+          example: '2027-05-31'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelEntlmntItem:
+      type: object
+      description: Product or asset that an entitlement covers
+      x-table: S_ENTLMNT_ITEM
+      x-area: Service
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - entitlementId
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-EI1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see; the table in Siebel has no such column
+          example: 'All smart valves'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_entlmnt_item'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        entitlementId:
+          type: string
+          description: Entitlement
+          x-column: ENTLMNT_ID
+          x-unconfirmed: true
+          x-references: siebel_entlmnt
+          example: '1-ENT1'
+        productId:
+          type: string
+          description: Product that is covered
+          x-column: PROD_ID
+          x-unconfirmed: true
+          x-references: siebel_prod_int
+          example: '1-PRD1'
+        assetId:
+          type: string
+          description: Single asset that is covered
+          x-column: ASSET_ID
+          x-unconfirmed: true
+          x-references: siebel_asset
+          example: '1-AST2'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelWrntyCvrg:
+      type: object
+      description: Conditions under which defects are repaired free of charge
+      x-table: S_WRNTY_CVRG
+      x-area: Service
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-WAR1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see
+          x-column: NAME
+          x-unconfirmed: true
+          example: 'Two years from the factory'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_wrnty_cvrg'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        warrantyType:
+          type: string
+          description: What limits the warranty
+          x-column: WRNTY_TYPE_CD
+          x-unconfirmed: true
+          enum:
+            - Date
+            - Usage
+          default: Date
+          example: 'Date'
+        durationMonths:
+          type: integer
+          minimum: 0
+          description: Months after the installation
+          x-column: DURATION
+          x-unconfirmed: true
+          example: 24
+        providerId:
+          type: string
+          description: Organization that gives the warranty
+          x-column: OU_ID
+          x-unconfirmed: true
+          x-references: siebel_org_ext
+          example: '1-ORG3'
+        description:
+          type: string
+          description: What is covered
+          x-column: DESC_TEXT
+          x-unconfirmed: true
+          example: 'Leaks and broken electronics'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelProdInt:
+      type: object
+      description: Goods and services of the own company
+      x-table: S_PROD_INT
+      x-area: Products and prices
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - partNumber
+        - productType
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-PRD1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see
+          x-column: NAME
+          x-unconfirmed: true
+          example: 'Smart valve'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_prod_int'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        partNumber:
+          type: string
+          pattern: '\S'
+          description: Article number
+          x-column: PART_NUM
+          x-unconfirmed: true
+          example: 'VLV-20'
+        productType:
+          type: string
+          description: Kind of product
+          x-column: PROD_CD
+          x-unconfirmed: true
+          enum:
+            - Product
+            - Service
+            - Subscription
+          default: Product
+          example: 'Product'
+        unit:
+          type: string
+          description: Unit of all quantities
+          x-column: UOM_CD
+          x-unconfirmed: true
+          enum:
+            - Each
+            - Hour
+            - Month
+          default: Each
+          example: 'Each'
+        productLineId:
+          type: string
+          description: Main product line
+          x-column: PR_PROD_LN_ID
+          x-references: siebel_prod_ln
+          example: '1-PLN2'
+        categoryId:
+          type: string
+          description: Main category in a catalog
+          x-column: PR_CATEGORY_ID
+          x-unconfirmed: true
+          x-references: siebel_ctlg_cat
+          example: '1-CAT2'
+        vendorId:
+          type: string
+          description: Account that supplies it
+          x-column: VENDR_OU_ID
+          x-unconfirmed: true
+          x-references: siebel_org_ext
+          example: '1-ORG3'
+        isSold:
+          type: boolean
+          default: true
+          description: Whether it can be sold
+          x-column: SALES_PROD_FLG
+          x-unconfirmed: true
+          example: true
+        isServicePart:
+          type: boolean
+          default: false
+          description: Whether it is a service
+          x-column: SALES_SRVC_FLG
+          example: false
+        description:
+          type: string
+          description: Text for offers
+          x-column: DESC_TEXT
+          x-unconfirmed: true
+          example: 'Valve that reports leaks'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelProdLn:
+      type: object
+      description: Products that belong together
+      x-table: S_PROD_LN
+      x-area: Products and prices
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-PLN1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see
+          x-column: NAME
+          x-unconfirmed: true
+          example: 'Cooling'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_prod_ln'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        parentLineId:
+          type: string
+          description: Larger product line
+          x-column: PAR_PROD_LN_ID
+          x-unconfirmed: true
+          x-references: siebel_prod_ln
+          example: '1-PLN1'
+        description:
+          type: string
+          description: What belongs to it
+          x-column: DESC_TEXT
+          x-unconfirmed: true
+          example: 'Everything for cold stores'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelCtlg:
+      type: object
+      description: Collection of product categories for customers or employees
+      x-table: S_CTLG
+      x-area: Products and prices
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-CTL1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see
+          x-column: NAME
+          example: 'Cooling catalog'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_ctlg'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        catalogType:
+          type: string
+          description: For whom it is
+          x-column: CTLG_TYPE_CD
+          enum:
+            - Customer
+            - Partner
+            - Internal
+          default: Customer
+          example: 'Customer'
+        version:
+          type: integer
+          minimum: 0
+          default: 1
+          description: Version of the catalog
+          x-column: VERSION_NUM
+          example: 1
+        startDate:
+          type: string
+          format: date
+          description: First day
+          x-column: EFF_START_DT
+          x-unconfirmed: true
+          example: '2026-01-01'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelCtlgCat:
+      type: object
+      description: Group of products in a catalog
+      x-table: S_CTLG_CAT
+      x-area: Products and prices
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - catalogId
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-CAT1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see
+          x-column: NAME
+          example: 'Cooling technology'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_ctlg_cat'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        catalogId:
+          type: string
+          description: Catalog that has the category
+          x-column: CTLG_ID
+          x-references: siebel_ctlg
+          example: '1-CTL1'
+        parentCategoryId:
+          type: string
+          description: Larger category
+          x-column: PAR_CAT_ID
+          x-unconfirmed: true
+          x-references: siebel_ctlg_cat
+          example: '1-CAT1'
+        endDate:
+          type: string
+          format: date
+          description: Last day
+          x-column: EFF_END_DT
+          example: '2027-12-31'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelPriLst:
+      type: object
+      description: Set of prices for some customers or a period
+      x-table: S_PRI_LST
+      x-area: Products and prices
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-PL1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see
+          x-column: NAME
+          x-unconfirmed: true
+          example: 'Standard 2026'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_pri_lst'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        currency:
+          type: string
+          description: Currency of all prices
+          x-column: CURCY_CD
+          x-unconfirmed: true
+          enum:
+            - EUR
+            - USD
+            - GBP
+            - CHF
+          default: EUR
+          example: 'EUR'
+        startDate:
+          type: string
+          format: date
+          description: First day
+          x-column: EFF_START_DT
+          x-unconfirmed: true
+          example: '2026-01-01'
+        endDate:
+          type: string
+          format: date
+          description: Last day
+          x-column: EFF_END_DT
+          x-unconfirmed: true
+          example: '2026-12-31'
+        description:
+          type: string
+          description: For whom the prices are
+          x-column: DESC_TEXT
+          x-unconfirmed: true
+          example: 'Prices for all customers'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelPriLstItem:
+      type: object
+      description: Price of a product in a price list
+      x-table: S_PRI_LST_ITEM
+      x-area: Products and prices
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - priceListId
+        - productId
+        - listPrice
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-PLI1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see; the table in Siebel has no such column
+          example: 'Smart valve'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_pri_lst_item'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        priceListId:
+          type: string
+          description: Price list
+          x-column: PRI_LST_ID
+          x-unconfirmed: true
+          x-references: siebel_pri_lst
+          example: '1-PL1'
+        productId:
+          type: string
+          description: Product
+          x-column: PROD_ID
+          x-unconfirmed: true
+          x-references: siebel_prod_int
+          example: '1-PRD1'
+        listPrice:
+          type: number
+          format: double
+          minimum: 0
+          description: Usual price of one unit
+          x-column: STD_PRI_UNIT
+          x-unconfirmed: true
+          example: 220
+        minimumPrice:
+          type: number
+          format: double
+          minimum: 0
+          description: Lowest price that is allowed
+          x-column: MIN_PRI_UNIT
+          x-unconfirmed: true
+          example: 198
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelInvloc:
+      type: object
+      description: Place with products, such as a warehouse or the van of an engineer
+      x-table: S_INVLOC
+      x-area: Inventory
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - locationType
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-LOC1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see
+          x-column: NAME
+          x-unconfirmed: true
+          example: 'Main warehouse'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_invloc'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        locationType:
+          type: string
+          description: Kind of place
+          x-column: INVLOC_TYPE_CD
+          x-unconfirmed: true
+          enum:
+            - Warehouse
+            - Trunk
+            - Supplier
+            - Customer
+          default: Warehouse
+          example: 'Warehouse'
+        parentLocationId:
+          type: string
+          description: Place from which it is filled
+          x-column: PAR_INVLOC_ID
+          x-unconfirmed: true
+          x-references: siebel_invloc
+          example: '1-LOC1'
+        organizationId:
+          type: string
+          description: Account or division that owns it
+          x-column: OU_ID
+          x-unconfirmed: true
+          x-references: siebel_org_ext
+          example: '1-ORG0'
+        addressId:
+          type: string
+          description: Address
+          x-column: ADDR_ID
+          x-unconfirmed: true
+          x-references: siebel_addr_per
+          example: '1-ADR0'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelProdInvloc:
+      type: object
+      description: Product that is kept at an inventory location
+      x-table: S_PROD_INVLOC
+      x-area: Inventory
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - productId
+        - locationId
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-PIL1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see; the table in Siebel has no such column
+          example: 'Smart valve, main warehouse'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_prod_invloc'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        productId:
+          type: string
+          description: Product
+          x-column: PROD_ID
+          x-unconfirmed: true
+          x-references: siebel_prod_int
+          example: '1-PRD1'
+        locationId:
+          type: string
+          description: Inventory location
+          x-column: INVLOC_ID
+          x-unconfirmed: true
+          x-references: siebel_invloc
+          example: '1-LOC1'
+        minimumQuantity:
+          type: number
+          format: double
+          minimum: 0
+          description: Order again below this quantity
+          x-column: MIN_QTY
+          x-unconfirmed: true
+          example: 5
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelProdInv:
+      type: object
+      description: Quantity of a product at a location, by condition and availability. Only transactions change it
+      x-table: S_PROD_INV
+      x-area: Inventory
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - productLocationId
+        - availability
+        - condition
+        - quantity
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-PIN1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see; the table in Siebel has no such column
+          example: 'Smart valve, main warehouse, good'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_prod_inv'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        productLocationId:
+          type: string
+          description: Product at a location
+          x-column: PROD_INVLOC_ID
+          x-unconfirmed: true
+          x-references: siebel_prod_invloc
+          example: '1-PIL1'
+        availability:
+          type: string
+          description: Whether it can be used
+          x-column: AVAIL_CD
+          x-unconfirmed: true
+          enum:
+            - On Hand
+            - Reserved
+            - On Order
+          default: On Hand
+          example: 'On Hand'
+        condition:
+          type: string
+          description: Condition of the products
+          x-column: STATUS_CD
+          x-unconfirmed: true
+          enum:
+            - Good
+            - Defective
+          default: Good
+          example: 'Good'
+        quantity:
+          type: number
+          format: double
+          minimum: 0
+          description: Quantity
+          x-column: QTY
+          x-unconfirmed: true
+          example: 8
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelInvTxn:
+      type: object
+      description: Movement of products between locations, conditions or availabilities
+      x-table: S_INV_TXN
+      x-area: Inventory
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - transactionType
+        - productId
+        - quantity
+        - transactionDate
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-TX1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see; the table in Siebel has no such column
+          example: 'Valves from the factory'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_inv_txn'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        transactionNumber:
+          type: string
+          description: Number of the transaction
+          x-column: TXN_NUM
+          x-unconfirmed: true
+          example: 'T-1201'
+        transactionType:
+          type: string
+          description: Kind of movement
+          x-column: INV_TXN_TYPE_CD
+          x-unconfirmed: true
+          enum:
+            - Receive
+            - Ship
+            - Transfer
+            - Adjustment
+          example: 'Receive'
+        productId:
+          type: string
+          description: Product
+          x-column: PROD_ID
+          x-unconfirmed: true
+          x-references: siebel_prod_int
+          example: '1-PRD1'
+        sourceLocationId:
+          type: string
+          description: Place that the products leave
+          x-column: SRC_INVLOC_ID
+          x-unconfirmed: true
+          x-references: siebel_invloc
+          example: '1-LOC1'
+        destinationLocationId:
+          type: string
+          description: Place that the products reach
+          x-column: DEST_INVLOC_ID
+          x-unconfirmed: true
+          x-references: siebel_invloc
+          example: '1-LOC1'
+        orderItemId:
+          type: string
+          description: Order item that caused it
+          x-column: ORDER_ITEM_ID
+          x-unconfirmed: true
+          x-references: siebel_order_item
+          example: '1-OI3'
+        shipmentId:
+          type: string
+          description: Shipment that contains it
+          x-column: SHIPMENT_ID
+          x-unconfirmed: true
+          x-references: siebel_shipment
+          example: '1-SHP1'
+        quantity:
+          type: number
+          format: double
+          minimum: 0
+          description: Quantity
+          x-column: QTY
+          x-unconfirmed: true
+          example: 30
+        transactionDate:
+          type: string
+          format: date
+          description: Day of the movement
+          x-column: TXN_DT
+          x-unconfirmed: true
+          example: '2026-05-04'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelShipment:
+      type: object
+      description: Products of an order that travel together
+      x-table: S_SHIPMENT
+      x-area: Inventory
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - shipmentNumber
+        - orderId
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-SHP1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see; the table in Siebel has no such column
+          example: 'Valves to Lisbon'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_shipment'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        shipmentNumber:
+          type: string
+          pattern: '\S'
+          description: Number of the shipment
+          x-column: SHIPMENT_NUM
+          x-unconfirmed: true
+          example: 'SH-1101'
+        orderId:
+          type: string
+          description: Order that is delivered
+          x-column: ORDER_ID
+          x-unconfirmed: true
+          x-references: siebel_order
+          example: '1-ORD1'
+        sourceLocationId:
+          type: string
+          description: Place from which it leaves
+          x-column: SRC_INVLOC_ID
+          x-unconfirmed: true
+          x-references: siebel_invloc
+          example: '1-LOC1'
+        status:
+          type: string
+          description: State of the shipment
+          x-column: STATUS_CD
+          x-unconfirmed: true
+          enum:
+            - Planned
+            - Shipped
+            - Received
+          default: Planned
+          example: 'Received'
+        shippedDate:
+          type: string
+          format: date
+          description: Day on which it left
+          x-column: SHIP_DT
+          x-unconfirmed: true
+          example: '2026-05-11'
+        carrier:
+          type: string
+          description: Company that transports it
+          x-column: CARRIER_CD
+          x-unconfirmed: true
+          example: 'Example Express'
+        trackingNumber:
+          type: string
+          description: Number with which the carrier finds it
+          x-column: WAYBILL_NUM
+          x-unconfirmed: true
+          example: 'EX-1101'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelInvoice:
+      type: object
+      description: Amount that a customer owes, or that the own company owes
+      x-table: S_INVOICE
+      x-area: Finance and projects
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - invoiceNumber
+        - invoiceType
+        - accountId
+        - invoiceDate
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-INV1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see; the table in Siebel has no such column
+          example: 'Valves and installation in Lisbon'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_invoice'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        invoiceNumber:
+          type: string
+          pattern: '\S'
+          description: Number of the invoice
+          x-column: INVC_NUM
+          x-unconfirmed: true
+          example: 'I-1301'
+        invoiceType:
+          type: string
+          description: Who must pay
+          x-column: INVC_TYPE_CD
+          x-unconfirmed: true
+          enum:
+            - Receivable
+            - Payable
+          default: Receivable
+          example: 'Receivable'
+        accountId:
+          type: string
+          description: Customer or supplier
+          x-column: ACCNT_ID
+          x-unconfirmed: true
+          x-references: siebel_org_ext
+          example: '1-ORG1'
+        orderId:
+          type: string
+          description: Order that is billed
+          x-column: ORDER_ID
+          x-unconfirmed: true
+          x-references: siebel_order
+          example: '1-ORD1'
+        agreementId:
+          type: string
+          description: Agreement that is billed
+          x-column: AGREEMENT_ID
+          x-unconfirmed: true
+          x-references: siebel_doc_agree
+          example: '1-AGR1'
+        projectId:
+          type: string
+          description: Project that is billed
+          x-column: PROJ_ID
+          x-unconfirmed: true
+          x-references: siebel_proj
+          example: '1-PRJ1'
+        status:
+          type: string
+          description: State of the invoice
+          x-column: STATUS_CD
+          x-unconfirmed: true
+          enum:
+            - New
+            - Open
+            - Partially Paid
+            - Paid
+            - Cancelled
+          default: New
+          example: 'Paid'
+        invoiceDate:
+          type: string
+          format: date
+          description: Date of the invoice
+          x-column: INVC_DT
+          x-unconfirmed: true
+          example: '2026-05-18'
+        dueDate:
+          type: string
+          format: date
+          description: Last day to pay
+          x-column: DUE_DT
+          x-unconfirmed: true
+          example: '2026-06-17'
+        totalAmount:
+          type: number
+          format: double
+          minimum: 0
+          description: Amount to pay
+          x-column: TTL_INVC_AMT
+          x-unconfirmed: true
+          example: 4900
+        currency:
+          type: string
+          description: Currency of all amounts
+          x-column: AMT_CURCY_CD
+          x-unconfirmed: true
+          enum:
+            - EUR
+            - USD
+            - GBP
+            - CHF
+          default: EUR
+          example: 'EUR'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelInvoiceItem:
+      type: object
+      description: Product in an invoice
+      x-table: S_INVOICE_ITEM
+      x-area: Finance and projects
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - invoiceId
+        - quantity
+        - unitPrice
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-II1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see; the table in Siebel has no such column
+          example: 'Smart valve'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_invoice_item'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        invoiceId:
+          type: string
+          description: Invoice that has the item
+          x-column: INVOICE_ID
+          x-unconfirmed: true
+          x-references: siebel_invoice
+          example: '1-INV1'
+        productId:
+          type: string
+          description: Product
+          x-column: PROD_ID
+          x-unconfirmed: true
+          x-references: siebel_prod_int
+          example: '1-PRD1'
+        quantity:
+          type: number
+          format: double
+          minimum: 0
+          description: Quantity
+          x-column: QTY
+          x-unconfirmed: true
+          example: 20
+        unitPrice:
+          type: number
+          format: double
+          minimum: 0
+          description: Price of one unit
+          x-column: UNIT_PRI
+          x-unconfirmed: true
+          example: 220
+        itemAmount:
+          type: number
+          format: double
+          minimum: 0
+          description: Quantity times price
+          x-column: ITEM_AMT
+          x-unconfirmed: true
+          example: 4400
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelSrcPayment:
+      type: object
+      description: Money that was received or paid, for invoices or directly for an order
+      x-table: S_SRC_PAYMENT
+      x-area: Finance and projects
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - accountId
+        - paymentDate
+        - amount
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-PAY1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see; the table in Siebel has no such column
+          example: 'Payment of I-1301'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_src_payment'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        accountId:
+          type: string
+          description: Who paid or was paid
+          x-column: ACCNT_ID
+          x-unconfirmed: true
+          x-references: siebel_org_ext
+          example: '1-ORG1'
+        invoiceId:
+          type: string
+          description: Invoice that is settled
+          x-column: INVOICE_ID
+          x-unconfirmed: true
+          x-references: siebel_invoice
+          example: '1-INV1'
+        orderId:
+          type: string
+          description: Order that is settled directly
+          x-column: ORDER_ID
+          x-unconfirmed: true
+          x-references: siebel_order
+          example: '1-ORD2'
+        paymentMethod:
+          type: string
+          description: How it was paid
+          x-column: PAY_TYPE_CD
+          x-unconfirmed: true
+          enum:
+            - Bank transfer
+            - Credit card
+            - Direct debit
+            - Cash
+          example: 'Bank transfer'
+        status:
+          type: string
+          description: State of the payment
+          x-column: PAY_STAT_CD
+          x-unconfirmed: true
+          enum:
+            - Pending
+            - Settled
+            - Failed
+          default: Pending
+          example: 'Settled'
+        paymentDate:
+          type: string
+          format: date
+          description: Day of the payment
+          x-column: PAY_DT
+          x-unconfirmed: true
+          example: '2026-06-12'
+        amount:
+          type: number
+          format: double
+          minimum: 0
+          description: Amount of the payment
+          x-column: PAY_AMT
+          x-unconfirmed: true
+          example: 4900
+        currency:
+          type: string
+          description: Currency of the amount
+          x-column: PAY_CURCY_CD
+          x-unconfirmed: true
+          enum:
+            - EUR
+            - USD
+            - GBP
+            - CHF
+          default: EUR
+          example: 'EUR'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelProj:
+      type: object
+      description: Work for a customer or for the own company
+      x-table: S_PROJ
+      x-area: Finance and projects
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-PRJ1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see
+          x-column: NAME
+          x-unconfirmed: true
+          example: 'Installation in Lisbon'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_proj'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        projectNumber:
+          type: string
+          description: Number of the project
+          x-column: PROJ_NUM
+          x-unconfirmed: true
+          example: 'PR-9001'
+        accountId:
+          type: string
+          description: Customer
+          x-column: CLIENT_OU_ID
+          x-unconfirmed: true
+          x-references: siebel_org_ext
+          example: '1-ORG1'
+        opportunityId:
+          type: string
+          description: Opportunity from which it came
+          x-column: OPTY_ID
+          x-unconfirmed: true
+          x-references: siebel_opty
+          example: '1-OPT1'
+        status:
+          type: string
+          description: State of the project
+          x-column: STATUS_CD
+          x-unconfirmed: true
+          enum:
+            - Proposed
+            - Active
+            - Completed
+            - Cancelled
+          default: Proposed
+          example: 'Completed'
+        startDate:
+          type: string
+          format: date
+          description: Planned first day
+          x-column: PLAN_START_DT
+          x-unconfirmed: true
+          example: '2026-05-11'
+        endDate:
+          type: string
+          format: date
+          description: Planned last day
+          x-column: PLAN_END_DT
+          x-unconfirmed: true
+          example: '2026-05-15'
+        description:
+          type: string
+          description: Goal and scope
+          x-column: DESC_TEXT
+          x-unconfirmed: true
+          example: 'Install and test twenty valves'
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'
+
+    SiebelProjRsrc:
+      type: object
+      description: Role in a project, and the person who has it
+      x-table: S_PROJ_RSRC
+      x-area: Finance and projects
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - projectId
+        - role
+      properties:
+        id:
+          type: string
+          description: Unique identifier, assigned by the server
+          x-column: ROW_ID
+          example: '1-RS1'
+        name:
+          type: string
+          pattern: '\S'
+          description: Name that people see; the table in Siebel has no such column
+          example: 'Kim Olsen as engineer'
+        entityType:
+          type: string
+          description: Kind of entity
+          example: 'siebel_proj_rsrc'
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        projectId:
+          type: string
+          description: Project
+          x-column: PROJ_ID
+          x-unconfirmed: true
+          x-references: siebel_proj
+          example: '1-PRJ1'
+        employeeId:
+          type: string
+          description: Person who has the role
+          x-column: EMP_ID
+          x-unconfirmed: true
+          x-references: siebel_contact
+          example: '1-EMP3'
+        role:
+          type: string
+          description: Role
+          x-column: ROLE_CD
+          x-unconfirmed: true
+          enum:
+            - Project manager
+            - Engineer
+            - Consultant
+          example: 'Engineer'
+        plannedHours:
+          type: number
+          format: double
+          minimum: 0
+          description: Expected work in hours
+          x-column: PLAN_HOURS
+          x-unconfirmed: true
+          example: 10
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+          description: Creation date and time, assigned by the server
+          x-column: CREATED
+          example: '2026-01-15T09:30:00Z'

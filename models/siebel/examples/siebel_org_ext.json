@@ -1,0 +1,63 @@
+[
+  {
+    "id": "1-ORG0",
+    "name": "Own Company",
+    "parRowId": "1-ORG0",
+    "currency": "EUR",
+    "isInternal": true,
+    "isPartner": false,
+    "location": "Bilbao",
+    "accountType": "Division",
+    "status": "Active",
+    "primaryAddressId": "1-ADR0",
+    "businessUnitId": "1-ORG0",
+    "website": "https://example.org"
+  },
+  {
+    "id": "1-ORG1",
+    "name": "Pacific Cooling",
+    "parRowId": "1-ORG1",
+    "currency": "EUR",
+    "isInternal": false,
+    "isPartner": false,
+    "location": "Lisbon",
+    "accountNumber": "A-1001",
+    "accountType": "Customer",
+    "status": "Active",
+    "primaryContactId": "1-CON1",
+    "primaryPositionId": "1-POS2",
+    "primaryAddressId": "1-ADR1",
+    "businessUnitId": "1-ORG0",
+    "mainPhone": "+351 600 000 001",
+    "website": "https://example.com"
+  },
+  {
+    "id": "1-ORG2",
+    "name": "Pacific Cooling Porto",
+    "parRowId": "1-ORG2",
+    "currency": "EUR",
+    "isInternal": false,
+    "isPartner": false,
+    "location": "Porto",
+    "accountNumber": "A-1002",
+    "accountType": "Prospect",
+    "status": "Candidate",
+    "parentAccountId": "1-ORG1",
+    "primaryPositionId": "1-POS2",
+    "businessUnitId": "1-ORG0"
+  },
+  {
+    "id": "1-ORG3",
+    "name": "Valve Factory",
+    "parRowId": "1-ORG3",
+    "currency": "EUR",
+    "isInternal": false,
+    "isPartner": true,
+    "location": "Turin",
+    "accountNumber": "S-2001",
+    "accountType": "Supplier",
+    "status": "Active",
+    "primaryContactId": "1-CON3",
+    "businessUnitId": "1-ORG0"
+  }
+]

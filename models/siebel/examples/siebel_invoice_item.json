@@ -1,0 +1,38 @@
+[
+  {
+    "id": "1-II1",
+    "name": "Smart valve",
+    "invoiceId": "1-INV1",
+    "productId": "1-PRD1",
+    "quantity": 20,
+    "unitPrice": 220,
+    "itemAmount": 4400
+  },
+  {
+    "id": "1-II2",
+    "name": "Installation hour",
+    "invoiceId": "1-INV1",
+    "productId": "1-PRD2",
+    "quantity": 10,
+    "unitPrice": 50,
+    "itemAmount": 500
+  },
+  {
+    "id": "1-II3",
+    "name": "Monitoring month",
+    "invoiceId": "1-INV2",
+    "productId": "1-PRD3",
+    "quantity": 1,
+    "unitPrice": 35,
+    "itemAmount": 35
+  },
+  {
+    "id": "1-II4",
+    "name": "Smart valve",
+    "invoiceId": "1-INV3",
+    "productId": "1-PRD1",
+    "quantity": 30,
+    "unitPrice": 120,
+    "itemAmount": 3600
+  }
+]

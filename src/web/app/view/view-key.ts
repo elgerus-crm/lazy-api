@@ -1,10 +1,15 @@
-/** Views of business data, or of system tables, which only administrators may use. */
-export type ViewArea = 'business' | 'system';
+/** Views of business data, of system tables, which only administrators may use, or of another data model. */
+export type ViewArea = 'business' | 'system' | `model/${string}`;
 
 /** Which view is meant. Each area has its own endpoints and pages. */
 export interface IViewKey {
   area: ViewArea;
   viewId: string;
+}
+
+/** The part of an address that comes before `view`. */
+export function getAreaPath(area: ViewArea): string {
+  return area === 'business' ? '' : `/${area}`;
 }
 
 export function isSameView(left: IViewKey | null, right: IViewKey | null): boolean {

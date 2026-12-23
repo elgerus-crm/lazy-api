@@ -1,0 +1,36 @@
+[
+  {
+    "id": "1-TX1",
+    "name": "Valves from the factory",
+    "transactionNumber": "T-1201",
+    "transactionType": "Receive",
+    "productId": "1-PRD1",
+    "destinationLocationId": "1-LOC1",
+    "orderItemId": "1-OI3",
+    "quantity": 30,
+    "transactionDate": "2026-05-04"
+  },
+  {
+    "id": "1-TX2",
+    "name": "Valves to Lisbon",
+    "transactionNumber": "T-1202",
+    "transactionType": "Ship",
+    "productId": "1-PRD1",
+    "sourceLocationId": "1-LOC1",
+    "orderItemId": "1-OI1",
+    "shipmentId": "1-SHP1",
+    "quantity": 20,
+    "transactionDate": "2026-05-11"
+  },
+  {
+    "id": "1-TX3",
+    "name": "Valves for the van",
+    "transactionNumber": "T-1203",
+    "transactionType": "Transfer",
+    "productId": "1-PRD1",
+    "sourceLocationId": "1-LOC1",
+    "destinationLocationId": "1-LOC2",
+    "quantity": 2,
+    "transactionDate": "2026-06-01"
+  }
+]

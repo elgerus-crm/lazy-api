@@ -1,0 +1,21 @@
+[
+  {
+    "id": "1-ADR0",
+    "name": "Main warehouse",
+    "partyId": "1-ORG0",
+    "street": "Calle del Puerto 8",
+    "city": "Bilbao",
+    "postalCode": "48003",
+    "state": "Bizkaia",
+    "country": "Spain"
+  },
+  {
+    "id": "1-ADR1",
+    "name": "Cold store Lisbon",
+    "partyId": "1-ORG1",
+    "street": "Rua do Cais 21",
+    "city": "Lisbon",
+    "postalCode": "1200-001",
+    "country": "Portugal"
+  }
+]

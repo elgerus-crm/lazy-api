@@ -1,4 +1,5 @@
 import type { IPageState } from '../ui/ui.types';
+import { getAreaPath } from './view-key';
 import type { IViewKey } from './view-key';
 
 /** Where the router finds a record. In a list view, the list stays on the page. */
@@ -8,7 +9,7 @@ export interface IViewPath {
 }
 
 export function getViewCommands({ area, viewId }: IViewKey): string[] {
-  return [area === 'system' ? '/system/view' : '/view', viewId];
+  return [`${getAreaPath(area)}/view`, viewId];
 }
 
 export function toViewPath(

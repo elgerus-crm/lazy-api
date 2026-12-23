@@ -1,0 +1,25 @@
+[
+  {
+    "id": "1-PAY1",
+    "name": "Payment of I-1301",
+    "accountId": "1-ORG1",
+    "invoiceId": "1-INV1",
+    "paymentMethod": "Bank transfer",
+    "status": "Settled",
+    "paymentDate": "2026-06-12",
+    "amount": 4900,
+    "currency": "EUR"
+  },
+  {
+    "id": "1-PAY2",
+    "name": "Payment of VF-552",
+    "accountId": "1-ORG3",
+    "invoiceId": "1-INV3",
+    "orderId": "1-ORD2",
+    "paymentMethod": "Bank transfer",
+    "status": "Settled",
+    "paymentDate": "2026-06-02",
+    "amount": 3600,
+    "currency": "EUR"
+  }
+]

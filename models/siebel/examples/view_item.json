@@ -1,0 +1,3609 @@
+[
+  {
+    "id": "party-list",
+    "name": "Parties",
+    "view": {
+      "id": "party-list-view",
+      "name": "Parties (S_PARTY)"
+    },
+    "uiElement": {
+      "id": "party-list",
+      "name": "Parties"
+    },
+    "openView": {
+      "id": "party-main-view",
+      "name": "Party (S_PARTY)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "party-main",
+    "name": "Party",
+    "view": {
+      "id": "party-main-view",
+      "name": "Party (S_PARTY)"
+    },
+    "uiElement": {
+      "id": "party-main",
+      "name": "Party"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "party-values",
+    "name": "Values",
+    "view": {
+      "id": "party-main-view",
+      "name": "Party (S_PARTY)"
+    },
+    "uiElement": {
+      "id": "party-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "party-org-ext-list",
+    "name": "Accounts",
+    "view": {
+      "id": "party-main-view",
+      "name": "Party (S_PARTY)"
+    },
+    "uiElement": {
+      "id": "party-org-ext-list",
+      "name": "Accounts"
+    },
+    "objectItem": "party-org-ext",
+    "openView": {
+      "id": "org-ext-main-view",
+      "name": "Account (S_ORG_EXT)"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "party-contact-list",
+    "name": "Contacts",
+    "view": {
+      "id": "party-main-view",
+      "name": "Party (S_PARTY)"
+    },
+    "uiElement": {
+      "id": "party-contact-list",
+      "name": "Contacts"
+    },
+    "objectItem": "party-contact",
+    "openView": {
+      "id": "contact-main-view",
+      "name": "Contact (S_CONTACT)"
+    },
+    "itemType": "list",
+    "slotNumber": 5
+  },
+  {
+    "id": "party-postn-list",
+    "name": "Positions",
+    "view": {
+      "id": "party-main-view",
+      "name": "Party (S_PARTY)"
+    },
+    "uiElement": {
+      "id": "party-postn-list",
+      "name": "Positions"
+    },
+    "objectItem": "party-postn",
+    "openView": {
+      "id": "postn-main-view",
+      "name": "Position (S_POSTN)"
+    },
+    "itemType": "list",
+    "slotNumber": 6
+  },
+  {
+    "id": "party-addr-per-list",
+    "name": "Addresses",
+    "view": {
+      "id": "party-main-view",
+      "name": "Party (S_PARTY)"
+    },
+    "uiElement": {
+      "id": "party-addr-per-list",
+      "name": "Addresses"
+    },
+    "objectItem": "party-addr-per",
+    "openView": {
+      "id": "addr-per-main-view",
+      "name": "Address (S_ADDR_PER)"
+    },
+    "itemType": "list",
+    "slotNumber": 7
+  },
+  {
+    "id": "party-party-per-list",
+    "name": "Members of parties",
+    "view": {
+      "id": "party-main-view",
+      "name": "Party (S_PARTY)"
+    },
+    "uiElement": {
+      "id": "party-party-per-list",
+      "name": "Members of parties"
+    },
+    "objectItem": "party-party-per",
+    "openView": {
+      "id": "party-per-main-view",
+      "name": "Member of a party (S_PARTY_PER)"
+    },
+    "itemType": "list",
+    "slotNumber": 8
+  },
+  {
+    "id": "party-party-rel-list",
+    "name": "Party relationships",
+    "view": {
+      "id": "party-main-view",
+      "name": "Party (S_PARTY)"
+    },
+    "uiElement": {
+      "id": "party-party-rel-list",
+      "name": "Party relationships"
+    },
+    "objectItem": "party-party-rel",
+    "openView": {
+      "id": "party-rel-main-view",
+      "name": "Party relationship (S_PARTY_REL)"
+    },
+    "itemType": "list",
+    "slotNumber": 9
+  },
+  {
+    "id": "org-ext-list",
+    "name": "Accounts",
+    "view": {
+      "id": "org-ext-list-view",
+      "name": "Accounts (S_ORG_EXT)"
+    },
+    "uiElement": {
+      "id": "org-ext-list",
+      "name": "Accounts"
+    },
+    "openView": {
+      "id": "org-ext-main-view",
+      "name": "Account (S_ORG_EXT)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "org-ext-main",
+    "name": "Account",
+    "view": {
+      "id": "org-ext-main-view",
+      "name": "Account (S_ORG_EXT)"
+    },
+    "uiElement": {
+      "id": "org-ext-main",
+      "name": "Account"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "org-ext-values",
+    "name": "Values",
+    "view": {
+      "id": "org-ext-main-view",
+      "name": "Account (S_ORG_EXT)"
+    },
+    "uiElement": {
+      "id": "org-ext-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "org-ext-contact-list",
+    "name": "Contacts",
+    "view": {
+      "id": "org-ext-main-view",
+      "name": "Account (S_ORG_EXT)"
+    },
+    "uiElement": {
+      "id": "org-ext-contact-list",
+      "name": "Contacts"
+    },
+    "objectItem": "org-ext-contact",
+    "openView": {
+      "id": "contact-main-view",
+      "name": "Contact (S_CONTACT)"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "org-ext-opty-list",
+    "name": "Opportunities",
+    "view": {
+      "id": "org-ext-main-view",
+      "name": "Account (S_ORG_EXT)"
+    },
+    "uiElement": {
+      "id": "org-ext-opty-list",
+      "name": "Opportunities"
+    },
+    "objectItem": "org-ext-opty",
+    "openView": {
+      "id": "opty-main-view",
+      "name": "Opportunity (S_OPTY)"
+    },
+    "itemType": "list",
+    "slotNumber": 5
+  },
+  {
+    "id": "org-ext-order-list",
+    "name": "Orders",
+    "view": {
+      "id": "org-ext-main-view",
+      "name": "Account (S_ORG_EXT)"
+    },
+    "uiElement": {
+      "id": "org-ext-order-list",
+      "name": "Orders"
+    },
+    "objectItem": "org-ext-order",
+    "openView": {
+      "id": "order-main-view",
+      "name": "Order (S_ORDER)"
+    },
+    "itemType": "list",
+    "slotNumber": 6
+  },
+  {
+    "id": "org-ext-srv-req-list",
+    "name": "Service requests",
+    "view": {
+      "id": "org-ext-main-view",
+      "name": "Account (S_ORG_EXT)"
+    },
+    "uiElement": {
+      "id": "org-ext-srv-req-list",
+      "name": "Service requests"
+    },
+    "objectItem": "org-ext-srv-req",
+    "openView": {
+      "id": "srv-req-main-view",
+      "name": "Service request (S_SRV_REQ)"
+    },
+    "itemType": "list",
+    "slotNumber": 7
+  },
+  {
+    "id": "org-ext-asset-list",
+    "name": "Assets",
+    "view": {
+      "id": "org-ext-main-view",
+      "name": "Account (S_ORG_EXT)"
+    },
+    "uiElement": {
+      "id": "org-ext-asset-list",
+      "name": "Assets"
+    },
+    "objectItem": "org-ext-asset",
+    "openView": {
+      "id": "asset-main-view",
+      "name": "Asset (S_ASSET)"
+    },
+    "itemType": "list",
+    "slotNumber": 8
+  },
+  {
+    "id": "org-ext-invoice-list",
+    "name": "Invoices",
+    "view": {
+      "id": "org-ext-main-view",
+      "name": "Account (S_ORG_EXT)"
+    },
+    "uiElement": {
+      "id": "org-ext-invoice-list",
+      "name": "Invoices"
+    },
+    "objectItem": "org-ext-invoice",
+    "openView": {
+      "id": "invoice-main-view",
+      "name": "Invoice (S_INVOICE)"
+    },
+    "itemType": "list",
+    "slotNumber": 9
+  },
+  {
+    "id": "contact-list",
+    "name": "Contacts",
+    "view": {
+      "id": "contact-list-view",
+      "name": "Contacts (S_CONTACT)"
+    },
+    "uiElement": {
+      "id": "contact-list",
+      "name": "Contacts"
+    },
+    "openView": {
+      "id": "contact-main-view",
+      "name": "Contact (S_CONTACT)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "contact-main",
+    "name": "Contact",
+    "view": {
+      "id": "contact-main-view",
+      "name": "Contact (S_CONTACT)"
+    },
+    "uiElement": {
+      "id": "contact-main",
+      "name": "Contact"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "contact-values",
+    "name": "Values",
+    "view": {
+      "id": "contact-main-view",
+      "name": "Contact (S_CONTACT)"
+    },
+    "uiElement": {
+      "id": "contact-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "contact-evt-act-list",
+    "name": "Activities",
+    "view": {
+      "id": "contact-main-view",
+      "name": "Contact (S_CONTACT)"
+    },
+    "uiElement": {
+      "id": "contact-evt-act-list",
+      "name": "Activities"
+    },
+    "objectItem": "contact-evt-act",
+    "openView": {
+      "id": "evt-act-main-view",
+      "name": "Activity (S_EVT_ACT)"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "contact-opty-list",
+    "name": "Opportunities",
+    "view": {
+      "id": "contact-main-view",
+      "name": "Contact (S_CONTACT)"
+    },
+    "uiElement": {
+      "id": "contact-opty-list",
+      "name": "Opportunities"
+    },
+    "objectItem": "contact-opty",
+    "openView": {
+      "id": "opty-main-view",
+      "name": "Opportunity (S_OPTY)"
+    },
+    "itemType": "list",
+    "slotNumber": 5
+  },
+  {
+    "id": "contact-srv-req-list",
+    "name": "Service requests",
+    "view": {
+      "id": "contact-main-view",
+      "name": "Contact (S_CONTACT)"
+    },
+    "uiElement": {
+      "id": "contact-srv-req-list",
+      "name": "Service requests"
+    },
+    "objectItem": "contact-srv-req",
+    "openView": {
+      "id": "srv-req-main-view",
+      "name": "Service request (S_SRV_REQ)"
+    },
+    "itemType": "list",
+    "slotNumber": 6
+  },
+  {
+    "id": "emp-per-list",
+    "name": "Employees",
+    "view": {
+      "id": "emp-per-list-view",
+      "name": "Employees (S_EMP_PER)"
+    },
+    "uiElement": {
+      "id": "emp-per-list",
+      "name": "Employees"
+    },
+    "openView": {
+      "id": "emp-per-main-view",
+      "name": "Employee (S_EMP_PER)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "emp-per-main",
+    "name": "Employee",
+    "view": {
+      "id": "emp-per-main-view",
+      "name": "Employee (S_EMP_PER)"
+    },
+    "uiElement": {
+      "id": "emp-per-main",
+      "name": "Employee"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "emp-per-values",
+    "name": "Values",
+    "view": {
+      "id": "emp-per-main-view",
+      "name": "Employee (S_EMP_PER)"
+    },
+    "uiElement": {
+      "id": "emp-per-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "user-list",
+    "name": "User logins",
+    "view": {
+      "id": "user-list-view",
+      "name": "User logins (S_USER)"
+    },
+    "uiElement": {
+      "id": "user-list",
+      "name": "User logins"
+    },
+    "openView": {
+      "id": "user-main-view",
+      "name": "User login (S_USER)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "user-main",
+    "name": "User login",
+    "view": {
+      "id": "user-main-view",
+      "name": "User login (S_USER)"
+    },
+    "uiElement": {
+      "id": "user-main",
+      "name": "User login"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "user-values",
+    "name": "Values",
+    "view": {
+      "id": "user-main-view",
+      "name": "User login (S_USER)"
+    },
+    "uiElement": {
+      "id": "user-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "postn-list",
+    "name": "Positions",
+    "view": {
+      "id": "postn-list-view",
+      "name": "Positions (S_POSTN)"
+    },
+    "uiElement": {
+      "id": "postn-list",
+      "name": "Positions"
+    },
+    "openView": {
+      "id": "postn-main-view",
+      "name": "Position (S_POSTN)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "postn-main",
+    "name": "Position",
+    "view": {
+      "id": "postn-main-view",
+      "name": "Position (S_POSTN)"
+    },
+    "uiElement": {
+      "id": "postn-main",
+      "name": "Position"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "postn-values",
+    "name": "Values",
+    "view": {
+      "id": "postn-main-view",
+      "name": "Position (S_POSTN)"
+    },
+    "uiElement": {
+      "id": "postn-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "postn-opty-list",
+    "name": "Opportunities",
+    "view": {
+      "id": "postn-main-view",
+      "name": "Position (S_POSTN)"
+    },
+    "uiElement": {
+      "id": "postn-opty-list",
+      "name": "Opportunities"
+    },
+    "objectItem": "postn-opty",
+    "openView": {
+      "id": "opty-main-view",
+      "name": "Opportunity (S_OPTY)"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "postn-postn-list",
+    "name": "Positions",
+    "view": {
+      "id": "postn-main-view",
+      "name": "Position (S_POSTN)"
+    },
+    "uiElement": {
+      "id": "postn-postn-list",
+      "name": "Positions"
+    },
+    "objectItem": "postn-postn",
+    "openView": {
+      "id": "postn-main-view",
+      "name": "Position (S_POSTN)"
+    },
+    "itemType": "list",
+    "slotNumber": 5
+  },
+  {
+    "id": "bu-list",
+    "name": "Business units",
+    "view": {
+      "id": "bu-list-view",
+      "name": "Business units (S_BU)"
+    },
+    "uiElement": {
+      "id": "bu-list",
+      "name": "Business units"
+    },
+    "openView": {
+      "id": "bu-main-view",
+      "name": "Business unit (S_BU)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "bu-main",
+    "name": "Business unit",
+    "view": {
+      "id": "bu-main-view",
+      "name": "Business unit (S_BU)"
+    },
+    "uiElement": {
+      "id": "bu-main",
+      "name": "Business unit"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "bu-texts",
+    "name": "More information",
+    "view": {
+      "id": "bu-main-view",
+      "name": "Business unit (S_BU)"
+    },
+    "uiElement": {
+      "id": "bu-texts",
+      "name": "More information"
+    },
+    "itemType": "form",
+    "slotNumber": 3
+  },
+  {
+    "id": "bu-org-ext-list",
+    "name": "Accounts",
+    "view": {
+      "id": "bu-main-view",
+      "name": "Business unit (S_BU)"
+    },
+    "uiElement": {
+      "id": "bu-org-ext-list",
+      "name": "Accounts"
+    },
+    "objectItem": "bu-org-ext",
+    "openView": {
+      "id": "org-ext-main-view",
+      "name": "Account (S_ORG_EXT)"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "bu-postn-list",
+    "name": "Positions",
+    "view": {
+      "id": "bu-main-view",
+      "name": "Business unit (S_BU)"
+    },
+    "uiElement": {
+      "id": "bu-postn-list",
+      "name": "Positions"
+    },
+    "objectItem": "bu-postn",
+    "openView": {
+      "id": "postn-main-view",
+      "name": "Position (S_POSTN)"
+    },
+    "itemType": "list",
+    "slotNumber": 5
+  },
+  {
+    "id": "org-group-list",
+    "name": "Households",
+    "view": {
+      "id": "org-group-list-view",
+      "name": "Households (S_ORG_GROUP)"
+    },
+    "uiElement": {
+      "id": "org-group-list",
+      "name": "Households"
+    },
+    "openView": {
+      "id": "org-group-main-view",
+      "name": "Household (S_ORG_GROUP)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "org-group-main",
+    "name": "Household",
+    "view": {
+      "id": "org-group-main-view",
+      "name": "Household (S_ORG_GROUP)"
+    },
+    "uiElement": {
+      "id": "org-group-main",
+      "name": "Household"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "org-group-values",
+    "name": "Values",
+    "view": {
+      "id": "org-group-main-view",
+      "name": "Household (S_ORG_GROUP)"
+    },
+    "uiElement": {
+      "id": "org-group-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "party-per-list",
+    "name": "Members of parties",
+    "view": {
+      "id": "party-per-list-view",
+      "name": "Members of parties (S_PARTY_PER)"
+    },
+    "uiElement": {
+      "id": "party-per-list",
+      "name": "Members of parties"
+    },
+    "openView": {
+      "id": "party-per-main-view",
+      "name": "Member of a party (S_PARTY_PER)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "party-per-main",
+    "name": "Member of a party",
+    "view": {
+      "id": "party-per-main-view",
+      "name": "Member of a party (S_PARTY_PER)"
+    },
+    "uiElement": {
+      "id": "party-per-main",
+      "name": "Member of a party"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "party-rel-list",
+    "name": "Party relationships",
+    "view": {
+      "id": "party-rel-list-view",
+      "name": "Party relationships (S_PARTY_REL)"
+    },
+    "uiElement": {
+      "id": "party-rel-list",
+      "name": "Party relationships"
+    },
+    "openView": {
+      "id": "party-rel-main-view",
+      "name": "Party relationship (S_PARTY_REL)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "party-rel-main",
+    "name": "Party relationship",
+    "view": {
+      "id": "party-rel-main-view",
+      "name": "Party relationship (S_PARTY_REL)"
+    },
+    "uiElement": {
+      "id": "party-rel-main",
+      "name": "Party relationship"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "party-rel-values",
+    "name": "Values",
+    "view": {
+      "id": "party-rel-main-view",
+      "name": "Party relationship (S_PARTY_REL)"
+    },
+    "uiElement": {
+      "id": "party-rel-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "addr-per-list",
+    "name": "Addresses",
+    "view": {
+      "id": "addr-per-list-view",
+      "name": "Addresses (S_ADDR_PER)"
+    },
+    "uiElement": {
+      "id": "addr-per-list",
+      "name": "Addresses"
+    },
+    "openView": {
+      "id": "addr-per-main-view",
+      "name": "Address (S_ADDR_PER)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "addr-per-main",
+    "name": "Address",
+    "view": {
+      "id": "addr-per-main-view",
+      "name": "Address (S_ADDR_PER)"
+    },
+    "uiElement": {
+      "id": "addr-per-main",
+      "name": "Address"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "addr-per-values",
+    "name": "Values",
+    "view": {
+      "id": "addr-per-main-view",
+      "name": "Address (S_ADDR_PER)"
+    },
+    "uiElement": {
+      "id": "addr-per-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "src-list",
+    "name": "Campaigns and sources",
+    "view": {
+      "id": "src-list-view",
+      "name": "Campaigns and sources (S_SRC)"
+    },
+    "uiElement": {
+      "id": "src-list",
+      "name": "Campaigns and sources"
+    },
+    "openView": {
+      "id": "src-main-view",
+      "name": "Campaign or source (S_SRC)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "src-main",
+    "name": "Campaign or source",
+    "view": {
+      "id": "src-main-view",
+      "name": "Campaign or source (S_SRC)"
+    },
+    "uiElement": {
+      "id": "src-main",
+      "name": "Campaign or source"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "src-values",
+    "name": "Values",
+    "view": {
+      "id": "src-main-view",
+      "name": "Campaign or source (S_SRC)"
+    },
+    "uiElement": {
+      "id": "src-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "src-camp-con-list",
+    "name": "Campaign contacts",
+    "view": {
+      "id": "src-main-view",
+      "name": "Campaign or source (S_SRC)"
+    },
+    "uiElement": {
+      "id": "src-camp-con-list",
+      "name": "Campaign contacts"
+    },
+    "objectItem": "src-camp-con",
+    "openView": {
+      "id": "camp-con-main-view",
+      "name": "Campaign contact (S_CAMP_CON)"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "src-lead-list",
+    "name": "Leads",
+    "view": {
+      "id": "src-main-view",
+      "name": "Campaign or source (S_SRC)"
+    },
+    "uiElement": {
+      "id": "src-lead-list",
+      "name": "Leads"
+    },
+    "objectItem": "src-lead",
+    "openView": {
+      "id": "lead-main-view",
+      "name": "Lead (S_LEAD)"
+    },
+    "itemType": "list",
+    "slotNumber": 5
+  },
+  {
+    "id": "src-opty-list",
+    "name": "Opportunities",
+    "view": {
+      "id": "src-main-view",
+      "name": "Campaign or source (S_SRC)"
+    },
+    "uiElement": {
+      "id": "src-opty-list",
+      "name": "Opportunities"
+    },
+    "objectItem": "src-opty",
+    "openView": {
+      "id": "opty-main-view",
+      "name": "Opportunity (S_OPTY)"
+    },
+    "itemType": "list",
+    "slotNumber": 6
+  },
+  {
+    "id": "camp-con-list",
+    "name": "Campaign contacts",
+    "view": {
+      "id": "camp-con-list-view",
+      "name": "Campaign contacts (S_CAMP_CON)"
+    },
+    "uiElement": {
+      "id": "camp-con-list",
+      "name": "Campaign contacts"
+    },
+    "openView": {
+      "id": "camp-con-main-view",
+      "name": "Campaign contact (S_CAMP_CON)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "camp-con-main",
+    "name": "Campaign contact",
+    "view": {
+      "id": "camp-con-main-view",
+      "name": "Campaign contact (S_CAMP_CON)"
+    },
+    "uiElement": {
+      "id": "camp-con-main",
+      "name": "Campaign contact"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "camp-con-values",
+    "name": "Values",
+    "view": {
+      "id": "camp-con-main-view",
+      "name": "Campaign contact (S_CAMP_CON)"
+    },
+    "uiElement": {
+      "id": "camp-con-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "lead-list",
+    "name": "Leads",
+    "view": {
+      "id": "lead-list-view",
+      "name": "Leads (S_LEAD)"
+    },
+    "uiElement": {
+      "id": "lead-list",
+      "name": "Leads"
+    },
+    "openView": {
+      "id": "lead-main-view",
+      "name": "Lead (S_LEAD)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "lead-main",
+    "name": "Lead",
+    "view": {
+      "id": "lead-main-view",
+      "name": "Lead (S_LEAD)"
+    },
+    "uiElement": {
+      "id": "lead-main",
+      "name": "Lead"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "lead-values",
+    "name": "Values",
+    "view": {
+      "id": "lead-main-view",
+      "name": "Lead (S_LEAD)"
+    },
+    "uiElement": {
+      "id": "lead-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "lead-texts",
+    "name": "More information",
+    "view": {
+      "id": "lead-main-view",
+      "name": "Lead (S_LEAD)"
+    },
+    "uiElement": {
+      "id": "lead-texts",
+      "name": "More information"
+    },
+    "itemType": "form",
+    "slotNumber": 3
+  },
+  {
+    "id": "lead-evt-act-list",
+    "name": "Activities",
+    "view": {
+      "id": "lead-main-view",
+      "name": "Lead (S_LEAD)"
+    },
+    "uiElement": {
+      "id": "lead-evt-act-list",
+      "name": "Activities"
+    },
+    "objectItem": "lead-evt-act",
+    "openView": {
+      "id": "evt-act-main-view",
+      "name": "Activity (S_EVT_ACT)"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "opty-list",
+    "name": "Opportunities",
+    "view": {
+      "id": "opty-list-view",
+      "name": "Opportunities (S_OPTY)"
+    },
+    "uiElement": {
+      "id": "opty-list",
+      "name": "Opportunities"
+    },
+    "openView": {
+      "id": "opty-main-view",
+      "name": "Opportunity (S_OPTY)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "opty-main",
+    "name": "Opportunity",
+    "view": {
+      "id": "opty-main-view",
+      "name": "Opportunity (S_OPTY)"
+    },
+    "uiElement": {
+      "id": "opty-main",
+      "name": "Opportunity"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "opty-values",
+    "name": "Values",
+    "view": {
+      "id": "opty-main-view",
+      "name": "Opportunity (S_OPTY)"
+    },
+    "uiElement": {
+      "id": "opty-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "opty-texts",
+    "name": "More information",
+    "view": {
+      "id": "opty-main-view",
+      "name": "Opportunity (S_OPTY)"
+    },
+    "uiElement": {
+      "id": "opty-texts",
+      "name": "More information"
+    },
+    "itemType": "form",
+    "slotNumber": 3
+  },
+  {
+    "id": "opty-revn-list",
+    "name": "Revenues",
+    "view": {
+      "id": "opty-main-view",
+      "name": "Opportunity (S_OPTY)"
+    },
+    "uiElement": {
+      "id": "opty-revn-list",
+      "name": "Revenues"
+    },
+    "objectItem": "opty-revn",
+    "openView": {
+      "id": "revn-main-view",
+      "name": "Revenue (S_REVN)"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "opty-doc-quote-list",
+    "name": "Quotes",
+    "view": {
+      "id": "opty-main-view",
+      "name": "Opportunity (S_OPTY)"
+    },
+    "uiElement": {
+      "id": "opty-doc-quote-list",
+      "name": "Quotes"
+    },
+    "objectItem": "opty-doc-quote",
+    "openView": {
+      "id": "doc-quote-main-view",
+      "name": "Quote (S_DOC_QUOTE)"
+    },
+    "itemType": "list",
+    "slotNumber": 5
+  },
+  {
+    "id": "opty-order-list",
+    "name": "Orders",
+    "view": {
+      "id": "opty-main-view",
+      "name": "Opportunity (S_OPTY)"
+    },
+    "uiElement": {
+      "id": "opty-order-list",
+      "name": "Orders"
+    },
+    "objectItem": "opty-order",
+    "openView": {
+      "id": "order-main-view",
+      "name": "Order (S_ORDER)"
+    },
+    "itemType": "list",
+    "slotNumber": 6
+  },
+  {
+    "id": "opty-evt-act-list",
+    "name": "Activities",
+    "view": {
+      "id": "opty-main-view",
+      "name": "Opportunity (S_OPTY)"
+    },
+    "uiElement": {
+      "id": "opty-evt-act-list",
+      "name": "Activities"
+    },
+    "objectItem": "opty-evt-act",
+    "openView": {
+      "id": "evt-act-main-view",
+      "name": "Activity (S_EVT_ACT)"
+    },
+    "itemType": "list",
+    "slotNumber": 7
+  },
+  {
+    "id": "revn-list",
+    "name": "Revenues",
+    "view": {
+      "id": "revn-list-view",
+      "name": "Revenues (S_REVN)"
+    },
+    "uiElement": {
+      "id": "revn-list",
+      "name": "Revenues"
+    },
+    "openView": {
+      "id": "revn-main-view",
+      "name": "Revenue (S_REVN)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "revn-main",
+    "name": "Revenue",
+    "view": {
+      "id": "revn-main-view",
+      "name": "Revenue (S_REVN)"
+    },
+    "uiElement": {
+      "id": "revn-main",
+      "name": "Revenue"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "revn-values",
+    "name": "Values",
+    "view": {
+      "id": "revn-main-view",
+      "name": "Revenue (S_REVN)"
+    },
+    "uiElement": {
+      "id": "revn-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "stg-list",
+    "name": "Sales stages",
+    "view": {
+      "id": "stg-list-view",
+      "name": "Sales stages (S_STG)"
+    },
+    "uiElement": {
+      "id": "stg-list",
+      "name": "Sales stages"
+    },
+    "openView": {
+      "id": "stg-main-view",
+      "name": "Sales stage (S_STG)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "stg-main",
+    "name": "Sales stage",
+    "view": {
+      "id": "stg-main-view",
+      "name": "Sales stage (S_STG)"
+    },
+    "uiElement": {
+      "id": "stg-main",
+      "name": "Sales stage"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "stg-values",
+    "name": "Values",
+    "view": {
+      "id": "stg-main-view",
+      "name": "Sales stage (S_STG)"
+    },
+    "uiElement": {
+      "id": "stg-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "stg-texts",
+    "name": "More information",
+    "view": {
+      "id": "stg-main-view",
+      "name": "Sales stage (S_STG)"
+    },
+    "uiElement": {
+      "id": "stg-texts",
+      "name": "More information"
+    },
+    "itemType": "form",
+    "slotNumber": 3
+  },
+  {
+    "id": "stg-opty-list",
+    "name": "Opportunities",
+    "view": {
+      "id": "stg-main-view",
+      "name": "Sales stage (S_STG)"
+    },
+    "uiElement": {
+      "id": "stg-opty-list",
+      "name": "Opportunities"
+    },
+    "objectItem": "stg-opty",
+    "openView": {
+      "id": "opty-main-view",
+      "name": "Opportunity (S_OPTY)"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "asgn-grp-list",
+    "name": "Territories",
+    "view": {
+      "id": "asgn-grp-list-view",
+      "name": "Territories (S_ASGN_GRP)"
+    },
+    "uiElement": {
+      "id": "asgn-grp-list",
+      "name": "Territories"
+    },
+    "openView": {
+      "id": "asgn-grp-main-view",
+      "name": "Territory (S_ASGN_GRP)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "asgn-grp-main",
+    "name": "Territory",
+    "view": {
+      "id": "asgn-grp-main-view",
+      "name": "Territory (S_ASGN_GRP)"
+    },
+    "uiElement": {
+      "id": "asgn-grp-main",
+      "name": "Territory"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "asgn-grp-values",
+    "name": "Values",
+    "view": {
+      "id": "asgn-grp-main-view",
+      "name": "Territory (S_ASGN_GRP)"
+    },
+    "uiElement": {
+      "id": "asgn-grp-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "asgn-grp-texts",
+    "name": "More information",
+    "view": {
+      "id": "asgn-grp-main-view",
+      "name": "Territory (S_ASGN_GRP)"
+    },
+    "uiElement": {
+      "id": "asgn-grp-texts",
+      "name": "More information"
+    },
+    "itemType": "form",
+    "slotNumber": 3
+  },
+  {
+    "id": "doc-quote-list",
+    "name": "Quotes",
+    "view": {
+      "id": "doc-quote-list-view",
+      "name": "Quotes (S_DOC_QUOTE)"
+    },
+    "uiElement": {
+      "id": "doc-quote-list",
+      "name": "Quotes"
+    },
+    "openView": {
+      "id": "doc-quote-main-view",
+      "name": "Quote (S_DOC_QUOTE)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "doc-quote-main",
+    "name": "Quote",
+    "view": {
+      "id": "doc-quote-main-view",
+      "name": "Quote (S_DOC_QUOTE)"
+    },
+    "uiElement": {
+      "id": "doc-quote-main",
+      "name": "Quote"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "doc-quote-values",
+    "name": "Values",
+    "view": {
+      "id": "doc-quote-main-view",
+      "name": "Quote (S_DOC_QUOTE)"
+    },
+    "uiElement": {
+      "id": "doc-quote-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "doc-quote-quote-item-list",
+    "name": "Quote items",
+    "view": {
+      "id": "doc-quote-main-view",
+      "name": "Quote (S_DOC_QUOTE)"
+    },
+    "uiElement": {
+      "id": "doc-quote-quote-item-list",
+      "name": "Quote items"
+    },
+    "objectItem": "doc-quote-quote-item",
+    "openView": {
+      "id": "quote-item-main-view",
+      "name": "Quote item (S_QUOTE_ITEM)"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "doc-quote-order-list",
+    "name": "Orders",
+    "view": {
+      "id": "doc-quote-main-view",
+      "name": "Quote (S_DOC_QUOTE)"
+    },
+    "uiElement": {
+      "id": "doc-quote-order-list",
+      "name": "Orders"
+    },
+    "objectItem": "doc-quote-order",
+    "openView": {
+      "id": "order-main-view",
+      "name": "Order (S_ORDER)"
+    },
+    "itemType": "list",
+    "slotNumber": 5
+  },
+  {
+    "id": "quote-item-list",
+    "name": "Quote items",
+    "view": {
+      "id": "quote-item-list-view",
+      "name": "Quote items (S_QUOTE_ITEM)"
+    },
+    "uiElement": {
+      "id": "quote-item-list",
+      "name": "Quote items"
+    },
+    "openView": {
+      "id": "quote-item-main-view",
+      "name": "Quote item (S_QUOTE_ITEM)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "quote-item-main",
+    "name": "Quote item",
+    "view": {
+      "id": "quote-item-main-view",
+      "name": "Quote item (S_QUOTE_ITEM)"
+    },
+    "uiElement": {
+      "id": "quote-item-main",
+      "name": "Quote item"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "quote-item-values",
+    "name": "Values",
+    "view": {
+      "id": "quote-item-main-view",
+      "name": "Quote item (S_QUOTE_ITEM)"
+    },
+    "uiElement": {
+      "id": "quote-item-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "order-list",
+    "name": "Orders",
+    "view": {
+      "id": "order-list-view",
+      "name": "Orders (S_ORDER)"
+    },
+    "uiElement": {
+      "id": "order-list",
+      "name": "Orders"
+    },
+    "openView": {
+      "id": "order-main-view",
+      "name": "Order (S_ORDER)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "order-main",
+    "name": "Order",
+    "view": {
+      "id": "order-main-view",
+      "name": "Order (S_ORDER)"
+    },
+    "uiElement": {
+      "id": "order-main",
+      "name": "Order"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "order-values",
+    "name": "Values",
+    "view": {
+      "id": "order-main-view",
+      "name": "Order (S_ORDER)"
+    },
+    "uiElement": {
+      "id": "order-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "order-order-item-list",
+    "name": "Order items",
+    "view": {
+      "id": "order-main-view",
+      "name": "Order (S_ORDER)"
+    },
+    "uiElement": {
+      "id": "order-order-item-list",
+      "name": "Order items"
+    },
+    "objectItem": "order-order-item",
+    "openView": {
+      "id": "order-item-main-view",
+      "name": "Order item (S_ORDER_ITEM)"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "order-shipment-list",
+    "name": "Shipments",
+    "view": {
+      "id": "order-main-view",
+      "name": "Order (S_ORDER)"
+    },
+    "uiElement": {
+      "id": "order-shipment-list",
+      "name": "Shipments"
+    },
+    "objectItem": "order-shipment",
+    "openView": {
+      "id": "shipment-main-view",
+      "name": "Shipment (S_SHIPMENT)"
+    },
+    "itemType": "list",
+    "slotNumber": 5
+  },
+  {
+    "id": "order-invoice-list",
+    "name": "Invoices",
+    "view": {
+      "id": "order-main-view",
+      "name": "Order (S_ORDER)"
+    },
+    "uiElement": {
+      "id": "order-invoice-list",
+      "name": "Invoices"
+    },
+    "objectItem": "order-invoice",
+    "openView": {
+      "id": "invoice-main-view",
+      "name": "Invoice (S_INVOICE)"
+    },
+    "itemType": "list",
+    "slotNumber": 6
+  },
+  {
+    "id": "order-src-payment-list",
+    "name": "Payments",
+    "view": {
+      "id": "order-main-view",
+      "name": "Order (S_ORDER)"
+    },
+    "uiElement": {
+      "id": "order-src-payment-list",
+      "name": "Payments"
+    },
+    "objectItem": "order-src-payment",
+    "openView": {
+      "id": "src-payment-main-view",
+      "name": "Payment (S_SRC_PAYMENT)"
+    },
+    "itemType": "list",
+    "slotNumber": 7
+  },
+  {
+    "id": "order-item-list",
+    "name": "Order items",
+    "view": {
+      "id": "order-item-list-view",
+      "name": "Order items (S_ORDER_ITEM)"
+    },
+    "uiElement": {
+      "id": "order-item-list",
+      "name": "Order items"
+    },
+    "openView": {
+      "id": "order-item-main-view",
+      "name": "Order item (S_ORDER_ITEM)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "order-item-main",
+    "name": "Order item",
+    "view": {
+      "id": "order-item-main-view",
+      "name": "Order item (S_ORDER_ITEM)"
+    },
+    "uiElement": {
+      "id": "order-item-main",
+      "name": "Order item"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "order-item-values",
+    "name": "Values",
+    "view": {
+      "id": "order-item-main-view",
+      "name": "Order item (S_ORDER_ITEM)"
+    },
+    "uiElement": {
+      "id": "order-item-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "order-item-inv-txn-list",
+    "name": "Inventory transactions",
+    "view": {
+      "id": "order-item-main-view",
+      "name": "Order item (S_ORDER_ITEM)"
+    },
+    "uiElement": {
+      "id": "order-item-inv-txn-list",
+      "name": "Inventory transactions"
+    },
+    "objectItem": "order-item-inv-txn",
+    "openView": {
+      "id": "inv-txn-main-view",
+      "name": "Inventory transaction (S_INV_TXN)"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "order-type-list",
+    "name": "Order types",
+    "view": {
+      "id": "order-type-list-view",
+      "name": "Order types (S_ORDER_TYPE)"
+    },
+    "uiElement": {
+      "id": "order-type-list",
+      "name": "Order types"
+    },
+    "openView": {
+      "id": "order-type-main-view",
+      "name": "Order type (S_ORDER_TYPE)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "order-type-main",
+    "name": "Order type",
+    "view": {
+      "id": "order-type-main-view",
+      "name": "Order type (S_ORDER_TYPE)"
+    },
+    "uiElement": {
+      "id": "order-type-main",
+      "name": "Order type"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "order-type-values",
+    "name": "Values",
+    "view": {
+      "id": "order-type-main-view",
+      "name": "Order type (S_ORDER_TYPE)"
+    },
+    "uiElement": {
+      "id": "order-type-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "order-type-order-list",
+    "name": "Orders",
+    "view": {
+      "id": "order-type-main-view",
+      "name": "Order type (S_ORDER_TYPE)"
+    },
+    "uiElement": {
+      "id": "order-type-order-list",
+      "name": "Orders"
+    },
+    "objectItem": "order-type-order",
+    "openView": {
+      "id": "order-main-view",
+      "name": "Order (S_ORDER)"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "doc-agree-list",
+    "name": "Agreements",
+    "view": {
+      "id": "doc-agree-list-view",
+      "name": "Agreements (S_DOC_AGREE)"
+    },
+    "uiElement": {
+      "id": "doc-agree-list",
+      "name": "Agreements"
+    },
+    "openView": {
+      "id": "doc-agree-main-view",
+      "name": "Agreement (S_DOC_AGREE)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "doc-agree-main",
+    "name": "Agreement",
+    "view": {
+      "id": "doc-agree-main-view",
+      "name": "Agreement (S_DOC_AGREE)"
+    },
+    "uiElement": {
+      "id": "doc-agree-main",
+      "name": "Agreement"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "doc-agree-values",
+    "name": "Values",
+    "view": {
+      "id": "doc-agree-main-view",
+      "name": "Agreement (S_DOC_AGREE)"
+    },
+    "uiElement": {
+      "id": "doc-agree-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "doc-agree-agree-item-list",
+    "name": "Agreement items",
+    "view": {
+      "id": "doc-agree-main-view",
+      "name": "Agreement (S_DOC_AGREE)"
+    },
+    "uiElement": {
+      "id": "doc-agree-agree-item-list",
+      "name": "Agreement items"
+    },
+    "objectItem": "doc-agree-agree-item",
+    "openView": {
+      "id": "agree-item-main-view",
+      "name": "Agreement item (S_AGREE_ITEM)"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "doc-agree-entlmnt-list",
+    "name": "Entitlements",
+    "view": {
+      "id": "doc-agree-main-view",
+      "name": "Agreement (S_DOC_AGREE)"
+    },
+    "uiElement": {
+      "id": "doc-agree-entlmnt-list",
+      "name": "Entitlements"
+    },
+    "objectItem": "doc-agree-entlmnt",
+    "openView": {
+      "id": "entlmnt-main-view",
+      "name": "Entitlement (S_ENTLMNT)"
+    },
+    "itemType": "list",
+    "slotNumber": 5
+  },
+  {
+    "id": "doc-agree-srv-req-list",
+    "name": "Service requests",
+    "view": {
+      "id": "doc-agree-main-view",
+      "name": "Agreement (S_DOC_AGREE)"
+    },
+    "uiElement": {
+      "id": "doc-agree-srv-req-list",
+      "name": "Service requests"
+    },
+    "objectItem": "doc-agree-srv-req",
+    "openView": {
+      "id": "srv-req-main-view",
+      "name": "Service request (S_SRV_REQ)"
+    },
+    "itemType": "list",
+    "slotNumber": 6
+  },
+  {
+    "id": "doc-agree-invoice-list",
+    "name": "Invoices",
+    "view": {
+      "id": "doc-agree-main-view",
+      "name": "Agreement (S_DOC_AGREE)"
+    },
+    "uiElement": {
+      "id": "doc-agree-invoice-list",
+      "name": "Invoices"
+    },
+    "objectItem": "doc-agree-invoice",
+    "openView": {
+      "id": "invoice-main-view",
+      "name": "Invoice (S_INVOICE)"
+    },
+    "itemType": "list",
+    "slotNumber": 7
+  },
+  {
+    "id": "agree-item-list",
+    "name": "Agreement items",
+    "view": {
+      "id": "agree-item-list-view",
+      "name": "Agreement items (S_AGREE_ITEM)"
+    },
+    "uiElement": {
+      "id": "agree-item-list",
+      "name": "Agreement items"
+    },
+    "openView": {
+      "id": "agree-item-main-view",
+      "name": "Agreement item (S_AGREE_ITEM)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "agree-item-main",
+    "name": "Agreement item",
+    "view": {
+      "id": "agree-item-main-view",
+      "name": "Agreement item (S_AGREE_ITEM)"
+    },
+    "uiElement": {
+      "id": "agree-item-main",
+      "name": "Agreement item"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "agree-item-values",
+    "name": "Values",
+    "view": {
+      "id": "agree-item-main-view",
+      "name": "Agreement item (S_AGREE_ITEM)"
+    },
+    "uiElement": {
+      "id": "agree-item-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "payment-term-list",
+    "name": "Payment terms",
+    "view": {
+      "id": "payment-term-list-view",
+      "name": "Payment terms (S_PAYMENT_TERM)"
+    },
+    "uiElement": {
+      "id": "payment-term-list",
+      "name": "Payment terms"
+    },
+    "openView": {
+      "id": "payment-term-main-view",
+      "name": "Payment term (S_PAYMENT_TERM)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "payment-term-main",
+    "name": "Payment term",
+    "view": {
+      "id": "payment-term-main-view",
+      "name": "Payment term (S_PAYMENT_TERM)"
+    },
+    "uiElement": {
+      "id": "payment-term-main",
+      "name": "Payment term"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "payment-term-values",
+    "name": "Values",
+    "view": {
+      "id": "payment-term-main-view",
+      "name": "Payment term (S_PAYMENT_TERM)"
+    },
+    "uiElement": {
+      "id": "payment-term-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "payment-term-texts",
+    "name": "More information",
+    "view": {
+      "id": "payment-term-main-view",
+      "name": "Payment term (S_PAYMENT_TERM)"
+    },
+    "uiElement": {
+      "id": "payment-term-texts",
+      "name": "More information"
+    },
+    "itemType": "form",
+    "slotNumber": 3
+  },
+  {
+    "id": "srv-req-list",
+    "name": "Service requests",
+    "view": {
+      "id": "srv-req-list-view",
+      "name": "Service requests (S_SRV_REQ)"
+    },
+    "uiElement": {
+      "id": "srv-req-list",
+      "name": "Service requests"
+    },
+    "openView": {
+      "id": "srv-req-main-view",
+      "name": "Service request (S_SRV_REQ)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "srv-req-main",
+    "name": "Service request",
+    "view": {
+      "id": "srv-req-main-view",
+      "name": "Service request (S_SRV_REQ)"
+    },
+    "uiElement": {
+      "id": "srv-req-main",
+      "name": "Service request"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "srv-req-values",
+    "name": "Values",
+    "view": {
+      "id": "srv-req-main-view",
+      "name": "Service request (S_SRV_REQ)"
+    },
+    "uiElement": {
+      "id": "srv-req-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "srv-req-texts",
+    "name": "More information",
+    "view": {
+      "id": "srv-req-main-view",
+      "name": "Service request (S_SRV_REQ)"
+    },
+    "uiElement": {
+      "id": "srv-req-texts",
+      "name": "More information"
+    },
+    "itemType": "form",
+    "slotNumber": 3
+  },
+  {
+    "id": "srv-req-evt-act-list",
+    "name": "Activities",
+    "view": {
+      "id": "srv-req-main-view",
+      "name": "Service request (S_SRV_REQ)"
+    },
+    "uiElement": {
+      "id": "srv-req-evt-act-list",
+      "name": "Activities"
+    },
+    "objectItem": "srv-req-evt-act",
+    "openView": {
+      "id": "evt-act-main-view",
+      "name": "Activity (S_EVT_ACT)"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "srv-req-order-list",
+    "name": "Orders",
+    "view": {
+      "id": "srv-req-main-view",
+      "name": "Service request (S_SRV_REQ)"
+    },
+    "uiElement": {
+      "id": "srv-req-order-list",
+      "name": "Orders"
+    },
+    "objectItem": "srv-req-order",
+    "openView": {
+      "id": "order-main-view",
+      "name": "Order (S_ORDER)"
+    },
+    "itemType": "list",
+    "slotNumber": 5
+  },
+  {
+    "id": "evt-act-list",
+    "name": "Activities",
+    "view": {
+      "id": "evt-act-list-view",
+      "name": "Activities (S_EVT_ACT)"
+    },
+    "uiElement": {
+      "id": "evt-act-list",
+      "name": "Activities"
+    },
+    "openView": {
+      "id": "evt-act-main-view",
+      "name": "Activity (S_EVT_ACT)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "evt-act-main",
+    "name": "Activity",
+    "view": {
+      "id": "evt-act-main-view",
+      "name": "Activity (S_EVT_ACT)"
+    },
+    "uiElement": {
+      "id": "evt-act-main",
+      "name": "Activity"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "evt-act-values",
+    "name": "Values",
+    "view": {
+      "id": "evt-act-main-view",
+      "name": "Activity (S_EVT_ACT)"
+    },
+    "uiElement": {
+      "id": "evt-act-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "evt-act-texts",
+    "name": "More information",
+    "view": {
+      "id": "evt-act-main-view",
+      "name": "Activity (S_EVT_ACT)"
+    },
+    "uiElement": {
+      "id": "evt-act-texts",
+      "name": "More information"
+    },
+    "itemType": "form",
+    "slotNumber": 3
+  },
+  {
+    "id": "asset-list",
+    "name": "Assets",
+    "view": {
+      "id": "asset-list-view",
+      "name": "Assets (S_ASSET)"
+    },
+    "uiElement": {
+      "id": "asset-list",
+      "name": "Assets"
+    },
+    "openView": {
+      "id": "asset-main-view",
+      "name": "Asset (S_ASSET)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "asset-main",
+    "name": "Asset",
+    "view": {
+      "id": "asset-main-view",
+      "name": "Asset (S_ASSET)"
+    },
+    "uiElement": {
+      "id": "asset-main",
+      "name": "Asset"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "asset-values",
+    "name": "Values",
+    "view": {
+      "id": "asset-main-view",
+      "name": "Asset (S_ASSET)"
+    },
+    "uiElement": {
+      "id": "asset-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "asset-srv-req-list",
+    "name": "Service requests",
+    "view": {
+      "id": "asset-main-view",
+      "name": "Asset (S_ASSET)"
+    },
+    "uiElement": {
+      "id": "asset-srv-req-list",
+      "name": "Service requests"
+    },
+    "objectItem": "asset-srv-req",
+    "openView": {
+      "id": "srv-req-main-view",
+      "name": "Service request (S_SRV_REQ)"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "asset-evt-act-list",
+    "name": "Activities",
+    "view": {
+      "id": "asset-main-view",
+      "name": "Asset (S_ASSET)"
+    },
+    "uiElement": {
+      "id": "asset-evt-act-list",
+      "name": "Activities"
+    },
+    "objectItem": "asset-evt-act",
+    "openView": {
+      "id": "evt-act-main-view",
+      "name": "Activity (S_EVT_ACT)"
+    },
+    "itemType": "list",
+    "slotNumber": 5
+  },
+  {
+    "id": "asset-asset-list",
+    "name": "Assets",
+    "view": {
+      "id": "asset-main-view",
+      "name": "Asset (S_ASSET)"
+    },
+    "uiElement": {
+      "id": "asset-asset-list",
+      "name": "Assets"
+    },
+    "objectItem": "asset-asset",
+    "openView": {
+      "id": "asset-main-view",
+      "name": "Asset (S_ASSET)"
+    },
+    "itemType": "list",
+    "slotNumber": 6
+  },
+  {
+    "id": "asset-entlmnt-item-list",
+    "name": "Entitlement items",
+    "view": {
+      "id": "asset-main-view",
+      "name": "Asset (S_ASSET)"
+    },
+    "uiElement": {
+      "id": "asset-entlmnt-item-list",
+      "name": "Entitlement items"
+    },
+    "objectItem": "asset-entlmnt-item",
+    "openView": {
+      "id": "entlmnt-item-main-view",
+      "name": "Entitlement item (S_ENTLMNT_ITEM)"
+    },
+    "itemType": "list",
+    "slotNumber": 7
+  },
+  {
+    "id": "entlmnt-list",
+    "name": "Entitlements",
+    "view": {
+      "id": "entlmnt-list-view",
+      "name": "Entitlements (S_ENTLMNT)"
+    },
+    "uiElement": {
+      "id": "entlmnt-list",
+      "name": "Entitlements"
+    },
+    "openView": {
+      "id": "entlmnt-main-view",
+      "name": "Entitlement (S_ENTLMNT)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "entlmnt-main",
+    "name": "Entitlement",
+    "view": {
+      "id": "entlmnt-main-view",
+      "name": "Entitlement (S_ENTLMNT)"
+    },
+    "uiElement": {
+      "id": "entlmnt-main",
+      "name": "Entitlement"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "entlmnt-values",
+    "name": "Values",
+    "view": {
+      "id": "entlmnt-main-view",
+      "name": "Entitlement (S_ENTLMNT)"
+    },
+    "uiElement": {
+      "id": "entlmnt-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "entlmnt-entlmnt-item-list",
+    "name": "Entitlement items",
+    "view": {
+      "id": "entlmnt-main-view",
+      "name": "Entitlement (S_ENTLMNT)"
+    },
+    "uiElement": {
+      "id": "entlmnt-entlmnt-item-list",
+      "name": "Entitlement items"
+    },
+    "objectItem": "entlmnt-entlmnt-item",
+    "openView": {
+      "id": "entlmnt-item-main-view",
+      "name": "Entitlement item (S_ENTLMNT_ITEM)"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "entlmnt-srv-req-list",
+    "name": "Service requests",
+    "view": {
+      "id": "entlmnt-main-view",
+      "name": "Entitlement (S_ENTLMNT)"
+    },
+    "uiElement": {
+      "id": "entlmnt-srv-req-list",
+      "name": "Service requests"
+    },
+    "objectItem": "entlmnt-srv-req",
+    "openView": {
+      "id": "srv-req-main-view",
+      "name": "Service request (S_SRV_REQ)"
+    },
+    "itemType": "list",
+    "slotNumber": 5
+  },
+  {
+    "id": "entlmnt-item-list",
+    "name": "Entitlement items",
+    "view": {
+      "id": "entlmnt-item-list-view",
+      "name": "Entitlement items (S_ENTLMNT_ITEM)"
+    },
+    "uiElement": {
+      "id": "entlmnt-item-list",
+      "name": "Entitlement items"
+    },
+    "openView": {
+      "id": "entlmnt-item-main-view",
+      "name": "Entitlement item (S_ENTLMNT_ITEM)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "entlmnt-item-main",
+    "name": "Entitlement item",
+    "view": {
+      "id": "entlmnt-item-main-view",
+      "name": "Entitlement item (S_ENTLMNT_ITEM)"
+    },
+    "uiElement": {
+      "id": "entlmnt-item-main",
+      "name": "Entitlement item"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "wrnty-cvrg-list",
+    "name": "Warranties",
+    "view": {
+      "id": "wrnty-cvrg-list-view",
+      "name": "Warranties (S_WRNTY_CVRG)"
+    },
+    "uiElement": {
+      "id": "wrnty-cvrg-list",
+      "name": "Warranties"
+    },
+    "openView": {
+      "id": "wrnty-cvrg-main-view",
+      "name": "Warranty (S_WRNTY_CVRG)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "wrnty-cvrg-main",
+    "name": "Warranty",
+    "view": {
+      "id": "wrnty-cvrg-main-view",
+      "name": "Warranty (S_WRNTY_CVRG)"
+    },
+    "uiElement": {
+      "id": "wrnty-cvrg-main",
+      "name": "Warranty"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "wrnty-cvrg-values",
+    "name": "Values",
+    "view": {
+      "id": "wrnty-cvrg-main-view",
+      "name": "Warranty (S_WRNTY_CVRG)"
+    },
+    "uiElement": {
+      "id": "wrnty-cvrg-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "wrnty-cvrg-texts",
+    "name": "More information",
+    "view": {
+      "id": "wrnty-cvrg-main-view",
+      "name": "Warranty (S_WRNTY_CVRG)"
+    },
+    "uiElement": {
+      "id": "wrnty-cvrg-texts",
+      "name": "More information"
+    },
+    "itemType": "form",
+    "slotNumber": 3
+  },
+  {
+    "id": "wrnty-cvrg-asset-list",
+    "name": "Assets",
+    "view": {
+      "id": "wrnty-cvrg-main-view",
+      "name": "Warranty (S_WRNTY_CVRG)"
+    },
+    "uiElement": {
+      "id": "wrnty-cvrg-asset-list",
+      "name": "Assets"
+    },
+    "objectItem": "wrnty-cvrg-asset",
+    "openView": {
+      "id": "asset-main-view",
+      "name": "Asset (S_ASSET)"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "prod-int-list",
+    "name": "Products",
+    "view": {
+      "id": "prod-int-list-view",
+      "name": "Products (S_PROD_INT)"
+    },
+    "uiElement": {
+      "id": "prod-int-list",
+      "name": "Products"
+    },
+    "openView": {
+      "id": "prod-int-main-view",
+      "name": "Product (S_PROD_INT)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "prod-int-main",
+    "name": "Product",
+    "view": {
+      "id": "prod-int-main-view",
+      "name": "Product (S_PROD_INT)"
+    },
+    "uiElement": {
+      "id": "prod-int-main",
+      "name": "Product"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "prod-int-values",
+    "name": "Values",
+    "view": {
+      "id": "prod-int-main-view",
+      "name": "Product (S_PROD_INT)"
+    },
+    "uiElement": {
+      "id": "prod-int-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "prod-int-texts",
+    "name": "More information",
+    "view": {
+      "id": "prod-int-main-view",
+      "name": "Product (S_PROD_INT)"
+    },
+    "uiElement": {
+      "id": "prod-int-texts",
+      "name": "More information"
+    },
+    "itemType": "form",
+    "slotNumber": 3
+  },
+  {
+    "id": "prod-int-pri-lst-item-list",
+    "name": "Price list items",
+    "view": {
+      "id": "prod-int-main-view",
+      "name": "Product (S_PROD_INT)"
+    },
+    "uiElement": {
+      "id": "prod-int-pri-lst-item-list",
+      "name": "Price list items"
+    },
+    "objectItem": "prod-int-pri-lst-item",
+    "openView": {
+      "id": "pri-lst-item-main-view",
+      "name": "Price list item (S_PRI_LST_ITEM)"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "prod-int-asset-list",
+    "name": "Assets",
+    "view": {
+      "id": "prod-int-main-view",
+      "name": "Product (S_PROD_INT)"
+    },
+    "uiElement": {
+      "id": "prod-int-asset-list",
+      "name": "Assets"
+    },
+    "objectItem": "prod-int-asset",
+    "openView": {
+      "id": "asset-main-view",
+      "name": "Asset (S_ASSET)"
+    },
+    "itemType": "list",
+    "slotNumber": 5
+  },
+  {
+    "id": "prod-int-prod-invloc-list",
+    "name": "Products at locations",
+    "view": {
+      "id": "prod-int-main-view",
+      "name": "Product (S_PROD_INT)"
+    },
+    "uiElement": {
+      "id": "prod-int-prod-invloc-list",
+      "name": "Products at locations"
+    },
+    "objectItem": "prod-int-prod-invloc",
+    "openView": {
+      "id": "prod-invloc-main-view",
+      "name": "Product at a location (S_PROD_INVLOC)"
+    },
+    "itemType": "list",
+    "slotNumber": 6
+  },
+  {
+    "id": "prod-int-inv-txn-list",
+    "name": "Inventory transactions",
+    "view": {
+      "id": "prod-int-main-view",
+      "name": "Product (S_PROD_INT)"
+    },
+    "uiElement": {
+      "id": "prod-int-inv-txn-list",
+      "name": "Inventory transactions"
+    },
+    "objectItem": "prod-int-inv-txn",
+    "openView": {
+      "id": "inv-txn-main-view",
+      "name": "Inventory transaction (S_INV_TXN)"
+    },
+    "itemType": "list",
+    "slotNumber": 7
+  },
+  {
+    "id": "prod-ln-list",
+    "name": "Product lines",
+    "view": {
+      "id": "prod-ln-list-view",
+      "name": "Product lines (S_PROD_LN)"
+    },
+    "uiElement": {
+      "id": "prod-ln-list",
+      "name": "Product lines"
+    },
+    "openView": {
+      "id": "prod-ln-main-view",
+      "name": "Product line (S_PROD_LN)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "prod-ln-main",
+    "name": "Product line",
+    "view": {
+      "id": "prod-ln-main-view",
+      "name": "Product line (S_PROD_LN)"
+    },
+    "uiElement": {
+      "id": "prod-ln-main",
+      "name": "Product line"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "prod-ln-texts",
+    "name": "More information",
+    "view": {
+      "id": "prod-ln-main-view",
+      "name": "Product line (S_PROD_LN)"
+    },
+    "uiElement": {
+      "id": "prod-ln-texts",
+      "name": "More information"
+    },
+    "itemType": "form",
+    "slotNumber": 3
+  },
+  {
+    "id": "prod-ln-prod-int-list",
+    "name": "Products",
+    "view": {
+      "id": "prod-ln-main-view",
+      "name": "Product line (S_PROD_LN)"
+    },
+    "uiElement": {
+      "id": "prod-ln-prod-int-list",
+      "name": "Products"
+    },
+    "objectItem": "prod-ln-prod-int",
+    "openView": {
+      "id": "prod-int-main-view",
+      "name": "Product (S_PROD_INT)"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "ctlg-list",
+    "name": "Catalogs",
+    "view": {
+      "id": "ctlg-list-view",
+      "name": "Catalogs (S_CTLG)"
+    },
+    "uiElement": {
+      "id": "ctlg-list",
+      "name": "Catalogs"
+    },
+    "openView": {
+      "id": "ctlg-main-view",
+      "name": "Catalog (S_CTLG)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "ctlg-main",
+    "name": "Catalog",
+    "view": {
+      "id": "ctlg-main-view",
+      "name": "Catalog (S_CTLG)"
+    },
+    "uiElement": {
+      "id": "ctlg-main",
+      "name": "Catalog"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "ctlg-values",
+    "name": "Values",
+    "view": {
+      "id": "ctlg-main-view",
+      "name": "Catalog (S_CTLG)"
+    },
+    "uiElement": {
+      "id": "ctlg-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "ctlg-ctlg-cat-list",
+    "name": "Catalog categories",
+    "view": {
+      "id": "ctlg-main-view",
+      "name": "Catalog (S_CTLG)"
+    },
+    "uiElement": {
+      "id": "ctlg-ctlg-cat-list",
+      "name": "Catalog categories"
+    },
+    "objectItem": "ctlg-ctlg-cat",
+    "openView": {
+      "id": "ctlg-cat-main-view",
+      "name": "Catalog category (S_CTLG_CAT)"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "ctlg-cat-list",
+    "name": "Catalog categories",
+    "view": {
+      "id": "ctlg-cat-list-view",
+      "name": "Catalog categories (S_CTLG_CAT)"
+    },
+    "uiElement": {
+      "id": "ctlg-cat-list",
+      "name": "Catalog categories"
+    },
+    "openView": {
+      "id": "ctlg-cat-main-view",
+      "name": "Catalog category (S_CTLG_CAT)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "ctlg-cat-main",
+    "name": "Catalog category",
+    "view": {
+      "id": "ctlg-cat-main-view",
+      "name": "Catalog category (S_CTLG_CAT)"
+    },
+    "uiElement": {
+      "id": "ctlg-cat-main",
+      "name": "Catalog category"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "ctlg-cat-values",
+    "name": "Values",
+    "view": {
+      "id": "ctlg-cat-main-view",
+      "name": "Catalog category (S_CTLG_CAT)"
+    },
+    "uiElement": {
+      "id": "ctlg-cat-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "ctlg-cat-prod-int-list",
+    "name": "Products",
+    "view": {
+      "id": "ctlg-cat-main-view",
+      "name": "Catalog category (S_CTLG_CAT)"
+    },
+    "uiElement": {
+      "id": "ctlg-cat-prod-int-list",
+      "name": "Products"
+    },
+    "objectItem": "ctlg-cat-prod-int",
+    "openView": {
+      "id": "prod-int-main-view",
+      "name": "Product (S_PROD_INT)"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "pri-lst-list",
+    "name": "Price lists",
+    "view": {
+      "id": "pri-lst-list-view",
+      "name": "Price lists (S_PRI_LST)"
+    },
+    "uiElement": {
+      "id": "pri-lst-list",
+      "name": "Price lists"
+    },
+    "openView": {
+      "id": "pri-lst-main-view",
+      "name": "Price list (S_PRI_LST)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "pri-lst-main",
+    "name": "Price list",
+    "view": {
+      "id": "pri-lst-main-view",
+      "name": "Price list (S_PRI_LST)"
+    },
+    "uiElement": {
+      "id": "pri-lst-main",
+      "name": "Price list"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "pri-lst-values",
+    "name": "Values",
+    "view": {
+      "id": "pri-lst-main-view",
+      "name": "Price list (S_PRI_LST)"
+    },
+    "uiElement": {
+      "id": "pri-lst-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "pri-lst-texts",
+    "name": "More information",
+    "view": {
+      "id": "pri-lst-main-view",
+      "name": "Price list (S_PRI_LST)"
+    },
+    "uiElement": {
+      "id": "pri-lst-texts",
+      "name": "More information"
+    },
+    "itemType": "form",
+    "slotNumber": 3
+  },
+  {
+    "id": "pri-lst-pri-lst-item-list",
+    "name": "Price list items",
+    "view": {
+      "id": "pri-lst-main-view",
+      "name": "Price list (S_PRI_LST)"
+    },
+    "uiElement": {
+      "id": "pri-lst-pri-lst-item-list",
+      "name": "Price list items"
+    },
+    "objectItem": "pri-lst-pri-lst-item",
+    "openView": {
+      "id": "pri-lst-item-main-view",
+      "name": "Price list item (S_PRI_LST_ITEM)"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "pri-lst-item-list",
+    "name": "Price list items",
+    "view": {
+      "id": "pri-lst-item-list-view",
+      "name": "Price list items (S_PRI_LST_ITEM)"
+    },
+    "uiElement": {
+      "id": "pri-lst-item-list",
+      "name": "Price list items"
+    },
+    "openView": {
+      "id": "pri-lst-item-main-view",
+      "name": "Price list item (S_PRI_LST_ITEM)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "pri-lst-item-main",
+    "name": "Price list item",
+    "view": {
+      "id": "pri-lst-item-main-view",
+      "name": "Price list item (S_PRI_LST_ITEM)"
+    },
+    "uiElement": {
+      "id": "pri-lst-item-main",
+      "name": "Price list item"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "pri-lst-item-values",
+    "name": "Values",
+    "view": {
+      "id": "pri-lst-item-main-view",
+      "name": "Price list item (S_PRI_LST_ITEM)"
+    },
+    "uiElement": {
+      "id": "pri-lst-item-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "invloc-list",
+    "name": "Inventory locations",
+    "view": {
+      "id": "invloc-list-view",
+      "name": "Inventory locations (S_INVLOC)"
+    },
+    "uiElement": {
+      "id": "invloc-list",
+      "name": "Inventory locations"
+    },
+    "openView": {
+      "id": "invloc-main-view",
+      "name": "Inventory location (S_INVLOC)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "invloc-main",
+    "name": "Inventory location",
+    "view": {
+      "id": "invloc-main-view",
+      "name": "Inventory location (S_INVLOC)"
+    },
+    "uiElement": {
+      "id": "invloc-main",
+      "name": "Inventory location"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "invloc-values",
+    "name": "Values",
+    "view": {
+      "id": "invloc-main-view",
+      "name": "Inventory location (S_INVLOC)"
+    },
+    "uiElement": {
+      "id": "invloc-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "invloc-prod-invloc-list",
+    "name": "Products at locations",
+    "view": {
+      "id": "invloc-main-view",
+      "name": "Inventory location (S_INVLOC)"
+    },
+    "uiElement": {
+      "id": "invloc-prod-invloc-list",
+      "name": "Products at locations"
+    },
+    "objectItem": "invloc-prod-invloc",
+    "openView": {
+      "id": "prod-invloc-main-view",
+      "name": "Product at a location (S_PROD_INVLOC)"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "invloc-inv-txn-sourcelocationid-list",
+    "name": "Inventory transactions: source location",
+    "view": {
+      "id": "invloc-main-view",
+      "name": "Inventory location (S_INVLOC)"
+    },
+    "uiElement": {
+      "id": "invloc-inv-txn-sourcelocationid-list",
+      "name": "Inventory transactions: source location"
+    },
+    "objectItem": "invloc-inv-txn-sourcelocationid",
+    "openView": {
+      "id": "inv-txn-main-view",
+      "name": "Inventory transaction (S_INV_TXN)"
+    },
+    "itemType": "list",
+    "slotNumber": 5
+  },
+  {
+    "id": "invloc-inv-txn-destinationlocationid-list",
+    "name": "Inventory transactions: destination location",
+    "view": {
+      "id": "invloc-main-view",
+      "name": "Inventory location (S_INVLOC)"
+    },
+    "uiElement": {
+      "id": "invloc-inv-txn-destinationlocationid-list",
+      "name": "Inventory transactions: destination location"
+    },
+    "objectItem": "invloc-inv-txn-destinationlocationid",
+    "openView": {
+      "id": "inv-txn-main-view",
+      "name": "Inventory transaction (S_INV_TXN)"
+    },
+    "itemType": "list",
+    "slotNumber": 6
+  },
+  {
+    "id": "prod-invloc-list",
+    "name": "Products at locations",
+    "view": {
+      "id": "prod-invloc-list-view",
+      "name": "Products at locations (S_PROD_INVLOC)"
+    },
+    "uiElement": {
+      "id": "prod-invloc-list",
+      "name": "Products at locations"
+    },
+    "openView": {
+      "id": "prod-invloc-main-view",
+      "name": "Product at a location (S_PROD_INVLOC)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "prod-invloc-main",
+    "name": "Product at a location",
+    "view": {
+      "id": "prod-invloc-main-view",
+      "name": "Product at a location (S_PROD_INVLOC)"
+    },
+    "uiElement": {
+      "id": "prod-invloc-main",
+      "name": "Product at a location"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "prod-invloc-values",
+    "name": "Values",
+    "view": {
+      "id": "prod-invloc-main-view",
+      "name": "Product at a location (S_PROD_INVLOC)"
+    },
+    "uiElement": {
+      "id": "prod-invloc-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "prod-invloc-prod-inv-list",
+    "name": "Product inventory",
+    "view": {
+      "id": "prod-invloc-main-view",
+      "name": "Product at a location (S_PROD_INVLOC)"
+    },
+    "uiElement": {
+      "id": "prod-invloc-prod-inv-list",
+      "name": "Product inventory"
+    },
+    "objectItem": "prod-invloc-prod-inv",
+    "openView": {
+      "id": "prod-inv-main-view",
+      "name": "Product inventory (S_PROD_INV)"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "prod-inv-list",
+    "name": "Product inventory",
+    "view": {
+      "id": "prod-inv-list-view",
+      "name": "Product inventory (S_PROD_INV)"
+    },
+    "uiElement": {
+      "id": "prod-inv-list",
+      "name": "Product inventory"
+    },
+    "openView": {
+      "id": "prod-inv-main-view",
+      "name": "Product inventory (S_PROD_INV)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "prod-inv-main",
+    "name": "Product inventory",
+    "view": {
+      "id": "prod-inv-main-view",
+      "name": "Product inventory (S_PROD_INV)"
+    },
+    "uiElement": {
+      "id": "prod-inv-main",
+      "name": "Product inventory"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "prod-inv-values",
+    "name": "Values",
+    "view": {
+      "id": "prod-inv-main-view",
+      "name": "Product inventory (S_PROD_INV)"
+    },
+    "uiElement": {
+      "id": "prod-inv-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "inv-txn-list",
+    "name": "Inventory transactions",
+    "view": {
+      "id": "inv-txn-list-view",
+      "name": "Inventory transactions (S_INV_TXN)"
+    },
+    "uiElement": {
+      "id": "inv-txn-list",
+      "name": "Inventory transactions"
+    },
+    "openView": {
+      "id": "inv-txn-main-view",
+      "name": "Inventory transaction (S_INV_TXN)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "inv-txn-main",
+    "name": "Inventory transaction",
+    "view": {
+      "id": "inv-txn-main-view",
+      "name": "Inventory transaction (S_INV_TXN)"
+    },
+    "uiElement": {
+      "id": "inv-txn-main",
+      "name": "Inventory transaction"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "inv-txn-values",
+    "name": "Values",
+    "view": {
+      "id": "inv-txn-main-view",
+      "name": "Inventory transaction (S_INV_TXN)"
+    },
+    "uiElement": {
+      "id": "inv-txn-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "shipment-list",
+    "name": "Shipments",
+    "view": {
+      "id": "shipment-list-view",
+      "name": "Shipments (S_SHIPMENT)"
+    },
+    "uiElement": {
+      "id": "shipment-list",
+      "name": "Shipments"
+    },
+    "openView": {
+      "id": "shipment-main-view",
+      "name": "Shipment (S_SHIPMENT)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "shipment-main",
+    "name": "Shipment",
+    "view": {
+      "id": "shipment-main-view",
+      "name": "Shipment (S_SHIPMENT)"
+    },
+    "uiElement": {
+      "id": "shipment-main",
+      "name": "Shipment"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "shipment-values",
+    "name": "Values",
+    "view": {
+      "id": "shipment-main-view",
+      "name": "Shipment (S_SHIPMENT)"
+    },
+    "uiElement": {
+      "id": "shipment-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "shipment-inv-txn-list",
+    "name": "Inventory transactions",
+    "view": {
+      "id": "shipment-main-view",
+      "name": "Shipment (S_SHIPMENT)"
+    },
+    "uiElement": {
+      "id": "shipment-inv-txn-list",
+      "name": "Inventory transactions"
+    },
+    "objectItem": "shipment-inv-txn",
+    "openView": {
+      "id": "inv-txn-main-view",
+      "name": "Inventory transaction (S_INV_TXN)"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "invoice-list",
+    "name": "Invoices",
+    "view": {
+      "id": "invoice-list-view",
+      "name": "Invoices (S_INVOICE)"
+    },
+    "uiElement": {
+      "id": "invoice-list",
+      "name": "Invoices"
+    },
+    "openView": {
+      "id": "invoice-main-view",
+      "name": "Invoice (S_INVOICE)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "invoice-main",
+    "name": "Invoice",
+    "view": {
+      "id": "invoice-main-view",
+      "name": "Invoice (S_INVOICE)"
+    },
+    "uiElement": {
+      "id": "invoice-main",
+      "name": "Invoice"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "invoice-values",
+    "name": "Values",
+    "view": {
+      "id": "invoice-main-view",
+      "name": "Invoice (S_INVOICE)"
+    },
+    "uiElement": {
+      "id": "invoice-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "invoice-invoice-item-list",
+    "name": "Invoice items",
+    "view": {
+      "id": "invoice-main-view",
+      "name": "Invoice (S_INVOICE)"
+    },
+    "uiElement": {
+      "id": "invoice-invoice-item-list",
+      "name": "Invoice items"
+    },
+    "objectItem": "invoice-invoice-item",
+    "openView": {
+      "id": "invoice-item-main-view",
+      "name": "Invoice item (S_INVOICE_ITEM)"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "invoice-src-payment-list",
+    "name": "Payments",
+    "view": {
+      "id": "invoice-main-view",
+      "name": "Invoice (S_INVOICE)"
+    },
+    "uiElement": {
+      "id": "invoice-src-payment-list",
+      "name": "Payments"
+    },
+    "objectItem": "invoice-src-payment",
+    "openView": {
+      "id": "src-payment-main-view",
+      "name": "Payment (S_SRC_PAYMENT)"
+    },
+    "itemType": "list",
+    "slotNumber": 5
+  },
+  {
+    "id": "invoice-item-list",
+    "name": "Invoice items",
+    "view": {
+      "id": "invoice-item-list-view",
+      "name": "Invoice items (S_INVOICE_ITEM)"
+    },
+    "uiElement": {
+      "id": "invoice-item-list",
+      "name": "Invoice items"
+    },
+    "openView": {
+      "id": "invoice-item-main-view",
+      "name": "Invoice item (S_INVOICE_ITEM)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "invoice-item-main",
+    "name": "Invoice item",
+    "view": {
+      "id": "invoice-item-main-view",
+      "name": "Invoice item (S_INVOICE_ITEM)"
+    },
+    "uiElement": {
+      "id": "invoice-item-main",
+      "name": "Invoice item"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "invoice-item-values",
+    "name": "Values",
+    "view": {
+      "id": "invoice-item-main-view",
+      "name": "Invoice item (S_INVOICE_ITEM)"
+    },
+    "uiElement": {
+      "id": "invoice-item-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "src-payment-list",
+    "name": "Payments",
+    "view": {
+      "id": "src-payment-list-view",
+      "name": "Payments (S_SRC_PAYMENT)"
+    },
+    "uiElement": {
+      "id": "src-payment-list",
+      "name": "Payments"
+    },
+    "openView": {
+      "id": "src-payment-main-view",
+      "name": "Payment (S_SRC_PAYMENT)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "src-payment-main",
+    "name": "Payment",
+    "view": {
+      "id": "src-payment-main-view",
+      "name": "Payment (S_SRC_PAYMENT)"
+    },
+    "uiElement": {
+      "id": "src-payment-main",
+      "name": "Payment"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "src-payment-values",
+    "name": "Values",
+    "view": {
+      "id": "src-payment-main-view",
+      "name": "Payment (S_SRC_PAYMENT)"
+    },
+    "uiElement": {
+      "id": "src-payment-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "proj-list",
+    "name": "Projects",
+    "view": {
+      "id": "proj-list-view",
+      "name": "Projects (S_PROJ)"
+    },
+    "uiElement": {
+      "id": "proj-list",
+      "name": "Projects"
+    },
+    "openView": {
+      "id": "proj-main-view",
+      "name": "Project (S_PROJ)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "proj-main",
+    "name": "Project",
+    "view": {
+      "id": "proj-main-view",
+      "name": "Project (S_PROJ)"
+    },
+    "uiElement": {
+      "id": "proj-main",
+      "name": "Project"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "proj-values",
+    "name": "Values",
+    "view": {
+      "id": "proj-main-view",
+      "name": "Project (S_PROJ)"
+    },
+    "uiElement": {
+      "id": "proj-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  },
+  {
+    "id": "proj-texts",
+    "name": "More information",
+    "view": {
+      "id": "proj-main-view",
+      "name": "Project (S_PROJ)"
+    },
+    "uiElement": {
+      "id": "proj-texts",
+      "name": "More information"
+    },
+    "itemType": "form",
+    "slotNumber": 3
+  },
+  {
+    "id": "proj-proj-rsrc-list",
+    "name": "Project team roles",
+    "view": {
+      "id": "proj-main-view",
+      "name": "Project (S_PROJ)"
+    },
+    "uiElement": {
+      "id": "proj-proj-rsrc-list",
+      "name": "Project team roles"
+    },
+    "objectItem": "proj-proj-rsrc",
+    "openView": {
+      "id": "proj-rsrc-main-view",
+      "name": "Project team role (S_PROJ_RSRC)"
+    },
+    "itemType": "list",
+    "slotNumber": 4
+  },
+  {
+    "id": "proj-evt-act-list",
+    "name": "Activities",
+    "view": {
+      "id": "proj-main-view",
+      "name": "Project (S_PROJ)"
+    },
+    "uiElement": {
+      "id": "proj-evt-act-list",
+      "name": "Activities"
+    },
+    "objectItem": "proj-evt-act",
+    "openView": {
+      "id": "evt-act-main-view",
+      "name": "Activity (S_EVT_ACT)"
+    },
+    "itemType": "list",
+    "slotNumber": 5
+  },
+  {
+    "id": "proj-invoice-list",
+    "name": "Invoices",
+    "view": {
+      "id": "proj-main-view",
+      "name": "Project (S_PROJ)"
+    },
+    "uiElement": {
+      "id": "proj-invoice-list",
+      "name": "Invoices"
+    },
+    "objectItem": "proj-invoice",
+    "openView": {
+      "id": "invoice-main-view",
+      "name": "Invoice (S_INVOICE)"
+    },
+    "itemType": "list",
+    "slotNumber": 6
+  },
+  {
+    "id": "proj-rsrc-list",
+    "name": "Project team roles",
+    "view": {
+      "id": "proj-rsrc-list-view",
+      "name": "Project team roles (S_PROJ_RSRC)"
+    },
+    "uiElement": {
+      "id": "proj-rsrc-list",
+      "name": "Project team roles"
+    },
+    "openView": {
+      "id": "proj-rsrc-main-view",
+      "name": "Project team role (S_PROJ_RSRC)"
+    },
+    "itemType": "list",
+    "slotNumber": 1
+  },
+  {
+    "id": "proj-rsrc-main",
+    "name": "Project team role",
+    "view": {
+      "id": "proj-rsrc-main-view",
+      "name": "Project team role (S_PROJ_RSRC)"
+    },
+    "uiElement": {
+      "id": "proj-rsrc-main",
+      "name": "Project team role"
+    },
+    "itemType": "form",
+    "slotNumber": 1
+  },
+  {
+    "id": "proj-rsrc-values",
+    "name": "Values",
+    "view": {
+      "id": "proj-rsrc-main-view",
+      "name": "Project team role (S_PROJ_RSRC)"
+    },
+    "uiElement": {
+      "id": "proj-rsrc-values",
+      "name": "Values"
+    },
+    "itemType": "form",
+    "slotNumber": 2
+  }
+]

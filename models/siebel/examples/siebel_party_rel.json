@@ -1,0 +1,18 @@
+[
+  {
+    "id": "1-PR1",
+    "name": "Valve Factory supplies Own Company",
+    "partyId": "1-ORG0",
+    "relatedPartyId": "1-ORG3",
+    "relationType": "Supplier",
+    "startDate": "2025-01-01",
+    "endDate": "2027-12-31"
+  },
+  {
+    "id": "1-PR2",
+    "name": "Robin Mendes in the Mendes household",
+    "partyId": "1-HH1",
+    "relatedPartyId": "1-CON1",
+    "relationType": "Household member"
+  }
+]

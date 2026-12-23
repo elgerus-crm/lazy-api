@@ -1,13 +1,13 @@
-import path from 'node:path';
-
 import { EXCLUDED_ENTITIES, formatMismatches, generateEntities } from './entity-generator.ts';
+import { MODELS, toPath } from './models.ts';
 
-const root = path.resolve(import.meta.dirname, '..');
-const files = await generateEntities({
-  input: path.join(root, 'openapi.yaml'),
-  outputDir: path.join(root, 'src/generated'),
-  templatesDir: path.join(root, 'templates'),
-  excludedEntities: EXCLUDED_ENTITIES,
-  onMismatches: (mismatches) => console.warn(formatMismatches(mismatches)),
-});
-console.log(`Generated in src/generated: ${files.join(', ')}`);
+for (const { input, entities } of MODELS) {
+  const files = await generateEntities({
+    input: toPath(input),
+    outputDir: toPath(entities),
+    templatesDir: toPath('templates'),
+    excludedEntities: EXCLUDED_ENTITIES,
+    onMismatches: (mismatches) => console.warn(formatMismatches(mismatches)),
+  });
+  console.log(`Generated in ${entities}: ${files.join(', ')}`);
+}

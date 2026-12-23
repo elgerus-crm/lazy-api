@@ -19,6 +19,7 @@ import {
   toClassName,
   toKebabCase,
 } from './entity-generator.ts';
+import { MODELS } from './models.ts';
 
 const root = process.cwd();
 const templatesDir = path.join(root, 'templates');
@@ -393,15 +394,17 @@ describe('openapi.yaml', () => {
   });
 });
 
-describe('src/generated', () => {
-  it('is up to date with openapi.yaml', async () => {
+describe('generated classes', () => {
+  it.each(MODELS)('$entities is up to date with $input', async ({ input, entities }) => {
     const files = await renderEntities({
-      input: path.join(root, 'openapi.yaml'),
+      input: path.join(root, input),
       templatesDir,
       excludedEntities: EXCLUDED_ENTITIES,
     });
-    const generatedDir = path.join(root, 'src/generated');
-    expect((await readdir(generatedDir)).sort()).toEqual(files.map((file) => file.fileName).sort());
+    const generatedDir = path.join(root, entities);
+    // Other data models have folders of their own.
+    const saved = (await readdir(generatedDir)).filter((name) => name.endsWith('.ts'));
+    expect(saved.sort()).toEqual(files.map((file) => file.fileName).sort());
     for (const file of files) {
       expect(await readFile(path.join(generatedDir, file.fileName), 'utf8')).toBe(file.content);
     }

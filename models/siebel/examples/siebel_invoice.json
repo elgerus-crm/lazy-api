@@ -1,0 +1,42 @@
+[
+  {
+    "id": "1-INV1",
+    "name": "Valves and installation in Lisbon",
+    "invoiceNumber": "I-1301",
+    "invoiceType": "Receivable",
+    "accountId": "1-ORG1",
+    "orderId": "1-ORD1",
+    "projectId": "1-PRJ1",
+    "status": "Paid",
+    "invoiceDate": "2026-05-18",
+    "dueDate": "2026-06-17",
+    "totalAmount": 4900,
+    "currency": "EUR"
+  },
+  {
+    "id": "1-INV2",
+    "name": "Service June 2026",
+    "invoiceNumber": "I-1302",
+    "invoiceType": "Receivable",
+    "accountId": "1-ORG1",
+    "agreementId": "1-AGR1",
+    "status": "Open",
+    "invoiceDate": "2026-06-01",
+    "dueDate": "2026-06-01",
+    "totalAmount": 35,
+    "currency": "EUR"
+  },
+  {
+    "id": "1-INV3",
+    "name": "Valves from the factory",
+    "invoiceNumber": "VF-552",
+    "invoiceType": "Payable",
+    "accountId": "1-ORG3",
+    "orderId": "1-ORD2",
+    "status": "Paid",
+    "invoiceDate": "2026-05-04",
+    "dueDate": "2026-06-03",
+    "totalAmount": 3600,
+    "currency": "EUR"
+  }
+]

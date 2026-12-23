@@ -1,0 +1,22 @@
+[
+  {
+    "id": "1-QI1",
+    "name": "Smart valve",
+    "quoteId": "1-QUO1",
+    "productId": "1-PRD1",
+    "lineNumber": 1,
+    "quantity": 20,
+    "listPrice": 220,
+    "netPrice": 220
+  },
+  {
+    "id": "1-QI2",
+    "name": "Installation hour",
+    "quoteId": "1-QUO1",
+    "productId": "1-PRD2",
+    "lineNumber": 2,
+    "quantity": 10,
+    "listPrice": 50,
+    "netPrice": 50
+  }
+]

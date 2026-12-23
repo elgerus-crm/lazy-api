@@ -8,6 +8,7 @@ import type { UiEventType } from '@api/model/entity/ui-event-type.type.ts';
 import type { EntityData } from '@api/model/metadata/general/entity.data.ts';
 import type { IProblem } from '@api/model/metadata/general/problem.ts';
 
+import { getAreaPath } from './view-key';
 import type { IViewKey } from './view-key';
 
 export type View = EntityData<IUiView>;
@@ -62,7 +63,6 @@ export class ViewApiService {
   }
 
   private getViewUrl({ area, viewId }: IViewKey): string {
-    const root = area === 'system' ? '/api/v1/system/view' : '/api/v1/view';
-    return `${root}/${encodeURIComponent(viewId)}`;
+    return `/api/v1${getAreaPath(area)}/view/${encodeURIComponent(viewId)}`;
   }
 }

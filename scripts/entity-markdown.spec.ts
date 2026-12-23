@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it } from '@jest/globals';
 
 import { EXCLUDED_ENTITIES } from './entity-generator.ts';
 import { generateEntityMarkdown, readClass, renderEntityMarkdown } from './entity-markdown.ts';
+import { MODELS } from './models.ts';
 
 const root = process.cwd();
 const templatesDir = path.join(root, 'templates');
@@ -95,15 +96,15 @@ describe('generateEntityMarkdown', () => {
   });
 });
 
-describe('docs/entities', () => {
-  it('is up to date with openapi.yaml', async () => {
+describe('generated documentation', () => {
+  it.each(MODELS)('$docs is up to date with $input', async ({ input, docs }) => {
     const files = await renderEntityMarkdown({
-      input: path.join(root, 'openapi.yaml'),
+      input: path.join(root, input),
       templatesDir,
       excludedEntities: EXCLUDED_ENTITIES,
     });
     for (const file of files) {
-      const saved = await readFile(path.join(root, 'docs/entities', file.fileName), 'utf8');
+      const saved = await readFile(path.join(root, docs, file.fileName), 'utf8');
       expect(saved).toBe(file.content);
     }
   });

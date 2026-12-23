@@ -1,0 +1,15 @@
+[
+  {
+    "id": "1-AGR1",
+    "name": "Service for the valves in Lisbon",
+    "agreementNumber": "AG-6001",
+    "agreementType": "Service Agreement",
+    "accountId": "1-ORG1",
+    "contactId": "1-CON1",
+    "paymentTermId": "1-PT2",
+    "status": "Current",
+    "validFrom": "2026-06-01",
+    "validUntil": "2027-05-31",
+    "currency": "EUR"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "1-REV1",
+    "name": "Smart valve",
+    "opportunityId": "1-OPT1",
+    "productId": "1-PRD1",
+    "quantity": 20,
+    "price": 220,
+    "revenueAmount": 4400,
+    "effectiveDate": "2026-04-15"
+  },
+  {
+    "id": "1-REV2",
+    "name": "Installation hour",
+    "opportunityId": "1-OPT1",
+    "productId": "1-PRD2",
+    "quantity": 10,
+    "price": 50,
+    "revenueAmount": 500,
+    "effectiveDate": "2026-04-15"
+  },
+  {
+    "id": "1-REV3",
+    "name": "Smart valve",
+    "opportunityId": "1-OPT2",
+    "productId": "1-PRD1",
+    "quantity": 10,
+    "price": 220,
+    "revenueAmount": 2200,
+    "effectiveDate": "2027-03-31"
+  }
+]

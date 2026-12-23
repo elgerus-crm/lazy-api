@@ -1,0 +1,26 @@
+[
+  {
+    "id": "1-PP1",
+    "name": "Pacific Cooling: Robin Mendes",
+    "partyId": "1-ORG1",
+    "personId": "1-CON1"
+  },
+  {
+    "id": "1-PP2",
+    "name": "Pacific Cooling: Lee Duarte",
+    "partyId": "1-ORG1",
+    "personId": "1-CON2"
+  },
+  {
+    "id": "1-PP3",
+    "name": "Valve Factory: Andrea Greco",
+    "partyId": "1-ORG3",
+    "personId": "1-CON3"
+  },
+  {
+    "id": "1-PP4",
+    "name": "Sales representative Portugal: Jules Pereira",
+    "partyId": "1-POS2",
+    "personId": "1-EMP2"
+  }
+]

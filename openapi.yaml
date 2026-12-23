@@ -434,6 +434,152 @@ paths:
           $ref: '#/components/responses/NotFound'
         '200':
           $ref: '#/components/responses/EventResult'
+  /api/v1/model/{modelId}/view/{viewId}:
+    get:
+      summary: Get a view with an empty record, in another data model
+      description: The record contains the fields, defaults and choices that a page needs to create one.
+      operationId: getModelView
+      parameters:
+        - $ref: '#/components/parameters/ModelIdParam'
+        - $ref: '#/components/parameters/ViewIdParam'
+      responses:
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UiView'
+        '404':
+          description: View not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Create a record through a view, in another data model
+      description: The server sets the id and the creation date.
+      operationId: createModelViewEntity
+      parameters:
+        - $ref: '#/components/parameters/ModelIdParam'
+        - $ref: '#/components/parameters/ViewIdParam'
+      requestBody:
+        $ref: '#/components/requestBodies/NewRecord'
+      responses:
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '201':
+          description: The view with the new record
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UiView'
+  /api/v1/model/{modelId}/view/{viewId}/records:
+    get:
+      summary: List the records of a view, in another data model
+      operationId: listModelViewRecords
+      parameters:
+        - $ref: '#/components/parameters/ModelIdParam'
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/FilterParam'
+        - $ref: '#/components/parameters/OffsetParam'
+        - $ref: '#/components/parameters/LimitParam'
+      responses:
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '200':
+          description: The view with its records
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UiView'
+  /api/v1/model/{modelId}/view/{viewId}/{entityId}:
+    get:
+      summary: Get view for a specific entity, in another data model
+      operationId: getModelViewByEntity
+      parameters:
+        - $ref: '#/components/parameters/ModelIdParam'
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+      responses:
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UiView'
+        '404':
+          description: View or entity not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    put:
+      summary: Save an entity through a view, in another data model
+      operationId: saveModelViewEntity
+      parameters:
+        - $ref: '#/components/parameters/ModelIdParam'
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UiViewEntity'
+      responses:
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '200':
+          description: The view with the saved entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UiView'
+        '400':
+          description: Invalid data or a broken rule
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: View or entity not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/model/{modelId}/view/{viewId}/{entityId}/events:
+    post:
+      summary: Run the rules of a UI event, in another data model
+      description: Checks the record together with the changes in the request. Nothing is saved.
+      operationId: runModelViewEvent
+      parameters:
+        - $ref: '#/components/parameters/ModelIdParam'
+        - $ref: '#/components/parameters/ViewIdParam'
+        - $ref: '#/components/parameters/EntityIdParam'
+      requestBody:
+        $ref: '#/components/requestBodies/UiEvent'
+      responses:
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '200':
+          $ref: '#/components/responses/EventResult'
+
 components:
   securitySchemes:
     cookieAuth:
@@ -577,6 +723,13 @@ components:
         minimum: 1
         maximum: 200
         default: 50
+    ModelIdParam:
+      name: modelId
+      in: path
+      required: true
+      description: The data model, such as `siebel`
+      schema:
+        type: string
     ViewIdParam:
       name: viewId
       in: path
@@ -4043,6 +4196,19 @@ components:
           type: string
           description: Title in the menu under which the view is listed
           example: 'Sales'
+        model:
+          type: object
+          description: The other data model that has the view; left out for the model of the application
+          required:
+            - id
+            - name
+          properties:
+            id:
+              type: string
+              example: 'siebel'
+            name:
+              type: string
+              example: 'Siebel'
 
     UiView:
       type: object

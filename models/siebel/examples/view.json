@@ -1,0 +1,1442 @@
+[
+  {
+    "id": "party-list-view",
+    "name": "Parties (S_PARTY)",
+    "description": "List of the rows in S_PARTY; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "party-object",
+      "name": "Party"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Parties"
+  },
+  {
+    "id": "party-main-view",
+    "name": "Party (S_PARTY)",
+    "description": "Page of one row in S_PARTY",
+    "viewType": "main",
+    "object": {
+      "id": "party-object",
+      "name": "Party"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "org-ext-list-view",
+    "name": "Accounts (S_ORG_EXT)",
+    "description": "List of the rows in S_ORG_EXT; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "org-ext-object",
+      "name": "Account"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Parties"
+  },
+  {
+    "id": "org-ext-main-view",
+    "name": "Account (S_ORG_EXT)",
+    "description": "Page of one row in S_ORG_EXT",
+    "viewType": "main",
+    "object": {
+      "id": "org-ext-object",
+      "name": "Account"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "contact-list-view",
+    "name": "Contacts (S_CONTACT)",
+    "description": "List of the rows in S_CONTACT; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "contact-object",
+      "name": "Contact"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Parties"
+  },
+  {
+    "id": "contact-main-view",
+    "name": "Contact (S_CONTACT)",
+    "description": "Page of one row in S_CONTACT",
+    "viewType": "main",
+    "object": {
+      "id": "contact-object",
+      "name": "Contact"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "emp-per-list-view",
+    "name": "Employees (S_EMP_PER)",
+    "description": "List of the rows in S_EMP_PER; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "emp-per-object",
+      "name": "Employee"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Parties"
+  },
+  {
+    "id": "emp-per-main-view",
+    "name": "Employee (S_EMP_PER)",
+    "description": "Page of one row in S_EMP_PER",
+    "viewType": "main",
+    "object": {
+      "id": "emp-per-object",
+      "name": "Employee"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "user-list-view",
+    "name": "User logins (S_USER)",
+    "description": "List of the rows in S_USER; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "user-object",
+      "name": "User login"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Parties"
+  },
+  {
+    "id": "user-main-view",
+    "name": "User login (S_USER)",
+    "description": "Page of one row in S_USER",
+    "viewType": "main",
+    "object": {
+      "id": "user-object",
+      "name": "User login"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "postn-list-view",
+    "name": "Positions (S_POSTN)",
+    "description": "List of the rows in S_POSTN; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "postn-object",
+      "name": "Position"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Parties"
+  },
+  {
+    "id": "postn-main-view",
+    "name": "Position (S_POSTN)",
+    "description": "Page of one row in S_POSTN",
+    "viewType": "main",
+    "object": {
+      "id": "postn-object",
+      "name": "Position"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "bu-list-view",
+    "name": "Business units (S_BU)",
+    "description": "List of the rows in S_BU; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "bu-object",
+      "name": "Business unit"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Parties"
+  },
+  {
+    "id": "bu-main-view",
+    "name": "Business unit (S_BU)",
+    "description": "Page of one row in S_BU",
+    "viewType": "main",
+    "object": {
+      "id": "bu-object",
+      "name": "Business unit"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "org-group-list-view",
+    "name": "Households (S_ORG_GROUP)",
+    "description": "List of the rows in S_ORG_GROUP; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "org-group-object",
+      "name": "Household"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Parties"
+  },
+  {
+    "id": "org-group-main-view",
+    "name": "Household (S_ORG_GROUP)",
+    "description": "Page of one row in S_ORG_GROUP",
+    "viewType": "main",
+    "object": {
+      "id": "org-group-object",
+      "name": "Household"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "party-per-list-view",
+    "name": "Members of parties (S_PARTY_PER)",
+    "description": "List of the rows in S_PARTY_PER; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "party-per-object",
+      "name": "Member of a party"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Parties"
+  },
+  {
+    "id": "party-per-main-view",
+    "name": "Member of a party (S_PARTY_PER)",
+    "description": "Page of one row in S_PARTY_PER",
+    "viewType": "main",
+    "object": {
+      "id": "party-per-object",
+      "name": "Member of a party"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "party-rel-list-view",
+    "name": "Party relationships (S_PARTY_REL)",
+    "description": "List of the rows in S_PARTY_REL; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "party-rel-object",
+      "name": "Party relationship"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Parties"
+  },
+  {
+    "id": "party-rel-main-view",
+    "name": "Party relationship (S_PARTY_REL)",
+    "description": "Page of one row in S_PARTY_REL",
+    "viewType": "main",
+    "object": {
+      "id": "party-rel-object",
+      "name": "Party relationship"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "addr-per-list-view",
+    "name": "Addresses (S_ADDR_PER)",
+    "description": "List of the rows in S_ADDR_PER; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "addr-per-object",
+      "name": "Address"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Parties"
+  },
+  {
+    "id": "addr-per-main-view",
+    "name": "Address (S_ADDR_PER)",
+    "description": "Page of one row in S_ADDR_PER",
+    "viewType": "main",
+    "object": {
+      "id": "addr-per-object",
+      "name": "Address"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "src-list-view",
+    "name": "Campaigns and sources (S_SRC)",
+    "description": "List of the rows in S_SRC; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "src-object",
+      "name": "Campaign or source"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Marketing and sales"
+  },
+  {
+    "id": "src-main-view",
+    "name": "Campaign or source (S_SRC)",
+    "description": "Page of one row in S_SRC",
+    "viewType": "main",
+    "object": {
+      "id": "src-object",
+      "name": "Campaign or source"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "camp-con-list-view",
+    "name": "Campaign contacts (S_CAMP_CON)",
+    "description": "List of the rows in S_CAMP_CON; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "camp-con-object",
+      "name": "Campaign contact"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Marketing and sales"
+  },
+  {
+    "id": "camp-con-main-view",
+    "name": "Campaign contact (S_CAMP_CON)",
+    "description": "Page of one row in S_CAMP_CON",
+    "viewType": "main",
+    "object": {
+      "id": "camp-con-object",
+      "name": "Campaign contact"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "lead-list-view",
+    "name": "Leads (S_LEAD)",
+    "description": "List of the rows in S_LEAD; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "lead-object",
+      "name": "Lead"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Marketing and sales"
+  },
+  {
+    "id": "lead-main-view",
+    "name": "Lead (S_LEAD)",
+    "description": "Page of one row in S_LEAD",
+    "viewType": "main",
+    "object": {
+      "id": "lead-object",
+      "name": "Lead"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "opty-list-view",
+    "name": "Opportunities (S_OPTY)",
+    "description": "List of the rows in S_OPTY; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "opty-object",
+      "name": "Opportunity"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Marketing and sales"
+  },
+  {
+    "id": "opty-main-view",
+    "name": "Opportunity (S_OPTY)",
+    "description": "Page of one row in S_OPTY",
+    "viewType": "main",
+    "object": {
+      "id": "opty-object",
+      "name": "Opportunity"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "revn-list-view",
+    "name": "Revenues (S_REVN)",
+    "description": "List of the rows in S_REVN; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "revn-object",
+      "name": "Revenue"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Marketing and sales"
+  },
+  {
+    "id": "revn-main-view",
+    "name": "Revenue (S_REVN)",
+    "description": "Page of one row in S_REVN",
+    "viewType": "main",
+    "object": {
+      "id": "revn-object",
+      "name": "Revenue"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "stg-list-view",
+    "name": "Sales stages (S_STG)",
+    "description": "List of the rows in S_STG; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "stg-object",
+      "name": "Sales stage"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Marketing and sales"
+  },
+  {
+    "id": "stg-main-view",
+    "name": "Sales stage (S_STG)",
+    "description": "Page of one row in S_STG",
+    "viewType": "main",
+    "object": {
+      "id": "stg-object",
+      "name": "Sales stage"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "asgn-grp-list-view",
+    "name": "Territories (S_ASGN_GRP)",
+    "description": "List of the rows in S_ASGN_GRP; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "asgn-grp-object",
+      "name": "Territory"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Marketing and sales"
+  },
+  {
+    "id": "asgn-grp-main-view",
+    "name": "Territory (S_ASGN_GRP)",
+    "description": "Page of one row in S_ASGN_GRP",
+    "viewType": "main",
+    "object": {
+      "id": "asgn-grp-object",
+      "name": "Territory"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "doc-quote-list-view",
+    "name": "Quotes (S_DOC_QUOTE)",
+    "description": "List of the rows in S_DOC_QUOTE; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "doc-quote-object",
+      "name": "Quote"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Quotes, orders and agreements"
+  },
+  {
+    "id": "doc-quote-main-view",
+    "name": "Quote (S_DOC_QUOTE)",
+    "description": "Page of one row in S_DOC_QUOTE",
+    "viewType": "main",
+    "object": {
+      "id": "doc-quote-object",
+      "name": "Quote"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "quote-item-list-view",
+    "name": "Quote items (S_QUOTE_ITEM)",
+    "description": "List of the rows in S_QUOTE_ITEM; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "quote-item-object",
+      "name": "Quote item"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Quotes, orders and agreements"
+  },
+  {
+    "id": "quote-item-main-view",
+    "name": "Quote item (S_QUOTE_ITEM)",
+    "description": "Page of one row in S_QUOTE_ITEM",
+    "viewType": "main",
+    "object": {
+      "id": "quote-item-object",
+      "name": "Quote item"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "order-list-view",
+    "name": "Orders (S_ORDER)",
+    "description": "List of the rows in S_ORDER; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "order-object",
+      "name": "Order"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Quotes, orders and agreements"
+  },
+  {
+    "id": "order-main-view",
+    "name": "Order (S_ORDER)",
+    "description": "Page of one row in S_ORDER",
+    "viewType": "main",
+    "object": {
+      "id": "order-object",
+      "name": "Order"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "order-item-list-view",
+    "name": "Order items (S_ORDER_ITEM)",
+    "description": "List of the rows in S_ORDER_ITEM; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "order-item-object",
+      "name": "Order item"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Quotes, orders and agreements"
+  },
+  {
+    "id": "order-item-main-view",
+    "name": "Order item (S_ORDER_ITEM)",
+    "description": "Page of one row in S_ORDER_ITEM",
+    "viewType": "main",
+    "object": {
+      "id": "order-item-object",
+      "name": "Order item"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "order-type-list-view",
+    "name": "Order types (S_ORDER_TYPE)",
+    "description": "List of the rows in S_ORDER_TYPE; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "order-type-object",
+      "name": "Order type"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Quotes, orders and agreements"
+  },
+  {
+    "id": "order-type-main-view",
+    "name": "Order type (S_ORDER_TYPE)",
+    "description": "Page of one row in S_ORDER_TYPE",
+    "viewType": "main",
+    "object": {
+      "id": "order-type-object",
+      "name": "Order type"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "doc-agree-list-view",
+    "name": "Agreements (S_DOC_AGREE)",
+    "description": "List of the rows in S_DOC_AGREE; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "doc-agree-object",
+      "name": "Agreement"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Quotes, orders and agreements"
+  },
+  {
+    "id": "doc-agree-main-view",
+    "name": "Agreement (S_DOC_AGREE)",
+    "description": "Page of one row in S_DOC_AGREE",
+    "viewType": "main",
+    "object": {
+      "id": "doc-agree-object",
+      "name": "Agreement"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "agree-item-list-view",
+    "name": "Agreement items (S_AGREE_ITEM)",
+    "description": "List of the rows in S_AGREE_ITEM; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "agree-item-object",
+      "name": "Agreement item"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Quotes, orders and agreements"
+  },
+  {
+    "id": "agree-item-main-view",
+    "name": "Agreement item (S_AGREE_ITEM)",
+    "description": "Page of one row in S_AGREE_ITEM",
+    "viewType": "main",
+    "object": {
+      "id": "agree-item-object",
+      "name": "Agreement item"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "payment-term-list-view",
+    "name": "Payment terms (S_PAYMENT_TERM)",
+    "description": "List of the rows in S_PAYMENT_TERM; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "payment-term-object",
+      "name": "Payment term"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Quotes, orders and agreements"
+  },
+  {
+    "id": "payment-term-main-view",
+    "name": "Payment term (S_PAYMENT_TERM)",
+    "description": "Page of one row in S_PAYMENT_TERM",
+    "viewType": "main",
+    "object": {
+      "id": "payment-term-object",
+      "name": "Payment term"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "srv-req-list-view",
+    "name": "Service requests (S_SRV_REQ)",
+    "description": "List of the rows in S_SRV_REQ; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "srv-req-object",
+      "name": "Service request"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Service"
+  },
+  {
+    "id": "srv-req-main-view",
+    "name": "Service request (S_SRV_REQ)",
+    "description": "Page of one row in S_SRV_REQ",
+    "viewType": "main",
+    "object": {
+      "id": "srv-req-object",
+      "name": "Service request"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "evt-act-list-view",
+    "name": "Activities (S_EVT_ACT)",
+    "description": "List of the rows in S_EVT_ACT; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "evt-act-object",
+      "name": "Activity"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Service"
+  },
+  {
+    "id": "evt-act-main-view",
+    "name": "Activity (S_EVT_ACT)",
+    "description": "Page of one row in S_EVT_ACT",
+    "viewType": "main",
+    "object": {
+      "id": "evt-act-object",
+      "name": "Activity"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "asset-list-view",
+    "name": "Assets (S_ASSET)",
+    "description": "List of the rows in S_ASSET; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "asset-object",
+      "name": "Asset"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Service"
+  },
+  {
+    "id": "asset-main-view",
+    "name": "Asset (S_ASSET)",
+    "description": "Page of one row in S_ASSET",
+    "viewType": "main",
+    "object": {
+      "id": "asset-object",
+      "name": "Asset"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "entlmnt-list-view",
+    "name": "Entitlements (S_ENTLMNT)",
+    "description": "List of the rows in S_ENTLMNT; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "entlmnt-object",
+      "name": "Entitlement"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Service"
+  },
+  {
+    "id": "entlmnt-main-view",
+    "name": "Entitlement (S_ENTLMNT)",
+    "description": "Page of one row in S_ENTLMNT",
+    "viewType": "main",
+    "object": {
+      "id": "entlmnt-object",
+      "name": "Entitlement"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "entlmnt-item-list-view",
+    "name": "Entitlement items (S_ENTLMNT_ITEM)",
+    "description": "List of the rows in S_ENTLMNT_ITEM; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "entlmnt-item-object",
+      "name": "Entitlement item"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Service"
+  },
+  {
+    "id": "entlmnt-item-main-view",
+    "name": "Entitlement item (S_ENTLMNT_ITEM)",
+    "description": "Page of one row in S_ENTLMNT_ITEM",
+    "viewType": "main",
+    "object": {
+      "id": "entlmnt-item-object",
+      "name": "Entitlement item"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "wrnty-cvrg-list-view",
+    "name": "Warranties (S_WRNTY_CVRG)",
+    "description": "List of the rows in S_WRNTY_CVRG; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "wrnty-cvrg-object",
+      "name": "Warranty"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Service"
+  },
+  {
+    "id": "wrnty-cvrg-main-view",
+    "name": "Warranty (S_WRNTY_CVRG)",
+    "description": "Page of one row in S_WRNTY_CVRG",
+    "viewType": "main",
+    "object": {
+      "id": "wrnty-cvrg-object",
+      "name": "Warranty"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "prod-int-list-view",
+    "name": "Products (S_PROD_INT)",
+    "description": "List of the rows in S_PROD_INT; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "prod-int-object",
+      "name": "Product"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Products and prices"
+  },
+  {
+    "id": "prod-int-main-view",
+    "name": "Product (S_PROD_INT)",
+    "description": "Page of one row in S_PROD_INT",
+    "viewType": "main",
+    "object": {
+      "id": "prod-int-object",
+      "name": "Product"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "prod-ln-list-view",
+    "name": "Product lines (S_PROD_LN)",
+    "description": "List of the rows in S_PROD_LN; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "prod-ln-object",
+      "name": "Product line"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Products and prices"
+  },
+  {
+    "id": "prod-ln-main-view",
+    "name": "Product line (S_PROD_LN)",
+    "description": "Page of one row in S_PROD_LN",
+    "viewType": "main",
+    "object": {
+      "id": "prod-ln-object",
+      "name": "Product line"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "ctlg-list-view",
+    "name": "Catalogs (S_CTLG)",
+    "description": "List of the rows in S_CTLG; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "ctlg-object",
+      "name": "Catalog"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Products and prices"
+  },
+  {
+    "id": "ctlg-main-view",
+    "name": "Catalog (S_CTLG)",
+    "description": "Page of one row in S_CTLG",
+    "viewType": "main",
+    "object": {
+      "id": "ctlg-object",
+      "name": "Catalog"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "ctlg-cat-list-view",
+    "name": "Catalog categories (S_CTLG_CAT)",
+    "description": "List of the rows in S_CTLG_CAT; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "ctlg-cat-object",
+      "name": "Catalog category"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Products and prices"
+  },
+  {
+    "id": "ctlg-cat-main-view",
+    "name": "Catalog category (S_CTLG_CAT)",
+    "description": "Page of one row in S_CTLG_CAT",
+    "viewType": "main",
+    "object": {
+      "id": "ctlg-cat-object",
+      "name": "Catalog category"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "pri-lst-list-view",
+    "name": "Price lists (S_PRI_LST)",
+    "description": "List of the rows in S_PRI_LST; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "pri-lst-object",
+      "name": "Price list"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Products and prices"
+  },
+  {
+    "id": "pri-lst-main-view",
+    "name": "Price list (S_PRI_LST)",
+    "description": "Page of one row in S_PRI_LST",
+    "viewType": "main",
+    "object": {
+      "id": "pri-lst-object",
+      "name": "Price list"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "pri-lst-item-list-view",
+    "name": "Price list items (S_PRI_LST_ITEM)",
+    "description": "List of the rows in S_PRI_LST_ITEM; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "pri-lst-item-object",
+      "name": "Price list item"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Products and prices"
+  },
+  {
+    "id": "pri-lst-item-main-view",
+    "name": "Price list item (S_PRI_LST_ITEM)",
+    "description": "Page of one row in S_PRI_LST_ITEM",
+    "viewType": "main",
+    "object": {
+      "id": "pri-lst-item-object",
+      "name": "Price list item"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "invloc-list-view",
+    "name": "Inventory locations (S_INVLOC)",
+    "description": "List of the rows in S_INVLOC; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "invloc-object",
+      "name": "Inventory location"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Inventory"
+  },
+  {
+    "id": "invloc-main-view",
+    "name": "Inventory location (S_INVLOC)",
+    "description": "Page of one row in S_INVLOC",
+    "viewType": "main",
+    "object": {
+      "id": "invloc-object",
+      "name": "Inventory location"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "prod-invloc-list-view",
+    "name": "Products at locations (S_PROD_INVLOC)",
+    "description": "List of the rows in S_PROD_INVLOC; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "prod-invloc-object",
+      "name": "Product at a location"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Inventory"
+  },
+  {
+    "id": "prod-invloc-main-view",
+    "name": "Product at a location (S_PROD_INVLOC)",
+    "description": "Page of one row in S_PROD_INVLOC",
+    "viewType": "main",
+    "object": {
+      "id": "prod-invloc-object",
+      "name": "Product at a location"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "prod-inv-list-view",
+    "name": "Product inventory (S_PROD_INV)",
+    "description": "List of the rows in S_PROD_INV; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "prod-inv-object",
+      "name": "Product inventory"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Inventory"
+  },
+  {
+    "id": "prod-inv-main-view",
+    "name": "Product inventory (S_PROD_INV)",
+    "description": "Page of one row in S_PROD_INV",
+    "viewType": "main",
+    "object": {
+      "id": "prod-inv-object",
+      "name": "Product inventory"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "inv-txn-list-view",
+    "name": "Inventory transactions (S_INV_TXN)",
+    "description": "List of the rows in S_INV_TXN; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "inv-txn-object",
+      "name": "Inventory transaction"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Inventory"
+  },
+  {
+    "id": "inv-txn-main-view",
+    "name": "Inventory transaction (S_INV_TXN)",
+    "description": "Page of one row in S_INV_TXN",
+    "viewType": "main",
+    "object": {
+      "id": "inv-txn-object",
+      "name": "Inventory transaction"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "shipment-list-view",
+    "name": "Shipments (S_SHIPMENT)",
+    "description": "List of the rows in S_SHIPMENT; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "shipment-object",
+      "name": "Shipment"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Inventory"
+  },
+  {
+    "id": "shipment-main-view",
+    "name": "Shipment (S_SHIPMENT)",
+    "description": "Page of one row in S_SHIPMENT",
+    "viewType": "main",
+    "object": {
+      "id": "shipment-object",
+      "name": "Shipment"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "invoice-list-view",
+    "name": "Invoices (S_INVOICE)",
+    "description": "List of the rows in S_INVOICE; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "invoice-object",
+      "name": "Invoice"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Finance and projects"
+  },
+  {
+    "id": "invoice-main-view",
+    "name": "Invoice (S_INVOICE)",
+    "description": "Page of one row in S_INVOICE",
+    "viewType": "main",
+    "object": {
+      "id": "invoice-object",
+      "name": "Invoice"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "invoice-item-list-view",
+    "name": "Invoice items (S_INVOICE_ITEM)",
+    "description": "List of the rows in S_INVOICE_ITEM; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "invoice-item-object",
+      "name": "Invoice item"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Finance and projects"
+  },
+  {
+    "id": "invoice-item-main-view",
+    "name": "Invoice item (S_INVOICE_ITEM)",
+    "description": "Page of one row in S_INVOICE_ITEM",
+    "viewType": "main",
+    "object": {
+      "id": "invoice-item-object",
+      "name": "Invoice item"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "src-payment-list-view",
+    "name": "Payments (S_SRC_PAYMENT)",
+    "description": "List of the rows in S_SRC_PAYMENT; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "src-payment-object",
+      "name": "Payment"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Finance and projects"
+  },
+  {
+    "id": "src-payment-main-view",
+    "name": "Payment (S_SRC_PAYMENT)",
+    "description": "Page of one row in S_SRC_PAYMENT",
+    "viewType": "main",
+    "object": {
+      "id": "src-payment-object",
+      "name": "Payment"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "proj-list-view",
+    "name": "Projects (S_PROJ)",
+    "description": "List of the rows in S_PROJ; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "proj-object",
+      "name": "Project"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Finance and projects"
+  },
+  {
+    "id": "proj-main-view",
+    "name": "Project (S_PROJ)",
+    "description": "Page of one row in S_PROJ",
+    "viewType": "main",
+    "object": {
+      "id": "proj-object",
+      "name": "Project"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  },
+  {
+    "id": "proj-rsrc-list-view",
+    "name": "Project team roles (S_PROJ_RSRC)",
+    "description": "List of the rows in S_PROJ_RSRC; a row opens its page",
+    "viewType": "list",
+    "object": {
+      "id": "proj-rsrc-object",
+      "name": "Project team role"
+    },
+    "viewUiTemplate": {
+      "id": "list-template",
+      "name": "List"
+    },
+    "menuGroup": "Finance and projects"
+  },
+  {
+    "id": "proj-rsrc-main-view",
+    "name": "Project team role (S_PROJ_RSRC)",
+    "description": "Page of one row in S_PROJ_RSRC",
+    "viewType": "main",
+    "object": {
+      "id": "proj-rsrc-object",
+      "name": "Project team role"
+    },
+    "viewUiTemplate": {
+      "id": "record-template",
+      "name": "Record"
+    },
+    "isInMenu": false
+  }
+]

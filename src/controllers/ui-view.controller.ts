@@ -12,7 +12,7 @@ import { ViewController } from './view-controller.ts';
 @injectable()
 export class UiViewController extends ViewController {
   protected readonly area = 'business';
-  protected readonly uiViewService: UiViewService;
+  private readonly uiViewService: UiViewService;
 
   constructor(@inject(UiViewService) uiViewService: UiViewService) {
     super();
@@ -21,7 +21,7 @@ export class UiViewController extends ViewController {
 
   @Get('{viewId}')
   public getView(@Request() request: ExpressRequest, @Path() viewId: string): Promise<object> {
-    return this.read(request, viewId);
+    return this.read(request, viewId, undefined, this.uiViewService);
   }
 
   @Post('{viewId}')
@@ -30,7 +30,7 @@ export class UiViewController extends ViewController {
     @Path() viewId: string,
     @Body() entity: unknown,
   ): Promise<object> {
-    return this.create(request, viewId, entity);
+    return this.create(request, viewId, entity, this.uiViewService);
   }
 
   // This must stay before `{viewId}/{entityId}`, which would match the same address.
@@ -42,7 +42,7 @@ export class UiViewController extends ViewController {
     @QueryParam() offset?: number,
     @QueryParam() limit?: number,
   ): Promise<object> {
-    return this.list(request, viewId, query, offset, limit);
+    return this.list(request, viewId, { filter: query, offset, limit }, this.uiViewService);
   }
 
   @Get('{viewId}/{entityId}')
@@ -51,7 +51,7 @@ export class UiViewController extends ViewController {
     @Path() viewId: string,
     @Path() entityId: string,
   ): Promise<object> {
-    return this.read(request, viewId, entityId);
+    return this.read(request, viewId, entityId, this.uiViewService);
   }
 
   @Put('{viewId}/{entityId}')
@@ -61,7 +61,7 @@ export class UiViewController extends ViewController {
     @Path() entityId: string,
     @Body() entity: unknown,
   ): Promise<object> {
-    return this.save(request, viewId, entityId, entity);
+    return this.save(request, viewId, entityId, entity, this.uiViewService);
   }
 
   @Post('{viewId}/{entityId}/events')
@@ -71,6 +71,6 @@ export class UiViewController extends ViewController {
     @Path() entityId: string,
     @Body() event: unknown,
   ): Promise<object> {
-    return this.runEvent(request, viewId, entityId, event);
+    return this.runEvent(request, viewId, entityId, event, this.uiViewService);
   }
 }

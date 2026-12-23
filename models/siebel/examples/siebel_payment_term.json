@@ -1,0 +1,13 @@
+[
+  {
+    "id": "1-PT1",
+    "name": "30 days",
+    "numberOfDays": 30,
+    "description": "Payable within 30 days"
+  },
+  {
+    "id": "1-PT2",
+    "name": "On receipt",
+    "numberOfDays": 0
+  }
+]

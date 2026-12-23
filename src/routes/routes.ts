@@ -9,6 +9,8 @@ import { UiViewController } from './../controllers/ui-view.controller.js';
 // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
 import { SystemViewController } from './../controllers/system-view.controller.js';
 // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+import { ModelViewController } from './../controllers/model-view.controller.js';
+// WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
 import { MetadataController } from './../controllers/metadata.controller.js';
 // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
 import { MenuController } from './../controllers/menu.controller.js';
@@ -625,6 +627,315 @@ export function RegisterRoutes(app: Router) {
 
         await templateService.apiHandler({
           methodName: 'runSystemViewEvent',
+          controller,
+          response,
+          next,
+          validatedArgs,
+          successStatus: undefined,
+        });
+      } catch (err) {
+        return next(err);
+      }
+    },
+  );
+  // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+  const argsModelViewController_getModelView: Record<string, TsoaRoute.ParameterSchema> = {
+    request: { in: 'request', name: 'request', required: true, dataType: 'object' },
+    modelId: { in: 'path', name: 'modelId', required: true, dataType: 'string' },
+    viewId: { in: 'path', name: 'viewId', required: true, dataType: 'string' },
+  };
+  app.get(
+    '/api/v1/model/:modelId/view/:viewId',
+    ...fetchMiddlewares<RequestHandler>(ModelViewController),
+    ...fetchMiddlewares<RequestHandler>(ModelViewController.prototype.getModelView),
+
+    async function ModelViewController_getModelView(
+      request: ExRequest,
+      response: ExResponse,
+      next: any,
+    ) {
+      // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+
+      let validatedArgs: any[] = [];
+      try {
+        validatedArgs = templateService.getValidatedArgs({
+          args: argsModelViewController_getModelView,
+          request,
+          response,
+          next,
+        });
+
+        const container: IocContainer =
+          typeof iocContainer === 'function'
+            ? (iocContainer as IocContainerFactory)(request)
+            : iocContainer;
+
+        const controller: any = await container.get<ModelViewController>(ModelViewController);
+        if (typeof controller['setStatus'] === 'function') {
+          controller.setStatus(undefined);
+        }
+
+        await templateService.apiHandler({
+          methodName: 'getModelView',
+          controller,
+          response,
+          next,
+          validatedArgs,
+          successStatus: undefined,
+        });
+      } catch (err) {
+        return next(err);
+      }
+    },
+  );
+  // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+  const argsModelViewController_createModelViewEntity: Record<string, TsoaRoute.ParameterSchema> = {
+    request: { in: 'request', name: 'request', required: true, dataType: 'object' },
+    modelId: { in: 'path', name: 'modelId', required: true, dataType: 'string' },
+    viewId: { in: 'path', name: 'viewId', required: true, dataType: 'string' },
+    entity: { in: 'body', name: 'entity', required: true, dataType: 'any' },
+  };
+  app.post(
+    '/api/v1/model/:modelId/view/:viewId',
+    ...fetchMiddlewares<RequestHandler>(ModelViewController),
+    ...fetchMiddlewares<RequestHandler>(ModelViewController.prototype.createModelViewEntity),
+
+    async function ModelViewController_createModelViewEntity(
+      request: ExRequest,
+      response: ExResponse,
+      next: any,
+    ) {
+      // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+
+      let validatedArgs: any[] = [];
+      try {
+        validatedArgs = templateService.getValidatedArgs({
+          args: argsModelViewController_createModelViewEntity,
+          request,
+          response,
+          next,
+        });
+
+        const container: IocContainer =
+          typeof iocContainer === 'function'
+            ? (iocContainer as IocContainerFactory)(request)
+            : iocContainer;
+
+        const controller: any = await container.get<ModelViewController>(ModelViewController);
+        if (typeof controller['setStatus'] === 'function') {
+          controller.setStatus(undefined);
+        }
+
+        await templateService.apiHandler({
+          methodName: 'createModelViewEntity',
+          controller,
+          response,
+          next,
+          validatedArgs,
+          successStatus: undefined,
+        });
+      } catch (err) {
+        return next(err);
+      }
+    },
+  );
+  // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+  const argsModelViewController_listModelViewRecords: Record<string, TsoaRoute.ParameterSchema> = {
+    request: { in: 'request', name: 'request', required: true, dataType: 'object' },
+    modelId: { in: 'path', name: 'modelId', required: true, dataType: 'string' },
+    viewId: { in: 'path', name: 'viewId', required: true, dataType: 'string' },
+    query: { in: 'query', name: 'query', dataType: 'string' },
+    offset: { in: 'query', name: 'offset', dataType: 'double' },
+    limit: { in: 'query', name: 'limit', dataType: 'double' },
+  };
+  app.get(
+    '/api/v1/model/:modelId/view/:viewId/records',
+    ...fetchMiddlewares<RequestHandler>(ModelViewController),
+    ...fetchMiddlewares<RequestHandler>(ModelViewController.prototype.listModelViewRecords),
+
+    async function ModelViewController_listModelViewRecords(
+      request: ExRequest,
+      response: ExResponse,
+      next: any,
+    ) {
+      // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+
+      let validatedArgs: any[] = [];
+      try {
+        validatedArgs = templateService.getValidatedArgs({
+          args: argsModelViewController_listModelViewRecords,
+          request,
+          response,
+          next,
+        });
+
+        const container: IocContainer =
+          typeof iocContainer === 'function'
+            ? (iocContainer as IocContainerFactory)(request)
+            : iocContainer;
+
+        const controller: any = await container.get<ModelViewController>(ModelViewController);
+        if (typeof controller['setStatus'] === 'function') {
+          controller.setStatus(undefined);
+        }
+
+        await templateService.apiHandler({
+          methodName: 'listModelViewRecords',
+          controller,
+          response,
+          next,
+          validatedArgs,
+          successStatus: undefined,
+        });
+      } catch (err) {
+        return next(err);
+      }
+    },
+  );
+  // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+  const argsModelViewController_getModelViewByEntity: Record<string, TsoaRoute.ParameterSchema> = {
+    request: { in: 'request', name: 'request', required: true, dataType: 'object' },
+    modelId: { in: 'path', name: 'modelId', required: true, dataType: 'string' },
+    viewId: { in: 'path', name: 'viewId', required: true, dataType: 'string' },
+    entityId: { in: 'path', name: 'entityId', required: true, dataType: 'string' },
+  };
+  app.get(
+    '/api/v1/model/:modelId/view/:viewId/:entityId',
+    ...fetchMiddlewares<RequestHandler>(ModelViewController),
+    ...fetchMiddlewares<RequestHandler>(ModelViewController.prototype.getModelViewByEntity),
+
+    async function ModelViewController_getModelViewByEntity(
+      request: ExRequest,
+      response: ExResponse,
+      next: any,
+    ) {
+      // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+
+      let validatedArgs: any[] = [];
+      try {
+        validatedArgs = templateService.getValidatedArgs({
+          args: argsModelViewController_getModelViewByEntity,
+          request,
+          response,
+          next,
+        });
+
+        const container: IocContainer =
+          typeof iocContainer === 'function'
+            ? (iocContainer as IocContainerFactory)(request)
+            : iocContainer;
+
+        const controller: any = await container.get<ModelViewController>(ModelViewController);
+        if (typeof controller['setStatus'] === 'function') {
+          controller.setStatus(undefined);
+        }
+
+        await templateService.apiHandler({
+          methodName: 'getModelViewByEntity',
+          controller,
+          response,
+          next,
+          validatedArgs,
+          successStatus: undefined,
+        });
+      } catch (err) {
+        return next(err);
+      }
+    },
+  );
+  // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+  const argsModelViewController_saveModelViewEntity: Record<string, TsoaRoute.ParameterSchema> = {
+    request: { in: 'request', name: 'request', required: true, dataType: 'object' },
+    modelId: { in: 'path', name: 'modelId', required: true, dataType: 'string' },
+    viewId: { in: 'path', name: 'viewId', required: true, dataType: 'string' },
+    entityId: { in: 'path', name: 'entityId', required: true, dataType: 'string' },
+    entity: { in: 'body', name: 'entity', required: true, dataType: 'any' },
+  };
+  app.put(
+    '/api/v1/model/:modelId/view/:viewId/:entityId',
+    ...fetchMiddlewares<RequestHandler>(ModelViewController),
+    ...fetchMiddlewares<RequestHandler>(ModelViewController.prototype.saveModelViewEntity),
+
+    async function ModelViewController_saveModelViewEntity(
+      request: ExRequest,
+      response: ExResponse,
+      next: any,
+    ) {
+      // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+
+      let validatedArgs: any[] = [];
+      try {
+        validatedArgs = templateService.getValidatedArgs({
+          args: argsModelViewController_saveModelViewEntity,
+          request,
+          response,
+          next,
+        });
+
+        const container: IocContainer =
+          typeof iocContainer === 'function'
+            ? (iocContainer as IocContainerFactory)(request)
+            : iocContainer;
+
+        const controller: any = await container.get<ModelViewController>(ModelViewController);
+        if (typeof controller['setStatus'] === 'function') {
+          controller.setStatus(undefined);
+        }
+
+        await templateService.apiHandler({
+          methodName: 'saveModelViewEntity',
+          controller,
+          response,
+          next,
+          validatedArgs,
+          successStatus: undefined,
+        });
+      } catch (err) {
+        return next(err);
+      }
+    },
+  );
+  // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+  const argsModelViewController_runModelViewEvent: Record<string, TsoaRoute.ParameterSchema> = {
+    request: { in: 'request', name: 'request', required: true, dataType: 'object' },
+    modelId: { in: 'path', name: 'modelId', required: true, dataType: 'string' },
+    viewId: { in: 'path', name: 'viewId', required: true, dataType: 'string' },
+    entityId: { in: 'path', name: 'entityId', required: true, dataType: 'string' },
+    event: { in: 'body', name: 'event', required: true, dataType: 'any' },
+  };
+  app.post(
+    '/api/v1/model/:modelId/view/:viewId/:entityId/events',
+    ...fetchMiddlewares<RequestHandler>(ModelViewController),
+    ...fetchMiddlewares<RequestHandler>(ModelViewController.prototype.runModelViewEvent),
+
+    async function ModelViewController_runModelViewEvent(
+      request: ExRequest,
+      response: ExResponse,
+      next: any,
+    ) {
+      // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+
+      let validatedArgs: any[] = [];
+      try {
+        validatedArgs = templateService.getValidatedArgs({
+          args: argsModelViewController_runModelViewEvent,
+          request,
+          response,
+          next,
+        });
+
+        const container: IocContainer =
+          typeof iocContainer === 'function'
+            ? (iocContainer as IocContainerFactory)(request)
+            : iocContainer;
+
+        const controller: any = await container.get<ModelViewController>(ModelViewController);
+        if (typeof controller['setStatus'] === 'function') {
+          controller.setStatus(undefined);
+        }
+
+        await templateService.apiHandler({
+          methodName: 'runModelViewEvent',
           controller,
           response,
           next,

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "1-SRC1",
+    "name": "Cooling 2026",
+    "sourceNumber": "C-2026-1",
+    "sourceType": "Campaign",
+    "status": "Completed",
+    "startDate": "2026-01-12",
+    "endDate": "2026-03-27",
+    "budgetAmount": 6000
+  },
+  {
+    "id": "1-SRC2",
+    "name": "Cooling fair Lisbon",
+    "sourceNumber": "C-2026-2",
+    "sourceType": "Event",
+    "status": "Completed",
+    "parentSourceId": "1-SRC1",
+    "startDate": "2026-02-10",
+    "endDate": "2026-02-12",
+    "budgetAmount": 2500
+  }
+]

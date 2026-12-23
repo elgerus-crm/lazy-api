@@ -1,0 +1,10 @@
+[
+  {
+    "id": "1-PL1",
+    "name": "Standard 2026",
+    "currency": "EUR",
+    "startDate": "2026-01-01",
+    "endDate": "2026-12-31",
+    "description": "Prices for all customers"
+  }
+]

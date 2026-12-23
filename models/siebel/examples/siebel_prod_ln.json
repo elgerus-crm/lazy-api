@@ -1,0 +1,13 @@
+[
+  {
+    "id": "1-PLN1",
+    "name": "Cooling",
+    "description": "Everything for cold stores"
+  },
+  {
+    "id": "1-PLN2",
+    "name": "Valves",
+    "parentLineId": "1-PLN1",
+    "description": "Valves of all sizes"
+  }
+]

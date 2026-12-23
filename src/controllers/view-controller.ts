@@ -1,6 +1,10 @@
 import type { Request } from 'express';
 
 import type { User } from '@api/auth/users.ts';
+import type { IQuery } from '@api/services/data/generic-data-source.service.ts';
+import { fail } from '@api/services/data/data-source.adapter.ts';
+import type { DataSourceError } from '@api/services/data/data-source.adapter.ts';
+import type { Result } from '@api/model/metadata/general/result.ts';
 import type { IViewRequest, UiViewService } from '@api/services/ui-view.service.ts';
 import type { ViewArea } from '@api/services/view-area.ts';
 import { ApiController } from './api-controller.ts';
@@ -10,60 +14,90 @@ import { ApiController } from './api-controller.ts';
  * area. WHY not here: tsoa does not find endpoints that a controller inherits.
  *
  * Endpoints return `object` because tsoa cannot resolve the recursive `EntityData<IUiView>`.
+ * Each method receives the service of the data model, or undefined if the model does not exist.
  */
 export abstract class ViewController extends ApiController {
   protected abstract readonly area: ViewArea;
-  protected abstract readonly uiViewService: UiViewService;
 
-  protected async read(request: Request, viewId: string, entityId?: string): Promise<object> {
-    const viewRequest = this.toRequest(request, viewId);
-    return this.respond(
+  protected read(
+    request: Request,
+    viewId: string,
+    entityId: string | undefined,
+    views: UiViewService | undefined,
+  ): Promise<object> {
+    return this.run(request, viewId, views, (service, viewRequest) =>
       entityId === undefined
-        ? await this.uiViewService.getEmptyView(viewRequest)
-        : await this.uiViewService.getView(viewRequest, entityId),
+        ? service.getEmptyView(viewRequest)
+        : service.getView(viewRequest, entityId),
     );
   }
 
-  protected async list(
+  protected list(
     request: Request,
     viewId: string,
-    filter?: string,
-    offset?: number,
-    limit?: number,
+    query: IQuery,
+    views: UiViewService | undefined,
   ): Promise<object> {
-    const viewRequest = this.toRequest(request, viewId);
-    return this.respond(await this.uiViewService.list(viewRequest, { filter, offset, limit }));
+    return this.run(request, viewId, views, (service, viewRequest) =>
+      service.list(viewRequest, query),
+    );
   }
 
-  protected async create(request: Request, viewId: string, entity: unknown): Promise<object> {
-    const viewRequest = this.toRequest(request, viewId);
-    return this.respond(await this.uiViewService.create(viewRequest, entity), 201);
+  protected create(
+    request: Request,
+    viewId: string,
+    entity: unknown,
+    views: UiViewService | undefined,
+  ): Promise<object> {
+    const status = 201;
+    return this.run(
+      request,
+      viewId,
+      views,
+      (service, viewRequest) => service.create(viewRequest, entity),
+      status,
+    );
   }
 
-  protected async save(
+  protected save(
     request: Request,
     viewId: string,
     entityId: string,
     entity: unknown,
+    views: UiViewService | undefined,
   ): Promise<object> {
-    const viewRequest = this.toRequest(request, viewId);
-    return this.respond(await this.uiViewService.save(viewRequest, entityId, entity));
+    return this.run(request, viewId, views, (service, viewRequest) =>
+      service.save(viewRequest, entityId, entity),
+    );
   }
 
-  protected async runEvent(
+  protected runEvent(
     request: Request,
     viewId: string,
     entityId: string,
     event: unknown,
+    views: UiViewService | undefined,
   ): Promise<object> {
-    const viewRequest = this.toRequest(request, viewId);
-    const result = await this.uiViewService.runEvent(viewRequest, entityId, event);
-    return this.respond(result.isOk ? { isOk: true, data: { errors: result.data } } : result);
+    return this.run(request, viewId, views, async (service, viewRequest) => {
+      const result = await service.runEvent(viewRequest, entityId, event);
+      return result.isOk ? { isOk: true, data: { errors: result.data } } : result;
+    });
   }
 
-  private toRequest(request: Request, viewId: string): IViewRequest {
+  private async run(
+    request: Request,
+    viewId: string,
+    views: UiViewService | undefined,
+    action: (
+      service: UiViewService,
+      viewRequest: IViewRequest,
+    ) => Promise<Result<object, DataSourceError>>,
+    successStatus?: number,
+  ): Promise<object> {
+    if (views === undefined) return this.respond(fail('not_found', 'Data model not found'));
     // `requireUser` in src/auth puts the user here.
     const user = request.res?.locals.user as User;
-    return { area: this.area, viewId, userId: user.id };
+    const viewRequest = { area: this.area, viewId, userId: user.id };
+    return this.respond(await action(views, viewRequest), successStatus);
   }
 }

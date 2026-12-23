@@ -1,0 +1,11 @@
+[
+  {
+    "id": "1-ENT1",
+    "name": "Replacement on site",
+    "agreementId": "1-AGR1",
+    "accountId": "1-ORG1",
+    "serviceType": "On site",
+    "startDate": "2026-06-01",
+    "endDate": "2027-05-31"
+  }
+]

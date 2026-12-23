@@ -18,7 +18,7 @@ import type { User } from '../auth/session.service';
 import type { View } from '../view/view-api.service';
 
 const MENU = '/api/v1/menu';
-const ITEMS: { id: string; name: string; area: string; group?: string }[] = [
+const ITEMS: { id: string; name: string; area: string; group?: string; model?: object }[] = [
   { id: 'accounts', name: 'Accounts', area: 'business' },
   { id: 'contacts', name: 'Contacts', area: 'business' },
   { id: 'roles', name: 'Roles', area: 'system' },
@@ -109,6 +109,43 @@ describe('MenuComponent', () => {
       'Quotes',
       'Roles',
     ]);
+  });
+
+  it('shows another data model as a tree that can be opened', async () => {
+    const model = { id: 'siebel', name: 'Siebel' };
+    await signIn([
+      ...ITEMS,
+      { id: 'party', name: 'Parties', area: 'business', group: 'Base', model },
+    ]);
+    const getTree = (): HTMLButtonElement =>
+      (fixture.nativeElement as HTMLElement).querySelector('button')!;
+    const getNames = (): string[] => getLinks().map((link) => link.textContent.trim());
+    expect(getTree().textContent.trim()).toBe('Siebel');
+    expect(getTree().getAttribute('aria-expanded')).toBe('false');
+    expect(getNames()).toEqual(['Accounts', 'Contacts', 'Roles']);
+
+    getTree().click();
+    await fixture.whenStable();
+    expect(getTree().getAttribute('aria-expanded')).toBe('true');
+    expect(getNames()).toEqual(['Accounts', 'Contacts', 'Parties', 'Roles']);
+    getLinks()[2]?.click();
+    await fixture.whenStable();
+    expect(router.url).toBe('/model/siebel/view/party');
+    getTree().click();
+    await fixture.whenStable();
+    expect(getNames()).not.toContain('Parties');
+  });
+
+  it('opens the tree of the current page', async () => {
+    await router.navigateByUrl('/model/siebel/view/party/1');
+    const model = { id: 'siebel', name: 'Siebel' };
+    await signIn([{ id: 'party', name: 'Parties', area: 'business', model }]);
+    expect(getLinks().map((link) => link.getAttribute('aria-current'))).toEqual(['page']);
+
+    // The menu has no entry for this page.
+    await router.navigateByUrl('/model/siebel/view/party-main/1');
+    await fixture.whenStable();
+    expect(getLinks().map((link) => link.getAttribute('aria-current'))).toEqual([null]);
   });
 
   it('opens a view and marks it, also with an open record', async () => {

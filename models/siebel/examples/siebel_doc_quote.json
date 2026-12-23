@@ -1,0 +1,17 @@
+[
+  {
+    "id": "1-QUO1",
+    "name": "Smart valves Lisbon",
+    "quoteNumber": "Q-4001",
+    "revision": 1,
+    "accountId": "1-ORG1",
+    "contactId": "1-CON1",
+    "opportunityId": "1-OPT1",
+    "priceListId": "1-PL1",
+    "paymentTermId": "1-PT1",
+    "status": "Accepted",
+    "validFrom": "2026-04-01",
+    "validUntil": "2026-04-30",
+    "currency": "EUR"
+  }
+]

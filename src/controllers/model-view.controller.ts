@@ -1,0 +1,90 @@
+import type { Request as ExpressRequest } from 'express';
+import { inject, injectable } from 'tsyringe';
+
+import { Body, Get, Path, Post, Put, QueryParam, Request, Route, Tags } from '@tsoa/runtime';
+
+import { ModelRegistry } from '@api/services/model-registry.ts';
+import type { UiViewService } from '@api/services/ui-view.service.ts';
+import { ViewController } from './view-controller.ts';
+
+/** Views of an additional data model, such as Siebel. */
+@Route('api/v1/model/{modelId}/view')
+@Tags('models')
+@injectable()
+export class ModelViewController extends ViewController {
+  protected readonly area = 'business';
+  private readonly models: ModelRegistry;
+
+  constructor(@inject(ModelRegistry) models: ModelRegistry) {
+    super();
+    this.models = models;
+  }
+
+  @Get('{viewId}')
+  public getModelView(
+    @Request() request: ExpressRequest,
+    @Path() modelId: string,
+    @Path() viewId: string,
+  ): Promise<object> {
+    return this.read(request, viewId, undefined, this.findViews(modelId));
+  }
+
+  @Post('{viewId}')
+  public createModelViewEntity(
+    @Request() request: ExpressRequest,
+    @Path() modelId: string,
+    @Path() viewId: string,
+    @Body() entity: unknown,
+  ): Promise<object> {
+    return this.create(request, viewId, entity, this.findViews(modelId));
+  }
+
+  // This must stay before `{viewId}/{entityId}`, which would match the same address.
+  @Get('{viewId}/records')
+  public listModelViewRecords(
+    @Request() request: ExpressRequest,
+    @Path() modelId: string,
+    @Path() viewId: string,
+    @QueryParam() query?: string,
+    @QueryParam() offset?: number,
+    @QueryParam() limit?: number,
+  ): Promise<object> {
+    return this.list(request, viewId, { filter: query, offset, limit }, this.findViews(modelId));
+  }
+
+  @Get('{viewId}/{entityId}')
+  public getModelViewByEntity(
+    @Request() request: ExpressRequest,
+    @Path() modelId: string,
+    @Path() viewId: string,
+    @Path() entityId: string,
+  ): Promise<object> {
+    return this.read(request, viewId, entityId, this.findViews(modelId));
+  }
+
+  @Put('{viewId}/{entityId}')
+  public saveModelViewEntity(
+    @Request() request: ExpressRequest,
+    @Path() modelId: string,
+    @Path() viewId: string,
+    @Path() entityId: string,
+    @Body() entity: unknown,
+  ): Promise<object> {
+    return this.save(request, viewId, entityId, entity, this.findViews(modelId));
+  }
+
+  @Post('{viewId}/{entityId}/events')
+  public runModelViewEvent(
+    @Request() request: ExpressRequest,
+    @Path() modelId: string,
+    @Path() viewId: string,
+    @Path() entityId: string,
+    @Body() event: unknown,
+  ): Promise<object> {
+    return this.runEvent(request, viewId, entityId, event, this.findViews(modelId));
+  }
+
+  private findViews(modelId: string): UiViewService | undefined {
+    return this.models.find(modelId)?.views;
+  }
+}

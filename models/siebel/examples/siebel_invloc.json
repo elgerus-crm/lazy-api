@@ -1,0 +1,16 @@
+[
+  {
+    "id": "1-LOC1",
+    "name": "Main warehouse",
+    "locationType": "Warehouse",
+    "organizationId": "1-ORG0",
+    "addressId": "1-ADR0"
+  },
+  {
+    "id": "1-LOC2",
+    "name": "Van of Kim Olsen",
+    "locationType": "Trunk",
+    "parentLocationId": "1-LOC1",
+    "organizationId": "1-ORG0"
+  }
+]

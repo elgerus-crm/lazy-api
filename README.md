@@ -84,6 +84,15 @@ The example model covers customers, sales, service, products, purchasing, stock,
 To add an entity, describe it in `openapi.yaml` and run `npm run generate`. Then add its example rows, a business object
 and views to `examples/`. It needs no endpoint of its own.
 
+### Other data models
+
+The folder `models` holds data models that stay separate from the one of the application, each with an `openapi.yaml`
+and an `examples` folder. The first is Siebel; its [report](docs/siebel/data-model-report.md) shows the tables. A model
+has its own addresses, `/api/v1/model/siebel/view/...` and `/model/siebel/view/...`, and its own entry in the menu. It
+cannot reach records of the application, and saved rows go to `data/siebel/`.
+
+To add a model, list it in `src/ioc.ts` and `scripts/models.ts`.
+
 ### Tables and rules
 
 Tables hold configuration: which fields a view shows, which control each one uses, where it is placed,
@@ -245,6 +254,7 @@ plain data: during development, NgRx reports class instances and direct changes 
 | `/api/v1/view/{viewId}/records` | Exists | List of records, with filter and paging |
 | `/api/v1/view/{viewId}/{entityId}` | Exists | Read and change one record |
 | `/api/v1/view/{viewId}/{entityId}/events` | Exists | Run the rules of a UI event without saving |
+| `/api/v1/model/{modelId}/view/...` | Exists | The same for another data model, such as `siebel` |
 | `/api/v1/system/view/...` | Exists | The same for system tables; administrators only |
 
 ## Scripts
@@ -258,6 +268,7 @@ plain data: during development, NgRx reports class instances and direct changes 
 | `npm start` | Run the compiled server; run `npm run build` first |
 | `npm run generate` | Validate `openapi.yaml`, generate the model and its documentation, and type-check it |
 | `npm run report:business-model` | Write the report on the business entities to `docs/business-model-report.md` |
+| `npm run report:siebel` | Write the report on the Siebel tables to `docs/siebel/data-model-report.md` |
 | `npm run lint:api` | Validate `openapi.yaml`; the rules are in `redocly.yaml` |
 | `npm run check` | Format check, lint, type check and tests |
 | `npm test` | Jest tests of the server and scripts (`test:watch`, `test:coverage`) |

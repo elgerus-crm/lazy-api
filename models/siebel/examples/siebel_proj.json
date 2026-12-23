@@ -1,0 +1,13 @@
+[
+  {
+    "id": "1-PRJ1",
+    "name": "Installation in Lisbon",
+    "projectNumber": "PR-9001",
+    "accountId": "1-ORG1",
+    "opportunityId": "1-OPT1",
+    "status": "Completed",
+    "startDate": "2026-05-11",
+    "endDate": "2026-05-15",
+    "description": "Install and test twenty valves"
+  }
+]

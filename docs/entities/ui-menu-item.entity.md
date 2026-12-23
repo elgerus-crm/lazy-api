@@ -34,6 +34,19 @@ properties:
     type: string
     description: Title in the menu under which the view is listed
     example: Sales
+  model:
+    type: object
+    description: The other data model that has the view; left out for the model of the application
+    required:
+      - id
+      - name
+    properties:
+      id:
+        type: string
+        example: siebel
+      name:
+        type: string
+        example: Siebel
 ---
 
 <!-- Generated from openapi.yaml by `npm run generate`. Do not edit. -->
@@ -59,6 +72,7 @@ Entry of the menu, which opens a view
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
 | `area` | `string` | Yes | `business`, `system` | `"business"` | Whether the view shows business data or a system table |
 | `group` | `string` | No | Any | `"Sales"` | Title in the menu under which the view is listed |
+| `model` | `object` | No | Any | - | The other data model that has the view; left out for the model of the application |
 
 ### Model entity fields
 

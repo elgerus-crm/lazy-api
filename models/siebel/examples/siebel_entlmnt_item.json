@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1-EI1",
+    "name": "All smart valves",
+    "entitlementId": "1-ENT1",
+    "productId": "1-PRD1"
+  },
+  {
+    "id": "1-EI2",
+    "name": "Valve 2 hall A",
+    "entitlementId": "1-ENT1",
+    "assetId": "1-AST2"
+  }
+]

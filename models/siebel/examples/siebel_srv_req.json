@@ -1,0 +1,34 @@
+[
+  {
+    "id": "1-SR1",
+    "name": "Valve reports a leak",
+    "requestNumber": "SR-8001",
+    "accountId": "1-ORG1",
+    "contactId": "1-CON1",
+    "assetId": "1-AST2",
+    "productId": "1-PRD1",
+    "agreementId": "1-AGR1",
+    "entitlementId": "1-ENT1",
+    "ownerId": "1-EMP3",
+    "area": "Repair",
+    "severity": "2-High",
+    "priority": "1-ASAP",
+    "status": "Open",
+    "subStatus": "Assigned",
+    "description": "The valve reports a leak, but the pipe is dry"
+  },
+  {
+    "id": "1-SR2",
+    "name": "Question about an invoice",
+    "requestNumber": "SR-8002",
+    "accountId": "1-ORG1",
+    "contactId": "1-CON2",
+    "ownerId": "1-EMP3",
+    "area": "Billing",
+    "severity": "4-Low",
+    "priority": "4-Low",
+    "status": "Closed",
+    "subStatus": "Resolved",
+    "closedDate": "2026-06-10"
+  }
+]

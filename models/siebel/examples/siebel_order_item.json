@@ -1,0 +1,47 @@
+[
+  {
+    "id": "1-OI1",
+    "name": "Smart valve",
+    "orderId": "1-ORD1",
+    "productId": "1-PRD1",
+    "lineNumber": 1,
+    "quantity": 20,
+    "shippedQuantity": 20,
+    "netPrice": 220,
+    "status": "Closed"
+  },
+  {
+    "id": "1-OI2",
+    "name": "Installation hour",
+    "orderId": "1-ORD1",
+    "productId": "1-PRD2",
+    "lineNumber": 2,
+    "quantity": 10,
+    "shippedQuantity": 10,
+    "netPrice": 50,
+    "status": "Closed"
+  },
+  {
+    "id": "1-OI3",
+    "name": "Smart valve",
+    "orderId": "1-ORD2",
+    "productId": "1-PRD1",
+    "lineNumber": 1,
+    "quantity": 30,
+    "shippedQuantity": 30,
+    "netPrice": 120,
+    "status": "Closed"
+  },
+  {
+    "id": "1-OI4",
+    "name": "Smart valve",
+    "orderId": "1-ORD3",
+    "productId": "1-PRD1",
+    "assetId": "1-AST2",
+    "lineNumber": 1,
+    "quantity": 1,
+    "shippedQuantity": 0,
+    "netPrice": 0,
+    "status": "Open"
+  }
+]

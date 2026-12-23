@@ -1,0 +1,1189 @@
+[
+  {
+    "id": "party-object",
+    "name": "Party",
+    "main": "siebel_party",
+    "items": [
+      {
+        "id": "party-org-ext",
+        "name": "Accounts",
+        "item": "siebel_org_ext",
+        "link": {
+          "id": "party-org-ext-link",
+          "name": "Party: accounts",
+          "source": "siebel_party",
+          "sourceField": "id",
+          "target": "siebel_org_ext",
+          "targetField": "parRowId"
+        }
+      },
+      {
+        "id": "party-contact",
+        "name": "Contacts",
+        "item": "siebel_contact",
+        "link": {
+          "id": "party-contact-link",
+          "name": "Party: contacts",
+          "source": "siebel_party",
+          "sourceField": "id",
+          "target": "siebel_contact",
+          "targetField": "parRowId"
+        }
+      },
+      {
+        "id": "party-postn",
+        "name": "Positions",
+        "item": "siebel_postn",
+        "link": {
+          "id": "party-postn-link",
+          "name": "Party: positions",
+          "source": "siebel_party",
+          "sourceField": "id",
+          "target": "siebel_postn",
+          "targetField": "parRowId"
+        }
+      },
+      {
+        "id": "party-addr-per",
+        "name": "Addresses",
+        "item": "siebel_addr_per",
+        "link": {
+          "id": "party-addr-per-link",
+          "name": "Party: addresses",
+          "source": "siebel_party",
+          "sourceField": "id",
+          "target": "siebel_addr_per",
+          "targetField": "partyId"
+        }
+      },
+      {
+        "id": "party-party-per",
+        "name": "Members of parties",
+        "item": "siebel_party_per",
+        "link": {
+          "id": "party-party-per-link",
+          "name": "Party: members of parties",
+          "source": "siebel_party",
+          "sourceField": "id",
+          "target": "siebel_party_per",
+          "targetField": "partyId"
+        }
+      },
+      {
+        "id": "party-party-rel",
+        "name": "Party relationships",
+        "item": "siebel_party_rel",
+        "link": {
+          "id": "party-party-rel-link",
+          "name": "Party: party relationships",
+          "source": "siebel_party",
+          "sourceField": "id",
+          "target": "siebel_party_rel",
+          "targetField": "partyId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "org-ext-object",
+    "name": "Account",
+    "main": "siebel_org_ext",
+    "items": [
+      {
+        "id": "org-ext-contact",
+        "name": "Contacts",
+        "item": "siebel_contact",
+        "link": {
+          "id": "org-ext-contact-link",
+          "name": "Account: contacts",
+          "source": "siebel_org_ext",
+          "sourceField": "id",
+          "target": "siebel_contact",
+          "targetField": "accountId"
+        }
+      },
+      {
+        "id": "org-ext-opty",
+        "name": "Opportunities",
+        "item": "siebel_opty",
+        "link": {
+          "id": "org-ext-opty-link",
+          "name": "Account: opportunities",
+          "source": "siebel_org_ext",
+          "sourceField": "id",
+          "target": "siebel_opty",
+          "targetField": "accountId"
+        }
+      },
+      {
+        "id": "org-ext-order",
+        "name": "Orders",
+        "item": "siebel_order",
+        "link": {
+          "id": "org-ext-order-link",
+          "name": "Account: orders",
+          "source": "siebel_org_ext",
+          "sourceField": "id",
+          "target": "siebel_order",
+          "targetField": "accountId"
+        }
+      },
+      {
+        "id": "org-ext-srv-req",
+        "name": "Service requests",
+        "item": "siebel_srv_req",
+        "link": {
+          "id": "org-ext-srv-req-link",
+          "name": "Account: service requests",
+          "source": "siebel_org_ext",
+          "sourceField": "id",
+          "target": "siebel_srv_req",
+          "targetField": "accountId"
+        }
+      },
+      {
+        "id": "org-ext-asset",
+        "name": "Assets",
+        "item": "siebel_asset",
+        "link": {
+          "id": "org-ext-asset-link",
+          "name": "Account: assets",
+          "source": "siebel_org_ext",
+          "sourceField": "id",
+          "target": "siebel_asset",
+          "targetField": "accountId"
+        }
+      },
+      {
+        "id": "org-ext-invoice",
+        "name": "Invoices",
+        "item": "siebel_invoice",
+        "link": {
+          "id": "org-ext-invoice-link",
+          "name": "Account: invoices",
+          "source": "siebel_org_ext",
+          "sourceField": "id",
+          "target": "siebel_invoice",
+          "targetField": "accountId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "contact-object",
+    "name": "Contact",
+    "main": "siebel_contact",
+    "items": [
+      {
+        "id": "contact-evt-act",
+        "name": "Activities",
+        "item": "siebel_evt_act",
+        "link": {
+          "id": "contact-evt-act-link",
+          "name": "Contact: activities",
+          "source": "siebel_contact",
+          "sourceField": "id",
+          "target": "siebel_evt_act",
+          "targetField": "contactId"
+        }
+      },
+      {
+        "id": "contact-opty",
+        "name": "Opportunities",
+        "item": "siebel_opty",
+        "link": {
+          "id": "contact-opty-link",
+          "name": "Contact: opportunities",
+          "source": "siebel_contact",
+          "sourceField": "id",
+          "target": "siebel_opty",
+          "targetField": "contactId"
+        }
+      },
+      {
+        "id": "contact-srv-req",
+        "name": "Service requests",
+        "item": "siebel_srv_req",
+        "link": {
+          "id": "contact-srv-req-link",
+          "name": "Contact: service requests",
+          "source": "siebel_contact",
+          "sourceField": "id",
+          "target": "siebel_srv_req",
+          "targetField": "contactId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "emp-per-object",
+    "name": "Employee",
+    "main": "siebel_emp_per",
+    "items": []
+  },
+  {
+    "id": "user-object",
+    "name": "User login",
+    "main": "siebel_user",
+    "items": []
+  },
+  {
+    "id": "postn-object",
+    "name": "Position",
+    "main": "siebel_postn",
+    "items": [
+      {
+        "id": "postn-opty",
+        "name": "Opportunities",
+        "item": "siebel_opty",
+        "link": {
+          "id": "postn-opty-link",
+          "name": "Position: opportunities",
+          "source": "siebel_postn",
+          "sourceField": "id",
+          "target": "siebel_opty",
+          "targetField": "positionId"
+        }
+      },
+      {
+        "id": "postn-postn",
+        "name": "Positions",
+        "item": "siebel_postn",
+        "link": {
+          "id": "postn-postn-link",
+          "name": "Position: positions",
+          "source": "siebel_postn",
+          "sourceField": "id",
+          "target": "siebel_postn",
+          "targetField": "parentPositionId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "bu-object",
+    "name": "Business unit",
+    "main": "siebel_bu",
+    "items": [
+      {
+        "id": "bu-org-ext",
+        "name": "Accounts",
+        "item": "siebel_org_ext",
+        "link": {
+          "id": "bu-org-ext-link",
+          "name": "Business unit: accounts",
+          "source": "siebel_bu",
+          "sourceField": "id",
+          "target": "siebel_org_ext",
+          "targetField": "businessUnitId"
+        }
+      },
+      {
+        "id": "bu-postn",
+        "name": "Positions",
+        "item": "siebel_postn",
+        "link": {
+          "id": "bu-postn-link",
+          "name": "Business unit: positions",
+          "source": "siebel_bu",
+          "sourceField": "id",
+          "target": "siebel_postn",
+          "targetField": "businessUnitId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "org-group-object",
+    "name": "Household",
+    "main": "siebel_org_group",
+    "items": []
+  },
+  {
+    "id": "party-per-object",
+    "name": "Member of a party",
+    "main": "siebel_party_per",
+    "items": []
+  },
+  {
+    "id": "party-rel-object",
+    "name": "Party relationship",
+    "main": "siebel_party_rel",
+    "items": []
+  },
+  {
+    "id": "addr-per-object",
+    "name": "Address",
+    "main": "siebel_addr_per",
+    "items": []
+  },
+  {
+    "id": "src-object",
+    "name": "Campaign or source",
+    "main": "siebel_src",
+    "items": [
+      {
+        "id": "src-camp-con",
+        "name": "Campaign contacts",
+        "item": "siebel_camp_con",
+        "link": {
+          "id": "src-camp-con-link",
+          "name": "Campaign or source: campaign contacts",
+          "source": "siebel_src",
+          "sourceField": "id",
+          "target": "siebel_camp_con",
+          "targetField": "sourceId"
+        }
+      },
+      {
+        "id": "src-lead",
+        "name": "Leads",
+        "item": "siebel_lead",
+        "link": {
+          "id": "src-lead-link",
+          "name": "Campaign or source: leads",
+          "source": "siebel_src",
+          "sourceField": "id",
+          "target": "siebel_lead",
+          "targetField": "sourceId"
+        }
+      },
+      {
+        "id": "src-opty",
+        "name": "Opportunities",
+        "item": "siebel_opty",
+        "link": {
+          "id": "src-opty-link",
+          "name": "Campaign or source: opportunities",
+          "source": "siebel_src",
+          "sourceField": "id",
+          "target": "siebel_opty",
+          "targetField": "sourceId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "camp-con-object",
+    "name": "Campaign contact",
+    "main": "siebel_camp_con",
+    "items": []
+  },
+  {
+    "id": "lead-object",
+    "name": "Lead",
+    "main": "siebel_lead",
+    "items": [
+      {
+        "id": "lead-evt-act",
+        "name": "Activities",
+        "item": "siebel_evt_act",
+        "link": {
+          "id": "lead-evt-act-link",
+          "name": "Lead: activities",
+          "source": "siebel_lead",
+          "sourceField": "id",
+          "target": "siebel_evt_act",
+          "targetField": "leadId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "opty-object",
+    "name": "Opportunity",
+    "main": "siebel_opty",
+    "items": [
+      {
+        "id": "opty-revn",
+        "name": "Revenues",
+        "item": "siebel_revn",
+        "link": {
+          "id": "opty-revn-link",
+          "name": "Opportunity: revenues",
+          "source": "siebel_opty",
+          "sourceField": "id",
+          "target": "siebel_revn",
+          "targetField": "opportunityId"
+        }
+      },
+      {
+        "id": "opty-doc-quote",
+        "name": "Quotes",
+        "item": "siebel_doc_quote",
+        "link": {
+          "id": "opty-doc-quote-link",
+          "name": "Opportunity: quotes",
+          "source": "siebel_opty",
+          "sourceField": "id",
+          "target": "siebel_doc_quote",
+          "targetField": "opportunityId"
+        }
+      },
+      {
+        "id": "opty-order",
+        "name": "Orders",
+        "item": "siebel_order",
+        "link": {
+          "id": "opty-order-link",
+          "name": "Opportunity: orders",
+          "source": "siebel_opty",
+          "sourceField": "id",
+          "target": "siebel_order",
+          "targetField": "opportunityId"
+        }
+      },
+      {
+        "id": "opty-evt-act",
+        "name": "Activities",
+        "item": "siebel_evt_act",
+        "link": {
+          "id": "opty-evt-act-link",
+          "name": "Opportunity: activities",
+          "source": "siebel_opty",
+          "sourceField": "id",
+          "target": "siebel_evt_act",
+          "targetField": "opportunityId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "revn-object",
+    "name": "Revenue",
+    "main": "siebel_revn",
+    "items": []
+  },
+  {
+    "id": "stg-object",
+    "name": "Sales stage",
+    "main": "siebel_stg",
+    "items": [
+      {
+        "id": "stg-opty",
+        "name": "Opportunities",
+        "item": "siebel_opty",
+        "link": {
+          "id": "stg-opty-link",
+          "name": "Sales stage: opportunities",
+          "source": "siebel_stg",
+          "sourceField": "id",
+          "target": "siebel_opty",
+          "targetField": "stageId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "asgn-grp-object",
+    "name": "Territory",
+    "main": "siebel_asgn_grp",
+    "items": []
+  },
+  {
+    "id": "doc-quote-object",
+    "name": "Quote",
+    "main": "siebel_doc_quote",
+    "items": [
+      {
+        "id": "doc-quote-quote-item",
+        "name": "Quote items",
+        "item": "siebel_quote_item",
+        "link": {
+          "id": "doc-quote-quote-item-link",
+          "name": "Quote: quote items",
+          "source": "siebel_doc_quote",
+          "sourceField": "id",
+          "target": "siebel_quote_item",
+          "targetField": "quoteId"
+        }
+      },
+      {
+        "id": "doc-quote-order",
+        "name": "Orders",
+        "item": "siebel_order",
+        "link": {
+          "id": "doc-quote-order-link",
+          "name": "Quote: orders",
+          "source": "siebel_doc_quote",
+          "sourceField": "id",
+          "target": "siebel_order",
+          "targetField": "quoteId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quote-item-object",
+    "name": "Quote item",
+    "main": "siebel_quote_item",
+    "items": []
+  },
+  {
+    "id": "order-object",
+    "name": "Order",
+    "main": "siebel_order",
+    "items": [
+      {
+        "id": "order-order-item",
+        "name": "Order items",
+        "item": "siebel_order_item",
+        "link": {
+          "id": "order-order-item-link",
+          "name": "Order: order items",
+          "source": "siebel_order",
+          "sourceField": "id",
+          "target": "siebel_order_item",
+          "targetField": "orderId"
+        }
+      },
+      {
+        "id": "order-shipment",
+        "name": "Shipments",
+        "item": "siebel_shipment",
+        "link": {
+          "id": "order-shipment-link",
+          "name": "Order: shipments",
+          "source": "siebel_order",
+          "sourceField": "id",
+          "target": "siebel_shipment",
+          "targetField": "orderId"
+        }
+      },
+      {
+        "id": "order-invoice",
+        "name": "Invoices",
+        "item": "siebel_invoice",
+        "link": {
+          "id": "order-invoice-link",
+          "name": "Order: invoices",
+          "source": "siebel_order",
+          "sourceField": "id",
+          "target": "siebel_invoice",
+          "targetField": "orderId"
+        }
+      },
+      {
+        "id": "order-src-payment",
+        "name": "Payments",
+        "item": "siebel_src_payment",
+        "link": {
+          "id": "order-src-payment-link",
+          "name": "Order: payments",
+          "source": "siebel_order",
+          "sourceField": "id",
+          "target": "siebel_src_payment",
+          "targetField": "orderId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "order-item-object",
+    "name": "Order item",
+    "main": "siebel_order_item",
+    "items": [
+      {
+        "id": "order-item-inv-txn",
+        "name": "Inventory transactions",
+        "item": "siebel_inv_txn",
+        "link": {
+          "id": "order-item-inv-txn-link",
+          "name": "Order item: inventory transactions",
+          "source": "siebel_order_item",
+          "sourceField": "id",
+          "target": "siebel_inv_txn",
+          "targetField": "orderItemId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "order-type-object",
+    "name": "Order type",
+    "main": "siebel_order_type",
+    "items": [
+      {
+        "id": "order-type-order",
+        "name": "Orders",
+        "item": "siebel_order",
+        "link": {
+          "id": "order-type-order-link",
+          "name": "Order type: orders",
+          "source": "siebel_order_type",
+          "sourceField": "id",
+          "target": "siebel_order",
+          "targetField": "orderTypeId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "doc-agree-object",
+    "name": "Agreement",
+    "main": "siebel_doc_agree",
+    "items": [
+      {
+        "id": "doc-agree-agree-item",
+        "name": "Agreement items",
+        "item": "siebel_agree_item",
+        "link": {
+          "id": "doc-agree-agree-item-link",
+          "name": "Agreement: agreement items",
+          "source": "siebel_doc_agree",
+          "sourceField": "id",
+          "target": "siebel_agree_item",
+          "targetField": "agreementId"
+        }
+      },
+      {
+        "id": "doc-agree-entlmnt",
+        "name": "Entitlements",
+        "item": "siebel_entlmnt",
+        "link": {
+          "id": "doc-agree-entlmnt-link",
+          "name": "Agreement: entitlements",
+          "source": "siebel_doc_agree",
+          "sourceField": "id",
+          "target": "siebel_entlmnt",
+          "targetField": "agreementId"
+        }
+      },
+      {
+        "id": "doc-agree-srv-req",
+        "name": "Service requests",
+        "item": "siebel_srv_req",
+        "link": {
+          "id": "doc-agree-srv-req-link",
+          "name": "Agreement: service requests",
+          "source": "siebel_doc_agree",
+          "sourceField": "id",
+          "target": "siebel_srv_req",
+          "targetField": "agreementId"
+        }
+      },
+      {
+        "id": "doc-agree-invoice",
+        "name": "Invoices",
+        "item": "siebel_invoice",
+        "link": {
+          "id": "doc-agree-invoice-link",
+          "name": "Agreement: invoices",
+          "source": "siebel_doc_agree",
+          "sourceField": "id",
+          "target": "siebel_invoice",
+          "targetField": "agreementId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "agree-item-object",
+    "name": "Agreement item",
+    "main": "siebel_agree_item",
+    "items": []
+  },
+  {
+    "id": "payment-term-object",
+    "name": "Payment term",
+    "main": "siebel_payment_term",
+    "items": []
+  },
+  {
+    "id": "srv-req-object",
+    "name": "Service request",
+    "main": "siebel_srv_req",
+    "items": [
+      {
+        "id": "srv-req-evt-act",
+        "name": "Activities",
+        "item": "siebel_evt_act",
+        "link": {
+          "id": "srv-req-evt-act-link",
+          "name": "Service request: activities",
+          "source": "siebel_srv_req",
+          "sourceField": "id",
+          "target": "siebel_evt_act",
+          "targetField": "serviceRequestId"
+        }
+      },
+      {
+        "id": "srv-req-order",
+        "name": "Orders",
+        "item": "siebel_order",
+        "link": {
+          "id": "srv-req-order-link",
+          "name": "Service request: orders",
+          "source": "siebel_srv_req",
+          "sourceField": "id",
+          "target": "siebel_order",
+          "targetField": "serviceRequestId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt-act-object",
+    "name": "Activity",
+    "main": "siebel_evt_act",
+    "items": []
+  },
+  {
+    "id": "asset-object",
+    "name": "Asset",
+    "main": "siebel_asset",
+    "items": [
+      {
+        "id": "asset-srv-req",
+        "name": "Service requests",
+        "item": "siebel_srv_req",
+        "link": {
+          "id": "asset-srv-req-link",
+          "name": "Asset: service requests",
+          "source": "siebel_asset",
+          "sourceField": "id",
+          "target": "siebel_srv_req",
+          "targetField": "assetId"
+        }
+      },
+      {
+        "id": "asset-evt-act",
+        "name": "Activities",
+        "item": "siebel_evt_act",
+        "link": {
+          "id": "asset-evt-act-link",
+          "name": "Asset: activities",
+          "source": "siebel_asset",
+          "sourceField": "id",
+          "target": "siebel_evt_act",
+          "targetField": "assetId"
+        }
+      },
+      {
+        "id": "asset-asset",
+        "name": "Assets",
+        "item": "siebel_asset",
+        "link": {
+          "id": "asset-asset-link",
+          "name": "Asset: assets",
+          "source": "siebel_asset",
+          "sourceField": "id",
+          "target": "siebel_asset",
+          "targetField": "parentAssetId"
+        }
+      },
+      {
+        "id": "asset-entlmnt-item",
+        "name": "Entitlement items",
+        "item": "siebel_entlmnt_item",
+        "link": {
+          "id": "asset-entlmnt-item-link",
+          "name": "Asset: entitlement items",
+          "source": "siebel_asset",
+          "sourceField": "id",
+          "target": "siebel_entlmnt_item",
+          "targetField": "assetId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "entlmnt-object",
+    "name": "Entitlement",
+    "main": "siebel_entlmnt",
+    "items": [
+      {
+        "id": "entlmnt-entlmnt-item",
+        "name": "Entitlement items",
+        "item": "siebel_entlmnt_item",
+        "link": {
+          "id": "entlmnt-entlmnt-item-link",
+          "name": "Entitlement: entitlement items",
+          "source": "siebel_entlmnt",
+          "sourceField": "id",
+          "target": "siebel_entlmnt_item",
+          "targetField": "entitlementId"
+        }
+      },
+      {
+        "id": "entlmnt-srv-req",
+        "name": "Service requests",
+        "item": "siebel_srv_req",
+        "link": {
+          "id": "entlmnt-srv-req-link",
+          "name": "Entitlement: service requests",
+          "source": "siebel_entlmnt",
+          "sourceField": "id",
+          "target": "siebel_srv_req",
+          "targetField": "entitlementId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "entlmnt-item-object",
+    "name": "Entitlement item",
+    "main": "siebel_entlmnt_item",
+    "items": []
+  },
+  {
+    "id": "wrnty-cvrg-object",
+    "name": "Warranty",
+    "main": "siebel_wrnty_cvrg",
+    "items": [
+      {
+        "id": "wrnty-cvrg-asset",
+        "name": "Assets",
+        "item": "siebel_asset",
+        "link": {
+          "id": "wrnty-cvrg-asset-link",
+          "name": "Warranty: assets",
+          "source": "siebel_wrnty_cvrg",
+          "sourceField": "id",
+          "target": "siebel_asset",
+          "targetField": "warrantyId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "prod-int-object",
+    "name": "Product",
+    "main": "siebel_prod_int",
+    "items": [
+      {
+        "id": "prod-int-pri-lst-item",
+        "name": "Price list items",
+        "item": "siebel_pri_lst_item",
+        "link": {
+          "id": "prod-int-pri-lst-item-link",
+          "name": "Product: price list items",
+          "source": "siebel_prod_int",
+          "sourceField": "id",
+          "target": "siebel_pri_lst_item",
+          "targetField": "productId"
+        }
+      },
+      {
+        "id": "prod-int-asset",
+        "name": "Assets",
+        "item": "siebel_asset",
+        "link": {
+          "id": "prod-int-asset-link",
+          "name": "Product: assets",
+          "source": "siebel_prod_int",
+          "sourceField": "id",
+          "target": "siebel_asset",
+          "targetField": "productId"
+        }
+      },
+      {
+        "id": "prod-int-prod-invloc",
+        "name": "Products at locations",
+        "item": "siebel_prod_invloc",
+        "link": {
+          "id": "prod-int-prod-invloc-link",
+          "name": "Product: products at locations",
+          "source": "siebel_prod_int",
+          "sourceField": "id",
+          "target": "siebel_prod_invloc",
+          "targetField": "productId"
+        }
+      },
+      {
+        "id": "prod-int-inv-txn",
+        "name": "Inventory transactions",
+        "item": "siebel_inv_txn",
+        "link": {
+          "id": "prod-int-inv-txn-link",
+          "name": "Product: inventory transactions",
+          "source": "siebel_prod_int",
+          "sourceField": "id",
+          "target": "siebel_inv_txn",
+          "targetField": "productId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "prod-ln-object",
+    "name": "Product line",
+    "main": "siebel_prod_ln",
+    "items": [
+      {
+        "id": "prod-ln-prod-int",
+        "name": "Products",
+        "item": "siebel_prod_int",
+        "link": {
+          "id": "prod-ln-prod-int-link",
+          "name": "Product line: products",
+          "source": "siebel_prod_ln",
+          "sourceField": "id",
+          "target": "siebel_prod_int",
+          "targetField": "productLineId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ctlg-object",
+    "name": "Catalog",
+    "main": "siebel_ctlg",
+    "items": [
+      {
+        "id": "ctlg-ctlg-cat",
+        "name": "Catalog categories",
+        "item": "siebel_ctlg_cat",
+        "link": {
+          "id": "ctlg-ctlg-cat-link",
+          "name": "Catalog: catalog categories",
+          "source": "siebel_ctlg",
+          "sourceField": "id",
+          "target": "siebel_ctlg_cat",
+          "targetField": "catalogId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ctlg-cat-object",
+    "name": "Catalog category",
+    "main": "siebel_ctlg_cat",
+    "items": [
+      {
+        "id": "ctlg-cat-prod-int",
+        "name": "Products",
+        "item": "siebel_prod_int",
+        "link": {
+          "id": "ctlg-cat-prod-int-link",
+          "name": "Catalog category: products",
+          "source": "siebel_ctlg_cat",
+          "sourceField": "id",
+          "target": "siebel_prod_int",
+          "targetField": "categoryId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "pri-lst-object",
+    "name": "Price list",
+    "main": "siebel_pri_lst",
+    "items": [
+      {
+        "id": "pri-lst-pri-lst-item",
+        "name": "Price list items",
+        "item": "siebel_pri_lst_item",
+        "link": {
+          "id": "pri-lst-pri-lst-item-link",
+          "name": "Price list: price list items",
+          "source": "siebel_pri_lst",
+          "sourceField": "id",
+          "target": "siebel_pri_lst_item",
+          "targetField": "priceListId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "pri-lst-item-object",
+    "name": "Price list item",
+    "main": "siebel_pri_lst_item",
+    "items": []
+  },
+  {
+    "id": "invloc-object",
+    "name": "Inventory location",
+    "main": "siebel_invloc",
+    "items": [
+      {
+        "id": "invloc-prod-invloc",
+        "name": "Products at locations",
+        "item": "siebel_prod_invloc",
+        "link": {
+          "id": "invloc-prod-invloc-link",
+          "name": "Inventory location: products at locations",
+          "source": "siebel_invloc",
+          "sourceField": "id",
+          "target": "siebel_prod_invloc",
+          "targetField": "locationId"
+        }
+      },
+      {
+        "id": "invloc-inv-txn-sourcelocationid",
+        "name": "Inventory transactions: source location",
+        "item": "siebel_inv_txn",
+        "link": {
+          "id": "invloc-inv-txn-sourcelocationid-link",
+          "name": "Inventory location: inventory transactions: source location",
+          "source": "siebel_invloc",
+          "sourceField": "id",
+          "target": "siebel_inv_txn",
+          "targetField": "sourceLocationId"
+        }
+      },
+      {
+        "id": "invloc-inv-txn-destinationlocationid",
+        "name": "Inventory transactions: destination location",
+        "item": "siebel_inv_txn",
+        "link": {
+          "id": "invloc-inv-txn-destinationlocationid-link",
+          "name": "Inventory location: inventory transactions: destination location",
+          "source": "siebel_invloc",
+          "sourceField": "id",
+          "target": "siebel_inv_txn",
+          "targetField": "destinationLocationId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "prod-invloc-object",
+    "name": "Product at a location",
+    "main": "siebel_prod_invloc",
+    "items": [
+      {
+        "id": "prod-invloc-prod-inv",
+        "name": "Product inventory",
+        "item": "siebel_prod_inv",
+        "link": {
+          "id": "prod-invloc-prod-inv-link",
+          "name": "Product at a location: product inventory",
+          "source": "siebel_prod_invloc",
+          "sourceField": "id",
+          "target": "siebel_prod_inv",
+          "targetField": "productLocationId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "prod-inv-object",
+    "name": "Product inventory",
+    "main": "siebel_prod_inv",
+    "items": []
+  },
+  {
+    "id": "inv-txn-object",
+    "name": "Inventory transaction",
+    "main": "siebel_inv_txn",
+    "items": []
+  },
+  {
+    "id": "shipment-object",
+    "name": "Shipment",
+    "main": "siebel_shipment",
+    "items": [
+      {
+        "id": "shipment-inv-txn",
+        "name": "Inventory transactions",
+        "item": "siebel_inv_txn",
+        "link": {
+          "id": "shipment-inv-txn-link",
+          "name": "Shipment: inventory transactions",
+          "source": "siebel_shipment",
+          "sourceField": "id",
+          "target": "siebel_inv_txn",
+          "targetField": "shipmentId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "invoice-object",
+    "name": "Invoice",
+    "main": "siebel_invoice",
+    "items": [
+      {
+        "id": "invoice-invoice-item",
+        "name": "Invoice items",
+        "item": "siebel_invoice_item",
+        "link": {
+          "id": "invoice-invoice-item-link",
+          "name": "Invoice: invoice items",
+          "source": "siebel_invoice",
+          "sourceField": "id",
+          "target": "siebel_invoice_item",
+          "targetField": "invoiceId"
+        }
+      },
+      {
+        "id": "invoice-src-payment",
+        "name": "Payments",
+        "item": "siebel_src_payment",
+        "link": {
+          "id": "invoice-src-payment-link",
+          "name": "Invoice: payments",
+          "source": "siebel_invoice",
+          "sourceField": "id",
+          "target": "siebel_src_payment",
+          "targetField": "invoiceId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "invoice-item-object",
+    "name": "Invoice item",
+    "main": "siebel_invoice_item",
+    "items": []
+  },
+  {
+    "id": "src-payment-object",
+    "name": "Payment",
+    "main": "siebel_src_payment",
+    "items": []
+  },
+  {
+    "id": "proj-object",
+    "name": "Project",
+    "main": "siebel_proj",
+    "items": [
+      {
+        "id": "proj-proj-rsrc",
+        "name": "Project team roles",
+        "item": "siebel_proj_rsrc",
+        "link": {
+          "id": "proj-proj-rsrc-link",
+          "name": "Project: project team roles",
+          "source": "siebel_proj",
+          "sourceField": "id",
+          "target": "siebel_proj_rsrc",
+          "targetField": "projectId"
+        }
+      },
+      {
+        "id": "proj-evt-act",
+        "name": "Activities",
+        "item": "siebel_evt_act",
+        "link": {
+          "id": "proj-evt-act-link",
+          "name": "Project: activities",
+          "source": "siebel_proj",
+          "sourceField": "id",
+          "target": "siebel_evt_act",
+          "targetField": "projectId"
+        }
+      },
+      {
+        "id": "proj-invoice",
+        "name": "Invoices",
+        "item": "siebel_invoice",
+        "link": {
+          "id": "proj-invoice-link",
+          "name": "Project: invoices",
+          "source": "siebel_proj",
+          "sourceField": "id",
+          "target": "siebel_invoice",
+          "targetField": "projectId"
+        }
+      }
+    ]
+  },
+  {
+    "id": "proj-rsrc-object",
+    "name": "Project team role",
+    "main": "siebel_proj_rsrc",
+    "items": []
+  }
+]
