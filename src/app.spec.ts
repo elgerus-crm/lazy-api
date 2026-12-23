@@ -107,7 +107,7 @@ describe('GET /api/v1/view', () => {
 
   it('hides file paths when a table cannot be read', async () => {
     const log = jest.spyOn(console, 'error').mockImplementation(() => undefined);
-    await writeFile(path.join(folder, 'examples', 'views.json'), '{');
+    await writeFile(path.join(folder, 'examples', 'view.json'), '{');
     expect(await request(ACCOUNT_PATH)).toEqual({
       status: 500,
       body: { code: 500, message: 'Internal server error' },
@@ -132,7 +132,7 @@ describe('PUT /api/v1/view', () => {
     });
 
     const [original, stored] = await Promise.all(
-      ['examples/accounts.json', 'data/account.json'].map(
+      ['examples/account.json', 'data/account.json'].map(
         async (file) =>
           JSON.parse(await readFile(path.join(folder, file), 'utf8')) as Record<string, unknown>[],
       ),
@@ -143,6 +143,25 @@ describe('PUT /api/v1/view', () => {
       { ...original?.[0], name: 'New name', email: 'new@example.com' },
       original?.[1],
     ]);
+  });
+
+  it('keeps simultaneous changes of different fields', async () => {
+    const entity = await readEntity({ name: 'New name', email: 'new@example.com' });
+    const [item] = entity.uiEntityItems;
+    if (item === undefined) throw new Error('The entity has no item');
+    const responses = await Promise.all(
+      item.uiAttributes.map((attribute) =>
+        request(
+          ACCOUNT_PATH,
+          put({ ...entity, uiEntityItems: [{ ...item, uiAttributes: [attribute] }] }),
+        ),
+      ),
+    );
+    expect(responses.map(({ status }) => status)).toEqual([200, 200]);
+    expect(getValues((await request(ACCOUNT_PATH)).body)).toEqual({
+      name: 'New name',
+      email: 'new@example.com',
+    });
   });
 
   it.each([

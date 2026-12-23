@@ -20,7 +20,7 @@ Draw any view from its metadata. Needs phase 7.
 ## Learned in phase 3
 
 - Every control has a `controlType`, and `ControlType` in `openapi.yaml` lists the possible ones.
-- `examples/template-slots.json` has one slot for each page template.
+- `examples/view_template_slot.json` has one slot for each page template.
 
 ## Detailed design
 

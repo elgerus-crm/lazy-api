@@ -5,6 +5,8 @@ import { format, resolveConfig } from 'prettier';
 import { generateApi } from 'swagger-typescript-api';
 import ts from 'typescript';
 
+import { toSnakeCase } from '../src/model/metadata/general/entity-type.ts';
+
 export interface IGenerateOptions {
   input: string;
   outputDir: string;
@@ -92,10 +94,6 @@ export function toKebabCase(name: string): string {
     .replace(/([A-Z])([A-Z][a-z])/g, '$1-$2')
     .replace(/[^A-Za-z0-9]+/g, '-')
     .toLowerCase();
-}
-
-export function toSnakeCase(name: string): string {
-  return toKebabCase(name).replaceAll('-', '_');
 }
 
 export function toClassName(schemaName: string): string {

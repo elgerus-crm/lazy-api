@@ -5,6 +5,7 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from '@jest/globals';
 import ts from 'typescript';
 
+import { toSnakeCase } from '../src/model/metadata/general/entity-type.ts';
 import { BusinessModelItemEntityMetadata } from '../src/model/metadata/model/business.model.item.metadata.ts';
 
 import {
@@ -17,7 +18,6 @@ import {
   rewriteReferences,
   toClassName,
   toKebabCase,
-  toSnakeCase,
 } from './entity-generator.ts';
 
 const root = process.cwd();

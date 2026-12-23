@@ -1,0 +1,135 @@
+import { readFileSync } from 'node:fs';
+
+import { load } from 'js-yaml';
+import { z } from 'zod';
+
+import { toSnakeCase } from '@api/model/metadata/general/entity-type.ts';
+import type { Result } from '@api/model/metadata/general/result.ts';
+import { describeIssues } from './describe-issues.ts';
+import type { EntityRow } from './data-source.adapter.ts';
+import type { FieldKind } from './rsql-filter.ts';
+
+const SpecSchema = z.object({
+  components: z.object({ schemas: z.record(z.string(), z.record(z.string(), z.unknown())) }),
+});
+
+const RowSchema = z.looseObject({ id: z.string(), name: z.string() });
+
+type JsonSchema = Record<string, unknown>;
+
+const API_REFERENCE = '#/components/schemas/';
+// WHY: Zod resolves references only within `definitions`.
+const ZOD_REFERENCE = '#/definitions/';
+
+function isRecord(value: unknown): value is JsonSchema {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function getProperty(schema: JsonSchema, name: string): JsonSchema | undefined {
+  const property = isRecord(schema.properties) ? schema.properties[name] : undefined;
+  return isRecord(property) ? property : undefined;
+}
+
+function withReferences(schemas: Record<string, JsonSchema>): Record<string, JsonSchema> {
+  const text = JSON.stringify(schemas).replaceAll(`"${API_REFERENCE}`, `"${ZOD_REFERENCE}`);
+  return JSON.parse(text) as Record<string, JsonSchema>;
+}
+
+/** Ui... entities are built for each request, and EntityMetadata combines other tables. */
+function isStored(schemaName: string): boolean {
+  return !/^Ui[A-Z]/.test(schemaName) && schemaName !== 'EntityMetadata';
+}
+
+/** Checks entities against their description in `openapi.yaml`, so it is not repeated in code. */
+export class EntitySchemas {
+  private readonly definitions: Record<string, JsonSchema>;
+  private readonly names = new Map<string, string>();
+  private readonly checks = new Map<string, z.ZodObject>();
+
+  constructor(spec: unknown) {
+    this.definitions = withReferences(SpecSchema.parse(spec).components.schemas);
+    for (const [name, schema] of Object.entries(this.definitions)) {
+      const typeProperty = getProperty(schema, 'entityType');
+      const attributes = getProperty(schema, 'attributes');
+      if (typeProperty === undefined || attributes === undefined) continue;
+
+      const entityType = toSnakeCase(name);
+      // Table files do not repeat these values, also not in nested entities.
+      Object.assign(typeProperty, { enum: [entityType], default: entityType });
+      Object.assign(attributes, { default: {} });
+      if (isStored(name)) this.names.set(entityType, name);
+    }
+  }
+
+  static fromFile(filePath: string): EntitySchemas {
+    try {
+      return new EntitySchemas(load(readFileSync(filePath, 'utf8')));
+    } catch (error) {
+      throw new Error(`Cannot read the entities from ${filePath}`, { cause: error });
+    }
+  }
+
+  has(entityType: string): boolean {
+    return this.names.has(entityType);
+  }
+
+  /** Checks a complete entity and adds `entityType` and `attributes` where they are missing. */
+  parse(entityType: string, value: unknown): Result<EntityRow, string> {
+    const checked = this.getCheck(entityType).safeParse(value);
+    if (!checked.success) return { isOk: false, error: describeIssues(checked.error) };
+    return { isOk: true, data: RowSchema.parse(checked.data) };
+  }
+
+  parseField(entityType: string, field: string, value: unknown): Result<unknown, string> {
+    const { shape } = this.getCheck(entityType);
+    if (!Object.hasOwn(shape, field)) {
+      return { isOk: false, error: `${field}: is not a field of ${entityType}` };
+    }
+    const checked = z.object({ [field]: shape[field] as z.ZodType }).safeParse({ [field]: value });
+    return checked.success
+      ? { isOk: true, data: checked.data[field] }
+      : { isOk: false, error: describeIssues(checked.error) };
+  }
+
+  /** Returns undefined if the path is unknown or does not lead to a single value. */
+  getFieldKind(entityType: string, path: readonly string[]): FieldKind | undefined {
+    let schema = this.resolve(this.definitions[this.names.get(entityType) ?? '']);
+    for (const name of path) {
+      schema = schema && this.resolve(getProperty(schema, name));
+    }
+    switch (schema?.type) {
+      case 'integer':
+      case 'number':
+        return 'number';
+      case 'boolean':
+        return 'boolean';
+      case 'string':
+        return schema.format === 'date-time' || schema.format === 'date' ? 'date' : 'string';
+      default:
+        return undefined;
+    }
+  }
+
+  /** Follows references. A list counts as its items, because a filter looks at each of them. */
+  private resolve(schema: JsonSchema | undefined): JsonSchema | undefined {
+    if (typeof schema?.$ref === 'string') {
+      return this.resolve(this.definitions[schema.$ref.slice(ZOD_REFERENCE.length)]);
+    }
+    return schema?.type === 'array' && isRecord(schema.items) ? this.resolve(schema.items) : schema;
+  }
+
+  private getCheck(entityType: string): z.ZodObject {
+    const existing = this.checks.get(entityType);
+    if (existing !== undefined) return existing;
+
+    const name = this.names.get(entityType);
+    if (name === undefined) throw new Error(`Unknown entity type ${entityType}`);
+    const check = z.fromJSONSchema(
+      { ...this.definitions[name], definitions: this.definitions },
+      { defaultTarget: 'openapi-3.0' },
+    );
+    if (!(check instanceof z.ZodObject)) throw new Error(`${name} must describe an object`);
+    this.checks.set(entityType, check);
+    return check;
+  }
+}

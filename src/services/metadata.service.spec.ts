@@ -4,7 +4,12 @@ import path from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it } from '@jest/globals';
 
+import { EntitySchemas } from './data/entity-schemas.ts';
+import { GenericDataSourceService } from './data/generic-data-source.service.ts';
+import { LocalJsonAdapter } from './data/local-json.adapter.ts';
 import { MetadataService } from './metadata.service.ts';
+
+const schemas = EntitySchemas.fromFile('openapi.yaml');
 
 const LINK = {
   id: 'link',
@@ -21,13 +26,14 @@ let service: MetadataService;
 async function writeObject(link: object): Promise<void> {
   const item = { id: 'addresses', name: 'Addresses', item: 'address', link };
   const object = { id: 'object', name: 'Object', main: 'account', items: [item] };
-  await writeFile(path.join(folder, 'business-objects.json'), JSON.stringify([object]));
+  await writeFile(path.join(folder, 'business_model_object.json'), JSON.stringify([object]));
 }
 
 beforeEach(async () => {
   folder = await mkdtemp(path.join(tmpdir(), 'metadata-'));
   await cp(path.join(process.cwd(), 'examples'), folder, { recursive: true });
-  service = new MetadataService({ examples: folder, data: folder });
+  const adapter = new LocalJsonAdapter({ examples: folder, data: path.join(folder, 'data') });
+  service = new MetadataService(new GenericDataSourceService(adapter, schemas));
 });
 
 afterEach(async () => {
@@ -77,11 +83,11 @@ describe('MetadataService', () => {
     expect(result.isOk || result.error.message).toContain('all three intermediate fields');
   });
 
-  it('reports a missing table and an invalid row', async () => {
-    await writeFile(path.join(folder, 'template-slots.json'), '[{"id":"1","name":"Slot"}]');
+  it('reports an invalid row, and treats a missing table as empty', async () => {
+    await writeFile(path.join(folder, 'view_template_slot.json'), '[{"id":"1","name":"Slot"}]');
     expect(await service.load()).toMatchObject({ isOk: false, error: { code: 'storage_error' } });
 
-    await rm(path.join(folder, 'template-slots.json'));
-    expect(await service.load()).toMatchObject({ isOk: false, error: { code: 'file_not_found' } });
+    await rm(path.join(folder, 'view_template_slot.json'));
+    expect(await service.load()).toMatchObject({ isOk: true, data: { templateSlots: [] } });
   });
 });

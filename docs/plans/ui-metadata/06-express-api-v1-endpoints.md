@@ -26,6 +26,16 @@ also need open question 4: how users sign in.** The other endpoints do not depen
 - Remove the `no-unused-components` line from `redocly.yaml` when the metadata endpoint uses
   `EntityMetadata`.
 
+## Learned in phase 4
+
+- `find` already offers `filter`, `offset` and `limit` for `/records`. It does not sort or return the total
+  number of rows.
+- Error codes: `invalid_query` and `invalid_data` are 400, `not_found` and `unknown_type` 404, `conflict`
+  409, and `storage_error` 500.
+- `upsert` replaces a complete entity. `PUT` with changed fields must use `update`, and `create` for a new
+  id.
+- Changed system tables are saved in `data/`, and from then on the file in `examples/` is ignored.
+
 ## Detailed design
 
 | Method and path | Purpose |

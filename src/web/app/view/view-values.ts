@@ -23,16 +23,19 @@ export function getValues(view: View): ViewValues {
   return Object.fromEntries(attributes.map(({ id, value }) => [id, value]));
 }
 
-/** Returns a copy, so the loaded entity stays unchanged if saving fails. */
-export function withValues(entity: ViewEntity, values: ViewValues): ViewEntity {
+/**
+ * Returns a copy with only the attributes that the user changed. Sending the others too would undo
+ * changes that someone else made in the meantime.
+ */
+export function withChanges(entity: ViewEntity, values: ViewValues): ViewEntity {
   return {
     ...entity,
     uiEntityItems: entity.uiEntityItems.map((item) => ({
       ...item,
-      uiAttributes: item.uiAttributes.map((attribute) => ({
-        ...attribute,
-        value: values[attribute.id] ?? attribute.value,
-      })),
+      uiAttributes: item.uiAttributes.flatMap((attribute) => {
+        const value = values[attribute.id] ?? attribute.value;
+        return value === attribute.value ? [] : [{ ...attribute, value }];
+      }),
     })),
   };
 }

@@ -1,6 +1,7 @@
 # Phase 4: Generic data source and local JSON adapter
 
-- **Status:** draft
+- **Status:** done. Decisions made while building are in
+  `docs/plans/2026-12-23-phase-4-generic-data-source-and-local-json-adapter.md`
 
 ## Goal and prerequisites
 
@@ -29,47 +30,41 @@ without changing the callers. Needs phase 3.
 ## Detailed design
 
 ```ts
-export type DataSourceError =
-  | { code: 'not_found'; message: string }
-  | { code: 'conflict'; message: string }
-  | { code: 'invalid_query'; message: string };
-
-export interface IQuery {
-  filter?: string; // RSQL, as described for /api/v1/accounts
-  offset?: number;
-  limit?: number;
-}
+export type DataSourceError = IAppError<
+  'not_found' | 'conflict' | 'invalid_query' | 'invalid_data' | 'unknown_type' | 'storage_error'
+>;
 
 export interface IDataSourceAdapter {
-  find<T extends BaseEntity>(entityType: string, query: IQuery): Promise<Result<T[], DataSourceError>>;
-  get<T extends BaseEntity>(entityType: string, id: string): Promise<Result<T, DataSourceError>>;
-  create<T extends BaseEntity>(entityType: string, entity: T): Promise<Result<T, DataSourceError>>;
-  update<T extends BaseEntity>(entityType: string, entity: T): Promise<Result<T, DataSourceError>>;
-  upsert<T extends BaseEntity>(entityType: string, entity: T): Promise<Result<T, DataSourceError>>;
+  find(entityType: string, query: IParsedQuery): Promise<Result<EntityRow[], DataSourceError>>;
+  get(entityType: string, id: string): Promise<Result<EntityRow, DataSourceError>>;
+  create(entityType: string, row: EntityRow): Promise<Result<EntityRow, DataSourceError>>;
+  update(entityType: string, id: string, changes: EntityChanges): Promise<Result<EntityRow, DataSourceError>>;
+  upsert(entityType: string, row: EntityRow): Promise<Result<EntityRow, DataSourceError>>;
 }
 ```
 
-- `GenericDataSourceService` has the same methods. It checks data against the entity's schema and then
-  calls the adapter.
-- `LocalJsonAdapter` keeps one file per entity type, such as `data/account.json`. The first start
-  copies the rows from `examples/`.
+- `GenericDataSourceService` has the same methods with typed results. It checks the entity type, the
+  filter and the data, and then calls the adapter. The checks are built from `openapi.yaml`.
+- `update` takes only the changed fields. The adapter merges them while no other write to that file runs.
+- `LocalJsonAdapter` keeps one file per entity type, such as `data/account.json`. Until the first save it
+  reads the file with the same name in `examples/`.
 - It writes to a temporary file and then renames it, so a crash cannot leave a half-written file.
-  Writes to the same file wait for each other.
-- An entity type is checked against the known list before it becomes a file name.
-- The first version supports the filters `==`, `!=` and `;`. Any other operator returns
-  `invalid_query` instead of being ignored.
+- All filter operators in `openapi.yaml` are supported. An unknown field or operator returns
+  `invalid_query`.
 
 There is no delete, because the brief does not ask for it.
 
 ## Files to create or modify
 
-- `src/services/data/data-source.adapter.ts`, `generic-data-source.service.ts`,
-  `local-json.adapter.ts`, with specs
-- `src/ioc.ts`, `src/services/ui-view.service.ts`
+- `src/services/data/`: `entity-schemas.ts`, `describe-issues.ts`, `rsql-filter.ts`,
+  `data-source.adapter.ts`, `generic-data-source.service.ts`, `local-json.adapter.ts`, with specs, and
+  the shared adapter tests in `testing/data-source.contract.ts`
+- `src/ioc.ts`, `src/services/ui-view.service.ts`, `src/services/metadata.service.ts`
+- `src/web/app/view/view-values.ts`, `openapi.yaml`, `examples/*.json`
 
 ## Acceptance criteria
 
-- [ ] The example of phase 2 works with the new service.
-- [ ] Two simultaneous writes keep both changes.
-- [ ] An unknown entity type or an unsupported filter returns an error.
-- [ ] One set of tests describes the adapter's behaviour and can be reused for a database adapter.
+- [x] The example of phase 2 works with the new service.
+- [x] Two simultaneous writes keep both changes.
+- [x] An unknown entity type or an unsupported filter returns an error.
+- [x] One set of tests describes the adapter's behaviour and can be reused for a database adapter.

@@ -489,8 +489,8 @@ components:
           example: acc_67890
         name:
           type: string
-          minLength: 1
-          description: Display name of the account
+          pattern: \S
+          description: Display name of the account; not blank
           example: Acme Corporation
         entityType:
           type: string

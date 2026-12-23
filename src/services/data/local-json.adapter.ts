@@ -1,0 +1,164 @@
+import { randomUUID } from 'node:crypto';
+import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+
+import { inject, injectable } from 'tsyringe';
+import { z } from 'zod';
+
+import type { Result } from '@api/model/metadata/general/result.ts';
+import { DATA_FOLDERS } from '../data-folders.ts';
+import type { IDataFolders } from '../data-folders.ts';
+import { fail } from './data-source.adapter.ts';
+import { matchesFilter } from './rsql-filter.ts';
+import type {
+  DataSourceError,
+  EntityChanges,
+  EntityRow,
+  IDataSourceAdapter,
+  IParsedQuery,
+} from './data-source.adapter.ts';
+
+const RowsSchema = z.array(z.looseObject({ id: z.string(), name: z.string() }));
+
+type RowsResult = Result<EntityRow[], DataSourceError>;
+type RowResult = Result<EntityRow, DataSourceError>;
+
+function isMissingFile(error: unknown): boolean {
+  return typeof error === 'object' && error !== null && 'code' in error && error.code === 'ENOENT';
+}
+
+/**
+ * Keeps each entity type in a JSON file named after it. Rows come from the examples until the first
+ * write; the examples themselves never change.
+ */
+@injectable()
+export class LocalJsonAdapter implements IDataSourceAdapter {
+  private readonly folders: IDataFolders;
+  private readonly lastWrites = new Map<string, Promise<unknown>>();
+
+  constructor(@inject(DATA_FOLDERS) folders: IDataFolders) {
+    this.folders = folders;
+  }
+
+  async find(entityType: string, query: IParsedQuery): Promise<RowsResult> {
+    const rows = await this.readRows(entityType);
+    if (!rows.isOk) return rows;
+
+    const { filter, offset = 0, limit } = query;
+    const matches =
+      filter === undefined ? rows.data : rows.data.filter((row) => matchesFilter(row, filter));
+    const end = limit === undefined ? undefined : offset + limit;
+    return { isOk: true, data: matches.slice(offset, end) };
+  }
+
+  async get(entityType: string, id: string): Promise<RowResult> {
+    const rows = await this.readRows(entityType);
+    if (!rows.isOk) return rows;
+    const row = rows.data.find((candidate) => candidate.id === id);
+    return row === undefined ? this.notFound(entityType, id) : { isOk: true, data: row };
+  }
+
+  create(entityType: string, row: EntityRow): Promise<RowResult> {
+    return this.write(entityType, row.id, (current) =>
+      current === undefined
+        ? { isOk: true, data: row }
+        : fail('conflict', `${entityType} ${row.id} already exists`),
+    );
+  }
+
+  update(entityType: string, id: string, changes: EntityChanges): Promise<RowResult> {
+    return this.write(entityType, id, (current) =>
+      current === undefined
+        ? this.notFound(entityType, id)
+        : { isOk: true, data: { ...current, ...changes, id } },
+    );
+  }
+
+  upsert(entityType: string, row: EntityRow): Promise<RowResult> {
+    return this.write(entityType, row.id, () => ({ isOk: true, data: row }));
+  }
+
+  private notFound(entityType: string, id: string): { isOk: false; error: DataSourceError } {
+    return fail('not_found', `${entityType} ${id} not found`);
+  }
+
+  /** Writes to the same file wait for each other, so each one starts from the latest rows. */
+  private async write(
+    entityType: string,
+    id: string,
+    change: (current: EntityRow | undefined) => RowResult,
+  ): Promise<RowResult> {
+    const previous = this.lastWrites.get(entityType);
+    const current = this.writeAfter(previous, entityType, id, change);
+    this.lastWrites.set(entityType, Promise.allSettled([current]));
+    return current;
+  }
+
+  private async writeAfter(
+    previous: Promise<unknown> | undefined,
+    entityType: string,
+    id: string,
+    change: (current: EntityRow | undefined) => RowResult,
+  ): Promise<RowResult> {
+    await previous;
+    const rows = await this.readRows(entityType);
+    if (!rows.isOk) return rows;
+
+    const index = rows.data.findIndex((row) => row.id === id);
+    const changed = change(rows.data[index]);
+    if (!changed.isOk) return changed;
+    const saved = await this.saveRows(
+      entityType,
+      index === -1 ? [...rows.data, changed.data] : rows.data.with(index, changed.data),
+    );
+    return saved.isOk ? changed : saved;
+  }
+
+  private getFile(folder: keyof IDataFolders, entityType: string): string {
+    return path.join(this.folders[folder], `${entityType}.json`);
+  }
+
+  private async readRows(entityType: string): Promise<RowsResult> {
+    // WHY: the type becomes a file name, so it must not lead to another folder.
+    if (!/^[a-z0-9_]+$/.test(entityType)) {
+      return fail('unknown_type', `Invalid entity type ${entityType}`);
+    }
+    const saved = await this.readFile(this.getFile('data', entityType), entityType);
+    if (saved !== undefined) return saved;
+    const example = await this.readFile(this.getFile('examples', entityType), entityType);
+    return example ?? { isOk: true, data: [] };
+  }
+
+  /** Returns undefined if the file does not exist. */
+  private async readFile(filePath: string, entityType: string): Promise<RowsResult | undefined> {
+    try {
+      const rows = RowsSchema.safeParse(JSON.parse(await readFile(filePath, 'utf8')));
+      if (!rows.success) {
+        return fail('storage_error', `${filePath} has invalid rows: ${rows.error.message}`);
+      }
+      return { isOk: true, data: rows.data.map((row) => ({ entityType, ...row })) };
+    } catch (error) {
+      if (isMissingFile(error)) return undefined;
+      return fail('storage_error', `Cannot read ${filePath}: ${String(error)}`, error);
+    }
+  }
+
+  /** Replaces the whole file. It is renamed into place, so a crash cannot leave it half written. */
+  private async saveRows(
+    entityType: string,
+    rows: readonly EntityRow[],
+  ): Promise<Result<void, DataSourceError>> {
+    const filePath = this.getFile('data', entityType);
+    const temporaryPath = `${filePath}.${randomUUID()}.tmp`;
+    try {
+      await mkdir(path.dirname(filePath), { recursive: true });
+      await writeFile(temporaryPath, `${JSON.stringify(rows, null, 2)}\n`);
+      await rename(temporaryPath, filePath);
+      return { isOk: true, data: undefined };
+    } catch (error) {
+      // WHY: a failed cleanup must not hide the original error.
+      await Promise.allSettled([rm(temporaryPath, { force: true })]);
+      return fail('storage_error', `Cannot write ${filePath}: ${String(error)}`, error);
+    }
+  }
+}

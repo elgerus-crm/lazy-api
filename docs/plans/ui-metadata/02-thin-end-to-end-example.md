@@ -1,6 +1,7 @@
 # Phase 2: Thin end-to-end example
 
 - **Status:** done. What was built is described in `docs/plans/2026-12-23-phase-2-thin-end-to-end-example.md`
+- **File names:** phase 4 renamed the files in `examples/` after their entity types
 
 ## Goal and prerequisites
 

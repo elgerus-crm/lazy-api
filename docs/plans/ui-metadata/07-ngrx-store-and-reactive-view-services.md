@@ -20,6 +20,12 @@ open question 2. This design assumes the classic NgRx store.
   and selectors.
 - Opening another view already cancels the previous request; keep the test.
 
+## Learned in phase 4
+
+- `withChanges` in `view-values.ts` sends only the changed attributes. The store must therefore keep the
+  loaded values next to the edited ones.
+- If two users change the same field, the last save wins and nobody is warned.
+
 ## Detailed design
 
 **The store holds plain data, not class instances.** NgRx expects state that can be serialised, and

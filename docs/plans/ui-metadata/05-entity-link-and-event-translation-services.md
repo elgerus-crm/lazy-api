@@ -14,7 +14,8 @@ Needs phase 4.
 
 ## Learned in phase 2
 
-- The rules "name is not empty" and "email is valid" are in the account schema in `UiViewService`.
+- The checks "name is not blank" and "email is valid" come from `openapi.yaml` since phase 4. Only rules
+  that it cannot express, such as those that compare fields, need a function.
 - A control names only an attribute, so a view can edit one entity. `resolveField` must add the entity
   before a view can show several.
 
@@ -25,6 +26,16 @@ Needs phase 4.
   had none. Check this at start-up, together with the rule names.
 - Add the event table to `EntityMetadata` in both places: the class and `openapi.yaml`. A test fails if
   they differ.
+
+## Learned in phase 4
+
+- Load linked rows with `GenericDataSourceService.find` and a filter such as `accountId==acc_67890`. It has
+  no function that quotes values, so add one before putting an id in a filter.
+- `find` stops at the first invalid row in a file and returns `storage_error`.
+- `update` receives only the changed fields. A rule that compares fields needs the stored entity merged
+  with those changes, and another save can happen between that check and the write.
+- A new table is a schema in `openapi.yaml` and a file in `examples/` named after its entity type, so the
+  event table's file name follows from the name of its schema.
 
 ## Detailed design
 
@@ -97,7 +108,7 @@ always runs `validate` again before saving.
 
 - `src/services/entity/entity-link.service.ts`, `entity-business-logic.service.ts`,
   `ui-event-translation.service.ts`, `rules/account.rules.ts`, with specs
-- `openapi.yaml`, `examples/events.json`, `src/ioc.ts`
+- `openapi.yaml`, the event table in `examples/`, `src/ioc.ts`
 
 ## Acceptance criteria
 

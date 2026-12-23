@@ -17,7 +17,7 @@ import { catchError, EMPTY, firstValueFrom, switchMap } from 'rxjs';
 import type { Observable } from 'rxjs';
 
 import { ViewApiService } from './view-api.service';
-import { getEntity, getValues, getVisibleControls, withValues } from './view-values';
+import { getEntity, getValues, getVisibleControls, withChanges } from './view-values';
 import type { View } from './view-api.service';
 import type { ViewValues } from './view-values';
 
@@ -86,7 +86,7 @@ export class ViewPage {
 
     this.status.set('saving');
     try {
-      const changed = withValues(entity, this.values());
+      const changed = withChanges(entity, this.values());
       this.show(await firstValueFrom(this.api.save(this.viewId(), changed)), 'saved');
     } catch (error) {
       this.fail(error);

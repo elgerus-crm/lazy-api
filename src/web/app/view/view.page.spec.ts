@@ -84,7 +84,7 @@ describe('ViewPage', () => {
     expect(getInputs().map((input) => [input.label, input.disabled])).toEqual([['Email', true]]);
   });
 
-  it('saves the changed values', async () => {
+  it('saves only the changed values', async () => {
     http.expectOne(URL).flush(createView());
     await fixture.whenStable();
 
@@ -92,10 +92,7 @@ describe('ViewPage', () => {
     submit();
     const request = http.expectOne({ method: 'PUT', url: URL });
     const sent = (request.request.body as ViewEntity).uiEntityItems[0]?.uiAttributes;
-    expect(sent?.map(({ id, value }) => [id, value])).toEqual([
-      ['name', 'Acme Corporation'],
-      ['email', 'new@example.com'],
-    ]);
+    expect(sent?.map(({ id, value }) => [id, value])).toEqual([['email', 'new@example.com']]);
 
     request.flush(createView());
     await fixture.whenStable();

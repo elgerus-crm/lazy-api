@@ -2,7 +2,7 @@ node_modules/
 dist/
 dist-web/
 .angular/
-data/
+/data/
 npm-debug.log*
 coverage/
 testResources

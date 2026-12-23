@@ -50,13 +50,13 @@ ends with something that can be checked.
 | Generator | `scripts/entity-generator.ts`, `templates/entity.ejs` | `Ui...` classes extend `UiEntity`, all others `BusinessModelItemEntityMetadata`. Each has its own `entityType` |
 | Base model | `src/model/metadata/model/entity.entity.metadata.ts` | `BaseEntity` is an interface; `EntityEntityMetadata` is the root class |
 | Base classes | `src/model/metadata/model/business.model.item.metadata.ts`, `ui.entity.ts` | Abstract; `UiEntity` adds UI events and UI logic |
-| Business object | `BusinessModelObject` in `openapi.yaml`, `examples/business-objects.json` | Described and read; linked items are not loaded yet |
-| Metadata tables | `src/services/metadata.service.ts`, `examples/*.json` | Read, checked and combined in `EntityMetadata` |
+| Business object | `BusinessModelObject` in `openapi.yaml`, `examples/business_model_object.json` | Described and read; linked items are not loaded yet |
+| Metadata tables | `src/services/metadata.service.ts`, `examples/*.json` | Read through the data source and combined in `EntityMetadata` |
 | Server | `src/main.ts`, `src/app.ts`, `src/ioc.ts`, `tsoa.json` | Express 5, tsoa routes, tsyringe |
 | View endpoint | `src/controllers/ui-view.controller.ts`, `src/services/ui-view.service.ts` | Reads and saves an account through `account-view` |
 | Sample data | `examples/*.json` | Metadata tables, accounts, and one API response (`ui-view.json`). No admin tables |
 | Frontend | `src/web` | One page that draws text fields from a view |
-| Storage | `src/services/json-table.ts` | Reads and writes JSON files; temporary until phase 4 |
+| Storage | `src/services/data` | One service for all entities, with checks from `openapi.yaml`, filters, and an adapter for JSON files. No database adapter |
 | Sign-in | None | Not started |
 
 ## Problems found

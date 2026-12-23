@@ -1,0 +1,145 @@
+import { inject, injectable } from 'tsyringe';
+
+import type { Result } from '@api/model/metadata/general/result.ts';
+import type { BaseEntity } from '@api/model/metadata/model/entity.entity.metadata.ts';
+import { DATA_SOURCE_ADAPTER, fail } from './data-source.adapter.ts';
+import { EntitySchemas } from './entity-schemas.ts';
+import { parseFilter } from './rsql-filter.ts';
+import type {
+  DataSourceError,
+  EntityChanges,
+  EntityRow,
+  IDataSourceAdapter,
+  IParsedQuery,
+} from './data-source.adapter.ts';
+
+export interface IQuery {
+  /** RSQL, as described for `/api/v1/accounts` in `openapi.yaml`. */
+  filter?: string;
+  offset?: number;
+  limit?: number;
+}
+
+const FIXED_FIELDS = ['id', 'entityType'];
+
+/**
+ * Reads and writes every entity. It checks types, filters and data against `openapi.yaml`, and leaves
+ * the storage to an adapter. Callers name the type `T` that belongs to the entity type.
+ */
+@injectable()
+export class GenericDataSourceService {
+  private readonly adapter: IDataSourceAdapter;
+  private readonly schemas: EntitySchemas;
+
+  constructor(
+    @inject(DATA_SOURCE_ADAPTER) adapter: IDataSourceAdapter,
+    @inject(EntitySchemas) schemas: EntitySchemas,
+  ) {
+    this.adapter = adapter;
+    this.schemas = schemas;
+  }
+
+  async find<T extends BaseEntity = EntityRow>(
+    entityType: string,
+    query: IQuery = {},
+  ): Promise<Result<T[], DataSourceError>> {
+    if (!this.schemas.has(entityType)) return this.unknownType(entityType);
+    const parsedQuery = this.parseQuery(entityType, query);
+    if (!parsedQuery.isOk) return parsedQuery;
+    const rows = await this.adapter.find(entityType, parsedQuery.data);
+    if (!rows.isOk) return rows;
+
+    const entities: T[] = [];
+    for (const row of rows.data) {
+      const entity = this.checkStored<T>(entityType, row);
+      if (!entity.isOk) return entity;
+      entities.push(entity.data);
+    }
+    return { isOk: true, data: entities };
+  }
+
+  async get<T extends BaseEntity = EntityRow>(
+    entityType: string,
+    id: string,
+  ): Promise<Result<T, DataSourceError>> {
+    if (!this.schemas.has(entityType)) return this.unknownType(entityType);
+    const row = await this.adapter.get(entityType, id);
+    return row.isOk ? this.checkStored(entityType, row.data) : row;
+  }
+
+  /** Returns `conflict` if the id exists. */
+  async create<T extends BaseEntity = EntityRow>(
+    entityType: string,
+    entity: unknown,
+  ): Promise<Result<T, DataSourceError>> {
+    const row = this.checkNew(entityType, entity);
+    if (!row.isOk) return row;
+    const created = await this.adapter.create(entityType, row.data);
+    return created.isOk ? this.checkStored(entityType, created.data) : created;
+  }
+
+  /** Changes only the given fields, so it does not undo simultaneous changes of other fields. */
+  async update<T extends BaseEntity = EntityRow>(
+    entityType: string,
+    id: string,
+    changes: EntityChanges,
+  ): Promise<Result<T, DataSourceError>> {
+    if (!this.schemas.has(entityType)) return this.unknownType(entityType);
+    const checked: Record<string, unknown> = {};
+    for (const [field, value] of Object.entries(changes)) {
+      if (FIXED_FIELDS.includes(field)) return fail('invalid_data', `${field}: cannot be changed`);
+      const result = this.schemas.parseField(entityType, field, value);
+      if (!result.isOk) return fail('invalid_data', result.error);
+      checked[field] = result.data;
+    }
+    const updated = await this.adapter.update(entityType, id, checked);
+    return updated.isOk ? this.checkStored(entityType, updated.data) : updated;
+  }
+
+  /** Creates the entity, or replaces it completely if the id exists. */
+  async upsert<T extends BaseEntity = EntityRow>(
+    entityType: string,
+    entity: unknown,
+  ): Promise<Result<T, DataSourceError>> {
+    const row = this.checkNew(entityType, entity);
+    if (!row.isOk) return row;
+    const saved = await this.adapter.upsert(entityType, row.data);
+    return saved.isOk ? this.checkStored(entityType, saved.data) : saved;
+  }
+
+  private unknownType(entityType: string): { isOk: false; error: DataSourceError } {
+    return fail('unknown_type', `Unknown entity type ${entityType}`);
+  }
+
+  private checkNew(entityType: string, entity: unknown): Result<EntityRow, DataSourceError> {
+    if (!this.schemas.has(entityType)) return this.unknownType(entityType);
+    const row = this.schemas.parse(entityType, entity);
+    return row.isOk ? row : fail('invalid_data', row.error);
+  }
+
+  /** WHY: people edit the JSON files by hand, so stored rows can be wrong too. */
+  private checkStored<T extends BaseEntity>(
+    entityType: string,
+    row: EntityRow,
+  ): Result<T, DataSourceError> {
+    const entity = this.schemas.parse(entityType, row);
+    return entity.isOk
+      ? { isOk: true, data: entity.data as BaseEntity as T }
+      : fail('storage_error', `Stored ${entityType} ${row.id} is invalid: ${entity.error}`);
+  }
+
+  private parseQuery(entityType: string, query: IQuery): Result<IParsedQuery, DataSourceError> {
+    const { filter, offset, limit } = query;
+    if (offset !== undefined && !(Number.isInteger(offset) && offset >= 0)) {
+      return fail('invalid_query', 'offset must be 0 or more');
+    }
+    if (limit !== undefined && !(Number.isInteger(limit) && limit >= 1)) {
+      return fail('invalid_query', 'limit must be 1 or more');
+    }
+    if (filter === undefined) return { isOk: true, data: { offset, limit } };
+    const parsed = parseFilter(filter, (path) => this.schemas.getFieldKind(entityType, path));
+    return parsed.isOk
+      ? { isOk: true, data: { offset, limit, filter: parsed.data } }
+      : fail('invalid_query', parsed.error);
+  }
+}

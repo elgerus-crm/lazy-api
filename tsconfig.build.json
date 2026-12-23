@@ -8,5 +8,5 @@
     "sourceMap": true
   },
   "include": ["src/**/*.ts"],
-  "exclude": ["src/**/*.spec.ts", "src/web"]
+  "exclude": ["src/**/*.spec.ts", "src/**/testing", "src/web"]
 }

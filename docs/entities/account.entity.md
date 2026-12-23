@@ -18,8 +18,8 @@ properties:
     example: acc_67890
   name:
     type: string
-    minLength: 1
-    description: Display name of the account
+    pattern: \S
+    description: Display name of the account; not blank
     example: Acme Corporation
   entityType:
     type: string
@@ -92,7 +92,7 @@ Customer account that owns entities
 | Property | Type | Required | Possible values | Example | Description |
 | --- | --- | --- | --- | --- | --- |
 | `id` | `string` | Yes | Any | `"acc_67890"` | Unique identifier of the account, assigned by the server |
-| `name` | `string` | Yes | 1 or more characters | `"Acme Corporation"` | Display name of the account |
+| `name` | `string` | Yes | matches `\S` | `"Acme Corporation"` | Display name of the account; not blank |
 | `entityType` | `string` | Yes | Any | `"account"` | Kind of entity |
 | `attributes` | `object` | Yes | Any | - | Additional values without a field of their own |
 | `email` | `string` (email) | Yes | Valid email | `"contact@example.com"` | Primary contact email address |

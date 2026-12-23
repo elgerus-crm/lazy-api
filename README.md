@@ -14,7 +14,7 @@ npm run dev:web  # in a second terminal: application on port 4200
 ```
 
 The application opens an example account. Change it, save it and reload the page. Saved accounts are in
-`data/account.json`, which Git ignores; delete that file to start again from `examples/accounts.json`.
+`data/account.json`, which Git ignores; delete that file to start again from `examples/account.json`.
 
 ## Generate the TypeScript model
 
@@ -57,8 +57,23 @@ Tables hold configuration: which fields a view shows, which control each one use
 how entities are linked, and which rule runs on which event. The rules themselves are tested functions
 in the business service layer; they arrive in phase 5.
 
-The tables are JSON files in `examples/`. `MetadataService` reads and checks them. Rows do not contain
-`entityType` and `attributes`, because the service adds both.
+The tables are JSON files in `examples/`, named after their entity type, such as `view_item.json`.
+`MetadataService` combines them. Rows do not need `entityType` and `attributes`, because both are added
+when a row is read.
+
+### Storage
+
+`GenericDataSourceService` in `src/services/data` reads and writes every entity. It checks the data
+against `openapi.yaml`, which the server therefore needs when it runs.
+
+- Rows come from `data/<entity type>.json` or, until the first save, from `examples/<entity type>.json`.
+  After that, changes to the example file have no effect until you delete the file in `data/`.
+- `update` takes only the changed fields, so simultaneous changes of different fields are all kept. If
+  two users change the same field, the last save wins. This works within one server process.
+- `find` accepts the filters described for `/api/v1/accounts` in `openapi.yaml`. No endpoint offers them
+  yet; that is phase 6.
+- To use a database, write an `IDataSourceAdapter`, register it in `src/ioc.ts` and run the tests in
+  `src/services/data/testing/data-source.contract.ts` against it.
 
 ### Entities
 

@@ -1,0 +1,107 @@
+import { beforeEach, describe, expect, it } from '@jest/globals';
+
+import type { EntityRow, IDataSourceAdapter } from '../data-source.adapter.ts';
+
+const TYPE = 'account';
+
+function createRow(id: string, fields: object = {}): EntityRow {
+  return { id, name: `Account ${id}`, entityType: TYPE, attributes: {}, ...fields };
+}
+
+/**
+ * Describes how every adapter must behave. Call it in the spec of an adapter. `createAdapter` returns
+ * an adapter without any accounts.
+ */
+export function describeDataSource(
+  name: string,
+  createAdapter: () => Promise<IDataSourceAdapter>,
+): void {
+  describe(`${name} as data source`, () => {
+    let adapter: IDataSourceAdapter;
+
+    beforeEach(async () => {
+      adapter = await createAdapter();
+    });
+
+    it('finds nothing when there are no rows', async () => {
+      expect(await adapter.find(TYPE, {})).toEqual({ isOk: true, data: [] });
+    });
+
+    it('creates a row once', async () => {
+      const row = createRow('1', { tags: ['a'], address: { city: 'Bilbao' } });
+      expect(await adapter.create(TYPE, row)).toEqual({ isOk: true, data: row });
+      expect(await adapter.get(TYPE, '1')).toEqual({ isOk: true, data: row });
+      expect(await adapter.create(TYPE, createRow('1', { name: 'Other' }))).toMatchObject({
+        isOk: false,
+        error: { code: 'conflict' },
+      });
+      expect(await adapter.get(TYPE, '1')).toEqual({ isOk: true, data: row });
+    });
+
+    it('creates only one of several simultaneous rows with the same id', async () => {
+      const results = await Promise.all(
+        ['a', 'b', 'c'].map((label) => adapter.create(TYPE, createRow('1', { name: label }))),
+      );
+      expect(results.filter((result) => result.isOk)).toHaveLength(1);
+    });
+
+    it('updates only the given fields', async () => {
+      await adapter.create(TYPE, createRow('1', { email: 'old@example.com', isActive: true }));
+      const expected = createRow('1', { email: 'new@example.com', isActive: true });
+      expect(await adapter.update(TYPE, '1', { email: 'new@example.com' })).toEqual({
+        isOk: true,
+        data: expected,
+      });
+      expect(await adapter.get(TYPE, '1')).toEqual({ isOk: true, data: expected });
+    });
+
+    it('replaces a complete row, or creates it', async () => {
+      await adapter.upsert(TYPE, createRow('1', { email: 'old@example.com' }));
+      await adapter.upsert(TYPE, createRow('1'));
+      expect(await adapter.find(TYPE, {})).toEqual({ isOk: true, data: [createRow('1')] });
+    });
+
+    it('reports a missing row', async () => {
+      const missing = { isOk: false, error: { code: 'not_found' } };
+      expect(await adapter.get(TYPE, '1')).toMatchObject(missing);
+      expect(await adapter.update(TYPE, '1', {})).toMatchObject(missing);
+      expect(await adapter.find(TYPE, {})).toEqual({ isOk: true, data: [] });
+    });
+
+    it('filters before it applies offset and limit', async () => {
+      for (const id of ['1', '2', '3', '4']) {
+        await adapter.create(TYPE, createRow(id, { isActive: id !== '2' }));
+      }
+      const result = await adapter.find(TYPE, {
+        filter: {
+          type: 'condition',
+          path: ['isActive'],
+          kind: 'boolean',
+          operator: '==',
+          values: [true],
+        },
+        offset: 1,
+        limit: 1,
+      });
+      expect(result.isOk && result.data.map((row) => row.id)).toEqual(['3']);
+    });
+
+    it('keeps all of 20 simultaneous updates', async () => {
+      await adapter.create(TYPE, createRow('1'));
+      await adapter.create(TYPE, createRow('2'));
+      const fields = Array.from({ length: 10 }, (_value, index) => `field${index}`);
+      await Promise.all(
+        fields.flatMap((field) => [
+          adapter.update(TYPE, '1', { [field]: 'one' }),
+          adapter.update(TYPE, '2', { [field]: 'two' }),
+        ]),
+      );
+      const expected = (value: string): object =>
+        Object.fromEntries(fields.map((field) => [field, value]));
+      expect(await adapter.find(TYPE, {})).toEqual({
+        isOk: true,
+        data: [createRow('1', expected('one')), createRow('2', expected('two'))],
+      });
+    });
+  });
+}

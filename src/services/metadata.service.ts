@@ -1,108 +1,49 @@
-import path from 'node:path';
-
 import { inject, injectable } from 'tsyringe';
-import { z } from 'zod';
 
-import { BUSINESS_MODEL_OBJECT_ITEM } from '@api/model/entity/business-model-object-item.entity.ts';
-import { BUSINESS_MODEL_OBJECT_LINK } from '@api/model/entity/business-model-object-link.entity.ts';
 import { BUSINESS_MODEL_OBJECT } from '@api/model/entity/business-model-object.entity.ts';
 import { VIEW_ITEM_CONTROL } from '@api/model/entity/view-item-control.entity.ts';
 import { VIEW_ITEM } from '@api/model/entity/view-item.entity.ts';
 import { VIEW_TEMPLATE_SLOT } from '@api/model/entity/view-template-slot.entity.ts';
 import { VIEW } from '@api/model/entity/view.entity.ts';
 import { EntityMetadata } from '@api/model/metadata/model/entity.metadata.ts';
+import { fail } from './data/data-source.adapter.ts';
+import { GenericDataSourceService } from './data/generic-data-source.service.ts';
+import type { IBusinessModelObjectLink } from '@api/model/entity/business-model-object-link.entity.ts';
+import type { IBusinessModelObject } from '@api/model/entity/business-model-object.entity.ts';
+import type { IViewItemControl } from '@api/model/entity/view-item-control.entity.ts';
+import type { IViewItem } from '@api/model/entity/view-item.entity.ts';
+import type { IViewTemplateSlot } from '@api/model/entity/view-template-slot.entity.ts';
+import type { IView } from '@api/model/entity/view.entity.ts';
+import type { EntityData } from '@api/model/metadata/general/entity.data.ts';
 import type { Result } from '@api/model/metadata/general/result.ts';
-import { DATA_FOLDERS } from './data-folders.ts';
-import { readTable } from './json-table.ts';
-import type { IDataFolders } from './data-folders.ts';
-import type { TableError } from './json-table.ts';
+import type { DataSourceError } from './data/data-source.adapter.ts';
 
-type Typed<Row> = Row & { entityType: string; attributes: object };
-
-/** Adds what is the same in every row of a table, so the files do not have to repeat it. */
-function addType(entityType: string): <Row extends object>(row: Row) => Typed<Row> {
-  return (row) => ({ ...row, entityType, attributes: {} });
+/** `openapi.yaml` cannot express that these three fields belong together. */
+function isIncomplete(link: EntityData<IBusinessModelObjectLink>): boolean {
+  const fields = [
+    link.intermediateEntity,
+    link.intermediateSourceField,
+    link.intermediateTargetField,
+  ];
+  return fields.includes(undefined) && fields.some((field) => field !== undefined);
 }
 
-const ReferenceSchema = z.object({ id: z.string().min(1), name: z.string().min(1) });
-
-const PositionSchema = z.int().min(1);
-
-const LinkSchema = ReferenceSchema.extend({
-  source: z.string(),
-  sourceField: z.string(),
-  target: z.string(),
-  targetField: z.string(),
-  intermediateEntity: z.string().optional(),
-  intermediateSourceField: z.string().optional(),
-  intermediateTargetField: z.string().optional(),
-  filter: z.string().optional(),
-})
-  .refine(
-    (link) =>
-      new Set(
-        [link.intermediateEntity, link.intermediateSourceField, link.intermediateTargetField].map(
-          (field) => field === undefined,
-        ),
-      ).size === 1,
-    'A many-to-many link needs all three intermediate fields',
-  )
-  .transform(addType(BUSINESS_MODEL_OBJECT_LINK));
-
-const ObjectItemSchema = ReferenceSchema.extend({ item: z.string(), link: LinkSchema }).transform(
-  addType(BUSINESS_MODEL_OBJECT_ITEM),
-);
-
-const ObjectSchema = ReferenceSchema.extend({
-  main: z.string(),
-  items: z.array(ObjectItemSchema),
-}).transform(addType(BUSINESS_MODEL_OBJECT));
-
-const ViewSchema = ReferenceSchema.extend({
-  description: z.string().optional(),
-  object: ReferenceSchema.optional(),
-  viewUiTemplate: ReferenceSchema,
-}).transform(addType(VIEW));
-
-const TemplateSlotSchema = ReferenceSchema.extend({
-  template: ReferenceSchema,
-  slotNumber: PositionSchema,
-  row: PositionSchema,
-  column: PositionSchema,
-  columnSpan: PositionSchema,
-}).transform(addType(VIEW_TEMPLATE_SLOT));
-
-const ViewItemSchema = ReferenceSchema.extend({
-  view: ReferenceSchema,
-  uiElement: ReferenceSchema,
-  objectItem: z.string().optional(),
-  slotNumber: PositionSchema,
-}).transform(addType(VIEW_ITEM));
-
-const ControlSchema = ReferenceSchema.extend({
-  viewItem: ReferenceSchema,
-  attributeName: z.string(),
-  controlType: z.enum(['text', 'textarea', 'select', 'checkbox', 'toggle', 'date', 'button']),
-  label: z.string().optional(),
-  requiredLevel: z.enum(['REQUIRED', 'RECOMMENDED']).optional(),
-}).transform(addType(VIEW_ITEM_CONTROL));
-
-/** Reads the metadata tables. Every row is checked, because people edit these files by hand. */
+/** Combines the metadata tables. */
 @injectable()
 export class MetadataService {
-  private readonly folders: IDataFolders;
+  private readonly dataSource: GenericDataSourceService;
 
-  constructor(@inject(DATA_FOLDERS) folders: IDataFolders) {
-    this.folders = folders;
+  constructor(@inject(GenericDataSourceService) dataSource: GenericDataSourceService) {
+    this.dataSource = dataSource;
   }
 
-  public async load(): Promise<Result<EntityMetadata, TableError>> {
+  public async load(): Promise<Result<EntityMetadata, DataSourceError>> {
     const [objects, views, templateSlots, viewItems, controls] = await Promise.all([
-      this.read('business-objects.json', ObjectSchema),
-      this.read('views.json', ViewSchema),
-      this.read('template-slots.json', TemplateSlotSchema),
-      this.read('view-item.json', ViewItemSchema),
-      this.read('view-controls.json', ControlSchema),
+      this.dataSource.find<EntityData<IBusinessModelObject>>(BUSINESS_MODEL_OBJECT),
+      this.dataSource.find<EntityData<IView>>(VIEW),
+      this.dataSource.find<EntityData<IViewTemplateSlot>>(VIEW_TEMPLATE_SLOT),
+      this.dataSource.find<EntityData<IViewItem>>(VIEW_ITEM),
+      this.dataSource.find<EntityData<IViewItemControl>>(VIEW_ITEM_CONTROL),
     ]);
     if (!objects.isOk) return objects;
     if (!views.isOk) return views;
@@ -110,6 +51,14 @@ export class MetadataService {
     if (!viewItems.isOk) return viewItems;
     if (!controls.isOk) return controls;
 
+    const links = objects.data.flatMap((object) => object.items.map((item) => item.link));
+    const incomplete = links.find(isIncomplete);
+    if (incomplete !== undefined) {
+      return fail(
+        'storage_error',
+        `Link ${incomplete.id}: a many-to-many link needs all three intermediate fields`,
+      );
+    }
     return {
       isOk: true,
       data: new EntityMetadata({
@@ -120,12 +69,5 @@ export class MetadataService {
         controls: controls.data,
       }),
     };
-  }
-
-  private read<Row>(
-    fileName: string,
-    rowSchema: z.ZodType<Row>,
-  ): Promise<Result<Row[], TableError>> {
-    return readTable(path.join(this.folders.examples, fileName), rowSchema);
   }
 }
