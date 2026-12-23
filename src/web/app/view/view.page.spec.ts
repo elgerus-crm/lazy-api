@@ -54,6 +54,7 @@ beforeEach(async () => {
   fixture.componentRef.setInput('viewId', 'account-view');
   fixture.componentRef.setInput('entityId', 'acc_67890');
   await fixture.whenStable();
+  http.expectOne('/api/v1/auth/me').flush({ id: 'github_1', name: 'The Octocat' });
 });
 
 afterEach(() => {
@@ -116,6 +117,26 @@ describe('ViewPage', () => {
 
     expect(getText('alert')).toBe('Invalid email');
     expect(getInputs()[1]?.value).toBe('no-email');
+  });
+
+  it('keeps what the user typed when the session has ended, and offers to sign in', async () => {
+    http.expectOne(URL).flush(createView());
+    await fixture.whenStable();
+
+    type(1, 'new@example.com');
+    submit();
+    http
+      .expectOne({ method: 'PUT', url: URL })
+      .flush({ code: 401, message: 'x' }, { status: 401, statusText: 'Unauthorized' });
+    await fixture.whenStable();
+
+    expect(getText('alert')).toContain('Your session has ended.');
+    const link = getElement().querySelector('[role=alert] a');
+    expect(link?.getAttribute('href')).toBe(
+      '/api/v1/auth/login?returnTo=%2Fview%2Faccount-view%2Facc_67890',
+    );
+    expect(link?.getAttribute('target')).toBe('_blank');
+    expect(getInputs()[1]?.value).toBe('new@example.com');
   });
 
   it('does not send a second request while saving', async () => {

@@ -22,6 +22,8 @@ export * from './ui-view-item-control-required.type.js';
 export * from './ui-view-item-control.entity.js';
 export * from './ui-view-item.entity.js';
 export * from './ui-view.entity.js';
+export * from './user-role.type.js';
+export * from './user.entity.js';
 export * from './view-item-control.entity.js';
 export * from './view-item.entity.js';
 export * from './view-template-slot.entity.js';

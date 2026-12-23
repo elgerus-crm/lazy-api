@@ -36,6 +36,12 @@ open question 2. This design assumes the classic NgRx store.
 - `fromText` in the server's `UiViewService` converts text to numbers and booleans. Share it with the browser.
 - `businessLogic` of an attribute is still empty. Fill it, or remove it if the event table is enough.
 
+## Learned from the sign-in
+
+- `signInInterceptor` opens the sign-in page when loading returns 401. A save that returns 401 stays on the
+  page, so the store must keep the edited values.
+- `UserMenuComponent` loads the user itself. Move this to the store as well.
+
 ## Detailed design
 
 **The store holds plain data, not class instances.** NgRx expects state that can be serialised, and

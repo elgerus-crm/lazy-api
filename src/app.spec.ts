@@ -13,6 +13,8 @@ import type { IUiView } from '@api/model/entity/ui-view.entity.ts';
 import type { EntityData } from '@api/model/metadata/general/entity.data.ts';
 
 import { createApp } from './app.ts';
+import { createTestAuth, USER_ROW } from './auth/testing/test-auth.ts';
+import { GenericDataSourceService } from './services/data/generic-data-source.service.ts';
 
 type View = EntityData<IUiView>;
 type ViewEntity = EntityData<IUiViewEntity>;
@@ -22,14 +24,19 @@ const PENDING_PATH = '/api/v1/view/account-view/acc_67891';
 
 let folder: string;
 let server: Server;
+let cookie: string;
 
 async function start(): Promise<void> {
   container.clearInstances();
   container.register(DATA_FOLDERS, {
     useValue: { examples: path.join(folder, 'examples'), data: path.join(folder, 'data') },
   });
+  const dataSource = container.resolve(GenericDataSourceService);
+  await dataSource.upsert('user', USER_ROW);
+  const auth = createTestAuth(dataSource);
+  cookie = `session=${auth.createSession(USER_ROW.id)}`;
   await new Promise<void>((resolve) => {
-    server = createApp().listen(0, () => resolve());
+    server = createApp(auth).listen(0, () => resolve());
   });
 }
 
@@ -42,7 +49,10 @@ async function request(
   init?: RequestInit,
 ): Promise<{ status: number; body: unknown }> {
   const { port } = server.address() as AddressInfo;
-  const response = await fetch(`http://localhost:${port}${urlPath}`, init);
+  const response = await fetch(`http://localhost:${port}${urlPath}`, {
+    ...init,
+    headers: { ...init?.headers, cookie },
+  });
   return { status: response.status, body: await response.json() };
 }
 

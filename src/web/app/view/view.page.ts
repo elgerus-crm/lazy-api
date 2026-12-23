@@ -16,6 +16,8 @@ import {
 import { catchError, EMPTY, firstValueFrom, switchMap } from 'rxjs';
 import type { Observable } from 'rxjs';
 
+import { isSignedOut } from '../auth/sign-in.interceptor';
+import { UserMenuComponent } from '../auth/user-menu.component';
 import { ViewApiService } from './view-api.service';
 import { getEntity, getValues, getVisibleControls, withChanges } from './view-values';
 import type { View } from './view-api.service';
@@ -24,6 +26,7 @@ import type { ViewValues } from './view-values';
 type Status = 'loading' | 'ready' | 'saving' | 'saved' | 'error';
 
 function toMessage(error: unknown): string {
+  if (isSignedOut(error)) return 'Your session has ended.';
   if (error instanceof HttpErrorResponse) {
     const body = error.error as { message?: unknown } | null;
     if (typeof body?.message === 'string') return body.message;
@@ -44,6 +47,7 @@ function toMessage(error: unknown): string {
     IonText,
     IonTitle,
     IonToolbar,
+    UserMenuComponent,
   ],
   templateUrl: './view.page.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -56,6 +60,11 @@ export class ViewPage {
   protected readonly values = signal<ViewValues>({});
   protected readonly status = signal<Status>('loading');
   protected readonly errorMessage = signal('');
+  protected readonly isSignedOut = signal(false);
+  protected readonly signInAddress = computed(() => {
+    const page = `/view/${encodeURIComponent(this.viewId())}/${encodeURIComponent(this.entityId())}`;
+    return `/api/v1/auth/login?returnTo=${encodeURIComponent(page)}`;
+  });
   protected readonly controls = computed(() => {
     const view = this.view();
     return view === null ? [] : getVisibleControls(view);
@@ -112,6 +121,7 @@ export class ViewPage {
 
   private fail(error: unknown): void {
     this.errorMessage.set(toMessage(error));
+    this.isSignedOut.set(isSignedOut(error));
     this.status.set('error');
   }
 }

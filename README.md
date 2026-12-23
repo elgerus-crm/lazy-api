@@ -2,19 +2,36 @@
 
 A Node.js and TypeScript API whose screens are described by data. Today it has a generator that
 turns `openapi.yaml` into TypeScript classes, an Express server that reads and saves an account through
-a view, and an Angular page that draws that view. Business rules are checked when saving. Saved data goes
-to a JSON file. A database and sign-in are planned, not built.
+a view, and an Angular page that draws that view. Users sign in with GitHub. Business rules are checked when
+saving. Saved data goes to a JSON file. A database is planned, not built.
+
+## Set up the sign-in
+
+The server starts only when these settings exist. You need them once per computer.
+
+1. In the developer settings of GitHub, create an **OAuth App**. Use `http://localhost:4200` as the homepage
+   and `http://localhost:4200/api/v1/auth/callback` as the callback address. It needs no permissions.
+2. Copy `.env.example` to `.env`, and enter the client id and a new client secret of that app.
+3. Create the value for `SESSION_SECRET` with `openssl rand -hex 32`.
+4. Add yourself as the first administrator:
+
+```bash
+npm install
+npm run user:add -- <github-username> administrator
+```
+
+Git ignores `.env` and the list of users in `data/user.json`. Never commit them.
 
 ## Try the example
 
 ```bash
-npm install
 npm run dev      # API on port 3000
 npm run dev:web  # in a second terminal: application on port 4200
 ```
 
-The application opens an example account. Change it, save it and reload the page. Saved accounts are in
-`data/account.json`, which Git ignores; delete that file to start again from `examples/account.json`.
+Open the application on port 4200 and sign in. It opens an example account. Change it, save it and reload
+the page. Saved accounts are in `data/account.json`, which Git ignores; delete that file to start again from
+`examples/account.json`.
 
 ## Generate the TypeScript model
 
@@ -74,6 +91,18 @@ To add a rule:
 
 Rules with the event `validate` or `save` run before an entity is written. A broken rule stops the save.
 
+### Sign-in
+
+Every path below `/api` needs a signed-in user, apart from the sign-in itself. `createApp` checks this in
+front of all endpoints, so a new endpoint is protected without further work. The user is in
+`response.locals.user`.
+
+- Only people in `data/user.json` can sign in. `npm run user:add -- <github-username>` adds someone or changes
+  their role; the role is `user` unless you add `administrator`. No endpoint uses the role before phase 6.
+- To block someone, remove their row from `data/user.json`. This works immediately.
+- A session ends after 8 hours. Changing `SESSION_SECRET` ends all sessions.
+- Users are recognised by their GitHub number, so a changed username does not matter.
+
 ### Storage
 
 `GenericDataSourceService` in `src/services/data` reads and writes every entity. It checks the data
@@ -125,6 +154,7 @@ arrives in phase 6, and the page uses it from phase 7.
 
 | Path | State | Purpose |
 | --- | --- | --- |
+| `/api/v1/auth` | Exists | Sign in with GitHub, sign out, and the current user |
 | `/api/v1/metadata` | Phase 6 | Metadata tables |
 | `/api/v1/view` | Exists for one example account; the general version comes in phase 6 | Read and save data through a view |
 | `/api/v1/system/view` | Phase 6 | The same for system tables; administrators only |
@@ -135,6 +165,7 @@ arrives in phase 6, and the page uses it from phase 7.
 | --- | --- |
 | `npm run dev` | Start the server and open the API documentation at `/docs` |
 | `npm run dev:web` | Start the web application on port 4200; it needs the API on port 3000 |
+| `npm run user:add -- <github-username> [administrator]` | Let someone sign in, or change their role |
 | `npm start` | Run the compiled server; run `npm run build` first |
 | `npm run generate` | Validate `openapi.yaml`, generate the model and its documentation, and type-check it |
 | `npm run lint:api` | Validate `openapi.yaml`; the rules are in `redocly.yaml` |

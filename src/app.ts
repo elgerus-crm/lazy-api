@@ -3,6 +3,8 @@ import 'reflect-metadata';
 import express from 'express';
 import type { ErrorRequestHandler, Express } from 'express';
 
+import { createAuthRoutes, requireUser } from './auth/auth.routes.ts';
+import type { AuthService } from './auth/auth.service.ts';
 import { RegisterRoutes } from '@api/routes/routes.ts';
 
 interface IClientError {
@@ -34,11 +36,14 @@ const handleError: ErrorRequestHandler = (error: unknown, _request, response, ne
 
 /**
  * Creates the server without starting it, so tests can run it on a free port.
+ * Everything below `/api` needs a signed-in user, apart from the sign-in itself.
  * `addRoutes` adds routes that must come before the error handler.
  */
-export function createApp(addRoutes?: (app: Express) => void): Express {
+export function createApp(auth: AuthService, addRoutes?: (app: Express) => void): Express {
   const app = express();
   app.use(express.json());
+  app.use(createAuthRoutes(auth));
+  app.use('/api', requireUser(auth));
   RegisterRoutes(app);
   addRoutes?.(app);
   app.use('/api', (_request, response) => {

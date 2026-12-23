@@ -1,5 +1,6 @@
 import 'reflect-metadata';
 
+import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -11,7 +12,11 @@ import type { Express } from 'express';
 import { EntitySchemas } from '@api/services/data/entity-schemas.ts';
 import { assertMetadata } from '@api/services/metadata-references.ts';
 import { MetadataService } from '@api/services/metadata.service.ts';
+import { GenericDataSourceService } from '@api/services/data/generic-data-source.service.ts';
 import { createApp } from './app.ts';
+import { readAuthConfig } from './auth/auth-config.ts';
+import { AuthService } from './auth/auth.service.ts';
+import { GithubClient } from './auth/github-client.ts';
 
 type SwaggerDocument = Record<string, unknown>;
 
@@ -37,12 +42,24 @@ function addDocumentation(document: SwaggerDocument): (app: Express) => void {
   };
 }
 
+/** Values that are already in the environment win over those in `.env`. */
+function readSettings(): NodeJS.ProcessEnv {
+  const file = path.resolve(import.meta.dirname, '..', '.env');
+  if (existsSync(file)) process.loadEnvFile(file);
+  return process.env;
+}
+
 async function main(): Promise<void> {
+  const auth = new AuthService(
+    readAuthConfig(readSettings()),
+    new GithubClient(),
+    container.resolve(GenericDataSourceService),
+  );
   await assertMetadata(container.resolve(MetadataService), container.resolve(EntitySchemas));
   const app =
     process.env.NODE_ENV === 'production'
-      ? createApp()
-      : createApp(addDocumentation(await readSwaggerDocument()));
+      ? createApp(auth)
+      : createApp(auth, addDocumentation(await readSwaggerDocument()));
 
   const port = Number.parseInt(process.env.PORT ?? '3000', 10);
   if (!Number.isInteger(port) || port < 0) {

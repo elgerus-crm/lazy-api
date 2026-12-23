@@ -18,6 +18,12 @@ Start the API and the web application with one command and use both from the sam
   it, and `hostWebApp` can too. Unknown `/api` paths already return `404` as JSON.
 - `npm run dev:web` forwards `/api` to port 3000. It keeps working after this phase.
 
+## Learned from the sign-in
+
+- When Express serves the application itself, `APP_URL` changes to its address, such as
+  `http://localhost:3000`, and so does the callback address in the GitHub app.
+- The web files must stay reachable without a session; only `/api` is protected.
+
 ## Detailed design
 
 In development, Express serves the built Angular files. `npm run dev` runs three processes: the Angular

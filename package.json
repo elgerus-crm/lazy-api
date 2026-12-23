@@ -20,6 +20,7 @@
     "predev": "npm run inject-examples && npm run tsoa:routes",
     "dev": "concurrently --kill-others-on-fail --names server,browser \"tsx watch src/main.ts\" \"wait-on http://localhost:3000/docs && open-cli http://localhost:3000/docs\"",
     "dev:web": "ng serve --open",
+    "user:add": "tsx scripts/add-user.ts",
     "inject-examples": "tsx scripts/inject-examples.ts",
     "tsoa:routes": "tsoa routes && prettier --write src/routes/routes.ts",
     "typecheck": "tsc -p tsconfig.json",

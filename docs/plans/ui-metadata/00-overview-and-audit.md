@@ -24,6 +24,7 @@ ends with something that can be checked.
 | Links | Hold field names as plain strings, never record ids. Many-to-many uses an intermediate entity |
 | `EntityMetadata` | Described in `openapi.yaml`, listed in `EXCLUDED_ENTITIES`, class written by hand |
 | "Everything is a table" | Tables hold configuration. Rules are functions in the business service layer; a table row says which rule runs and when |
+| Sign-in | With GitHub, for people on a list in the application. See `docs/plans/2026-12-23-sign-in-with-github.md` |
 | Location of plans | `docs/plans/ui-metadata/` |
 | README | May be corrected, not only extended |
 | Order | A thin example from end to end is the first build phase |
@@ -59,7 +60,7 @@ ends with something that can be checked.
 | Sample data | `examples/*.json` | Metadata tables, accounts, and one API response (`ui-view.json`). No admin tables |
 | Frontend | `src/web` | One page that draws text fields from a view |
 | Storage | `src/services/data` | One service for all entities, with checks from `openapi.yaml`, filters, and an adapter for JSON files. No database adapter |
-| Sign-in | None | Not started |
+| Sign-in | `src/auth`, `src/web/app/auth` | GitHub accounts on the list in `data/user.json`; protects every endpoint |
 
 ## Problems found
 
@@ -73,9 +74,8 @@ Still open:
 
 ## Open decisions
 
-Questions 1 and 3 are answered: see "Generated interfaces" and "Angular application" above.
+Questions 1, 3 and 4 are answered: see "Generated interfaces", "Angular application" and "Sign-in" above.
 
 | # | Question | Proposal | Needed by |
 | --- | --- | --- | --- |
 | 2 | Classic NgRx store or SignalStore? | Classic store, as in the brief, and update the standards | Phase 7 |
-| 4 | How do users sign in? | Not decided. Without it the system endpoints cannot be protected | Phase 6 |

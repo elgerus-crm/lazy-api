@@ -1,8 +1,6 @@
 extends:
   - recommended
 rules:
-  # The API does not define authentication yet. Remove this line once it does.
-  security-defined: off
   no-invalid-schema-examples: error
   # EntityMetadata is used by the metadata endpoint of phase 6. Remove this line once it exists.
   no-unused-components: off

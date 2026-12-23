@@ -6,7 +6,89 @@ info:
 servers:
   - url: /
     description: Same server that hosts the API
+security:
+  - cookieAuth: []
 paths:
+  /api/v1/auth/login:
+    get:
+      summary: Start the sign-in with GitHub
+      description: Open this address in the browser; it is not meant for scripts.
+      operationId: login
+      security: []
+      parameters:
+        - name: returnTo
+          in: query
+          required: false
+          description: Page of the application to open after the sign-in
+          schema:
+            type: string
+            example: /view/account-view/acc_67890
+      responses:
+        '302':
+          description: Redirect to GitHub
+        '400':
+          description: The page to return to is not part of the application
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/auth/callback:
+    get:
+      summary: Finish the sign-in with GitHub
+      description: |
+        GitHub sends the browser here. Creates the session and opens the application, or its sign-in page if
+        the sign-in did not succeed.
+      operationId: finishLogin
+      security: []
+      parameters:
+        - name: code
+          in: query
+          required: false
+          description: Code from GitHub; missing if the user cancelled
+          schema:
+            type: string
+        - name: state
+          in: query
+          required: false
+          description: Value that connects this request with the start of the sign-in
+          schema:
+            type: string
+      responses:
+        '302':
+          description: Redirect to the application
+        '400':
+          description: The request is not valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/auth/me:
+    get:
+      summary: Get the signed-in user
+      operationId: getCurrentUser
+      responses:
+        '200':
+          description: The signed-in user
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
+  /api/v1/auth/logout:
+    post:
+      summary: Sign out
+      operationId: logout
+      security: []
+      responses:
+        '204':
+          description: Signed out
+        '400':
+          description: The request is not valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
   /api/v1/accounts:
     get:
       summary: List accounts using RSQL / FIQL
@@ -81,6 +163,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
     post:
       summary: Create an account
       description: Creates or updates a list of accounts. The server assigns the ID and creation date.
@@ -150,6 +234,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
   /api/v1/account/{accountId}:
     get:
       summary: Get all entities for an account
@@ -195,6 +281,8 @@ paths:
                   status: pending
                   isActive: false
                   createdAt: '2026-03-02T11:00:00Z'
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
         '404':
           description: Account not found or no entities available
           content:
@@ -289,6 +377,8 @@ paths:
                         isEditable: true
                         isInactive: false
                 loading: false
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
         '404':
           description: View not found
           content:
@@ -384,6 +474,8 @@ paths:
                         isEditable: true
                         isInactive: false
                 loading: false
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
         '404':
           description: View or entity not found
           content:
@@ -493,6 +585,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/NotSignedIn'
         '404':
           description: View or entity not found
           content:
@@ -500,6 +594,19 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
 components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: session
+      description: Set by the sign-in with GitHub
+  responses:
+    NotSignedIn:
+      description: Not signed in
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
   parameters:
     ViewIdParam:
       name: viewId
@@ -678,6 +785,46 @@ components:
           type: string
           description: Id of the address
           example: adr_12345
+    User:
+      type: object
+      description: Person who may sign in
+      required:
+        - id
+        - name
+        - entityType
+        - attributes
+        - login
+        - role
+      properties:
+        id:
+          type: string
+          description: The number of the GitHub account, which never changes, after `github_`
+          pattern: ^github_[0-9]+$
+          example: github_583231
+        name:
+          type: string
+          example: The Octocat
+        entityType:
+          type: string
+          description: Kind of entity
+          example: user
+        attributes:
+          type: object
+          description: Additional values without a field of their own
+          additionalProperties: true
+        login:
+          type: string
+          description: GitHub username when the user was added
+          example: octocat
+        role:
+          $ref: '#/components/schemas/UserRole'
+    UserRole:
+      type: string
+      description: Only administrators may manage the system tables
+      enum:
+        - user
+        - administrator
+      example: user
     UiView:
       type: object
       description: UI view with its loading state and keyed view items

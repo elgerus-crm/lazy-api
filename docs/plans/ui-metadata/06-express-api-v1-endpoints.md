@@ -4,8 +4,8 @@
 
 ## Goal and prerequisites
 
-Offer metadata, views and system administration through the API. Needs phase 5. **The system endpoints
-also need open question 4: how users sign in.** The other endpoints do not depend on it.
+Offer metadata, views and system administration through the API. Needs phase 5 and the
+sign-in with GitHub, which both exist.
 
 ## References
 
@@ -47,6 +47,16 @@ also need open question 4: how users sign in.** The other endpoints do not depen
 - Run `findWrongReferences` before a system table is saved. The server checks the tables only when it
   starts, so a wrong row would stop the next start.
 
+## Learned from the sign-in
+
+- Every endpoint already returns 401 without a session. System endpoints only need the check that
+  `response.locals.user.role` is `administrator`, otherwise 403.
+- `User` exists in `openapi.yaml` with the roles `user` and `administrator`. The list of users is itself a system
+  table. An administrator must not be able to remove the last administrator.
+- Nothing stops a view that names `user` as its entity yet. Refuse system entities in the normal view
+  endpoints before the tables can be edited.
+- Requests of the browser are protected by a `SameSite=Lax` cookie. `GET` must therefore never change data.
+
 ## Detailed design
 
 | Method and path | Purpose |
@@ -69,19 +79,17 @@ also need open question 4: how users sign in.** The other endpoints do not depen
 
 **System endpoints.** They use the same services with system entities. Two checks are needed:
 
-1. The request comes from a signed-in system administrator: otherwise 401 or 403. With tsoa this is
-   `@Security('system_admin')` and an `expressAuthentication` function.
+1. The signed-in user is an administrator: otherwise 403.
 2. The normal view endpoints refuse system entities. Otherwise a normal user could read `user` through
    `/api/v1/view`.
 
-Passwords and other secrets are never part of the `User` schema. When security is added, turn
-`security-defined` back on in `redocly.yaml`.
+Passwords and other secrets are never part of the `User` schema.
 
 ## Files to create or modify
 
 - `openapi.yaml`, `redocly.yaml`, `tsoa.json`, `src/ioc.ts`
 - `src/controllers/metadata.controller.ts`, `ui-view.controller.ts`, `system-view.controller.ts`
-- `src/services/ui-view.service.ts`, `src/auth/authentication.ts`
+- `src/services/ui-view.service.ts`, `src/auth/auth.routes.ts`
 - Sample system tables in `examples/`
 
 ## Acceptance criteria

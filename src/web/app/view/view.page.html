@@ -1,6 +1,7 @@
 <ion-header>
   <ion-toolbar>
     <ion-title>{{ view()?.name ?? 'View' }}</ion-title>
+    <app-user-menu slot="end" />
   </ion-toolbar>
 </ion-header>
 
@@ -32,7 +33,10 @@
   <p role="status">Saved</p>
   } @case ('error') {
   <ion-text color="danger">
-    <p role="alert">{{ errorMessage() }}</p>
+    <p role="alert">
+      {{ errorMessage() }} @if (isSignedOut()) {
+      <a [href]="signInAddress()" target="_blank">Sign in in a new tab</a>, then save again. }
+    </p>
   </ion-text>
   } }
 </ion-content>

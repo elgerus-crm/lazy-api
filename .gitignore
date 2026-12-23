@@ -6,3 +6,4 @@ dist-web/
 npm-debug.log*
 coverage/
 testResources
+.env
