@@ -1,4 +1,6 @@
 {
+  "window.openFilesInNewWindow": "on",
+  "workbench.editor.enablePreview": false,
   "files.associations": {
     "*.ejs": "eta"
   },
